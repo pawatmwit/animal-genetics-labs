@@ -108,10 +108,49 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
 .homebtn:hover{border-color:var(--brand)}
 .sitefoot{margin:40px auto 24px;max-width:880px;padding:18px 20px;border-top:1px solid var(--line);text-align:center;font-size:13px;line-height:1.6;color:var(--muted,#5E6E68)}
 .sitefoot p{margin:2px 0}.sitefoot b{color:var(--brand)}
-</style><!--/BIL-CSS--></head>
+
+html[data-lang="en"] .th2,html[data-lang="en"] .th,html[data-lang="en"] .thi{display:none!important}
+.langsw{margin-left:auto;display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.langsw button{font:inherit;font-size:13px;font-weight:700;border:0;background:transparent;color:var(--muted,#5E6E68);padding:6px 12px;cursor:pointer;white-space:nowrap}
+.langsw button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink,#fff)}
+.mission{border-left:6px solid var(--gold,#C99A2E);background:var(--brand-soft,#EEF3F0);border-radius:12px;padding:14px 18px;margin:16px 0}
+.mission .mtag{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--brand)}
+.mission .mtext{margin:0;font-weight:600;line-height:1.5}
+.mission .th2{margin-top:6px}
+.hintrow{margin:4px 0 0}
+.hintbtn{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--brand);border-radius:999px;padding:3px 12px;cursor:pointer}
+.hintbtn:hover{border-color:var(--brand)}
+.hintbox{margin-top:6px;padding:8px 12px;border-left:4px solid var(--gold,#C99A2E);background:var(--brand-soft,#EEF3F0);border-radius:8px;font-size:15px}
+.hintbox p{margin:0 0 6px}.hintbox p:last-child{margin-bottom:0}.hintbox .th2{margin-top:2px}
+.starters{flex-wrap:wrap;gap:6px;margin:6px 0 4px;align-items:center}
+.starters:not(.thi),html:not([data-lang="en"]) .starters.thi{display:flex}
+.starters .stl{font-size:13px;color:var(--muted,#5E6E68);margin-right:2px}
+.starters .chip{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--brand);border-radius:999px;padding:3px 10px;cursor:pointer}
+.starters .chip:hover{border-color:var(--brand)}
+.starters .chip.line{border-color:var(--gold,#C99A2E)}
+.prog{max-width:1080px;margin:0 auto;padding:0 20px 10px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted,#5E6E68)}
+.prog[hidden]{display:none}
+.prog .ptxt{white-space:nowrap;font-weight:600}
+.prog .pbar{display:flex;gap:4px;flex:1;max-width:320px}
+.prog .pbar i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.prog .pbar i.done{background:var(--ok,#1E6B4A)}.prog .pbar i.cur{background:var(--gold,#C99A2E)}
+.ptime{margin:0 0 10px;font-size:14px;color:var(--muted,#5E6E68)}
+.partdone{margin:10px 0;padding:8px 12px;border-radius:10px;background:var(--ok-soft,#DDEFE6);font-weight:600}
+.partdone[hidden]{display:none}
+.need{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 18px;margin:12px 0}
+.need .ntag{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--brand)}
+.need ul{margin:0;padding-left:0;list-style:none}
+.need li{padding:3px 0}
+.need li::before{content:"\2610\00a0";color:var(--brand)}
+.contest .bignum{display:flex;align-items:baseline;gap:12px;margin:4px 0 8px}.contest .bignum b{font-family:var(--head);font-size:44px;color:var(--brand);line-height:1}.contest .bignum span{font-size:14px;color:var(--muted,#5E6E68)}
+.heatnote{margin:12px 0;padding:10px 14px;border-left:6px solid #C0392B;background:#FBE9E6;border-radius:10px}
+.twist{margin:8px 0}
+details.chal{border:1px dashed var(--gold);border-radius:14px;padding:10px 16px;margin:22px 0;background:var(--surface)}
+details.chal>summary{cursor:pointer;font-weight:700;font-size:18px}
+</style><script>try{if(localStorage.getItem("lab_lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script><!--/BIL-CSS--></head>
 <body>
 <header>
-  <div class="bar"><!--BIL-HOME--><a class="homebtn" href="../index.html">← Home · หน้าหลัก</a><!--/BIL-HOME-->
+  <div class="bar"><!--BIL-HOME--><a class="homebtn" href="../index.html">← Home<span class="thi"> · หน้าหลัก</span></a><!--/BIL-HOME-->
     <h1>Lab Worksheet 14 · Be the breeder</h1>
     <span class="who" id="who">710 114 Animal Genetics</span>
   </div>
@@ -121,7 +160,10 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
 
 <section class="step" id="s-start" data-title="Start">
   <h2>Before you begin <span class="th">· ก่อนเริ่ม</span></h2>
-  <p class="lead">You run a small chicken breeding flock. Each generation you choose 4 cockerels and 10 hens as parents from 40 birds; the simulator breeds them and shows the next generation. Then you check the breeder's equation, R = h² × S, against what happened.</p>
+  <p class="ptime no-th">Suggested time: about 5 min<span class="thi"> · เวลาที่แนะนำ ประมาณ 5 นาที</span></p>
+  <p class="lead">You run a small chicken breeding flock. Each generation you choose 4 cockerels and 10 hens as parents from 40 birds; the simulator breeds them and shows the next generation. Then you check the breeder's equation, R = h² × S, against what happened. The core path takes about 90 minutes.</p>
+  <div class="mission no-th"><p class="mtag">MISSION <span class="th2 inl">· ภารกิจ</span></p><p class="mtext">You are the breeder. Choose the parents for three generations and see whether the breeder's equation, R = h² × S, predicts what you actually get.</p><p class="th2">คุณเป็นผู้ปรับปรุงพันธุ์ เลือกพ่อแม่พันธุ์สามรุ่น แล้วดูว่าสมการ R = h² × S ทำนายผลที่ได้จริงได้แม่นเพียงใด</p></div>
+  <div class="need no-th"><p class="ntag">WHAT YOU NEED <span class="th2 inl">· สิ่งที่ต้องเตรียม</span></p><ul><li>Laptop or tablet (recommended)<span class="thi"> · แล็ปท็อปหรือแท็บเล็ต (แนะนำ)</span></li><li>Calculator for S, h² × S and R<span class="thi"> · เครื่องคิดเลขสำหรับ S, h² × S และ R</span></li><li>Class 14 slides for reference<span class="thi"> · สไลด์ครั้งที่ 14 ไว้เปิดดู</span></li></ul></div>
   <div class="card">
     <label class="field" for="f-name">Full name</label><input type="text" id="f-name" autocomplete="name">
     <label class="field" for="f-id">Student ID</label><input type="text" id="f-id" inputmode="numeric">
@@ -131,12 +173,14 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
     <p style="margin:4px 0">Each bird has genes (a breeding value) and an environment effect; you see only the total, its record (P = G + E). Offspring get half of each parent's breeding value plus a random share, as in real meiosis. Every run is different, just like a real flock. Your flocks are saved in this browser.</p></div>
   <table class="tbl" aria-label="Parts of this worksheet">
     <tr><th>Part</th><th>What you do</th><th>Time</th></tr>
-    <tr><td>A</td><td>Meet the flock · รู้จักฝูง</td><td>15 min</td></tr>
-    <tr><td>B</td><td>Select for body weight (h² = 0.4) · คัดน้ำหนัก</td><td>50 min</td></tr>
-    <tr><td>C</td><td>Select for hatchability on records (h² = 0.05) · คัดอัตราฟักออก</td><td>30 min</td></tr>
-    <tr><td>D</td><td>Select for hatchability with genomic values · ใช้ค่าการผสมพันธุ์จีโนม</td><td>30 min</td></tr>
-    <tr><td>E</td><td>Random parents (control) · กลุ่มควบคุม</td><td>20 min</td></tr>
-    <tr><td>F</td><td>Explain · อธิบาย</td><td>20 min</td></tr>
+    <tr><td>Start</td><td>Your details and the mission</td><td>5 min</td></tr>
+    <tr><td>A</td><td>Meet the flock · รู้จักฝูง</td><td>10 min</td></tr>
+    <tr><td>B</td><td>Select for body weight (h² = 0.4) · คัดน้ำหนัก</td><td>30 min</td></tr>
+    <tr><td>C</td><td>Select for hatchability on records (h² = 0.05) · คัดอัตราฟักออก</td><td>20 min</td></tr>
+    <tr><td>D</td><td>Select for hatchability with genomic values · ใช้ค่าการผสมพันธุ์จีโนม</td><td>15 min</td></tr>
+    <tr><td>E</td><td>Random parents (control, optional) · กลุ่มควบคุม (ไม่บังคับ)</td><td>optional</td></tr>
+    <tr><td>F</td><td>Explain · อธิบาย</td><td>10 min</td></tr>
+    <tr><th>Total</th><th>Core path: Start, A, B, C, D and F</th><th>90 min</th></tr>
   </table>
   <div class="row"><button class="btn" data-go="A">Start Part A</button></div>
 </section>
@@ -152,8 +196,15 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
 
 <section class="step" id="s-B" data-title="B · Weight">
   <h2>Part B · Select for body weight <span class="th">· h² = 0.4</span></h2>
-  <p class="lead">Choose the heaviest birds as parents for 3 generations. After each choice, work out S and predicted R; after breeding, work out the observed R.</p>
+  <ol class="note">
+    <li>Pick the heaviest 4 cockerels and 10 hens.</li>
+    <li>Work out S and predicted R (h² × S).</li>
+    <li>Breed, then work out the observed R.</li>
+    <li>Repeat for 3 generations.</li>
+  </ol>
+  <p class="note">Rounding: keep full values while you work. Round only your final answer, to 3 significant figures.</p>
   <div class="sim" id="B-sim"></div>
+  <div class="contest no-th" id="B-contest"></div>
   <div id="B-qs"></div>
   <div class="row"><button class="btn" id="B-check">Check Part B</button><span class="score" id="B-score"></span></div>
   <div class="row"><button class="btn ghost" data-go="C">Next: Part C</button></div>
@@ -162,6 +213,7 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
 <section class="step" id="s-C" data-title="C · Hatch (records)">
   <h2>Part C · Select for hatchability on records <span class="th">· h² = 0.05</span></h2>
   <p class="lead">Hatchability (% of a hen's eggs that hatch; for cockerels, the % from their test matings). Choose the best birds on their records for 3 generations.</p>
+  <div class="twist no-th" id="C-twist"></div>
   <div class="sim" id="C-sim"></div>
   <div id="C-qs"></div>
   <div class="row"><button class="btn" id="C-check">Check Part C</button><span class="score" id="C-score"></span></div>
@@ -173,12 +225,19 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
   <p class="lead">A new flock with the same trait. Each bird now also has a genomic breeding value (GEBV) from a SNP chip. Dots are placed by GEBV; choose the birds with the best GEBV.</p>
   <div class="sim" id="D-sim"></div>
   <div id="D-qs"></div>
+  <details class="chal" id="D-more">
+    <summary>One harder question (optional)</summary>
+    <p class="note">Optional. Not in the 90-minute core.</p>
+    <div id="D-qs-opt"></div>
+    <div class="row"><span class="score" id="D-score-opt"></span></div>
+  </details>
   <div class="row"><button class="btn" id="D-check">Check Part D</button><span class="score" id="D-score"></span></div>
-  <div class="row"><button class="btn ghost" data-go="E">Next: Part E</button></div>
+  <div class="row"><button class="btn ghost" data-go="F">Next: Part F</button><button class="btn quiet" data-go="E">Optional: Part E, random control</button></div>
 </section>
 
-<section class="step" id="s-E" data-title="E · Control">
-  <h2>Part E · Random parents <span class="th">· กลุ่มควบคุม</span></h2>
+<section class="step" id="s-E" data-opt="1" data-title="E · Control (optional)">
+  <h2>Part E (optional) · Random parents <span class="th">· กลุ่มควบคุม (ไม่บังคับ)</span></h2>
+  <p class="note">Optional part. A control run for more practice. It is not in the 90-minute core.</p>
   <p class="lead">A new broiler flock. This time pick parents at random (use the button) for 2 generations.</p>
   <div class="sim" id="E-sim"></div>
   <div id="E-qs"></div>
@@ -203,10 +262,10 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
 
 </main>
 <!--BIL-FOOT--><footer class="sitefoot no-th">
-  <p><b>Asst. Prof. Pawat Seritrakul, PhD</b> · ผศ.ดร.ภวัต เสรีตระกูล</p>
-  <p>710 114 Animal Genetics · พันธุศาสตร์สัตว์</p>
-  <p>Animal Science Program · หลักสูตรสัตวศาสตร์</p>
-  <p>Faculty of Animal Sciences and Agricultural Technology, Silpakorn University · คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร</p>
+  <p><b>Asst. Prof. Pawat Seritrakul, PhD</b><span class="thi"> · ผศ.ดร.ภวัต เสรีตระกูล</span></p>
+  <p>710 114 Animal Genetics<span class="thi"> · พันธุศาสตร์สัตว์</span></p>
+  <p>Animal Science Program<span class="thi"> · หลักสูตรสัตวศาสตร์</span></p>
+  <p>Faculty of Animal Sciences and Agricultural Technology, Silpakorn University<span class="thi"> · คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร</span></p>
 </footer>
 <!--/BIL-FOOT-->
 
@@ -253,6 +312,7 @@ function newBird(tr, id, sex, A){ var T = TRAITS[tr], s = sds(tr), P = T.mu + A 
 function founders(tr){ var s = sds(tr), an = []; for (var k = 0; k < 40; k++) an.push(newBird(tr, k, k < 20 ? "m" : "f", s.sa * gauss())); return an; }
 function sim(x){ if (!state.sim[x]){ state.sim[x] = {gens:[{an:founders(EXPS[x].trait), sel:[]}]}; save(); } return state.sim[x]; }
 function cur(x){ var S = sim(x); return S.gens[S.gens.length - 1]; }
+function fmtU(v, dp, unit){ return (typeof v === "number" && isFinite(v)) ? v.toFixed(dp) + (unit ? " " + unit : "") : "\u2013"; }
 function rnd(v, dp){ var f = Math.pow(10, dp); return Math.round(v * f) / f; }
 function genStats(x, g){
   var gen = sim(x).gens[g], dp = TRAITS[EXPS[x].trait].dp;
@@ -269,6 +329,7 @@ function breed(x){
     for (var j = 0; j < 4; j++){ var A = (sr.A + d.A) / 2 + s.sa / Math.SQRT2 * gauss(); kids.push(newBird(tr, id++, j < 2 ? "m" : "f", A)); } });
   kids.sort(function(a, b){ return a.s === b.s ? 0 : (a.s === "m" ? -1 : 1); });
   kids.forEach(function(k, n){ k.i = n; });
+ if (x === "C" && state.twist && S.gens.length === 2){ kids.forEach(function(k){ k.P = Math.round(k.P * 0.5 * 1000) / 1000; k.heat = true; }); }
   gen.locked = true;
   S.gens.push({an:kids, sel:[]}); save();
 }
@@ -276,7 +337,9 @@ function breed(x){
 /* ---------- drawing ---------- */
 function plot(x, host, readOnly){
   var gen = readOnly ? sim(x).gens[0] : cur(x), mode = EXPS[x].mode, key = mode === "gebv" ? "B" : "P", tr = TRAITS[EXPS[x].trait];
-  var vals = gen.an.map(function(b){ return b[key]; }), lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), pad = (hi - lo) * 0.06 || 1;
+  var vals = gen.an.map(function(b){ return b[key]; });
+  if (!vals.length || vals.some(function(v){ return !isFinite(v); })){ $(host).innerHTML = "<p class='note' style='margin:2px 0 0'>\u2013</p>"; return; }
+  var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), pad = (hi - lo) * 0.06 || 1;
   lo -= pad; hi += pad;
   var W = 760, H = 230, X = function(v){ return 70 + (v - lo) / (hi - lo) * (W - 100); }, h = "";
   h += "<text x='8' y='70' font-size='13' fill='currentColor'>cockerels</text><text x='8' y='160' font-size='13' fill='currentColor'>hens</text>";
@@ -305,8 +368,21 @@ function pickTop(x){ var gen = cur(x), key = EXPS[x].mode === "gebv" ? "B" : "P"
 function pickRandom(x){ var gen = cur(x); function shuf(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   var m = shuf(gen.an.filter(function(b){ return b.s === "m"; })).slice(0, 4), f = shuf(gen.an.filter(function(b){ return b.s === "f"; })).slice(0, 10);
   gen.sel = m.concat(f).map(function(b){ return b.i; }); save(); render(x); }
+var __render = render;
+render = function(x){ __render(x); if (x === "B") drawContestB(); if (x === "C"){ twistUI(); heatNote(); } };
+function drawContestB(){ var S = sim("B"), el = $("B-contest"); if (!el) return;
+  if (S.gens.length < 4){ el.innerHTML = '<p class="note" style="margin:8px 0">Class contest: after 3 generations, your total gain appears here. The biggest gain wins.<span class="thi"> \u00b7 \u0e01\u0e32\u0e23\u0e41\u0e02\u0e48\u0e07\u0e02\u0e31\u0e19\u0e17\u0e31\u0e49\u0e07\u0e2b\u0e49\u0e2d\u0e07: \u0e2b\u0e25\u0e31\u0e07 3 \u0e23\u0e38\u0e48\u0e19 \u0e08\u0e30\u0e41\u0e2a\u0e14\u0e07\u0e1c\u0e25\u0e1e\u0e31\u0e12\u0e19\u0e32\u0e23\u0e27\u0e21\u0e17\u0e35\u0e48\u0e19\u0e35\u0e48 \u0e01\u0e25\u0e38\u0e48\u0e21\u0e17\u0e35\u0e48\u0e44\u0e14\u0e49\u0e21\u0e32\u0e01\u0e17\u0e35\u0e48\u0e2a\u0e38\u0e14\u0e0a\u0e19\u0e30</span></p>'; return; }
+  var tr = TRAITS.wt, g0 = genStats("B", 0).pm, g3 = genStats("B", 3).pm, gain = g3 - g0;
+  el.innerHTML = '<h3 style="margin:12px 0 4px">Class contest<span class="thi"> \u00b7 \u0e01\u0e32\u0e23\u0e41\u0e02\u0e48\u0e07\u0e02\u0e31\u0e19\u0e17\u0e31\u0e49\u0e07\u0e2b\u0e49\u0e2d\u0e07</span></h3><div class="bignum"><b>' + (isFinite(gain) ? (gain >= 0 ? "+" : "") + gain.toFixed(2) + ' ' + tr.unit : "\u2013") + '</b><span>total gain in 3 generations (flock mean now minus at the start)<span class="thi"> \u00b7 \u0e1c\u0e25\u0e1e\u0e31\u0e12\u0e19\u0e32\u0e23\u0e27\u0e21 3 \u0e23\u0e38\u0e48\u0e19</span></span></div><p style="margin:0">Write your group and this number on the board. <b>The biggest gain wins.</b> Luck plays a part, so also look at how you chose: the best groups choose the heaviest parents every time.<span class="thi"><br>\u0e40\u0e02\u0e35\u0e22\u0e19\u0e01\u0e25\u0e38\u0e48\u0e21\u0e41\u0e25\u0e30\u0e15\u0e31\u0e27\u0e40\u0e25\u0e02\u0e19\u0e35\u0e49\u0e1a\u0e19\u0e01\u0e23\u0e30\u0e14\u0e32\u0e19 <b>\u0e01\u0e25\u0e38\u0e48\u0e21\u0e17\u0e35\u0e48\u0e44\u0e14\u0e49\u0e21\u0e32\u0e01\u0e17\u0e35\u0e48\u0e2a\u0e38\u0e14\u0e0a\u0e19\u0e30</b> \u0e42\u0e0a\u0e04\u0e21\u0e35\u0e2a\u0e48\u0e27\u0e19 \u0e43\u0e2b\u0e49\u0e14\u0e39\u0e27\u0e34\u0e18\u0e35\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e14\u0e49\u0e27\u0e22</span></p>'; }
+function twistUI(){ var S = sim("C"), el = $("C-twist"); if (!el) return; var started = S.gens.length > 1;
+  el.innerHTML = '<label class="chk"><input type="checkbox" id="C-twistbox"' + (state.twist ? " checked" : "") + (started ? " disabled" : "") + '><span><b>Add a twist:</b> a heat wave hits generation 2 and halves hatchability for every bird in it. Choose before you breed generation 1.<span class="thi"> \u00b7 <b>\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e1e\u0e25\u0e47\u0e2d\u0e15:</b> \u0e04\u0e25\u0e37\u0e48\u0e19\u0e04\u0e27\u0e32\u0e21\u0e23\u0e49\u0e2d\u0e19\u0e17\u0e33\u0e43\u0e2b\u0e49\u0e2d\u0e31\u0e15\u0e23\u0e32\u0e01\u0e32\u0e23\u0e1f\u0e31\u0e01\u0e02\u0e2d\u0e07\u0e17\u0e38\u0e01\u0e15\u0e31\u0e27\u0e43\u0e19\u0e23\u0e38\u0e48\u0e19\u0e17\u0e35\u0e48 2 \u0e25\u0e14\u0e25\u0e07\u0e04\u0e23\u0e36\u0e48\u0e07\u0e2b\u0e19\u0e36\u0e48\u0e07 \u0e40\u0e25\u0e37\u0e2d\u0e01\u0e01\u0e48\u0e2d\u0e19\u0e1c\u0e2a\u0e21\u0e23\u0e38\u0e48\u0e19\u0e17\u0e35\u0e48 1</span></span></label>';
+  var b = $("C-twistbox"); if (b) b.addEventListener("change", function(){ state.twist = b.checked; save(); }); }
+function heatNote(){ var S = sim("C"), g = S.gens.length - 1; if (g < 2 || !S.gens[2] || !S.gens[2].an[0] || !S.gens[2].an[0].heat) return; var host = $(EXPS.C.host); if (!host) return;
+  var a1 = mean(S.gens[1].an.map(function(b){ return b.A; })), a2 = mean(S.gens[2].an.map(function(b){ return b.A; })), p1 = genStats("C", 1).pm, p2 = genStats("C", 2).pm;
+  host.insertAdjacentHTML("beforeend", '<div class="heatnote"><b>Heat wave in generation 2.</b> The flock mean fell from ' + fmtU(p1, 1, '').replace(/\d$/, '$&%') + ' to ' + fmtU(p2, 1, '').replace(/\d$/, '$&%') + '. That is the weather (environment), not the genes: the average genetic value (which only the simulator knows) went from ' + (a1 >= 0 ? "+" : "") + a1.toFixed(2) + ' to ' + (a2 >= 0 ? "+" : "") + a2.toFixed(2) + ' points. Your observed R for this step is not a fair test of h\u00b2 \u00d7 S. Why?<span class="thi"><br><b>\u0e04\u0e25\u0e37\u0e48\u0e19\u0e04\u0e27\u0e32\u0e21\u0e23\u0e49\u0e2d\u0e19\u0e43\u0e19\u0e23\u0e38\u0e48\u0e19\u0e17\u0e35\u0e48 2</b> \u0e04\u0e48\u0e32\u0e40\u0e09\u0e25\u0e35\u0e48\u0e22\u0e1d\u0e39\u0e07\u0e25\u0e14\u0e08\u0e32\u0e01 ' + fmtU(p1, 1, '').replace(/\d$/, '$&%') + ' \u0e40\u0e2b\u0e25\u0e37\u0e2d ' + fmtU(p2, 1, '').replace(/\d$/, '$&%') + ' \u0e19\u0e35\u0e48\u0e04\u0e37\u0e2d\u0e2a\u0e20\u0e32\u0e1e\u0e41\u0e27\u0e14\u0e25\u0e49\u0e2d\u0e21 \u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e1e\u0e31\u0e19\u0e18\u0e38\u0e01\u0e23\u0e23\u0e21 \u0e04\u0e48\u0e32\u0e1e\u0e31\u0e19\u0e18\u0e38\u0e01\u0e23\u0e23\u0e21\u0e40\u0e09\u0e25\u0e35\u0e48\u0e22\u0e22\u0e31\u0e07\u0e04\u0e07\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e08\u0e32\u0e01 ' + a1.toFixed(2) + ' \u0e40\u0e1b\u0e47\u0e19 ' + a2.toFixed(2) + ' \u0e04\u0e48\u0e32 R \u0e17\u0e35\u0e48\u0e2a\u0e31\u0e07\u0e40\u0e01\u0e15\u0e44\u0e14\u0e49\u0e43\u0e19\u0e02\u0e31\u0e49\u0e19\u0e19\u0e35\u0e49\u0e08\u0e36\u0e07\u0e43\u0e0a\u0e49\u0e17\u0e14\u0e2a\u0e2d\u0e1a h\u00b2 \u00d7 S \u0e44\u0e21\u0e48\u0e44\u0e14\u0e49</span></div>'); }
 function meansChart(x){
   var S = sim(x), ms = S.gens.map(function(g, k){ return genStats(x, k).pm; }), tr = TRAITS[EXPS[x].trait], n = EXPS[x].gens;
+  if (ms.some(function(m){ return !isFinite(m); })) return "";
   var lo = Math.min.apply(null, ms), hi = Math.max.apply(null, ms), span = Math.max(hi - lo, tr.sdP * 0.6); lo -= span * 0.15; hi = lo + span * 1.3;
   var W = 420, H = 170, X = function(g){ return 50 + g / n * (W - 80); }, Y = function(v){ return 140 - (v - lo) / (hi - lo) * 120; }, h = "";
   h += "<line x1='50' y1='140' x2='" + (W - 20) + "' y2='140' stroke='currentColor'/>";
@@ -321,8 +397,8 @@ function render(x){
   var E = EXPS[x], S = sim(x), g = S.gens.length - 1, gen = cur(x), st = genStats(x, g), tr = TRAITS[E.trait], done = g >= E.gens;
   var h = "<p style='margin:0 0 6px'><b>" + tr.name + "</b> · h² = " + tr.h2 + (E.mode === "gebv" ? " · choose on GEBV" : (E.mode === "random" ? " · random parents" : " · choose on records")) + "</p>";
   h += "<div class='plotwrap' id='" + x + "-plot'></div>";
-  h += "<div class='stat'><span>Generation <b>" + g + "</b></span><span>Flock mean <b>" + st.pm.toFixed(tr.dp) + " " + tr.unit + "</b></span>"
-    + (isFinite(st.sm) ? "<span>Chosen parents' mean <b>" + st.sm.toFixed(tr.dp) + " " + tr.unit + "</b></span>" : "") + "<span>Cockerels " + st.nS + "/4 · hens " + st.nD + "/10</span></div>";
+  h += "<div class='stat'><span>Generation <b>" + g + "</b></span><span>Flock mean <b>" + fmtU(st.pm, tr.dp, tr.unit) + "</b></span>"
+    + (isFinite(st.sm) ? "<span>Chosen parents' mean <b>" + fmtU(st.sm, tr.dp, tr.unit) + "</b></span>" : "") + "<span>Cockerels " + st.nS + "/4 · hens " + st.nD + "/10</span></div>";
   if (!done){
     h += "<div class='simbar'>" + (E.mode !== "random" ? "<button class='btn ghost' type='button' id='" + x + "-top'>Pick top 4 + top 10" + (E.mode === "gebv" ? " by GEBV" : "") + "</button>" : "<button class='btn ghost' type='button' id='" + x + "-rand'>Pick at random</button>")
       + "<button class='btn quiet' type='button' id='" + x + "-clr'>Clear</button><button class='btn' type='button' id='" + x + "-breed'" + (st.nS === 4 && st.nD === 10 ? "" : " disabled") + ">Breed generation " + (g + 1) + "</button></div>";
@@ -355,14 +431,16 @@ function gain(x){ var S = sim(x), a = genStats(x, 0).pm, b = genStats(x, S.gens.
 
 /* ---------- question helpers ---------- */
 function buildQs(part, host, list){
-  var h = "";
+  var h = "", ho = "";
   list.forEach(function(q){
+    var hh = h; h = "";
     h += "<div class='q'>";
     if (q.t === "mc"){ h += "<p>" + q.n + ". " + q.q + "</p><div class='opts'>"; q.o.forEach(function(o, j){ h += "<label><input type='radio' name='" + part + "-" + q.k + "' value='" + j + "'> <span>" + o + "</span></label>"; }); h += "</div>"; }
     else h += "<label class='field' for='" + part + "-" + q.k + "'>" + q.n + ". " + q.q + "</label><input type='text' id='" + part + "-" + q.k + "' inputmode='decimal' style='max-width:160px'>";
     h += "<div class='fb' id='fb-" + part + "-" + q.k + "'></div></div>";
+    if (q.opt && $(host + "-opt")){ ho += h; h = hh; } else h = hh + h;
   });
-  $(host).innerHTML = h;
+  $(host).innerHTML = h; if ($(host + "-opt")) $(host + "-opt").innerHTML = ho;
   list.forEach(function(q){
     if (q.t === "mc") document.querySelectorAll("input[name='" + part + "-" + q.k + "']").forEach(function(r){ if (String(state[part][q.k]) === r.value) r.checked = true; r.addEventListener("change", function(){ state[part][q.k] = Number(r.value); save(); }); });
     else { var e = $(part + "-" + q.k); e.value = state[part][q.k] || ""; e.addEventListener("input", function(){ state[part][q.k] = e.value; save(); }); }
@@ -373,14 +451,14 @@ function checkList(part, list, show){
   list.forEach(function(q){
     var v = state[part][q.k], a = typeof q.a === "function" ? q.a() : q.a, ok = q.t === "mc" ? (Array.isArray(a) ? a.indexOf(v) >= 0 : v === a) : close(parseNum(v), a, q.tol || 0);
     if (ok) n++;
-    if (show){ var f = $("fb-" + part + "-" + q.k); f.className = "fb show " + (ok ? "ok" : "bad"); f.textContent = ok ? "Correct. " + (q.why || "") : "Not yet. " + (q.hint || "Look again at your results."); }
+    if (show && !(q.opt && (state[part][q.k] == null || state[part][q.k] === ""))){ var f = $("fb-" + part + "-" + q.k); f.className = "fb show " + (ok ? "ok" : "bad"); f.removeAttribute("data-thk"); f.textContent = ok ? "Correct. " + (q.why || "") : "Not yet. " + (q.hint || "Look again at your results."); }
   });
   return n;
 }
 
 /* ---------- PART A ---------- */
 plot("B", "A-plot", true);
-(function(){ var st = genStats("B", 0); $("A-stat").innerHTML = "<span>Flock mean <b>" + st.pm.toFixed(3) + " kg</b></span><span>40 birds</span>"; })();
+(function(){ var st = genStats("B", 0); $("A-stat").innerHTML = "<span>Flock mean <b>" + fmtU(st.pm, 3, "kg") + "</b></span><span>40 birds</span>"; })();
 var AQ = [
  {n:1, k:"a1", t:"num", q:"What is the flock's mean body weight (kg, 2 decimals)?", a:function(){ return genStats("B", 0).pm; }, tol:0.006},
  {n:2, k:"a2", t:"mc", q:"What shape does the spread of weights have?", o:["Two separate groups","Most birds near the middle, fewer at the extremes","All birds the same"], a:1, why:"Many genes plus environment give a bell curve."},
@@ -394,7 +472,8 @@ $("A-check").addEventListener("click", function(){ var n = checkA(true); $("A-sc
 /* ---------- PARTS B–E ---------- */
 var BQ = [
  {n:1, k:"b1", t:"num", q:"Total gain over 3 generations (final flock mean − generation 0 mean, kg)", a:function(){ return gain("B"); }, tol:0.003},
- {n:2, k:"b2", t:"mc", q:"Across the 3 generations, how did observed R compare with h² × S?", o:["Exactly equal every time","Close on average, but above or below in single generations","Always much larger"], a:1, why:"R = h²S predicts the average; chance (Mendelian sampling, environment) moves each generation."}
+ {n:2, k:"bh", t:"num", q:"Work out the realised heritability of your own flock: h² = R ÷ S. Add up S over the 3 generations, add up observed R, then divide total R by total S (3 significant figures).", a:function(){ var S = sim("B"); if (S.gens.length < 4) return NaN; var s = 0, r = 0; for (var k = 0; k < 3; k++){ var tv = truth("B", k); s += tv.S; r += tv.O; } return s ? r / s : NaN; }, tol:0.005, why:"Realised h² = total observed R ÷ total S, from your own table.", hint:"Add the S column, add the observed R column, then divide R by S."},
+ {n:3, k:"b2", t:"mc", q:"Across the 3 generations, how did observed R compare with h² × S?", o:["Exactly equal every time","Close on average, but above or below in single generations","Always much larger"], a:1, why:"R = h²S predicts the average; chance (Mendelian sampling, environment) moves each generation."}
 ];
 var CQ = [
  {n:1, k:"c1", t:"num", q:"Total gain over 3 generations (percentage points)", a:function(){ return gain("C"); }, tol:0.03},
@@ -404,17 +483,19 @@ var DQ = [
  {n:1, k:"d1", t:"num", q:"Total gain over 3 generations with genomic values (percentage points)", a:function(){ return gain("D"); }, tol:0.03},
  {n:2, k:"d2", t:"mc", q:"In your own runs, which gave the larger total gain in hatchability?", o:["Part C (records)","Part D (genomic values)"], a:function(){ return gain("D") > gain("C") ? 1 : 0; }, why:"Checked against your own data.", hint:"Compare your answers to C1 and D1."},
  {n:3, k:"d3", t:"mc", q:"Why should selecting on GEBV usually beat selecting on records for a low-h² trait?", o:["GEBVs change the birds' genes","DNA is not affected by the environment, so GEBVs track breeding value more closely than records do","GEBVs make hens lay more eggs"], a:1},
- {n:4, k:"d4", t:"mc", q:"In Part D, was observed R often larger than h² × S (where S is measured on records)?", o:["Yes: S on records understates how good the GEBV-chosen parents' genes are","No: h²S always matches"], a:0}
+ {n:4, k:"d4", opt:1, t:"mc", q:"In Part D, was observed R often larger than h² × S (where S is measured on records)?", o:["Yes: S on records understates how good the GEBV-chosen parents' genes are","No: h²S always matches"], a:0}
 ];
 var EQs = [
  {n:1, k:"e1", t:"mc", q:"With random parents, what were S and R close to?", o:["Large and positive","Close to zero, wandering up or down by chance","Always negative"], a:1},
  {n:2, k:"e2", t:"mc", q:"Why run a random-selection control?", o:["To separate the effect of selection from chance and environment changes","Because random selection is better","To save feed"], a:0}
 ];
 buildQs("Bq", "B-qs", BQ); buildQs("Cq", "C-qs", CQ); buildQs("Dq", "D-qs", DQ); buildQs("Eq", "E-qs", EQs);
-function partCheck(x, qpart, list, show){ var r = checkSim(x, show); return {n:r.n + (r.done ? checkList(qpart, list, show) : 0), max:r.max + list.length, done:r.done}; }
+function partCheck(x, qpart, list, show){ var r = checkSim(x, show), core = list.filter(function(q){ return !q.opt; }); return {n:r.n + (r.done ? checkList(qpart, core, show) : 0), max:r.max + core.length, done:r.done}; }
+function partOpt(qpart, list, show){ var o = list.filter(function(q){ return q.opt; }); return {n:checkList(qpart, o, show), max:o.length}; }
 [["B","Bq",BQ],["C","Cq",CQ],["D","Dq",DQ],["E","Eq",EQs]].forEach(function(p){
   $(p[0] + "-check").addEventListener("click", function(){ var r = partCheck(p[0], p[1], p[2], true);
-    $(p[0] + "-score").textContent = "Score: " + r.n + " / " + r.max + (r.done ? "" : " · breed all generations to answer the questions"); state.checked[p[0]] = true; save(); refreshNav(); });
+    $(p[0] + "-score").textContent = "Score: " + r.n + " / " + r.max + (r.done ? "" : " · breed all generations to answer the questions");
+    var po = partOpt(p[1], p[2], r.done); if ($(p[0] + "-score-opt")) $(p[0] + "-score-opt").textContent = "Optional: " + po.n + " / " + po.max; state.checked[p[0]] = true; save(); refreshNav(); });
 });
 
 /* ---------- PART F ---------- */
@@ -432,9 +513,13 @@ var FQ = [
 /* ---------- SUMMARY ---------- */
 function renderSummary(){
   var i = state.info, rows = [["Name", esc(i.name || "(not entered)")], ["Student ID", esc(i.id || "(not entered)")], ["Lab group", esc(i.group || "(not entered)")], ["Part A · flock", checkA(false) + " / " + AQ.length]];
-  [["B","Bq",BQ,"Part B · body weight"],["C","Cq",CQ,"Part C · hatchability, records"],["D","Dq",DQ,"Part D · hatchability, genomic"],["E","Eq",EQs,"Part E · random control"]].forEach(function(p){
+  var coreN = checkA(false), coreMax = AQ.length;
+  [["B","Bq",BQ,"Part B · body weight"],["C","Cq",CQ,"Part C · hatchability, records"],["D","Dq",DQ,"Part D · hatchability, genomic"],["E","Eq",EQs,"Part E · random control (optional)"]].forEach(function(p){
     var r = partCheck(p[0], p[1], p[2], false), tr = TRAITS[EXPS[p[0]].trait];
-    rows.push([p[3], r.n + " / " + r.max + " · gain " + gain(p[0]).toFixed(tr.dp) + " " + tr.unit + " over " + (sim(p[0]).gens.length - 1) + " generations" + (r.done ? "" : " (not finished)")]); });
+    if (p[0] !== "E"){ coreN += r.n; coreMax += r.max; }
+    if (p[0] === "E" && sim("E").gens.length < 2){ rows.push([p[3], "not attempted (optional)"]); return; }
+    rows.push([p[3], r.n + " / " + r.max + " · gain " + fmtU(gain(p[0]), tr.dp, tr.unit) + " over " + (sim(p[0]).gens.length - 1) + " generations" + (r.done ? "" : " (not finished)")]); });
+  rows.push(["Core score (A to D)", coreN + " / " + coreMax]);
   var h = "<table class='tbl'>" + rows.map(function(r){ return "<tr><th style='width:34%'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("") + "</table><h3>Part F · written answers</h3>";
   FQ.forEach(function(q, n){ h += "<p><b>" + (n+1) + ".</b> " + esc(q.q) + "<br>" + esc(state.F[q.k] || "(no answer)").replace(/\n/g, "<br>") + "</p>"; });
   h += "<p class='note'>Created " + new Date().toLocaleString() + "</p>";
@@ -448,19 +533,104 @@ $("R-copy").addEventListener("click", function(){ var t = $("R-text"), done = fu
 confirmTap($("R-reset"), "Tap again to erase everything", function(){ try{ localStorage.removeItem(KEY); }catch(e){} location.reload(); });
 
 go(order.indexOf(state.step) >= 0 ? state.step : "start");
+window.__HQ=function(){var o=[];[function(){return order},function(){return TRAITS},function(){return EXPS},function(){return kids},function(){return AQ},function(){return BQ},function(){return CQ},function(){return DQ},function(){return EQs},function(){return FQ}].forEach(function(f){try{o.push(f())}catch(e){}});return o;};
 })();
 </script>
 
-<!--BIL-JS--><script>window.__TH = {"Check": "ตรวจคำตอบ", "Choose": "เลือก", "Choose…": "เลือก…", "Copy summary as text": "คัดลอกสรุปเป็นข้อความ", "Count": "นับ", "Critical value at p = 0.05": "ค่าวิกฤตที่ p = 0.05", "Decision": "ผลการตัดสิน", "Degrees of freedom (df)": "องศาอิสระ (df)", "Expected (E)": "ค่าคาดหวัง (E)", "Full name": "ชื่อ-นามสกุล", "Lab group": "กลุ่มปฏิบัติการ", "Observed (O)": "ค่าที่สังเกตได้ (O)", "One": "หนึ่ง", "Part": "ส่วน", "Reset": "เริ่มใหม่", "Run": "รัน", "See my summary": "ดูสรุปของฉัน", "Start": "เริ่ม", "Start over on this device": "เริ่มใหม่ทั้งหมดบนเครื่องนี้", "Steps": "ขั้นตอน", "Student ID": "รหัสนักศึกษา", "Take a screenshot of this page, or copy the summary text, and submit it the way your instructor tells you.": "ถ่ายภาพหน้าจอหน้านี้ หรือคัดลอกข้อความสรุป แล้วส่งตามที่อาจารย์กำหนด", "Time": "เวลา", "Total": "รวม", "What you do": "สิ่งที่ทำ", "Write 2–4 sentences for each, in English or Thai, using your own results.": "เขียนข้อละ 2-4 ประโยค เป็นภาษาอังกฤษหรือไทย โดยใช้ผลของตัวเอง", "Write 2–4 sentences for each, in English or Thai.": "เขียนข้อละ 2-4 ประโยค เป็นภาษาอังกฤษหรือไทย", "χ² (total)": "χ² (รวม)", "Check my chi-square": "ตรวจค่าไคสแควร์ของฉัน", "Check my square": "ตรวจตารางของฉัน", "About 5": "ประมาณ 5", "Name": "ชื่อ", "Lab group number": "หมายเลขกลุ่ม", "Copy record as text": "คัดลอกบันทึกเป็นข้อความ", "Copy result as text": "คัดลอกผลเป็นข้อความ", "Before you begin": "ก่อนเริ่ม", "Yes": "ใช่", "No": "ไม่ใช่", "Clear": "ล้าง", "Back": "ย้อนกลับ", "Next": "ถัดไป", "New set": "ชุดใหม่", "See results": "ดูผล", "Full name(s) of your group": "ชื่อ-นามสกุลสมาชิกกลุ่ม", "Student ID(s)": "รหัสนักศึกษา", "Bench / group number": "โต๊ะ / หมายเลขกลุ่ม", "Round (time slot)": "รอบ (ช่วงเวลา)", "Name (optional)": "ชื่อ (ไม่บังคับ)", "Student ID (optional)": "รหัสนักศึกษา (ไม่บังคับ)", "Group (optional)": "กลุ่ม (ไม่บังคับ)", "Erase all on this device": "ลบทั้งหมดบนเครื่องนี้", "Drag the cards, or use ▲ ▼, so that step 1 is at the top.": "ลากการ์ด หรือกด ▲ ▼ ให้ขั้นที่ 1 อยู่บนสุด", "Drag the cards, or use ▲ ▼, so that the first event is at the top.": "ลากการ์ด หรือกด ▲ ▼ ให้เหตุการณ์แรกอยู่บนสุด", "Each parent's gametes carry one allele of each gene; list every kind once. Each box = the gamete on its row + the gamete above its column.": "เซลล์สืบพันธุ์ของพ่อแม่แต่ละตัวมีอัลลีลของแต่ละยีนหนึ่งตัว เขียนแต่ละแบบครั้งเดียว แต่ละช่อง = เซลล์สืบพันธุ์ของแถว + เซลล์สืบพันธุ์ของคอลัมน์", "Red boxes need another look. Tip: a cross with single-comb Hen D (rrpp) shows exactly which alleles the rooster carries.": "ช่องสีแดงต้องดูใหม่ เคล็ดลับ: ผสมกับไก่ตัวเมีย D หงอนจักร (rrpp) จะเห็นชัดว่าไก่ตัวผู้มีอัลลีลใด", "Your sequence should be 8–30 letters, using only A, C, G and T. Tick the box once your model is folded and shown.": "ลำดับควรยาว 8-30 ตัวอักษร ใช้เฉพาะ A, C, G และ T ทำเครื่องหมายในช่องเมื่อพับแบบจำลองและให้อาจารย์ดูแล้ว", "Finish Part A1 first.": "ทำส่วน A1 ให้เสร็จก่อน", "Lab Worksheet 14 · Be the breeder": "ใบงานปฏิบัติการที่ 14 · เป็นผู้คัดเลือกพันธุ์", "You run a small chicken breeding flock. Each generation you choose 4 cockerels and 10 hens as parents from 40 birds; the simulator breeds them and shows the next generation. Then you check the breeder's equation, R = h² × S, against what happened.": "นักศึกษาดูแลฝูงไก่พ่อแม่พันธุ์ขนาดเล็ก แต่ละรุ่นเลือกไก่ตัวผู้ 4 ตัวและตัวเมีย 10 ตัวจาก 40 ตัวเป็นพ่อแม่ เครื่องจำลองผสมพันธุ์และแสดงรุ่นถัดไป แล้วตรวจสมการของนักปรับปรุงพันธุ์ R = h² × S กับผลที่เกิดขึ้น", "How the simulator works": "เครื่องจำลองทำงานอย่างไร", "Each bird has genes (a breeding value) and an environment effect; you see only the total, its record (P = G + E). Offspring get half of each parent's breeding value plus a random share, as in real meiosis. Every run is different, just like a real flock. Your flocks are saved in this browser.": "ไก่แต่ละตัวมียีน (ค่าการผสมพันธุ์) และผลของสิ่งแวดล้อม เห็นได้เพียงผลรวมคือค่าที่บันทึก (P = G + E) ลูกได้ค่าการผสมพันธุ์ครึ่งหนึ่งจากพ่อและแม่บวกส่วนสุ่ม เหมือนไมโอซิสจริง ผลแต่ละครั้งต่างกันเหมือนฝูงจริง ฝูงของนักศึกษาบันทึกในเบราว์เซอร์นี้", "Generation 0 of the broiler flock from Part B: body weight at 6 weeks (kg). Each dot is a bird; cockerels on top, hens below. Hover or tap a dot for its weight.": "รุ่นที่ 0 ของฝูงไก่เนื้อจากส่วน B: น้ำหนักตัวอายุ 6 สัปดาห์ (กก.) แต่ละจุดคือไก่หนึ่งตัว ตัวผู้อยู่บน ตัวเมียอยู่ล่าง ชี้หรือแตะจุดเพื่อดูน้ำหนัก", "Position = record in kg. Gold = chosen as a parent.": "ตำแหน่ง = ค่าที่บันทึกเป็นกก. สีทอง = เลือกเป็นพ่อแม่", "1. What is the flock's mean body weight (kg, 2 decimals)?": "1. น้ำหนักตัวเฉลี่ยของฝูงเท่าใด (กก. ทศนิยม 2 ตำแหน่ง)", "2. What shape does the spread of weights have?": "2. การกระจายของน้ำหนักมีรูปร่างแบบใด", "Two separate groups": "สองกลุ่มแยกกัน", "Most birds near the middle, fewer at the extremes": "ส่วนใหญ่อยู่ตรงกลาง ส่วนปลายมีน้อย", "All birds the same": "ทุกตัวเท่ากัน", "3. The SD of body weight is about 0.25 kg. About 95% of birds should weigh between…": "3. SD ของน้ำหนักตัวประมาณ 0.25 กก. ไก่ประมาณ 95% ควรหนักอยู่ในช่วง…", "mean ± 0.25 kg": "ค่าเฉลี่ย ± 0.25 กก.", "mean ± 0.5 kg": "ค่าเฉลี่ย ± 0.5 กก.", "mean ± 1 kg": "ค่าเฉลี่ย ± 1 กก.", "4. A heavy bird might be heavy because of good genes or a good environment. Which part will its chicks inherit?": "4. ไก่ตัวหนักอาจหนักเพราะยีนดีหรือสิ่งแวดล้อมดี ลูกจะได้รับส่วนใด", "Both": "ทั้งสองส่วน", "Only the genetic part": "เฉพาะส่วนพันธุกรรม", "Only the environment part": "เฉพาะส่วนสิ่งแวดล้อม", "Choose the heaviest birds as parents for 3 generations. After each choice, work out S and predicted R; after breeding, work out the observed R.": "เลือกไก่ที่หนักที่สุดเป็นพ่อแม่ 3 รุ่น หลังเลือกแต่ละครั้งคำนวณ S และ R ที่ทำนาย หลังผสมพันธุ์คำนวณ R ที่เกิดจริง", "Body weight at 6 weeks · h² = 0.4 · choose on records": "น้ำหนักตัวอายุ 6 สัปดาห์ · h² = 0.4 · เลือกจากค่าที่บันทึก", "Pick top 4 + top 10": "เลือก 4 ตัวผู้ + 10 ตัวเมียที่ดีที่สุด", "Breed generation 1": "ผสมพันธุ์รุ่นที่ 1", "Gen": "รุ่น", "Observed R": "R ที่เกิดจริง", "S = parents' mean − flock mean. Observed R = next flock mean − this flock mean. Use the numbers shown when you chose.": "S = ค่าเฉลี่ยพ่อแม่ − ค่าเฉลี่ยฝูง R ที่เกิดจริง = ค่าเฉลี่ยฝูงรุ่นถัดไป − ค่าเฉลี่ยฝูงรุ่นนี้ ใช้ตัวเลขที่แสดงตอนเลือก", "1. Total gain over 3 generations (final flock mean − generation 0 mean, kg)": "1. ความก้าวหน้ารวมใน 3 รุ่น (ค่าเฉลี่ยฝูงสุดท้าย − ค่าเฉลี่ยรุ่นที่ 0, กก.)", "2. Across the 3 generations, how did observed R compare with h² × S?": "2. ตลอด 3 รุ่น R ที่เกิดจริงเทียบกับ h² × S เป็นอย่างไร", "Exactly equal every time": "เท่ากันพอดีทุกครั้ง", "Close on average, but above or below in single generations": "ใกล้เคียงโดยเฉลี่ย แต่สูงหรือต่ำกว่าในแต่ละรุ่น", "Always much larger": "มากกว่ามากเสมอ", "Hatchability (% of a hen's eggs that hatch; for cockerels, the % from their test matings). Choose the best birds on their records for 3 generations.": "อัตราการฟักออก (% ของไข่ที่ฟักออกของแม่ไก่ สำหรับตัวผู้คือ % จากการผสมทดสอบ) เลือกไก่ที่ดีที่สุดจากค่าที่บันทึก 3 รุ่น", "Hatchability · h² = 0.05 · choose on records": "อัตราการฟักออก · h² = 0.05 · เลือกจากค่าที่บันทึก", "Position = record in %. Gold = chosen as a parent.": "ตำแหน่ง = ค่าที่บันทึกเป็น % สีทอง = เลือกเป็นพ่อแม่", "1. Total gain over 3 generations (percentage points)": "1. ความก้าวหน้ารวมใน 3 รุ่น (จุดเปอร์เซ็นต์)", "2. Compared with Part B, why was the response so small relative to S?": "2. เทียบกับส่วน B ทำไมการตอบสนองจึงน้อยมากเมื่อเทียบกับ S", "Hatchability cannot be selected at all": "คัดเลือกอัตราการฟักออกไม่ได้เลย", "h² is only 0.05: most differences between birds' records come from the environment": "h² เพียง 0.05 ความแตกต่างของค่าที่บันทึกส่วนใหญ่มาจากสิ่งแวดล้อม", "You chose the wrong birds": "เลือกไก่ผิดตัว", "A new flock with the same trait. Each bird now also has a genomic breeding value (GEBV) from a SNP chip. Dots are placed by GEBV; choose the birds with the best GEBV.": "ฝูงใหม่ ลักษณะเดิม ไก่แต่ละตัวมีค่าการผสมพันธุ์จีโนม (GEBV) จากชิป SNP ด้วย จุดวางตาม GEBV ให้เลือกไก่ที่มี GEBV ดีที่สุด", "Hatchability · h² = 0.05 · choose on GEBV": "อัตราการฟักออก · h² = 0.05 · เลือกจาก GEBV", "Position = genomic breeding value (GEBV) in %. Gold = chosen as a parent.": "ตำแหน่ง = ค่าการผสมพันธุ์จีโนม (GEBV) เป็น % สีทอง = เลือกเป็นพ่อแม่", "Pick top 4 + top 10 by GEBV": "เลือก 4 + 10 ตัวที่ GEBV ดีที่สุด", "1. Total gain over 3 generations with genomic values (percentage points)": "1. ความก้าวหน้ารวมใน 3 รุ่นเมื่อใช้ค่าจีโนม (จุดเปอร์เซ็นต์)", "2. In your own runs, which gave the larger total gain in hatchability?": "2. ในผลของตัวเอง แบบใดให้ความก้าวหน้ารวมของอัตราการฟักออกมากกว่า", "Part C (records)": "ส่วน C (ค่าที่บันทึก)", "Part D (genomic values)": "ส่วน D (ค่าจีโนม)", "3. Why should selecting on GEBV usually beat selecting on records for a low-h² trait?": "3. ทำไมการเลือกจาก GEBV มักดีกว่าการเลือกจากค่าที่บันทึกสำหรับลักษณะที่ h² ต่ำ", "GEBVs change the birds' genes": "GEBV เปลี่ยนยีนของไก่", "DNA is not affected by the environment, so GEBVs track breeding value more closely than records do": "ดีเอ็นเอไม่ได้รับผลจากสิ่งแวดล้อม GEBV จึงสะท้อนค่าการผสมพันธุ์ได้ใกล้กว่าค่าที่บันทึก", "GEBVs make hens lay more eggs": "GEBV ทำให้แม่ไก่ไข่มากขึ้น", "4. In Part D, was observed R often larger than h² × S (where S is measured on records)?": "4. ในส่วน D R ที่เกิดจริงมักมากกว่า h² × S (S วัดจากค่าที่บันทึก) หรือไม่", "Yes: S on records understates how good the GEBV-chosen parents' genes are": "ใช่: S จากค่าที่บันทึกประเมินยีนของพ่อแม่ที่เลือกจาก GEBV ต่ำกว่าความจริง", "No: h²S always matches": "ไม่: h²S ตรงเสมอ", "A new broiler flock. This time pick parents at random (use the button) for 2 generations.": "ฝูงไก่เนื้อใหม่ ครั้งนี้เลือกพ่อแม่แบบสุ่ม (ใช้ปุ่ม) 2 รุ่น", "Body weight at 6 weeks · h² = 0.4 · random parents": "น้ำหนักตัวอายุ 6 สัปดาห์ · h² = 0.4 · พ่อแม่สุ่ม", "Pick at random": "เลือกแบบสุ่ม", "1. With random parents, what were S and R close to?": "1. เมื่อเลือกพ่อแม่แบบสุ่ม S และ R ใกล้กับค่าใด", "Large and positive": "มากและเป็นบวก", "Close to zero, wandering up or down by chance": "ใกล้ศูนย์ ขึ้นลงโดยบังเอิญ", "Always negative": "ติดลบเสมอ", "2. Why run a random-selection control?": "2. ทำไมต้องมีกลุ่มควบคุมที่เลือกแบบสุ่ม", "To separate the effect of selection from chance and environment changes": "เพื่อแยกผลของการคัดเลือกออกจากผลของโอกาสและการเปลี่ยนแปลงของสิ่งแวดล้อม", "Because random selection is better": "เพราะการเลือกแบบสุ่มดีกว่า", "To save feed": "เพื่อประหยัดอาหาร", "1. Using Parts B and C, explain why the same selection effort gave very different gains for body weight and hatchability.": "1. ใช้ส่วน B และ C อธิบายว่าทำไมการคัดเลือกเข้มข้นเท่ากันให้ความก้าวหน้าต่างกันมากระหว่างน้ำหนักตัวกับอัตราการฟักออก", "2. A Thai native-chicken farm wants better disease survival (h² about 0.05). Using Part D, explain why genomic selection could help, and what it would need first.": "2. ฟาร์มไก่พื้นเมืองไทยต้องการเพิ่มการรอดชีวิตจากโรค (h² ประมาณ 0.05) ใช้ส่วน D อธิบายว่าการคัดเลือกจีโนมช่วยได้อย่างไร และต้องมีอะไรก่อน", "Many genes plus environment give a bell curve.": "ยีนหลายคู่รวมกับสิ่งแวดล้อมให้กราฟรูประฆังคว่ำ", "95% lie within 2 SD.": "95% อยู่ในช่วง ±2 SD", "R = h²S predicts the average; chance (Mendelian sampling, environment) moves each generation.": "R = h²S ทำนายค่าเฉลี่ย โอกาส (การสุ่มของเมนเดลและสิ่งแวดล้อม) ทำให้แต่ละรุ่นแกว่ง", "Checked against your own data.": "ตรวจกับข้อมูลของตัวเอง", "Compare your answers to C1 and D1.": "เทียบคำตอบข้อ C1 และ D1"};</script><script>(function(){
+<!--BIL-JS--><script>window.__TH = {"Check": "ตรวจคำตอบ", "Choose": "เลือก", "Choose…": "เลือก…", "Copy summary as text": "คัดลอกสรุปเป็นข้อความ", "Count": "นับ", "Critical value at p = 0.05": "ค่าวิกฤตที่ p = 0.05", "Decision": "ผลการตัดสิน", "Degrees of freedom (df)": "องศาอิสระ (df)", "Expected (E)": "ค่าคาดหวัง (E)", "Full name": "ชื่อ-นามสกุล", "Lab group": "กลุ่มปฏิบัติการ", "Observed (O)": "ค่าที่สังเกตได้ (O)", "One": "หนึ่ง", "Part": "ส่วน", "Reset": "เริ่มใหม่", "Run": "รัน", "See my summary": "ดูสรุปของฉัน", "Start": "เริ่ม", "Start over on this device": "เริ่มใหม่ทั้งหมดบนเครื่องนี้", "Steps": "ขั้นตอน", "Student ID": "รหัสนักศึกษา", "Take a screenshot of this page, or copy the summary text, and submit it the way your instructor tells you.": "ถ่ายภาพหน้าจอหน้านี้ หรือคัดลอกข้อความสรุป แล้วส่งตามที่อาจารย์กำหนด", "Time": "เวลา", "Total": "รวม", "What you do": "สิ่งที่ทำ", "Write 2–4 sentences for each, in English or Thai, using your own results.": "เขียนข้อละ 2-4 ประโยค เป็นภาษาอังกฤษหรือไทย โดยใช้ผลของตัวเอง", "Write 2–4 sentences for each, in English or Thai.": "เขียนข้อละ 2-4 ประโยค เป็นภาษาอังกฤษหรือไทย", "χ² (total)": "χ² (รวม)", "Check my chi-square": "ตรวจค่าไคสแควร์ของฉัน", "Check my square": "ตรวจตารางของฉัน", "About 5": "ประมาณ 5", "Name": "ชื่อ", "Lab group number": "หมายเลขกลุ่ม", "Copy record as text": "คัดลอกบันทึกเป็นข้อความ", "Copy result as text": "คัดลอกผลเป็นข้อความ", "Before you begin": "ก่อนเริ่ม", "Yes": "ใช่", "No": "ไม่ใช่", "Clear": "ล้าง", "Back": "ย้อนกลับ", "Next": "ถัดไป", "New set": "ชุดใหม่", "See results": "ดูผล", "Full name(s) of your group": "ชื่อ-นามสกุลสมาชิกกลุ่ม", "Student ID(s)": "รหัสนักศึกษา", "Bench / group number": "โต๊ะ / หมายเลขกลุ่ม", "Round (time slot)": "รอบ (ช่วงเวลา)", "Name (optional)": "ชื่อ (ไม่บังคับ)", "Student ID (optional)": "รหัสนักศึกษา (ไม่บังคับ)", "Group (optional)": "กลุ่ม (ไม่บังคับ)", "Erase all on this device": "ลบทั้งหมดบนเครื่องนี้", "Drag the cards, or use ▲ ▼, so that step 1 is at the top.": "ลากการ์ด หรือกด ▲ ▼ ให้ขั้นที่ 1 อยู่บนสุด", "Drag the cards, or use ▲ ▼, so that the first event is at the top.": "ลากการ์ด หรือกด ▲ ▼ ให้เหตุการณ์แรกอยู่บนสุด", "Each parent's gametes carry one allele of each gene; list every kind once. Each box = the gamete on its row + the gamete above its column.": "เซลล์สืบพันธุ์ของพ่อแม่แต่ละตัวมีอัลลีลของแต่ละยีนหนึ่งตัว เขียนแต่ละแบบครั้งเดียว แต่ละช่อง = เซลล์สืบพันธุ์ของแถว + เซลล์สืบพันธุ์ของคอลัมน์", "Red boxes need another look. Tip: a cross with single-comb Hen D (rrpp) shows exactly which alleles the rooster carries.": "ช่องสีแดงต้องดูใหม่ เคล็ดลับ: ผสมกับไก่ตัวเมีย D หงอนจักร (rrpp) จะเห็นชัดว่าไก่ตัวผู้มีอัลลีลใด", "Your sequence should be 8–30 letters, using only A, C, G and T. Tick the box once your model is folded and shown.": "ลำดับควรยาว 8-30 ตัวอักษร ใช้เฉพาะ A, C, G และ T ทำเครื่องหมายในช่องเมื่อพับแบบจำลองและให้อาจารย์ดูแล้ว", "Finish Part A1 first.": "ทำส่วน A1 ให้เสร็จก่อน", "Lab Worksheet 14 · Be the breeder": "ใบงานปฏิบัติการที่ 14 · เป็นผู้คัดเลือกพันธุ์", "How the simulator works": "เครื่องจำลองทำงานอย่างไร", "Each bird has genes (a breeding value) and an environment effect; you see only the total, its record (P = G + E). Offspring get half of each parent's breeding value plus a random share, as in real meiosis. Every run is different, just like a real flock. Your flocks are saved in this browser.": "ไก่แต่ละตัวมียีน (ค่าการผสมพันธุ์) และผลของสิ่งแวดล้อม เห็นได้เพียงผลรวมคือค่าที่บันทึก (P = G + E) ลูกได้ค่าการผสมพันธุ์ครึ่งหนึ่งจากพ่อและแม่บวกส่วนสุ่ม เหมือนไมโอซิสจริง ผลแต่ละครั้งต่างกันเหมือนฝูงจริง ฝูงของนักศึกษาบันทึกในเบราว์เซอร์นี้", "Generation 0 of the broiler flock from Part B: body weight at 6 weeks (kg). Each dot is a bird; cockerels on top, hens below. Hover or tap a dot for its weight.": "รุ่นที่ 0 ของฝูงไก่เนื้อจากส่วน B: น้ำหนักตัวอายุ 6 สัปดาห์ (กก.) แต่ละจุดคือไก่หนึ่งตัว ตัวผู้อยู่บน ตัวเมียอยู่ล่าง ชี้หรือแตะจุดเพื่อดูน้ำหนัก", "Position = record in kg. Gold = chosen as a parent.": "ตำแหน่ง = ค่าที่บันทึกเป็นกก. สีทอง = เลือกเป็นพ่อแม่", "1. What is the flock's mean body weight (kg, 2 decimals)?": "1. น้ำหนักตัวเฉลี่ยของฝูงเท่าใด (กก. ทศนิยม 2 ตำแหน่ง)", "2. What shape does the spread of weights have?": "2. การกระจายของน้ำหนักมีรูปร่างแบบใด", "Two separate groups": "สองกลุ่มแยกกัน", "Most birds near the middle, fewer at the extremes": "ส่วนใหญ่อยู่ตรงกลาง ส่วนปลายมีน้อย", "All birds the same": "ทุกตัวเท่ากัน", "3. The SD of body weight is about 0.25 kg. About 95% of birds should weigh between…": "3. SD ของน้ำหนักตัวประมาณ 0.25 กก. ไก่ประมาณ 95% ควรหนักอยู่ในช่วง…", "mean ± 0.25 kg": "ค่าเฉลี่ย ± 0.25 กก.", "mean ± 0.5 kg": "ค่าเฉลี่ย ± 0.5 กก.", "mean ± 1 kg": "ค่าเฉลี่ย ± 1 กก.", "4. A heavy bird might be heavy because of good genes or a good environment. Which part will its chicks inherit?": "4. ไก่ตัวหนักอาจหนักเพราะยีนดีหรือสิ่งแวดล้อมดี ลูกจะได้รับส่วนใด", "Both": "ทั้งสองส่วน", "Only the genetic part": "เฉพาะส่วนพันธุกรรม", "Only the environment part": "เฉพาะส่วนสิ่งแวดล้อม", "Body weight at 6 weeks · h² = 0.4 · choose on records": "น้ำหนักตัวอายุ 6 สัปดาห์ · h² = 0.4 · เลือกจากค่าที่บันทึก", "Pick top 4 + top 10": "เลือก 4 ตัวผู้ + 10 ตัวเมียที่ดีที่สุด", "Breed generation 1": "ผสมพันธุ์รุ่นที่ 1", "Gen": "รุ่น", "Observed R": "R ที่เกิดจริง", "S = parents' mean − flock mean. Observed R = next flock mean − this flock mean. Use the numbers shown when you chose.": "S = ค่าเฉลี่ยพ่อแม่ − ค่าเฉลี่ยฝูง R ที่เกิดจริง = ค่าเฉลี่ยฝูงรุ่นถัดไป − ค่าเฉลี่ยฝูงรุ่นนี้ ใช้ตัวเลขที่แสดงตอนเลือก", "1. Total gain over 3 generations (final flock mean − generation 0 mean, kg)": "1. ความก้าวหน้ารวมใน 3 รุ่น (ค่าเฉลี่ยฝูงสุดท้าย − ค่าเฉลี่ยรุ่นที่ 0, กก.)", "Exactly equal every time": "เท่ากันพอดีทุกครั้ง", "Close on average, but above or below in single generations": "ใกล้เคียงโดยเฉลี่ย แต่สูงหรือต่ำกว่าในแต่ละรุ่น", "Always much larger": "มากกว่ามากเสมอ", "Hatchability (% of a hen's eggs that hatch; for cockerels, the % from their test matings). Choose the best birds on their records for 3 generations.": "อัตราการฟักออก (% ของไข่ที่ฟักออกของแม่ไก่ สำหรับตัวผู้คือ % จากการผสมทดสอบ) เลือกไก่ที่ดีที่สุดจากค่าที่บันทึก 3 รุ่น", "Hatchability · h² = 0.05 · choose on records": "อัตราการฟักออก · h² = 0.05 · เลือกจากค่าที่บันทึก", "Position = record in %. Gold = chosen as a parent.": "ตำแหน่ง = ค่าที่บันทึกเป็น % สีทอง = เลือกเป็นพ่อแม่", "1. Total gain over 3 generations (percentage points)": "1. ความก้าวหน้ารวมใน 3 รุ่น (จุดเปอร์เซ็นต์)", "2. Compared with Part B, why was the response so small relative to S?": "2. เทียบกับส่วน B ทำไมการตอบสนองจึงน้อยมากเมื่อเทียบกับ S", "Hatchability cannot be selected at all": "คัดเลือกอัตราการฟักออกไม่ได้เลย", "h² is only 0.05: most differences between birds' records come from the environment": "h² เพียง 0.05 ความแตกต่างของค่าที่บันทึกส่วนใหญ่มาจากสิ่งแวดล้อม", "You chose the wrong birds": "เลือกไก่ผิดตัว", "A new flock with the same trait. Each bird now also has a genomic breeding value (GEBV) from a SNP chip. Dots are placed by GEBV; choose the birds with the best GEBV.": "ฝูงใหม่ ลักษณะเดิม ไก่แต่ละตัวมีค่าการผสมพันธุ์จีโนม (GEBV) จากชิป SNP ด้วย จุดวางตาม GEBV ให้เลือกไก่ที่มี GEBV ดีที่สุด", "Hatchability · h² = 0.05 · choose on GEBV": "อัตราการฟักออก · h² = 0.05 · เลือกจาก GEBV", "Position = genomic breeding value (GEBV) in %. Gold = chosen as a parent.": "ตำแหน่ง = ค่าการผสมพันธุ์จีโนม (GEBV) เป็น % สีทอง = เลือกเป็นพ่อแม่", "Pick top 4 + top 10 by GEBV": "เลือก 4 + 10 ตัวที่ GEBV ดีที่สุด", "1. Total gain over 3 generations with genomic values (percentage points)": "1. ความก้าวหน้ารวมใน 3 รุ่นเมื่อใช้ค่าจีโนม (จุดเปอร์เซ็นต์)", "2. In your own runs, which gave the larger total gain in hatchability?": "2. ในผลของตัวเอง แบบใดให้ความก้าวหน้ารวมของอัตราการฟักออกมากกว่า", "Part C (records)": "ส่วน C (ค่าที่บันทึก)", "Part D (genomic values)": "ส่วน D (ค่าจีโนม)", "3. Why should selecting on GEBV usually beat selecting on records for a low-h² trait?": "3. ทำไมการเลือกจาก GEBV มักดีกว่าการเลือกจากค่าที่บันทึกสำหรับลักษณะที่ h² ต่ำ", "GEBVs change the birds' genes": "GEBV เปลี่ยนยีนของไก่", "DNA is not affected by the environment, so GEBVs track breeding value more closely than records do": "ดีเอ็นเอไม่ได้รับผลจากสิ่งแวดล้อม GEBV จึงสะท้อนค่าการผสมพันธุ์ได้ใกล้กว่าค่าที่บันทึก", "GEBVs make hens lay more eggs": "GEBV ทำให้แม่ไก่ไข่มากขึ้น", "4. In Part D, was observed R often larger than h² × S (where S is measured on records)?": "4. ในส่วน D R ที่เกิดจริงมักมากกว่า h² × S (S วัดจากค่าที่บันทึก) หรือไม่", "Yes: S on records understates how good the GEBV-chosen parents' genes are": "ใช่: S จากค่าที่บันทึกประเมินยีนของพ่อแม่ที่เลือกจาก GEBV ต่ำกว่าความจริง", "No: h²S always matches": "ไม่: h²S ตรงเสมอ", "A new broiler flock. This time pick parents at random (use the button) for 2 generations.": "ฝูงไก่เนื้อใหม่ ครั้งนี้เลือกพ่อแม่แบบสุ่ม (ใช้ปุ่ม) 2 รุ่น", "Body weight at 6 weeks · h² = 0.4 · random parents": "น้ำหนักตัวอายุ 6 สัปดาห์ · h² = 0.4 · พ่อแม่สุ่ม", "Pick at random": "เลือกแบบสุ่ม", "1. With random parents, what were S and R close to?": "1. เมื่อเลือกพ่อแม่แบบสุ่ม S และ R ใกล้กับค่าใด", "Large and positive": "มากและเป็นบวก", "Close to zero, wandering up or down by chance": "ใกล้ศูนย์ ขึ้นลงโดยบังเอิญ", "Always negative": "ติดลบเสมอ", "2. Why run a random-selection control?": "2. ทำไมต้องมีกลุ่มควบคุมที่เลือกแบบสุ่ม", "To separate the effect of selection from chance and environment changes": "เพื่อแยกผลของการคัดเลือกออกจากผลของโอกาสและการเปลี่ยนแปลงของสิ่งแวดล้อม", "Because random selection is better": "เพราะการเลือกแบบสุ่มดีกว่า", "To save feed": "เพื่อประหยัดอาหาร", "1. Using Parts B and C, explain why the same selection effort gave very different gains for body weight and hatchability.": "1. ใช้ส่วน B และ C อธิบายว่าทำไมการคัดเลือกเข้มข้นเท่ากันให้ความก้าวหน้าต่างกันมากระหว่างน้ำหนักตัวกับอัตราการฟักออก", "2. A Thai native-chicken farm wants better disease survival (h² about 0.05). Using Part D, explain why genomic selection could help, and what it would need first.": "2. ฟาร์มไก่พื้นเมืองไทยต้องการเพิ่มการรอดชีวิตจากโรค (h² ประมาณ 0.05) ใช้ส่วน D อธิบายว่าการคัดเลือกจีโนมช่วยได้อย่างไร และต้องมีอะไรก่อน", "Many genes plus environment give a bell curve.": "ยีนหลายคู่รวมกับสิ่งแวดล้อมให้กราฟรูประฆังคว่ำ", "95% lie within 2 SD.": "95% อยู่ในช่วง ±2 SD", "R = h²S predicts the average; chance (Mendelian sampling, environment) moves each generation.": "R = h²S ทำนายค่าเฉลี่ย โอกาส (การสุ่มของเมนเดลและสิ่งแวดล้อม) ทำให้แต่ละรุ่นแกว่ง", "Checked against your own data.": "ตรวจกับข้อมูลของตัวเอง", "Compare your answers to C1 and D1.": "เทียบคำตอบข้อ C1 และ D1", "You run a small chicken breeding flock. Each generation you choose 4 cockerels and 10 hens as parents from 40 birds; the simulator breeds them and shows the next generation. Then you check the breeder's equation, R = h² × S, against what happened. The core path takes about 90 minutes.": "นักศึกษาดูแลฝูงไก่พันธุ์ขนาดเล็ก ในแต่ละรุ่นเลือกไก่ตัวผู้ 4 ตัวและไก่ตัวเมีย 10 ตัวจาก 40 ตัวเป็นพ่อแม่พันธุ์ เครื่องจำลองจะผสมพันธุ์และแสดงรุ่นถัดไป จากนั้นตรวจสมการของนักปรับปรุงพันธุ์ R = h² × S กับสิ่งที่เกิดขึ้น เส้นทางหลักใช้เวลาประมาณ 90 นาที", "Your details and the mission": "ข้อมูลของคุณและภารกิจ", "optional": "ไม่บังคับ", "Core path: Start, A, B, C, D and F": "เส้นทางหลัก: เริ่ม, A, B, C, D และ F", "Pick the heaviest 4 cockerels and 10 hens.": "เลือกไก่ตัวผู้ 4 ตัวและตัวเมีย 10 ตัวที่หนักที่สุด", "Work out S and predicted R (h² × S).": "คำนวณ S และ R ที่ทำนาย (h² × S)", "Breed, then work out the observed R.": "ผสมพันธุ์ แล้วคำนวณ R ที่สังเกตได้", "Repeat for 3 generations.": "ทำซ้ำ 3 รุ่น", "Rounding: keep full values while you work. Round only your final answer, to 3 significant figures.": "การปัดเศษ: เก็บค่าเต็มระหว่างคำนวณ ปัดเฉพาะคำตอบสุดท้ายเป็นเลขนัยสำคัญ 3 ตัว", "Optional part. A control run for more practice. It is not in the 90-minute core.": "ส่วนไม่บังคับ การทดลองควบคุมเพื่อฝึกเพิ่ม ไม่อยู่ในเส้นทางหลัก 90 นาที", "Optional: Part E, random control": "ไม่บังคับ: ส่วน E กลุ่มควบคุมสุ่ม", "One harder question (optional)": "คำถามที่ยากขึ้นหนึ่งข้อ (ไม่บังคับ)", "Optional. Not in the 90-minute core.": "ไม่บังคับ ไม่อยู่ในเส้นทางหลัก 90 นาที", "2. Work out the realised heritability of your own flock: h² = R ÷ S. Add up S over the 3 generations, add up observed R, then divide total R by total S (3 significant figures).": "2. คำนวณอัตราพันธุกรรมที่เกิดขึ้นจริงของฝูงของคุณ: h² = R ÷ S รวมค่า S ทั้ง 3 รุ่น รวมค่า R ที่สังเกตได้ แล้วหาร R รวมด้วย S รวม (เลขนัยสำคัญ 3 ตัว)", "Realised h² = total observed R ÷ total S, from your own table.": "h² ที่เกิดขึ้นจริง = R ที่สังเกตได้รวม ÷ S รวม จากตารางของคุณเอง", "Add the S column, add the observed R column, then divide R by S.": "รวมคอลัมน์ S รวมคอลัมน์ R ที่สังเกตได้ แล้วหาร R ด้วย S", "Part E · random control (optional)": "ส่วน E · กลุ่มควบคุมสุ่ม (ไม่บังคับ)", "not attempted (optional)": "ยังไม่ได้ทำ (ไม่บังคับ)", "Core score (A to D)": "คะแนนส่วนหลัก (A ถึง D)", "3. Across the 3 generations, how did observed R compare with h² × S?": "3. ตลอด 3 รุ่น R ที่เกิดจริงเทียบกับ h² × S เป็นอย่างไร", "Name not entered": "ยังไม่ได้ใส่ชื่อ", "(not entered)": "(ยังไม่ได้ใส่)"};</script><script>(function(){
 var TH = window.__TH || {};
+var LKEY="lab_lang";
+function getLang(){try{return localStorage.getItem(LKEY)==="en"?"en":"both"}catch(e){return "both"}}
+var LANG=getLang();
+function optSync(){document.querySelectorAll("option[data-en]").forEach(function(o){var t=LANG==="en"?o.getAttribute("data-en"):o.getAttribute("data-en")+" \u00b7 "+o.getAttribute("data-th");if(o.textContent!==t)o.textContent=t;o.setAttribute("data-thk",o.textContent);});}
+function setLang(m){LANG=m==="en"?"en":"both";document.documentElement.setAttribute("data-lang",LANG);try{localStorage.setItem(LKEY,LANG)}catch(e){}
+  document.querySelectorAll(".langsw button").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-l")===LANG));});optSync();}
+function buildSwitch(){if(document.querySelector(".langsw"))return;var bar=document.querySelector(".bar");if(!bar)return;var d=document.createElement("div");d.className="langsw no-th";d.setAttribute("role","group");d.setAttribute("aria-label","Language");
+  d.innerHTML='<button type="button" data-l="both">EN + \u0e44\u0e17\u0e22</button><button type="button" data-l="en">EN</button>';d.addEventListener("click",function(e){var b=e.target.closest("button");if(b)setLang(b.getAttribute("data-l"));});bar.appendChild(d);}
+var PARE=/\s?\([^()]*[\u0E00-\u0E7F][^()]*\)/g;
+function wrapParen(){var root=document.querySelector("main");if(!root)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),list=[],n;
+  while((n=w.nextNode())){var v=n.nodeValue;if(v.indexOf("(")<0||!/[\u0E00-\u0E7F]/.test(v))continue;var p=n.parentNode;if(!p||!p.closest||p.closest("script,style,textarea,option,svg,.th2,.th,.thi,.no-th,.aln,.mrna,.seq,#steps"))continue;list.push(n);}
+  list.forEach(function(n){var v=n.nodeValue,last=0,frag=document.createDocumentFragment(),m,hit=false;PARE.lastIndex=0;
+    while((m=PARE.exec(v))){hit=true;if(m.index>last)frag.appendChild(document.createTextNode(v.slice(last,m.index)));var sp=document.createElement("span");sp.className="thi";sp.textContent=m[0];frag.appendChild(sp);last=m.index+m[0].length;}
+    if(!hit)return;if(last<v.length)frag.appendChild(document.createTextNode(v.slice(last)));n.parentNode.replaceChild(frag,n);});}
+var HINTIDX=null;
+function strip(h){return norm(String(h).replace(/<[^>]+>/g,""));}
+function buildHintIndex(){var idx={},seen=typeof WeakSet==="function"?new WeakSet():null;var src=[];try{src=window.__HQ?window.__HQ():[];}catch(e){}
+  function isQ(q){return q&&typeof q.k==="string"&&(typeof q.why==="string"||typeof q.hint==="string"||(typeof q.q==="string"&&("a" in q)));}
+  function walk(v,d){try{if(!v||typeof v!=="object"||v.nodeType||d>3)return;if(seen){if(seen.has(v))return;seen.add(v);}
+    if(Array.isArray(v)){v.forEach(function(x){walk(x,d+1);});return;}
+    if(isQ(v)&&!(v.k in idx))idx[v.k]=v;
+    Object.keys(v).forEach(function(key){var x;try{x=v[key];}catch(e){return;}if(x&&typeof x==="object")walk(x,d+1);});}catch(e){}}
+  src.forEach(function(v){walk(v,0);});
+  src.forEach(function(v){try{if(!v||typeof v!=="object"||Array.isArray(v)||isQ(v))return;var ks=Object.keys(v);if(ks.length<3)return;var hit=0;ks.forEach(function(k2){if(idx[k2]&&typeof v[k2]==="string")hit++;});if(hit===ks.length)ks.forEach(function(k2){if(!idx[k2].why)idx[k2].why=v[k2];});}catch(e){}});
+  return idx;}
+var NUDGE={mc:["Rule out the options you are sure are wrong, then reread the question.","\u0e15\u0e31\u0e14\u0e15\u0e31\u0e27\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e17\u0e35\u0e48\u0e41\u0e19\u0e48\u0e43\u0e08\u0e27\u0e48\u0e32\u0e1c\u0e34\u0e14\u0e2d\u0e2d\u0e01\u0e01\u0e48\u0e2d\u0e19 \u0e41\u0e25\u0e49\u0e27\u0e2d\u0e48\u0e32\u0e19\u0e42\u0e08\u0e17\u0e22\u0e4c\u0e2d\u0e35\u0e01\u0e04\u0e23\u0e31\u0e49\u0e07"],
+ num:["Write down what is given, choose the rule or formula from your notes, then calculate one step at a time. Check the units.","\u0e40\u0e02\u0e35\u0e22\u0e19\u0e2a\u0e34\u0e48\u0e07\u0e17\u0e35\u0e48\u0e42\u0e08\u0e17\u0e22\u0e4c\u0e43\u0e2b\u0e49\u0e21\u0e32 \u0e40\u0e25\u0e37\u0e2d\u0e01\u0e01\u0e0e\u0e2b\u0e23\u0e37\u0e2d\u0e2a\u0e39\u0e15\u0e23\u0e08\u0e32\u0e01\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01 \u0e41\u0e25\u0e49\u0e27\u0e04\u0e33\u0e19\u0e27\u0e13\u0e17\u0e35\u0e25\u0e30\u0e02\u0e31\u0e49\u0e19 \u0e41\u0e25\u0e30\u0e15\u0e23\u0e27\u0e08\u0e2b\u0e19\u0e48\u0e27\u0e22"],
+ txt:["Work it out on paper first, one base or letter at a time, then type your answer.","\u0e17\u0e33\u0e1a\u0e19\u0e01\u0e23\u0e30\u0e14\u0e32\u0e29\u0e01\u0e48\u0e2d\u0e19\u0e17\u0e35\u0e25\u0e30\u0e40\u0e1a\u0e2a\u0e2b\u0e23\u0e37\u0e2d\u0e17\u0e35\u0e25\u0e30\u0e15\u0e31\u0e27\u0e2d\u0e31\u0e01\u0e29\u0e23 \u0e41\u0e25\u0e49\u0e27\u0e08\u0e36\u0e07\u0e1e\u0e34\u0e21\u0e1e\u0e4c\u0e04\u0e33\u0e15\u0e2d\u0e1a"]};
+NUDGE.sel=NUDGE.mc;
+var TRYFIRST=["Try an answer and press Check first. Then the method opens.","\u0e25\u0e2d\u0e07\u0e15\u0e2d\u0e1a\u0e41\u0e25\u0e30\u0e01\u0e14\u0e15\u0e23\u0e27\u0e08\u0e01\u0e48\u0e2d\u0e19 \u0e41\u0e25\u0e49\u0e27\u0e27\u0e34\u0e18\u0e35\u0e04\u0e34\u0e14\u0e08\u0e30\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e2b\u0e49\u0e14\u0e39"];
+function hbox(label,labelTh,en,th){return '<p><b>'+label+'<span class="thi"> \u00b7 '+labelTh+'</span></b> '+en+(th?'<span class="th2">'+th+'</span>':'')+'</p>';}
+function hintScan(){var fbs=document.querySelectorAll('.fb[id^="fb-"]:not([data-hs])');if(!fbs.length)return;var rebuilt=false;if(!HINTIDX)HINTIDX=buildHintIndex();
+  fbs.forEach(function(fb){fb.setAttribute("data-hs","1");var segs=fb.id.slice(3).split("-");function find(){for(var i=1;i<segs.length;i++){var c=HINTIDX[segs.slice(i).join("-")];if(c)return c;}return null;}var q=find();if(!q&&!rebuilt){HINTIDX=buildHintIndex();rebuilt=true;q=find();}if(!q)return;
+    var row=document.createElement("div");row.className="hintrow no-th";row._fb=fb;row.innerHTML='<button type="button" class="hintbtn">Hint<span class="thi"> \u00b7 \u0e04\u0e33\u0e43\u0e1a\u0e49</span></button><div class="hintbox" hidden></div>';
+    fb.parentNode.insertBefore(row,fb.nextSibling);var btn=row.firstChild,box=row.lastChild,step=0;
+    btn.addEventListener("click",function(){
+      if(step===0){var ty=NUDGE[q.t]?q.t:(q.o?"mc":"num"),en=q.hint||NUDGE[ty][0],th=q.hint?lookup(strip(q.hint)):NUDGE[ty][1];box.innerHTML=hbox("Hint 1","\u0e04\u0e33\u0e43\u0e1a\u0e49 1",en,th);box.hidden=false;step=1;btn.innerHTML='Show the method<span class="thi"> \u00b7 \u0e27\u0e34\u0e18\u0e35\u0e04\u0e34\u0e14</span>';return;}
+      if(step===1){if(!fb.classList.contains("show")){box.innerHTML=box.innerHTML.split("<p class=\"tf\">")[0]+'<p class="tf">'+TRYFIRST[0]+'<span class="th2">'+TRYFIRST[1]+'</span></p>';return;}
+        var w=q.why||"Ask your instructor to go through this one with you.";box.innerHTML=hbox("Method","\u0e27\u0e34\u0e18\u0e35\u0e04\u0e34\u0e14",w,q.why?lookup(strip(q.why)):null);step=2;btn.hidden=true;}
+    });});}
+function hintSync(){document.querySelectorAll(".hintrow").forEach(function(r){r.hidden=!!(r._fb&&r._fb.classList.contains("ok"));});}
+var STARTS=[["My results show\u2026 because\u2026","\u0e1c\u0e25\u0e02\u0e2d\u0e07\u0e09\u0e31\u0e19\u0e41\u0e2a\u0e14\u0e07\u0e27\u0e48\u0e32\u2026 \u0e40\u0e1e\u0e23\u0e32\u0e30\u2026"],
+ ["This happened because\u2026","\u0e2a\u0e34\u0e48\u0e07\u0e19\u0e35\u0e49\u0e40\u0e01\u0e34\u0e14\u0e02\u0e36\u0e49\u0e19\u0e40\u0e1e\u0e23\u0e32\u0e30\u2026"],
+ ["Compared with \u2026, \u2026 is higher/lower because\u2026","\u0e40\u0e21\u0e37\u0e48\u0e2d\u0e40\u0e17\u0e35\u0e22\u0e1a\u0e01\u0e31\u0e1a \u2026 \u2026 \u0e2a\u0e39\u0e07\u0e01\u0e27\u0e48\u0e32/\u0e15\u0e48\u0e33\u0e01\u0e27\u0e48\u0e32 \u0e40\u0e1e\u0e23\u0e32\u0e30\u2026"],
+ ["On a farm, this means\u2026","\u0e43\u0e19\u0e1f\u0e32\u0e23\u0e4c\u0e21 \u0e2a\u0e34\u0e48\u0e07\u0e19\u0e35\u0e49\u0e2b\u0e21\u0e32\u0e22\u0e04\u0e27\u0e32\u0e21\u0e27\u0e48\u0e32\u2026"],
+ ["One thing I would test next is\u2026","\u0e2a\u0e34\u0e48\u0e07\u0e17\u0e35\u0e48\u0e2d\u0e22\u0e32\u0e01\u0e17\u0e14\u0e2a\u0e2d\u0e1a\u0e15\u0e48\u0e2d\u0e44\u0e1b\u0e04\u0e37\u0e2d\u2026"]];
+var LINEMSG=["Hello! In simple words: \u2026 So on your farm, I suggest \u2026","\u0e2a\u0e27\u0e31\u0e2a\u0e14\u0e35\u0e04\u0e23\u0e31\u0e1a/\u0e04\u0e48\u0e30 \u0e1e\u0e39\u0e14\u0e07\u0e48\u0e32\u0e22 \u0e46 \u0e04\u0e37\u0e2d \u2026 \u0e14\u0e31\u0e07\u0e19\u0e31\u0e49\u0e19\u0e43\u0e19\u0e1f\u0e32\u0e23\u0e4c\u0e21\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13 \u0e41\u0e19\u0e30\u0e19\u0e33\u0e43\u0e2b\u0e49 \u2026"];
+function insertAtCursor(ta,txt){var s=ta.selectionStart==null?ta.value.length:ta.selectionStart,e=ta.selectionEnd==null?s:ta.selectionEnd;var pre=ta.value.slice(0,s),post=ta.value.slice(e);var sep=pre&&!/\s$/.test(pre)?" ":"";ta.value=pre+sep+txt+post;var pos=(pre+sep+txt).length;try{ta.focus();ta.setSelectionRange(pos,pos);}catch(x){}ta.dispatchEvent(new Event("input",{bubbles:true}));}
+function chipRow(ta,idx,cls){var row=document.createElement("div");row.className="starters no-th "+cls;var lab=document.createElement("span");lab.className="stl";lab.textContent=idx===0?"Sentence starters:":"\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04\u0e40\u0e23\u0e34\u0e48\u0e21\u0e15\u0e49\u0e19:";row.appendChild(lab);
+  STARTS.forEach(function(p){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=p[idx];b.addEventListener("click",function(){insertAtCursor(ta,p[idx]);});row.appendChild(b);});
+  var l=document.createElement("button");l.type="button";l.className="chip line";l.textContent=idx===0?"Write it as a LINE message to a farmer":"\u0e40\u0e02\u0e35\u0e22\u0e19\u0e40\u0e1b\u0e47\u0e19\u0e02\u0e49\u0e2d\u0e04\u0e27\u0e32\u0e21 LINE \u0e16\u0e36\u0e07\u0e40\u0e01\u0e29\u0e15\u0e23\u0e01\u0e23";l.addEventListener("click",function(){insertAtCursor(ta,LINEMSG[idx]);});row.appendChild(l);return row;}
+function starterScan(){document.querySelectorAll("section.step").forEach(function(sec){var ti=sec.getAttribute("data-title")||"";if(!/Explain|Reflect/i.test(ti))return;
+  sec.querySelectorAll("textarea:not([data-st])").forEach(function(ta){ta.setAttribute("data-st","1");var r1=chipRow(ta,0,""),r2=chipRow(ta,1,"thi");ta.parentNode.insertBefore(r1,ta.nextSibling);ta.parentNode.insertBefore(r2,r1.nextSibling);});});}
+function progressSync(){var nav=document.getElementById("steps");if(!nav)return;var btns=[].slice.call(nav.querySelectorAll("button"));if(btns.length<4)return;var parts=btns.slice(1,-1);
+  function isOpt(b){var e=document.getElementById("s-"+b.dataset.step);return !!(e&&e.hasAttribute("data-opt"));}
+  var core=parts.filter(function(b){return !isOpt(b);});
+  var prog=document.getElementById("prog");if(!prog){prog=document.createElement("div");prog.id="prog";prog.className="prog no-th";prog.setAttribute("aria-live","polite");nav.parentNode.insertBefore(prog,nav.nextSibling);}
+  var curB=null;parts.forEach(function(b){if(b.getAttribute("aria-current")==="step")curB=b;});prog.hidden=!curB;if(!curB)return;
+  var ci=core.indexOf(curB);
+  var seg="";core.forEach(function(b,i){seg+='<i class="'+(i===ci?"cur":(b.classList.contains("done")?"done":""))+'"></i>';});
+  var h=(ci<0?'<span class="ptxt">Optional part, not counted in the progress bar<span class="thi"> \u00b7 \u0e2a\u0e48\u0e27\u0e19\u0e44\u0e21\u0e48\u0e1a\u0e31\u0e07\u0e04\u0e31\u0e1a \u0e44\u0e21\u0e48\u0e19\u0e31\u0e1a\u0e43\u0e19\u0e41\u0e16\u0e1a\u0e04\u0e27\u0e32\u0e21\u0e04\u0e37\u0e1a\u0e2b\u0e19\u0e49\u0e32</span></span>'
+    :'<span class="ptxt">Core part '+(ci+1)+' of '+core.length+'<span class="thi"> \u00b7 \u0e2a\u0e48\u0e27\u0e19\u0e2b\u0e25\u0e31\u0e01\u0e17\u0e35\u0e48 '+(ci+1)+' \u0e08\u0e32\u0e01 '+core.length+'</span></span>')+'<span class="pbar">'+seg+'</span>';
+  if(prog.getAttribute("data-s")!==h){prog.innerHTML=h;prog.setAttribute("data-s",h);}}
+function partSetup(){var tt={},oo={};document.querySelectorAll("#s-start table tr").forEach(function(tr){var c=tr.querySelectorAll("td");if(c.length<3)return;var L=c[0].textContent.trim();var m=c[2].textContent.match(/(\d+)\s*min/);if(/^[A-F]$/.test(L)){if(m)tt[L]=m[1];else if(/optional/i.test(c[2].textContent))oo[L]=1;}});
+  document.querySelectorAll("section.step[data-title]").forEach(function(sec){if(sec.hasAttribute("data-pp"))return;var m=(sec.getAttribute("data-title")||"").match(/^([A-F]) \u00b7/);if(!m)return;sec.setAttribute("data-pp","1");var h2=sec.querySelector("h2");if(!h2)return;var ins=h2,t=tt[m[1]];
+    if(t){var p=document.createElement("p");p.className="ptime no-th";p.innerHTML='Suggested time: about '+t+' min<span class="thi"> \u00b7 \u0e40\u0e27\u0e25\u0e32\u0e17\u0e35\u0e48\u0e41\u0e19\u0e30\u0e19\u0e33 \u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 '+t+' \u0e19\u0e32\u0e17\u0e35</span>';h2.parentNode.insertBefore(p,h2.nextSibling);ins=p;}
+    else if(oo[m[1]]){var p2=document.createElement("p");p2.className="ptime no-th";p2.innerHTML='Optional: not part of the 90-minute core<span class="thi"> \u00b7 \u0e44\u0e21\u0e48\u0e1a\u0e31\u0e07\u0e04\u0e31\u0e1a \u0e44\u0e21\u0e48\u0e2d\u0e22\u0e39\u0e48\u0e43\u0e19\u0e40\u0e2a\u0e49\u0e19\u0e17\u0e32\u0e07\u0e2b\u0e25\u0e31\u0e01 90 \u0e19\u0e32\u0e17\u0e35</span>';h2.parentNode.insertBefore(p2,h2.nextSibling);ins=p2;}
+    var d=document.createElement("div");d.className="partdone no-th";d.hidden=true;d.innerHTML='\u2713 Part complete: every question is correct<span class="thi"> \u00b7 \u0e17\u0e33\u0e04\u0e23\u0e1a\u0e41\u0e25\u0e49\u0e27 \u0e15\u0e2d\u0e1a\u0e16\u0e39\u0e01\u0e17\u0e38\u0e01\u0e02\u0e49\u0e2d\u0e43\u0e19\u0e2a\u0e48\u0e27\u0e19\u0e19\u0e35\u0e49</span>';ins.parentNode.insertBefore(d,ins.nextSibling);});}
+function partSync(){document.querySelectorAll("section.step[data-pp]").forEach(function(sec){var b=sec.querySelector(".partdone");if(!b)return;var rows=[].filter.call(sec.querySelectorAll(".hintrow"),function(r){return !r.closest(".chal");});var done=rows.length>0;rows.forEach(function(r){if(!(r._fb&&r._fb.classList.contains("ok")))done=false;});b.hidden=!done;});}
+var progWired=false;
+function progressAll(){partSetup();partSync();progressSync();if(!progWired){progWired=true;["click","change","input"].forEach(function(ev){document.addEventListener(ev,function(){setTimeout(function(){partSync();progressSync();},40);});});}}
+var THRE=/\s*\u00b7\s*[^\u00b7]*[\u0E00-\u0E7F][^\u00b7]*$/;
+function wrapInline(){var root=document.querySelector("main");if(!root)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),list=[],n;
+  while((n=w.nextNode())){var v=n.nodeValue;if(v.indexOf("\u00b7")<0||!/[\u0E00-\u0E7F]/.test(v))continue;var p=n.parentNode;if(!p||!p.closest||p.closest("script,style,textarea,option,svg,.th2,.th,.thi,.no-th,.aln,.mrna,.seq,#steps"))continue;list.push(n);}
+  list.forEach(function(n){var v=n.nodeValue,m=v.match(THRE);if(!m)return;var sp=document.createElement("span");sp.className="thi";sp.textContent=m[0];n.nodeValue=v.slice(0,v.length-m[0].length);n.parentNode.insertBefore(sp,n.nextSibling);});}
+
 var RULES = [
-  [/^(\d+) min$/, "$1 นาที"], [/^Check Part ([A-F])$/, "ตรวจส่วน $1"], [/^Next: Part ([A-F])$/, "ถัดไป: ส่วน $1"], [/^Start Part ([A-F])$/, "เริ่มส่วน $1"],
+  [/^(\d+) min$/, "$1 นาที"], [/^(\d+) \/ (\d+) \(optional\)$/, "$1 / $2 (ไม่บังคับ)"], [/^(\d+) \/ (\d+) \(not graded\)$/, "$1 / $2 (ไม่คิดคะแนน)"], [/^Check Part ([A-F])$/, "ตรวจส่วน $1"], [/^Next: Part ([A-F])$/, "ถัดไป: ส่วน $1"], [/^Start Part ([A-F])$/, "เริ่มส่วน $1"],
   [/^Score: (.+)$/, "คะแนน: $1"], [/^Breed generation (\d+)$/, "ผสมพันธุ์รุ่นที่ $1"], [/^Flagged: (\d+) of (\d+)$/, "ทำเครื่องหมายแล้ว: $1 จาก $2"],
   [/^Load exactly (\d+) tubes\.$/, "ใส่ให้ครบ $1 หลอด"], [/^Mistakes found: (\d+) of (\d+)\..*$/, "พบที่ผิด $1 จาก $2 ตำแหน่ง เทียบแต่ละเบสกับเบสคู่บนแม่แบบ"],
   [/^(\d+) of (\d+) boxes correct \((\d+) of (\d+) chromosomes placed\)\..*$/, "ถูก $1 จาก $2 ช่อง (วางแล้ว $3 จาก $4 แท่ง) นับโครโมโซมใหม่ก่อนบันทึก 2n และเลือกเพศของสัตว์"],
   [/^(\d+) of (\d+) boxes correct\. Count the microchromosomes.*$/, "ถูก $1 จาก $2 ช่อง นับไมโครโครโมโซมใหม่ (ทำเครื่องหมายทีละจุด) 2n = โครโมโซมในคาริโอแกรมรวมไมโครโครโมโซม และเลือกเพศของนก"],
   [/^Microchromosomes marked: (\d+)$/, "ทำเครื่องหมายไมโครโครโมโซมแล้ว: $1"], [/^Gel (\d+)$/, "เจล $1"], [/^Run (\d+)$/, "ครั้งที่ $1"], [/^Copied$/, "คัดลอกแล้ว"], [/^Tap again to (.+)$/, "แตะอีกครั้งเพื่อยืนยัน"],
-  [/^Part ([A-F]) · (.+)$/, function(m){ var r = look(m[2]); return "ส่วน " + m[1] + (r ? " · " + r : ""); }]
+  [/^Part ([A-F]) · (.+)$/, function(m){ var r = look(m[2]); return "ส่วน " + m[1] + (r ? " · " + r : ""); }],
+  [/^Created (.+)$/, "สร้างเมื่อ $1"],
+  [/^Optional: (\d+) \/ (\d+)$/, "ไม่บังคับ: $1 / $2"],
+  [/^Flock mean (.+) (kg|%)$/, "ค่าเฉลี่ยของฝูง $1 $2"],
+  [/^(\d+) birds$/, "ไก่ $1 ตัว"],
+  [/^Generation (\d+)$/, "รุ่นที่ $1"],
+  [/^Cockerels (\d+)\/(\d+) · hens (\d+)\/(\d+)$/, "ไก่ตัวผู้ $1/$2 · ไก่ตัวเมีย $3/$4"],
+  [/^(\d+) \/ (\d+) · gain (.+) (kg|%) over (\d+) generations?( \(not finished\))?$/, "$1 / $2 · ผลตอบสนองต่อการคัดเลือก $3 $4 ใน $5 รุ่น$6"],
+  /*PFX*/[/^[\s\S]{30,}$/, function(m){ var s = m[0], best = null; for (var k in TH){ if (k.length >= 30 && k.length < s.length && s.indexOf(k) === 0 && (!best || k.length > best.length)) best = k; } return best ? TH[best] : null; }]
 ];
 function norm(s){ return String(s).replace(/\s+/g, " ").trim(); }
 function look(s){ if (Object.prototype.hasOwnProperty.call(TH, s)) return TH[s]; return null; }
@@ -473,28 +643,48 @@ function fbThai(s){
   return pre + (rest ? " " + rest : "");
 }
 function baseText(el){ var t = ""; el.childNodes.forEach(function(n){ if (n.nodeType === 1 && n.classList && (n.classList.contains("th2") || n.classList.contains("badge") || n.classList.contains("ddh") || n.classList.contains("ddb"))) return; t += n.textContent; }); return norm(t); }
-var SEL = "h1, h3, p, li, label.field, th, td, .opts label span, .chk span, button, option, .key span, .legend span, .tag, .fb, .ddt, .mtn, .mtf";
+var SEL = ".stat span, #A-stat span, span.note, label:not(.field):not(.chk), h1, h2, summary, .score, .who, h3, p, li, label.field, th, td, .opts label span, .chk span, button, option, .key span, .legend span, .tag, .fb, .ddt, .mtn, .mtf";
 var SKIP = "#steps, .no-th, .aln, .mrna, .seq, svg, .copybox";
 function apply(){
   document.querySelectorAll(SEL).forEach(function(el){
     if (el.closest(SKIP) || el.classList.contains("dditem")) return;
-    if (el.querySelector("p, li, div, table, h3, ul, ol, select, input, textarea")) return;
+    if (el.classList.contains("fb") && el.querySelector("p, div, table")){
+      var own = norm(Array.prototype.filter.call(el.childNodes, function(n){ return n.nodeType === 3; }).map(function(n){ return n.nodeValue; }).join(""));
+      if (!own || /[\u0E00-\u0E7F]/.test(own)) return;
+      var oldO = el.querySelector(":scope > .th2.own");
+      if (el.getAttribute("data-thk") === own && oldO) return;
+      el.setAttribute("data-thk", own);
+      if (oldO) oldO.remove();
+      var thO = fbThai(own); if (!thO) return;
+      var spO = document.createElement("span"); spO.className = "th2 own"; spO.textContent = thO;
+      el.insertBefore(spO, el.querySelector(":scope > p, :scope > div, :scope > table")); return;
+    }
+    if (el.querySelector("p, li, div, table, h3, ul, ol, select, textarea") || (el.tagName !== "LABEL" && el.querySelector("input"))) return;
     var key = baseText(el); if (!key) return;
-    if (el.getAttribute("data-thk") === key) return;
+    if (el.getAttribute("data-thk") === key && (el.tagName === "OPTION" || el.querySelector(":scope > .th2"))) return;
     el.setAttribute("data-thk", key);
     if (/[\u0E00-\u0E7F]/.test(key) && el.tagName !== "BUTTON") return;
     var th = el.classList.contains("fb") ? fbThai(key) : lookup(key);
     var old = el.querySelector(":scope > .th2"); if (old) old.remove();
     if (!th) return;
-    if (el.tagName === "OPTION"){ el.textContent = key + " · " + th; el.setAttribute("data-thk", el.textContent); return; }
-    var sp = document.createElement("span"); sp.className = "th2" + (el.tagName === "BUTTON" || el.classList.contains("mtn") || el.classList.contains("mtf") ? " inl" : ""); sp.textContent = th; el.appendChild(sp);
+    if (el.tagName === "OPTION"){ el.setAttribute("data-en", key); el.setAttribute("data-th", th); el.textContent = LANG === "en" ? key : key + " · " + th; el.setAttribute("data-thk", el.textContent); return; }
+    var sp = document.createElement("span"); sp.className = "th2" + (el.tagName === "BUTTON" || el.classList.contains("score") || el.classList.contains("who") || el.classList.contains("mtn") || el.classList.contains("mtf") ? " inl" : ""); sp.textContent = th; el.appendChild(sp);
   });
+  wrapInline();
+  wrapParen();
+  hintScan();
+  hintSync();
+  starterScan();
+  progressAll();
 }
 var pend = false;
 function schedule(){ if (pend) return; pend = true; (window.requestAnimationFrame || setTimeout)(function(){ pend = false; apply(); }); }
 if (window.MutationObserver) new MutationObserver(function(muts){ for (var i = 0; i < muts.length; i++){ var t = muts[i].target; if (t && t.classList && t.classList.contains("th2")) continue; schedule(); return; } }).observe(document.body, {childList:true, subtree:true, characterData:true});
+buildSwitch();
+setLang(LANG);
 apply();
 window.__thApply = apply;
+window.__setLang = setLang;
 })();
 </script><!--/BIL-JS-->
 </body>

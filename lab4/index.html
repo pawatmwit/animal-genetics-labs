@@ -96,6 +96,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .ttab td,.ttab th{border:1px solid var(--line);padding:6px 10px;text-align:center}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .mapbox{overflow-x:auto;margin-top:8px}
+details.chal{border:1px dashed var(--gold);border-radius:14px;padding:10px 16px;margin:22px 0;background:var(--surface)}
+details.chal>summary{cursor:pointer;font-weight:700;font-size:18px}
+.recomb{font-weight:700;color:var(--gold)}
 </style>
 <!--BIL-CSS--><style>.th2{display:block;font-size:.9em;font-weight:400;color:var(--muted,#5E6E68);margin-top:2px;line-height:1.45}
 .th2.inl{display:inline;margin:0 0 0 .4em;font-size:.85em}
@@ -105,10 +108,50 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
 .homebtn:hover{border-color:var(--brand)}
 .sitefoot{margin:40px auto 24px;max-width:880px;padding:18px 20px;border-top:1px solid var(--line);text-align:center;font-size:13px;line-height:1.6;color:var(--muted,#5E6E68)}
 .sitefoot p{margin:2px 0}.sitefoot b{color:var(--brand)}
-</style><!--/BIL-CSS--></head>
+
+html[data-lang="en"] .th2,html[data-lang="en"] .th,html[data-lang="en"] .thi{display:none!important}
+.langsw{margin-left:auto;display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.langsw button{font:inherit;font-size:13px;font-weight:700;border:0;background:transparent;color:var(--muted,#5E6E68);padding:6px 12px;cursor:pointer;white-space:nowrap}
+.langsw button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink,#fff)}
+.mission{border-left:6px solid var(--gold,#C99A2E);background:var(--brand-soft,#EEF3F0);border-radius:12px;padding:14px 18px;margin:16px 0}
+.mission .mtag{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--brand)}
+.mission .mtext{margin:0;font-weight:600;line-height:1.5}
+.mission .th2{margin-top:6px}
+.hintrow{margin:4px 0 0}
+.hintbtn{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--brand);border-radius:999px;padding:3px 12px;cursor:pointer}
+.hintbtn:hover{border-color:var(--brand)}
+.hintbox{margin-top:6px;padding:8px 12px;border-left:4px solid var(--gold,#C99A2E);background:var(--brand-soft,#EEF3F0);border-radius:8px;font-size:15px}
+.hintbox p{margin:0 0 6px}.hintbox p:last-child{margin-bottom:0}.hintbox .th2{margin-top:2px}
+.starters{flex-wrap:wrap;gap:6px;margin:6px 0 4px;align-items:center}
+.starters:not(.thi),html:not([data-lang="en"]) .starters.thi{display:flex}
+.starters .stl{font-size:13px;color:var(--muted,#5E6E68);margin-right:2px}
+.starters .chip{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--brand);border-radius:999px;padding:3px 10px;cursor:pointer}
+.starters .chip:hover{border-color:var(--brand)}
+.starters .chip.line{border-color:var(--gold,#C99A2E)}
+.prog{max-width:1080px;margin:0 auto;padding:0 20px 10px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted,#5E6E68)}
+.prog[hidden]{display:none}
+.prog .ptxt{white-space:nowrap;font-weight:600}
+.prog .pbar{display:flex;gap:4px;flex:1;max-width:320px}
+.prog .pbar i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.prog .pbar i.done{background:var(--ok,#1E6B4A)}.prog .pbar i.cur{background:var(--gold,#C99A2E)}
+.ptime{margin:0 0 10px;font-size:14px;color:var(--muted,#5E6E68)}
+.partdone{margin:10px 0;padding:8px 12px;border-radius:10px;background:var(--ok-soft,#DDEFE6);font-weight:600}
+.partdone[hidden]{display:none}
+.need{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 18px;margin:12px 0}
+.need .ntag{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--brand)}
+.need ul{margin:0;padding-left:0;list-style:none}
+.need li{padding:3px 0}
+.need li::before{content:"\2610\00a0";color:var(--brand)}
+.pind{fill:transparent;cursor:pointer}.pind:hover{fill:rgba(201,154,46,.15)}.pind:focus-visible{outline:3px solid var(--gold,#C99A2E)}.pind.sel{fill:rgba(201,154,46,.2);stroke:var(--gold,#C99A2E);stroke-width:3}
+.glab{font-size:15px;font-weight:700;text-anchor:middle;fill:var(--brand)}.glab.ok{fill:#1E6B4A}.glab.bad{fill:#9E3F2B}
+.labctl{margin:12px 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.labopts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.gopt{font:inherit;font-size:15px;font-weight:700;border:1px solid var(--line);background:transparent;color:var(--brand);border-radius:999px;padding:4px 14px;cursor:pointer}
+.gopt.on{background:var(--brand);color:var(--brand-ink,#fff)}.gopt:disabled{opacity:.45;cursor:default}
+</style><script>try{if(localStorage.getItem("lab_lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script><!--/BIL-CSS--></head>
 <body>
 <header>
-  <div class="bar"><!--BIL-HOME--><a class="homebtn" href="../index.html">← Home · หน้าหลัก</a><!--/BIL-HOME-->
+  <div class="bar"><!--BIL-HOME--><a class="homebtn" href="../index.html">← Home<span class="thi"> · หน้าหลัก</span></a><!--/BIL-HOME-->
     <h1>Lab Worksheet 4 · Pedigrees and gene maps</h1>
     <span class="who" id="who">710 114 Animal Genetics</span>
   </div>
@@ -118,7 +161,10 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
 
 <section class="step" id="s-start" data-title="Start">
   <h2>Before you begin <span class="th">· ก่อนเริ่ม</span></h2>
-  <p class="lead">Read three animal pedigrees to find how a trait is inherited and who carries it, then turn test-cross counts into recombination frequencies and a three-gene map. Answers save in this browser, so use the same device for the whole session.</p>
+  <p class="ptime no-th">Suggested time: about 5 min<span class="thi"> · เวลาที่แนะนำ ประมาณ 5 นาที</span></p>
+  <p class="lead">Read two animal pedigrees to find how a trait is inherited and who carries it, then turn test-cross counts into recombination frequencies and a gene map. The core path takes about 95 minutes, including the three-point cross (D4). Part C is extra practice. Answers save in this browser, so use the same device for the whole session.</p>
+  <div class="mission no-th"><p class="mtag">MISSION <span class="th2 inl">· ภารกิจ</span></p><p class="mtext">You are the herd vet. A calf is born with twisted limbs. Read two family trees to find how the trait is passed on and who carries it, then map genes from test-cross counts. The core path takes about 95 minutes. The dog pedigree (Part C) is optional. The three-point cross (D4) is graded.</p><p class="th2">คุณเป็นสัตวแพทย์ประจำฟาร์ม ลูกโคเกิดมาพร้อมขาบิดงอ อ่านพันธุประวัติสองชุดเพื่อหาว่าลักษณะนี้ถ่ายทอดอย่างไรและใครเป็นพาหะ แล้ววาดแผนที่ยีนจากจำนวนลูกของการผสมทดสอบ เส้นทางหลักใช้เวลาประมาณ 95 นาที พันธุประวัติสุนัข (ส่วน C) ไม่บังคับ และการผสมทดสอบสามยีน (D4) คิดคะแนน</p></div>
+  <div class="need no-th"><p class="ntag">WHAT YOU NEED <span class="th2 inl">· สิ่งที่ต้องเตรียม</span></p><ul><li>Laptop or tablet (you draw the gene map on screen)<span class="thi"> · แล็ปท็อปหรือแท็บเล็ต (วาดแผนที่ยีนบนหน้าจอ)</span></li><li>Calculator for recombination frequencies<span class="thi"> · เครื่องคิดเลขสำหรับความถี่การรีคอมบิเนชัน</span></li><li>Class 4 slides for reference<span class="thi"> · สไลด์ครั้งที่ 4 ไว้เปิดดู</span></li></ul></div>
   <div class="card">
     <label class="field" for="f-name">Full name</label><input type="text" id="f-name" autocomplete="name">
     <label class="field" for="f-id">Student ID</label><input type="text" id="f-id" inputmode="numeric">
@@ -126,11 +172,13 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
   </div>
   <table class="tbl" aria-label="Parts of this worksheet">
     <tr><th>Part</th><th>What you do</th><th>Time</th></tr>
-    <tr><td>A</td><td>Pedigree 1: curly calf in Angus cattle · พันธุประวัติ 1</td><td>30 min</td></tr>
-    <tr><td>B</td><td>Pedigree 2: polled cattle · พันธุประวัติ 2</td><td>25 min</td></tr>
-    <tr><td>C</td><td>Pedigree 3: haemophilia in dogs · พันธุประวัติ 3</td><td>30 min</td></tr>
-    <tr><td>D</td><td>Gene maps from test crosses · แผนที่ยีน</td><td>60 min</td></tr>
-    <tr><td>E</td><td>Explain · อธิบาย</td><td>20 min</td></tr>
+    <tr><td>Start</td><td>Your details and the mission</td><td>5 min</td></tr>
+    <tr><td>A</td><td>Pedigree 1: curly calf in Angus cattle · พันธุประวัติ 1</td><td>20 min</td></tr>
+    <tr><td>B</td><td>Pedigree 2: polled cattle · พันธุประวัติ 2</td><td>20 min</td></tr>
+    <tr><td>C</td><td>Pedigree 3: haemophilia in dogs · พันธุประวัติ 3</td><td>optional</td></tr>
+    <tr><td>D</td><td>Gene maps: two-gene test crosses and a three-point cross (D4) · แผนที่ยีน</td><td>40 min</td></tr>
+    <tr><td>E</td><td>Explain · อธิบาย</td><td>10 min</td></tr>
+    <tr><th>Total</th><th>Core path: Start, A, B, D and E</th><th>95 min</th></tr>
   </table>
   <p class="note">Fractions such as 2/3 are accepted wherever a probability is asked.</p>
   <div class="row"><button class="btn" data-go="A">Start Part A</button></div>
@@ -151,11 +199,12 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
   <div class="ped" id="B-ped"></div>
   <div id="B-qs"></div>
   <div class="row"><button class="btn" id="B-check">Check Part B</button><span class="score" id="B-score"></span></div>
-  <div class="row"><button class="btn ghost" data-go="C">Next: Part C</button></div>
+  <div class="row"><button class="btn ghost" data-go="D">Next: Part D</button><button class="btn quiet" data-go="C">Optional: Part C, haemophilia in dogs</button></div>
 </section>
 
-<section class="step" id="s-C" data-title="C · Pedigree 3">
-  <h2>Part C · Haemophilia A in dogs <span class="th">· พันธุประวัติ 3</span></h2>
+<section class="step" id="s-C" data-opt="1" data-title="C · Pedigree 3 (optional)">
+  <h2>Part C (optional) · Haemophilia A in dogs <span class="th">· พันธุประวัติ 3 (ไม่บังคับ)</span></h2>
+  <p class="note">Optional part. Do it if you have time or want more practice. It is not in the 95-minute core.</p>
   <p class="lead">Affected dogs bleed for a long time after small injuries because a clotting factor is missing. Shaded = affected.</p>
   <div class="ped" id="C-ped"></div>
   <div id="C-qs"></div>
@@ -165,24 +214,33 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
 
 <section class="step" id="s-D" data-title="D · Gene maps">
   <h2>Part D · Gene maps from test crosses <span class="th">· แผนที่ยีน</span></h2>
-  <div class="card"><h3 style="margin-top:0">D1 · Two genes</h3>
-    <p style="margin:4px 0">A hen heterozygous for two linked genes, <span class="mono">AB/ab</span>, is test-crossed to an <span class="mono">ab/ab</span> cock. Her 1,000 chicks:</p>
-    <table class="ttab"><tr><th>Chick phenotype</th><th>Number</th></tr><tr><td class="mono">A B</td><td>412</td></tr><tr><td class="mono">a b</td><td>398</td></tr><tr><td class="mono">A b</td><td>92</td></tr><tr><td class="mono">a B</td><td>98</td></tr></table>
+  <p class="note">Rounding: keep the full value on your calculator while you work. Round only your final answer, to 3 significant figures.</p>
+  <div class="card"><h3 style="margin-top:0">D1 · Two genes, guided</h3>
+    <p style="margin:4px 0">A hen heterozygous for two linked genes, <span class="mono">AB/ab</span>, is test-crossed to an <span class="mono">ab/ab</span> cock. Her 1,000 chicks (teaching example, the numbers are invented):</p>
+    <table class="ttab"><tr><th>Chick phenotype</th><th>Number</th><th>Class</th></tr><tr><td class="mono">A B</td><td>412</td><td>parental</td></tr><tr><td class="mono">a b</td><td>398</td><td>parental</td></tr><tr><td class="mono">A b</td><td>92</td><td class="recomb">recombinant</td></tr><tr><td class="mono">a B</td><td>98</td><td class="recomb">recombinant</td></tr></table>
+    <p class="note">The two recombinant classes are marked for you. Follow the steps and fill every blank.</p>
   </div>
   <div id="D1-qs"></div>
-  <div class="card"><h3 style="margin-top:0">D2 · Three genes</h3>
-    <p style="margin:4px 0">Three linked genes D, E and F (order unknown). A <span class="mono">DEF/def</span> animal is test-crossed to <span class="mono">def/def</span>. Offspring, written in the order D E F:</p>
-    <table class="ttab"><tr><th>Offspring</th><th>Number</th></tr>
-      <tr><td class="mono">D E F</td><td>318</td></tr><tr><td class="mono">d e f</td><td>312</td></tr>
-      <tr><td class="mono">D e F</td><td>112</td></tr><tr><td class="mono">d E f</td><td>108</td></tr>
-      <tr><td class="mono">D e f</td><td>62</td></tr><tr><td class="mono">d E F</td><td>58</td></tr>
-      <tr><td class="mono">D E f</td><td>16</td></tr><tr><td class="mono">d e F</td><td>14</td></tr>
-      <tr><th>Total</th><th>1,000</th></tr></table>
+  <div class="card"><h3 style="margin-top:0">D2 · Two genes, on your own</h3>
+    <p style="margin:4px 0">A mare heterozygous for two linked genes, <span class="mono">GH/gh</span>, is test-crossed to a <span class="mono">gh/gh</span> stallion. Her 600 foals (teaching example, the numbers are invented):</p>
+    <table class="ttab"><tr><th>Foal phenotype</th><th>Number</th></tr><tr><td class="mono">G H</td><td>262</td></tr><tr><td class="mono">g h</td><td>258</td></tr><tr><td class="mono">G h</td><td>41</td></tr><tr><td class="mono">g H</td><td>39</td></tr><tr><th>Total</th><th>600</th></tr></table>
   </div>
   <div id="D2-qs"></div>
-  <div class="card"><h3 style="margin-top:0">Your map</h3><p class="note" style="margin:0">Fill in D2 questions 3–6, then draw.</p>
-    <div class="row"><button class="btn ghost" id="D-draw" type="button">Draw my map</button></div><div class="mapbox" id="D-map"></div></div>
-  <div id="D3-qs"></div>
+  <div class="card"><h3 style="margin-top:0">D3 · Using map distance</h3><div id="D3-qs"></div></div>
+  <div id="D-chal">
+    <div class="card"><h3 style="margin-top:0">D4 · Three genes: a three-point cross</h3>
+      <p style="margin:4px 0">Three linked genes D, E and F (order unknown). A <span class="mono">DEF/def</span> animal is test-crossed to <span class="mono">def/def</span>. Offspring (teaching example), written in the order D E F:</p>
+      <table class="ttab"><tr><th>Offspring</th><th>Number</th></tr>
+        <tr><td class="mono">D E F</td><td>318</td></tr><tr><td class="mono">d e f</td><td>312</td></tr>
+        <tr><td class="mono">D e F</td><td>112</td></tr><tr><td class="mono">d E f</td><td>108</td></tr>
+        <tr><td class="mono">D e f</td><td>62</td></tr><tr><td class="mono">d E F</td><td>58</td></tr>
+        <tr><td class="mono">D E f</td><td>16</td></tr><tr><td class="mono">d e F</td><td>14</td></tr>
+        <tr><th>Total</th><th>1,000</th></tr></table>
+    </div>
+    <div id="DC-qs"></div>
+    <div class="card"><h3 style="margin-top:0">Your map</h3><p class="note" style="margin:0">Fill in D4 questions 3–5, then draw.</p>
+      <div class="row"><button class="btn ghost" id="D-draw" type="button">Draw my map</button></div><div class="mapbox" id="D-map"></div></div>
+  </div>
   <div class="row"><button class="btn" id="D-check">Check Part D</button><span class="score" id="D-score"></span></div>
   <div class="row"><button class="btn ghost" data-go="E">Next: Part E</button></div>
 </section>
@@ -204,10 +262,10 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
 
 </main>
 <!--BIL-FOOT--><footer class="sitefoot no-th">
-  <p><b>Asst. Prof. Pawat Seritrakul, PhD</b> · ผศ.ดร.ภวัต เสรีตระกูล</p>
-  <p>710 114 Animal Genetics · พันธุศาสตร์สัตว์</p>
-  <p>Animal Science Program · หลักสูตรสัตวศาสตร์</p>
-  <p>Faculty of Animal Sciences and Agricultural Technology, Silpakorn University · คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร</p>
+  <p><b>Asst. Prof. Pawat Seritrakul, PhD</b><span class="thi"> · ผศ.ดร.ภวัต เสรีตระกูล</span></p>
+  <p>710 114 Animal Genetics<span class="thi"> · พันธุศาสตร์สัตว์</span></p>
+  <p>Animal Science Program<span class="thi"> · หลักสูตรสัตวศาสตร์</span></p>
+  <p>Faculty of Animal Sciences and Agricultural Technology, Silpakorn University<span class="thi"> · คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร</span></p>
 </footer>
 <!--/BIL-FOOT-->
 
@@ -266,6 +324,37 @@ var PED = {
       couples:[["I-1","I-2",["II-1","II-2","II-3","II-4"]], ["II-4","II-5",["III-1","III-2","III-3"]]]}
 };
 pedigree("A-ped", PED.A); pedigree("B-ped", PED.B); pedigree("C-ped", PED.C);
+/* ---------- tap-to-label genotypes ---------- */
+var LABS = {
+ A:{opts:["AA","Aa","aa","A_"], note:"A_ means AA or Aa (you cannot tell which).", noteTh:"A_ หมายถึง AA หรือ Aa (บอกไม่ได้ว่าแบบใด)", truth:{"I-1":"Aa","I-2":"Aa","II-1":"A_","II-2":"aa","II-3":"A_","II-4":"A_"}},
+ B:{opts:["PP","Pp","pp","P_"], note:"P_ means PP or Pp (you cannot tell which). Polled = P, horned = p.", noteTh:"P_ หมายถึง PP หรือ Pp (บอกไม่ได้ว่าแบบใด) ไม่มีเขา = P มีเขา = p", truth:{"I-1":"Pp","I-2":"pp","II-1":"pp","II-2":"Pp","II-3":"pp","II-4":"Pp","III-1":"Pp","III-2":"pp","III-3":"Pp"}},
+ C:{opts:["XHY","XhY","XHXH","XHXh","XhXh","XHX_"], note:"XHX_ means XHXH or XHXh (you cannot tell which). H = normal, h = haemophilia.", noteTh:"XHX_ หมายถึง XHXH หรือ XHXh (บอกไม่ได้ว่าแบบใด) H = ปกติ h = ฮีโมฟีเลีย", truth:{"I-1":"XHY","I-2":"XHXh","II-1":"XhY","II-2":"XHY","II-3":"XHX_","II-4":"XHXh","II-5":"XHY","III-1":"XhY","III-2":"XHY","III-3":"XHX_"}}
+};
+function labUI(part){
+  var host = $(part + "-ped"), svg = host.querySelector("svg"), P = PED[part], L = LABS[part], NS = "http://www.w3.org/2000/svg", sel = null;
+  state[part].lab = state[part].lab || {};
+  var R = 18, ctl = document.createElement("div"); ctl.className = "labctl no-th"; ctl.id = part + "-labctl";
+  ctl.innerHTML = '<p class="ttag" style="margin:0 0 4px;font-weight:700;color:var(--brand)">Label the genotypes<span class="thi"> \u00b7 \u0e15\u0e34\u0e14\u0e1b\u0e49\u0e32\u0e22\u0e08\u0e35\u0e42\u0e19\u0e44\u0e17\u0e1b\u0e4c</span></p><p class="note" style="margin:0 0 6px">Tap an animal in the pedigree, then tap its genotype. ' + L.note + '<span class="thi"><br>\u0e41\u0e15\u0e30\u0e2a\u0e31\u0e15\u0e27\u0e4c\u0e43\u0e19\u0e1e\u0e31\u0e19\u0e18\u0e38\u0e1b\u0e23\u0e30\u0e27\u0e31\u0e15\u0e34 \u0e41\u0e25\u0e49\u0e27\u0e41\u0e15\u0e30\u0e08\u0e35\u0e42\u0e19\u0e44\u0e17\u0e1b\u0e4c\u0e02\u0e2d\u0e07\u0e21\u0e31\u0e19 ' + L.noteTh + '</span></p><div class="labopts"></div><div class="row"><button class="btn ghost" type="button" data-act="check">Check my labels<span class="thi"> \u00b7 \u0e15\u0e23\u0e27\u0e08\u0e1b\u0e49\u0e32\u0e22\u0e02\u0e2d\u0e07\u0e09\u0e31\u0e19</span></button><button class="btn quiet" type="button" data-act="clear">Clear labels<span class="thi"> \u00b7 \u0e25\u0e49\u0e32\u0e07\u0e1b\u0e49\u0e32\u0e22</span></button><span class="score" data-role="score"></span></div>';
+  host.appendChild(ctl);
+  var optsBox = ctl.querySelector(".labopts");
+  optsBox.innerHTML = L.opts.map(function(o){ return '<button type="button" class="chip gopt" data-g="' + o + '" disabled>' + o + '</button>'; }).join("");
+  var items = {};
+  Object.keys(P.ind).forEach(function(id){
+    var q = P.ind[id], cy = 50 + q.g * 130;
+    var r = document.createElementNS(NS, "rect"); r.setAttribute("class", "pind"); r.setAttribute("data-id", id); r.setAttribute("x", q.x - R - 8); r.setAttribute("y", cy - R - 6); r.setAttribute("width", 2 * R + 16); r.setAttribute("height", 2 * R + 56); r.setAttribute("rx", 8); r.setAttribute("tabindex", "0"); r.setAttribute("role", "button"); r.setAttribute("aria-label", "Animal " + id);
+    var t = document.createElementNS(NS, "text"); t.setAttribute("class", "glab"); t.setAttribute("x", q.x); t.setAttribute("y", cy + R + 38); t.textContent = state[part].lab[id] || "";
+    svg.appendChild(r); svg.appendChild(t); items[id] = {r: r, t: t};
+    function pick(){ if (sel) items[sel].r.classList.remove("sel"); sel = id; r.classList.add("sel"); optsBox.querySelectorAll(".gopt").forEach(function(b){ b.disabled = false; b.classList.toggle("on", state[part].lab[id] === b.getAttribute("data-g")); }); }
+    r.addEventListener("click", pick); r.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); pick(); } });
+  });
+  optsBox.addEventListener("click", function(e){ var b = e.target.closest ? e.target.closest(".gopt") : null; if (!b || !sel) return; var g = b.getAttribute("data-g"); state[part].lab[sel] = g; items[sel].t.textContent = g; items[sel].t.setAttribute("class", "glab"); optsBox.querySelectorAll(".gopt").forEach(function(x){ x.classList.toggle("on", x === b); }); save(); });
+  ctl.addEventListener("click", function(e){ var b = e.target.closest ? e.target.closest("button[data-act]") : null; if (!b) return; var act = b.getAttribute("data-act"), sc = ctl.querySelector("[data-role=score]");
+    if (act === "clear"){ state[part].lab = {}; Object.keys(items).forEach(function(id){ items[id].t.textContent = ""; items[id].t.setAttribute("class", "glab"); }); optsBox.querySelectorAll(".gopt").forEach(function(x){ x.classList.remove("on"); }); sc.textContent = ""; save(); return; }
+    var n = 0, tot = Object.keys(L.truth).length; Object.keys(L.truth).forEach(function(id){ var ok = state[part].lab[id] === L.truth[id]; if (ok) n++; items[id].t.setAttribute("class", "glab " + (state[part].lab[id] ? (ok ? "ok" : "bad") : "")); });
+    sc.innerHTML = "Correct: " + n + " / " + tot + (n === tot ? "" : ". Green = right, red = look again. Use the underscore label when you cannot tell.") + '<span class="thi"> \u00b7 \u0e16\u0e39\u0e01 ' + n + ' \u0e08\u0e32\u0e01 ' + tot + ' \u0e2a\u0e35\u0e40\u0e02\u0e35\u0e22\u0e27 = \u0e16\u0e39\u0e01 \u0e2a\u0e35\u0e41\u0e14\u0e07 = \u0e14\u0e39\u0e43\u0e2b\u0e21\u0e48</span>'; });
+}
+["A","B","C"].forEach(labUI);
+
 
 /* ---------- question helpers ---------- */
 function buildQs(part, host, list){
@@ -287,7 +376,7 @@ function checkList(part, list, show){
   list.forEach(function(q){
     var v = state[part][q.k], ok = q.t === "mc" ? v === q.a : (isFinite(parseNum(v)) && Math.abs(parseNum(v) - q.a) <= (q.tol || 0.005));
     if (ok) n++;
-    if (show){ var f = $("fb-" + part + "-" + q.k); f.className = "fb show " + (ok ? "ok" : "bad"); f.textContent = ok ? "Correct. " + (q.why || "") : "Not yet. " + (q.hint || "Look at the pedigree again."); }
+    if (show){ var f = $("fb-" + part + "-" + q.k); f.className = "fb show " + (ok ? "ok" : "bad"); var ft = ok ? "Correct. " + (q.why || "") : "Not yet. " + (q.hint || "Look at the pedigree again."); if (f.getAttribute("data-ft") !== ft){ f.textContent = ft; f.setAttribute("data-ft", ft); } }
   });
   return n;
 }
@@ -327,10 +416,17 @@ $("C-check").addEventListener("click", function(){ var n = checkC(true); $("C-sc
 
 /* ---------- PART D ---------- */
 var D1Q = [
- {n:1, k:"d1", t:"num", q:"Recombination frequency between A and B (%)", a:19, tol:0.05, why:"(92 + 98) ÷ 1,000 × 100 = 19% = 19 cM.", hint:"Recombinants are the two smallest classes: A b and a B."},
- {n:2, k:"d2", t:"mc", q:"Are A and B linked?", o:["Yes: recombinants are well under 50%","No: they assort independently"], a:0}
+ {n:1, k:"d1a", t:"num", q:"Number of recombinant chicks: A b + a B = 92 + 98 =", a:190, tol:0.05, why:"92 + 98 = 190 recombinant chicks.", hint:"Add the two recombinant classes marked in the table."},
+ {n:2, k:"d1b", t:"num", q:"Total number of chicks: 412 + 398 + 92 + 98 =", a:1000, tol:0.5, why:"412 + 398 + 92 + 98 = 1,000 chicks.", hint:"Add all four classes."},
+ {n:3, k:"d1", t:"num", q:"Recombination frequency (%) = recombinants ÷ total × 100", a:19, tol:0.05, why:"(92 + 98) ÷ 1,000 × 100 = 19.0%.", hint:"Divide step 1 by step 2, then multiply by 100. Round only your final answer to 3 significant figures."},
+ {n:4, k:"d1c", t:"num", q:"Map distance between A and B (cM). 1% recombination = 1 cM", a:19, tol:0.05, why:"19.0% recombination = 19.0 cM.", hint:"The number of cM is the same as the recombination frequency in %."},
+ {n:5, k:"d2", t:"mc", q:"Are A and B linked?", o:["Yes: recombinants are well under 50%","No: they assort independently"], a:0}
 ];
 var D2Q = [
+ {n:1, k:"g1", t:"mc", q:"Which two classes are the recombinants?", o:["G H and g h","G h and g H","G H and G h"], a:1, why:"The recombinants are the two smallest classes: G h and g H.", hint:"The parental classes are the two largest. The recombinants are the other two."},
+ {n:2, k:"g2", t:"num", q:"Recombination frequency between G and H (%)", a:80 / 600 * 100, tol:0.05, why:"(41 + 39) ÷ 600 × 100 = 13.3333…, so 13.3% = 13.3 cM (3 significant figures).", hint:"Add the recombinants, divide by 600, then multiply by 100. Round only your final answer to 3 significant figures."}
+];
+var CHQ = [
  {n:1, k:"e1", t:"mc", q:"Which two classes are the parental (non-crossover) types?", o:["D E F and d e f","D e F and d E f","D E f and d e F"], a:0, why:"The two largest classes."},
  {n:2, k:"e2", t:"mc", q:"Which two classes are the double crossovers?", o:["D e f and d E F","D E f and d e F","D e F and d E f"], a:1, why:"The two smallest classes."},
  {n:3, k:"e3", t:"mc", q:"Which gene is in the middle?", o:["D","E","F"], a:2, why:"Compare D E F with the double crossover D E f: only F has swapped, so F is in the middle. Order: D – F – E.", hint:"In a double crossover only the middle gene changes partners."},
@@ -342,10 +438,10 @@ var D2Q = [
 var D3Q = [
  {n:1, k:"f1", t:"num", q:"Breeders use a DNA marker 2 cM from a disease gene to pick carrier-free animals. In what % of offspring could the marker give the wrong answer?", a:2, tol:0.05, why:"2 cM = 2% recombination between marker and gene."}
 ];
-buildQs("D", "D1-qs", D1Q); buildQs("D", "D2-qs", D2Q); buildQs("D", "D3-qs", D3Q);
+buildQs("D", "D1-qs", D1Q); buildQs("D", "D2-qs", D2Q); buildQs("D", "D3-qs", D3Q); buildQs("D", "DC-qs", CHQ);
 $("D-draw").addEventListener("click", function(){
   var mid = ["D","E","F"][state.D.e3], d1 = parseNum(state.D.e4), d2 = parseNum(state.D.e5);
-  if (state.D.e3 == null || !isFinite(d1) || !isFinite(d2) || d1 <= 0 || d2 <= 0){ $("D-map").innerHTML = "<p class='note'>Answer D2 questions 3–5 first.</p>"; return; }
+  if (state.D.e3 == null || !isFinite(d1) || !isFinite(d2) || d1 <= 0 || d2 <= 0){ $("D-map").innerHTML = "<p class='note'>Answer D4 questions 3–5 first.</p>"; return; }
   var ends = ["D","E","F"].filter(function(g){ return g !== mid; }), tot = d1 + d2, W = 640, sc = (W - 100) / tot, x0 = 50, x1 = x0 + d1 * sc, x2 = x1 + d2 * sc;
   var s = "<line x1='" + x0 + "' y1='60' x2='" + x2 + "' y2='60' stroke='#1E4D43' stroke-width='10' stroke-linecap='round'/>";
   [[x0, ends[0]], [x1, mid], [x2, ends[1]]].forEach(function(p){ s += "<line x1='" + p[0] + "' y1='40' x2='" + p[0] + "' y2='80' stroke='#C99A2E' stroke-width='5'/><text x='" + p[0] + "' y='30' font-size='20' font-weight='700' text-anchor='middle' fill='currentColor'>" + p[1] + "</text>"; });
@@ -353,14 +449,15 @@ $("D-draw").addEventListener("click", function(){
   $("D-map").innerHTML = "<svg width='" + W + "' height='120' viewBox='0 0 " + W + " 120' role='img' aria-label='Your gene map'>" + s + "</svg><p class='note'>Your map, as you entered it. Check Part D to see whether it is right.</p>";
   state.D.drawn = true; save();
 });
-var DALL = D1Q.concat(D2Q).concat(D3Q);
+var DALL = D1Q.concat(D2Q).concat(D3Q).concat(CHQ);
 function checkD(show){ return checkList("D", DALL, show); }
+function checkCH(show){ return checkList("D", CHQ, show); }
 $("D-check").addEventListener("click", function(){ var n = checkD(true); $("D-score").textContent = "Score: " + n + " / " + DALL.length; state.checked.D = true; save(); refreshNav(); });
 
 /* ---------- PART E ---------- */
 var EQ = [
  {k:"x1", q:"How did you decide that Pedigree 3 is X-linked rather than autosomal recessive? What extra information would make you more certain?"},
- {k:"x2", q:"Why are double crossovers the rarest class in a three-point cross, and how do they tell you which gene is in the middle?"}
+ {k:"x2", q:"What does a recombination frequency of 50% tell you about two genes, and why is it never above 50%?"}
 ];
 (function(){
   var host = $("E-qs");
@@ -374,7 +471,9 @@ function renderSummary(){
   var i = state.info;
   var rows = [["Name", esc(i.name || "(not entered)")], ["Student ID", esc(i.id || "(not entered)")], ["Lab group", esc(i.group || "(not entered)")],
     ["Part A · curly calf pedigree", checkA(false) + " / " + AQ.length], ["Part B · polled pedigree", checkB(false) + " / " + BQ.length],
-    ["Part C · haemophilia pedigree", checkC(false) + " / " + CQ.length], ["Part D · gene maps", checkD(false) + " / " + DALL.length]];
+    ["Part C · haemophilia pedigree (optional)", state.checked.C ? checkC(false) + " / " + CQ.length + " (optional)" : "not attempted (optional)"],
+    ["Part D · gene maps (two genes and three-point cross)", checkD(false) + " / " + DALL.length],
+    ["Core score (A + B + D)", (checkA(false) + checkB(false) + checkD(false)) + " / " + (AQ.length + BQ.length + DALL.length)]];
   var h = "<table class='tbl'>" + rows.map(function(r){ return "<tr><th style='width:34%'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("") + "</table><h3>Part E · written answers</h3>";
   EQ.forEach(function(q, n){ h += "<p><b>" + (n+1) + ".</b> " + esc(q.q) + "<br>" + esc(state.E[q.k] || "(no answer)").replace(/\n/g, "<br>") + "</p>"; });
   h += "<p class='note'>Created " + new Date().toLocaleString() + "</p>";
@@ -388,19 +487,100 @@ $("R-copy").addEventListener("click", function(){ var t = $("R-text"), done = fu
 confirmTap($("R-reset"), "Tap again to erase everything", function(){ try{ localStorage.removeItem(KEY); }catch(e){} location.reload(); });
 
 go(order.indexOf(state.step) >= 0 ? state.step : "start");
+window.__HQ=function(){var o=[];[function(){return order},function(){return PED},function(){return PAT},function(){return AQ},function(){return BQ},function(){return CQ},function(){return D1Q},function(){return D2Q},function(){return D3Q},function(){return CHQ},function(){return mid},function(){return ends},function(){return EQ},function(){return rows}].forEach(function(f){try{o.push(f())}catch(e){}});return o;};
 })();
 </script>
 
-<!--BIL-JS--><script>window.__TH = {"Check": "ตรวจคำตอบ", "Choose": "เลือก", "Choose…": "เลือก…", "Copy summary as text": "คัดลอกสรุปเป็นข้อความ", "Count": "นับ", "Critical value at p = 0.05": "ค่าวิกฤตที่ p = 0.05", "Decision": "ผลการตัดสิน", "Degrees of freedom (df)": "องศาอิสระ (df)", "Expected (E)": "ค่าคาดหวัง (E)", "Full name": "ชื่อ-นามสกุล", "Lab group": "กลุ่มปฏิบัติการ", "Observed (O)": "ค่าที่สังเกตได้ (O)", "One": "หนึ่ง", "Part": "ส่วน", "Reset": "เริ่มใหม่", "Run": "รัน", "See my summary": "ดูสรุปของฉัน", "Start": "เริ่ม", "Start over on this device": "เริ่มใหม่ทั้งหมดบนเครื่องนี้", "Steps": "ขั้นตอน", "Student ID": "รหัสนักศึกษา", "Take a screenshot of this page, or copy the summary text, and submit it the way your instructor tells you.": "ถ่ายภาพหน้าจอหน้านี้ หรือคัดลอกข้อความสรุป แล้วส่งตามที่อาจารย์กำหนด", "Time": "เวลา", "Total": "รวม", "What you do": "สิ่งที่ทำ", "Write 2–4 sentences for each, in English or Thai, using your own results.": "เขียนข้อละ 2-4 ประโยค เป็นภาษาอังกฤษหรือไทย โดยใช้ผลของตัวเอง", "Write 2–4 sentences for each, in English or Thai.": "เขียนข้อละ 2-4 ประโยค เป็นภาษาอังกฤษหรือไทย", "χ² (total)": "χ² (รวม)", "Check my chi-square": "ตรวจค่าไคสแควร์ของฉัน", "Check my square": "ตรวจตารางของฉัน", "About 5": "ประมาณ 5", "Name": "ชื่อ", "Lab group number": "หมายเลขกลุ่ม", "Copy record as text": "คัดลอกบันทึกเป็นข้อความ", "Copy result as text": "คัดลอกผลเป็นข้อความ", "Before you begin": "ก่อนเริ่ม", "Yes": "ใช่", "No": "ไม่ใช่", "Clear": "ล้าง", "Back": "ย้อนกลับ", "Next": "ถัดไป", "New set": "ชุดใหม่", "See results": "ดูผล", "Full name(s) of your group": "ชื่อ-นามสกุลสมาชิกกลุ่ม", "Student ID(s)": "รหัสนักศึกษา", "Bench / group number": "โต๊ะ / หมายเลขกลุ่ม", "Round (time slot)": "รอบ (ช่วงเวลา)", "Name (optional)": "ชื่อ (ไม่บังคับ)", "Student ID (optional)": "รหัสนักศึกษา (ไม่บังคับ)", "Group (optional)": "กลุ่ม (ไม่บังคับ)", "Erase all on this device": "ลบทั้งหมดบนเครื่องนี้", "Drag the cards, or use ▲ ▼, so that step 1 is at the top.": "ลากการ์ด หรือกด ▲ ▼ ให้ขั้นที่ 1 อยู่บนสุด", "Drag the cards, or use ▲ ▼, so that the first event is at the top.": "ลากการ์ด หรือกด ▲ ▼ ให้เหตุการณ์แรกอยู่บนสุด", "Each parent's gametes carry one allele of each gene; list every kind once. Each box = the gamete on its row + the gamete above its column.": "เซลล์สืบพันธุ์ของพ่อแม่แต่ละตัวมีอัลลีลของแต่ละยีนหนึ่งตัว เขียนแต่ละแบบครั้งเดียว แต่ละช่อง = เซลล์สืบพันธุ์ของแถว + เซลล์สืบพันธุ์ของคอลัมน์", "Red boxes need another look. Tip: a cross with single-comb Hen D (rrpp) shows exactly which alleles the rooster carries.": "ช่องสีแดงต้องดูใหม่ เคล็ดลับ: ผสมกับไก่ตัวเมีย D หงอนจักร (rrpp) จะเห็นชัดว่าไก่ตัวผู้มีอัลลีลใด", "Your sequence should be 8–30 letters, using only A, C, G and T. Tick the box once your model is folded and shown.": "ลำดับควรยาว 8-30 ตัวอักษร ใช้เฉพาะ A, C, G และ T ทำเครื่องหมายในช่องเมื่อพับแบบจำลองและให้อาจารย์ดูแล้ว", "Finish Part A1 first.": "ทำส่วน A1 ให้เสร็จก่อน", "Lab Worksheet 4 · Pedigrees and gene maps": "ใบงานปฏิบัติการที่ 4 · พันธุประวัติและแผนที่ยีน", "Read three animal pedigrees to find how a trait is inherited and who carries it, then turn test-cross counts into recombination frequencies and a three-gene map. Answers save in this browser, so use the same device for the whole session.": "อ่านพันธุประวัติสัตว์ 3 ชุด เพื่อหาว่าลักษณะถ่ายทอดอย่างไรและใครเป็นพาหะ แล้วแปลงจำนวนลูกจากการผสมทดสอบเป็นความถี่การรีคอมบิเนชันและแผนที่ยีนสามยีน คำตอบบันทึกในเบราว์เซอร์นี้ จึงควรใช้อุปกรณ์เดิมตลอดคาบ", "Fractions such as 2/3 are accepted wherever a probability is asked.": "คำถามความน่าจะเป็นตอบเป็นเศษส่วนได้ เช่น 2/3", "Curly calf syndrome (arthrogryposis multiplex) causes calves to be born dead with twisted limbs. Shaded = affected calf.": "โรคลูกโคหยิก (arthrogryposis multiplex) ทำให้ลูกโคตายตั้งแต่เกิดและขาบิดงอ สัญลักษณ์ทึบ = ลูกโคที่เป็นโรค", "□ male": "□ เพศผู้", "○ female": "○ เพศเมีย", "■ ● affected": "■ ● เป็นโรค", "open = unaffected": "โปร่ง = ไม่เป็นโรค", "1. Which pattern fits this pedigree best?": "1. รูปแบบใดเข้ากับพันธุประวัตินี้มากที่สุด", "Autosomal dominant": "ออโตโซมแบบเด่น", "Autosomal recessive": "ออโตโซมแบบด้อย", "X-linked recessive": "ยีนบนโครโมโซม X แบบด้อย", "X-linked dominant": "ยีนบนโครโมโซม X แบบเด่น", "2. Genotypes of the parents I-1 and I-2 (A = normal, a = curly calf)?": "2. จีโนไทป์ของพ่อแม่ I-1 และ I-2 (A = ปกติ, a = ลูกโคหยิก)", "3. II-3 is a normal bull. What is the chance he is a carrier (Aa)?": "3. II-3 เป็นโคพ่อพันธุ์ปกติ โอกาสที่เป็นพาหะ (Aa) เท่าใด", "4. II-4 (unaffected) is mated to a bull known to be a carrier. Chance their first calf is affected?": "4. II-4 (ไม่เป็นโรค) ผสมกับพ่อพันธุ์ที่รู้ว่าเป็นพาหะ โอกาสที่ลูกตัวแรกเป็นโรคเท่าใด", "Shaded = polled (born without horns); open = horned.": "สัญลักษณ์ทึบ = ไม่มีเขา (เกิดมาไม่มีเขา) โปร่ง = มีเขา", "■ ● polled": "■ ● ไม่มีเขา", "open = horned": "โปร่ง = มีเขา", "2. Genotype of I-1 (P = polled, p = horned)?": "2. จีโนไทป์ของ I-1 (P = ไม่มีเขา, p = มีเขา)", "3. III-1 (polled) is mated to a horned cow. Chance their calf is horned?": "3. III-1 (ไม่มีเขา) ผสมกับแม่โคมีเขา โอกาสที่ลูกมีเขาเท่าใด", "Affected dogs bleed for a long time after small injuries because a clotting factor is missing. Shaded = affected.": "สุนัขที่เป็นโรคเลือดออกนานหลังบาดแผลเล็ก ๆ เพราะขาดปัจจัยการแข็งตัวของเลือด สัญลักษณ์ทึบ = เป็นโรค", "2. Genotype of II-4 (XH = normal, Xh = haemophilia)?": "2. จีโนไทป์ของ II-4 (XH = ปกติ, Xh = ฮีโมฟีเลีย)", "XHXh, certainly a carrier": "XHXh เป็นพาหะแน่นอน", "3. II-3 is an unaffected bitch. What is the chance she is a carrier?": "3. II-3 เป็นสุนัขเพศเมียที่ไม่เป็นโรค โอกาสที่เป็นพาหะเท่าใด", "4. II-3 is mated to an unaffected dog. Chance that one of their sons is affected?": "4. II-3 ผสมกับสุนัขเพศผู้ปกติ โอกาสที่ลูกเพศผู้หนึ่งตัวเป็นโรคเท่าใด", "D1 · Two genes": "D1 · สองยีน", "A hen heterozygous for two linked genes, AB/ab, is test-crossed to an ab/ab cock. Her 1,000 chicks:": "แม่ไก่ที่เป็นเฮเทอโรไซโกตของสองยีนที่เชื่อมโยงกัน AB/ab ผสมทดสอบกับพ่อไก่ ab/ab ได้ลูก 1,000 ตัว:", "Chick phenotype": "ลักษณะของลูกไก่", "Number": "จำนวน", "1. Recombination frequency between A and B (%)": "1. ความถี่การรีคอมบิเนชันระหว่าง A และ B (%)", "2. Are A and B linked?": "2. A และ B เชื่อมโยงกันหรือไม่", "Yes: recombinants are well under 50%": "ใช่: รีคอมบิแนนต์น้อยกว่า 50% มาก", "No: they assort independently": "ไม่: แยกกันอย่างอิสระ", "D2 · Three genes": "D2 · สามยีน", "Three linked genes D, E and F (order unknown). A DEF/def animal is test-crossed to def/def. Offspring, written in the order D E F:": "ยีน D, E และ F เชื่อมโยงกัน (ไม่ทราบลำดับ) สัตว์ DEF/def ผสมทดสอบกับ def/def ลูกเขียนตามลำดับ D E F:", "Offspring": "ลูก", "1. Which two classes are the parental (non-crossover) types?": "1. คลาสใดสองคลาสเป็นแบบพ่อแม่ (ไม่มีครอสซิงโอเวอร์)", "2. Which two classes are the double crossovers?": "2. คลาสใดสองคลาสเป็นครอสซิงโอเวอร์สองครั้ง", "3. Which gene is in the middle?": "3. ยีนใดอยู่ตรงกลาง", "4. Distance D – F (cM)": "4. ระยะ D – F (cM)", "5. Distance F – E (cM)": "5. ระยะ F – E (cM)", "6. Distance D – E (cM), from the two intervals": "6. ระยะ D – E (cM) จากสองช่วง", "7. Expected number of double crossovers if crossovers were independent": "7. จำนวนครอสซิงโอเวอร์สองครั้งที่คาดหวัง ถ้าครอสซิงโอเวอร์เกิดอย่างอิสระ", "Your map": "แผนที่ของฉัน", "Fill in D2 questions 3–6, then draw.": "ตอบข้อ 3-6 ของ D2 ก่อน แล้วจึงวาด", "Draw my map": "วาดแผนที่ของฉัน", "1. Breeders use a DNA marker 2 cM from a disease gene to pick carrier-free animals. In what % of offspring could the marker give the wrong answer?": "1. ผู้เลี้ยงใช้เครื่องหมายดีเอ็นเอที่อยู่ห่างยีนโรค 2 cM เพื่อคัดสัตว์ที่ไม่เป็นพาหะ เครื่องหมายอาจให้คำตอบผิดในลูกกี่เปอร์เซ็นต์", "1. How did you decide that Pedigree 3 is X-linked rather than autosomal recessive? What extra information would make you more certain?": "1. ตัดสินอย่างไรว่าพันธุประวัติ 3 เป็นยีนบนโครโมโซม X ไม่ใช่ออโตโซมแบบด้อย ข้อมูลใดเพิ่มเติมจะทำให้มั่นใจขึ้น", "2. Why are double crossovers the rarest class in a three-point cross, and how do they tell you which gene is in the middle?": "2. ทำไมครอสซิงโอเวอร์สองครั้งเป็นคลาสที่พบน้อยที่สุดในการผสมทดสอบสามยีน และบอกได้อย่างไรว่ายีนใดอยู่ตรงกลาง", "Two unaffected parents had an affected calf, so the allele is recessive; an affected daughter with an unaffected sire rules out X-linked recessive.": "พ่อแม่ที่ไม่เป็นโรคมีลูกที่เป็นโรค อัลลีลจึงเป็นแบบด้อย และลูกเพศเมียที่เป็นโรคมีพ่อที่ไม่เป็นโรค จึงไม่ใช่ยีนบน X แบบด้อย", "Start with: can two unaffected parents have an affected calf? Then: is there an affected female whose father is unaffected?": "เริ่มจาก: พ่อแม่ที่ไม่เป็นโรคมีลูกเป็นโรคได้หรือไม่ แล้ว: มีลูกเพศเมียที่เป็นโรคแต่พ่อไม่เป็นโรคหรือไม่", "Each must pass on an a to II-2.": "แต่ละตัวต้องถ่ายทอด a ให้ II-2", "Among unaffected offspring of Aa × Aa, 2 of 3 are Aa.": "ในลูกที่ไม่เป็นโรคของ Aa × Aa มี 2 ใน 3 ที่เป็น Aa", "Leave out the aa class: he is unaffected.": "ตัดกลุ่ม aa ออก เพราะเขาไม่เป็นโรค", "2/3 (she is a carrier) × 1/4 (aa from Aa × Aa) = 1/6.": "2/3 (เธอเป็นพาหะ) × 1/4 (aa จาก Aa × Aa) = 1/6", "Multiply the chance she is a carrier by the chance two carriers have an aa calf.": "คูณโอกาสที่เธอเป็นพาหะ กับโอกาสที่พาหะสองตัวมีลูก aa", "Polled appears in every generation, every polled animal has a polled parent, and a polled sire (I-1) has a polled son (II-4): not X-linked.": "ลักษณะไม่มีเขาพบทุกรุ่น สัตว์ไม่มีเขาทุกตัวมีพ่อหรือแม่ไม่มีเขา และพ่อไม่มีเขา (I-1) มีลูกเพศผู้ไม่มีเขา (II-4): จึงไม่ใช่ยีนบน X", "Check every polled animal for a polled parent, then look for father-to-son transmission.": "ตรวจว่าสัตว์ไม่มีเขาทุกตัวมีพ่อหรือแม่ไม่มีเขา แล้วหาการถ่ายทอดจากพ่อสู่ลูกเพศผู้", "He has a horned calf (II-3), so he must carry p.": "เขามีลูกที่มีเขา (II-3) จึงต้องมี p", "III-1 is Pp (his sire II-1 is horned, pp); Pp × pp gives ½ pp.": "III-1 เป็น Pp (พ่อ II-1 มีเขา, pp); Pp × pp ได้ pp ½", "First work out III-1's genotype from his parents.": "หาจีโนไทป์ของ III-1 จากพ่อแม่ก่อน", "Only males are affected, affected males have unaffected parents, and the trait passes through unaffected females (II-4) to their sons.": "เป็นโรคเฉพาะเพศผู้ เพศผู้ที่เป็นโรคมีพ่อแม่ปกติ และลักษณะผ่านเพศเมียที่ไม่เป็นโรค (II-4) ไปสู่ลูกเพศผู้", "Who is affected: males, females or both? How did III-1 get the allele?": "ใครเป็นโรค: เพศผู้ เพศเมีย หรือทั้งคู่ III-1 ได้อัลลีลมาอย่างไร", "Her son III-1 is affected and got his only X from her.": "ลูกเพศผู้ III-1 เป็นโรคและได้ X เพียงแท่งเดียวจากเธอ", "Her mother I-2 is a carrier (she had an affected son); each daughter gets one of her two X chromosomes.": "แม่ของเธอ I-2 เป็นพาหะ (มีลูกเพศผู้เป็นโรค) ลูกเพศเมียแต่ละตัวได้ X หนึ่งในสองแท่งของแม่", "Is I-2 a carrier? Then each daughter has a 1 in 2 chance.": "I-2 เป็นพาหะหรือไม่ ถ้าใช่ ลูกเพศเมียแต่ละตัวมีโอกาส 1 ใน 2", "½ (she is a carrier) × ½ (she passes Xh) = ¼.": "½ (เธอเป็นพาหะ) × ½ (เธอถ่ายทอด Xh) = ¼", "Multiply the chance she is a carrier by the chance a carrier's son gets X^h.": "คูณโอกาสที่เธอเป็นพาหะ กับโอกาสที่ลูกเพศผู้ของพาหะได้ X^h", "(92 + 98) ÷ 1,000 × 100 = 19% = 19 cM.": "(92 + 98) ÷ 1,000 × 100 = 19% = 19 cM", "Recombinants are the two smallest classes: A b and a B.": "รีคอมบิแนนต์คือสองคลาสที่เล็กที่สุด: A b และ a B", "The two largest classes.": "สองคลาสที่ใหญ่ที่สุด", "The two smallest classes.": "สองคลาสที่เล็กที่สุด", "Compare D E F with the double crossover D E f: only F has swapped, so F is in the middle. Order: D – F – E.": "เทียบ D E F กับครอสซิงโอเวอร์สองครั้ง D E f: มีเพียง F ที่สลับ F จึงอยู่ตรงกลาง ลำดับ: D – F – E", "In a double crossover only the middle gene changes partners.": "ในครอสซิงโอเวอร์สองครั้ง มีเพียงยีนตรงกลางที่เปลี่ยนคู่", "Crossovers between D and F: D e f + d E F + the doubles = (62 + 58 + 16 + 14) ÷ 1,000 = 15%.": "ครอสซิงโอเวอร์ระหว่าง D และ F: D e f + d E F + สองครั้ง = (62 + 58 + 16 + 14) ÷ 1,000 = 15%", "Count classes where D has a new partner at F, including the double crossovers.": "นับคลาสที่ D มีคู่ใหม่ที่ F รวมครอสซิงโอเวอร์สองครั้งด้วย", "Count classes where F and E have new partners, including the double crossovers.": "นับคลาสที่ F และ E มีคู่ใหม่ รวมครอสซิงโอเวอร์สองครั้งด้วย", "15 + 25 = 40 cM.": "15 + 25 = 40 cM", "0.15 × 0.25 × 1,000 = 37.5; only 30 were seen, so one crossover slightly reduces the chance of another nearby (interference).": "0.15 × 0.25 × 1,000 = 37.5 แต่พบเพียง 30 แสดงว่าครอสซิงโอเวอร์หนึ่งครั้งลดโอกาสการเกิดอีกครั้งที่อยู่ใกล้ (interference)", "2 cM = 2% recombination between marker and gene.": "2 cM = รีคอมบิเนชัน 2% ระหว่างเครื่องหมายกับยีน"};</script><script>(function(){
+<!--BIL-JS--><script>window.__TH = {"Check": "ตรวจคำตอบ", "Choose": "เลือก", "Choose…": "เลือก…", "Copy summary as text": "คัดลอกสรุปเป็นข้อความ", "Count": "นับ", "Decision": "ผลการตัดสิน", "Degrees of freedom (df)": "องศาอิสระ (df)", "Expected (E)": "ค่าคาดหวัง (E)", "Full name": "ชื่อ-นามสกุล", "Lab group": "กลุ่มปฏิบัติการ", "Observed (O)": "ค่าที่สังเกตได้ (O)", "One": "หนึ่ง", "Part": "ส่วน", "Reset": "เริ่มใหม่", "Run": "รัน", "See my summary": "ดูสรุปของฉัน", "Start": "เริ่ม", "Start over on this device": "เริ่มใหม่ทั้งหมดบนเครื่องนี้", "Steps": "ขั้นตอน", "Student ID": "รหัสนักศึกษา", "Take a screenshot of this page, or copy the summary text, and submit it the way your instructor tells you.": "ถ่ายภาพหน้าจอหน้านี้ หรือคัดลอกข้อความสรุป แล้วส่งตามที่อาจารย์กำหนด", "Time": "เวลา", "Total": "รวม", "What you do": "สิ่งที่ทำ", "Write 2–4 sentences for each, in English or Thai, using your own results.": "เขียนข้อละ 2-4 ประโยค เป็นภาษาอังกฤษหรือไทย โดยใช้ผลของตัวเอง", "Write 2–4 sentences for each, in English or Thai.": "เขียนข้อละ 2-4 ประโยค เป็นภาษาอังกฤษหรือไทย", "χ² (total)": "χ² (รวม)", "Check my chi-square": "ตรวจค่าไคสแควร์ของฉัน", "Check my square": "ตรวจตารางของฉัน", "About 5": "ประมาณ 5", "Name": "ชื่อ", "Lab group number": "หมายเลขกลุ่ม", "Copy record as text": "คัดลอกบันทึกเป็นข้อความ", "Copy result as text": "คัดลอกผลเป็นข้อความ", "Before you begin": "ก่อนเริ่ม", "Yes": "ใช่", "No": "ไม่ใช่", "Clear": "ล้าง", "Back": "ย้อนกลับ", "Next": "ถัดไป", "New set": "ชุดใหม่", "See results": "ดูผล", "Full name(s) of your group": "ชื่อ-นามสกุลสมาชิกกลุ่ม", "Student ID(s)": "รหัสนักศึกษา", "Bench / group number": "โต๊ะ / หมายเลขกลุ่ม", "Round (time slot)": "รอบ (ช่วงเวลา)", "Name (optional)": "ชื่อ (ไม่บังคับ)", "Student ID (optional)": "รหัสนักศึกษา (ไม่บังคับ)", "Group (optional)": "กลุ่ม (ไม่บังคับ)", "Erase all on this device": "ลบทั้งหมดบนเครื่องนี้", "Drag the cards, or use ▲ ▼, so that step 1 is at the top.": "ลากการ์ด หรือกด ▲ ▼ ให้ขั้นที่ 1 อยู่บนสุด", "Drag the cards, or use ▲ ▼, so that the first event is at the top.": "ลากการ์ด หรือกด ▲ ▼ ให้เหตุการณ์แรกอยู่บนสุด", "Each parent's gametes carry one allele of each gene; list every kind once. Each box = the gamete on its row + the gamete above its column.": "เซลล์สืบพันธุ์ของพ่อแม่แต่ละตัวมีอัลลีลของแต่ละยีนหนึ่งตัว เขียนแต่ละแบบครั้งเดียว แต่ละช่อง = เซลล์สืบพันธุ์ของแถว + เซลล์สืบพันธุ์ของคอลัมน์", "Red boxes need another look. Tip: a cross with single-comb Hen D (rrpp) shows exactly which alleles the rooster carries.": "ช่องสีแดงต้องดูใหม่ เคล็ดลับ: ผสมกับไก่ตัวเมีย D หงอนจักร (rrpp) จะเห็นชัดว่าไก่ตัวผู้มีอัลลีลใด", "Your sequence should be 8–30 letters, using only A, C, G and T. Tick the box once your model is folded and shown.": "ลำดับควรยาว 8-30 ตัวอักษร ใช้เฉพาะ A, C, G และ T ทำเครื่องหมายในช่องเมื่อพับแบบจำลองและให้อาจารย์ดูแล้ว", "Finish Part A1 first.": "ทำส่วน A1 ให้เสร็จก่อน", "Lab Worksheet 4 · Pedigrees and gene maps": "ใบงานปฏิบัติการที่ 4 · พันธุประวัติและแผนที่ยีน", "Fractions such as 2/3 are accepted wherever a probability is asked.": "คำถามความน่าจะเป็นตอบเป็นเศษส่วนได้ เช่น 2/3", "Curly calf syndrome (arthrogryposis multiplex) causes calves to be born dead with twisted limbs. Shaded = affected calf.": "โรคลูกโคหยิก (arthrogryposis multiplex) ทำให้ลูกโคตายตั้งแต่เกิดและขาบิดงอ สัญลักษณ์ทึบ = ลูกโคที่เป็นโรค", "□ male": "□ เพศผู้", "○ female": "○ เพศเมีย", "■ ● affected": "■ ● เป็นโรค", "open = unaffected": "โปร่ง = ไม่เป็นโรค", "1. Which pattern fits this pedigree best?": "1. รูปแบบใดเข้ากับพันธุประวัตินี้มากที่สุด", "Autosomal dominant": "ออโตโซมแบบเด่น", "Autosomal recessive": "ออโตโซมแบบด้อย", "X-linked recessive": "ยีนบนโครโมโซม X แบบด้อย", "X-linked dominant": "ยีนบนโครโมโซม X แบบเด่น", "2. Genotypes of the parents I-1 and I-2 (A = normal, a = curly calf)?": "2. จีโนไทป์ของพ่อแม่ I-1 และ I-2 (A = ปกติ, a = ลูกโคหยิก)", "3. II-3 is a normal bull. What is the chance he is a carrier (Aa)?": "3. II-3 เป็นโคพ่อพันธุ์ปกติ โอกาสที่เป็นพาหะ (Aa) เท่าใด", "4. II-4 (unaffected) is mated to a bull known to be a carrier. Chance their first calf is affected?": "4. II-4 (ไม่เป็นโรค) ผสมกับพ่อพันธุ์ที่รู้ว่าเป็นพาหะ โอกาสที่ลูกตัวแรกเป็นโรคเท่าใด", "Shaded = polled (born without horns); open = horned.": "สัญลักษณ์ทึบ = ไม่มีเขา (เกิดมาไม่มีเขา) โปร่ง = มีเขา", "■ ● polled": "■ ● ไม่มีเขา", "open = horned": "โปร่ง = มีเขา", "2. Genotype of I-1 (P = polled, p = horned)?": "2. จีโนไทป์ของ I-1 (P = ไม่มีเขา, p = มีเขา)", "3. III-1 (polled) is mated to a horned cow. Chance their calf is horned?": "3. III-1 (ไม่มีเขา) ผสมกับแม่โคมีเขา โอกาสที่ลูกมีเขาเท่าใด", "Affected dogs bleed for a long time after small injuries because a clotting factor is missing. Shaded = affected.": "สุนัขที่เป็นโรคเลือดออกนานหลังบาดแผลเล็ก ๆ เพราะขาดปัจจัยการแข็งตัวของเลือด สัญลักษณ์ทึบ = เป็นโรค", "2. Genotype of II-4 (XH = normal, Xh = haemophilia)?": "2. จีโนไทป์ของ II-4 (XH = ปกติ, Xh = ฮีโมฟีเลีย)", "XHXh, certainly a carrier": "XHXh เป็นพาหะแน่นอน", "3. II-3 is an unaffected bitch. What is the chance she is a carrier?": "3. II-3 เป็นสุนัขเพศเมียที่ไม่เป็นโรค โอกาสที่เป็นพาหะเท่าใด", "4. II-3 is mated to an unaffected dog. Chance that one of their sons is affected?": "4. II-3 ผสมกับสุนัขเพศผู้ปกติ โอกาสที่ลูกเพศผู้หนึ่งตัวเป็นโรคเท่าใด", "A hen heterozygous for two linked genes, AB/ab, is test-crossed to an ab/ab cock. Her 1,000 chicks (teaching example, the numbers are invented):": "แม่ไก่ที่เป็นเฮเทอโรไซโกตของสองยีนที่มีลิงค์เกจกัน AB/ab ผสมทดสอบกับพ่อไก่ ab/ab ได้ลูก 1,000 ตัว (ตัวอย่างเพื่อการสอน ตัวเลขสมมติ):", "Chick phenotype": "ลักษณะของลูกไก่", "Number": "จำนวน", "1. Recombination frequency between A and B (%)": "1. ความถี่การรีคอมบิเนชันระหว่าง A และ B (%)", "2. Are A and B linked?": "2. A และ B มีลิงค์เกจกันหรือไม่", "Yes: recombinants are well under 50%": "ใช่: รีคอมบิแนนต์น้อยกว่า 50% มาก", "No: they assort independently": "ไม่: แยกกันอย่างอิสระ", "Three linked genes D, E and F (order unknown). A DEF/def animal is test-crossed to def/def. Offspring (teaching example), written in the order D E F:": "ยีน D, E และ F มีลิงค์เกจกัน (ไม่ทราบลำดับ) สัตว์ DEF/def ผสมทดสอบกับ def/def ลูก (ตัวเลขสมมติเพื่อการสอน) เขียนตามลำดับ D E F:", "Offspring": "ลูก", "1. Which two classes are the parental (non-crossover) types?": "1. คลาสใดสองคลาสเป็นแบบพ่อแม่ (ไม่มีครอสซิงโอเวอร์)", "2. Which two classes are the double crossovers?": "2. คลาสใดสองคลาสเป็นครอสซิงโอเวอร์สองครั้ง", "3. Which gene is in the middle?": "3. ยีนใดอยู่ตรงกลาง", "4. Distance D – F (cM)": "4. ระยะ D – F (cM)", "5. Distance F – E (cM)": "5. ระยะ F – E (cM)", "6. Distance D – E (cM), from the two intervals": "6. ระยะ D – E (cM) จากสองช่วง", "7. Expected number of double crossovers if crossovers were independent": "7. จำนวนครอสซิงโอเวอร์สองครั้งที่คาดหวัง ถ้าครอสซิงโอเวอร์เกิดอย่างอิสระ", "Your map": "แผนที่ของฉัน", "Fill in D2 questions 3–6, then draw.": "ตอบข้อ 3-6 ของ D2 ก่อน แล้วจึงวาด", "Draw my map": "วาดแผนที่ของฉัน", "1. Breeders use a DNA marker 2 cM from a disease gene to pick carrier-free animals. In what % of offspring could the marker give the wrong answer?": "1. ผู้เลี้ยงใช้เครื่องหมายดีเอ็นเอที่อยู่ห่างยีนโรค 2 cM เพื่อคัดสัตว์ที่ไม่เป็นพาหะ เครื่องหมายอาจให้คำตอบผิดในลูกกี่เปอร์เซ็นต์", "1. How did you decide that Pedigree 3 is X-linked rather than autosomal recessive? What extra information would make you more certain?": "1. ตัดสินอย่างไรว่าพันธุประวัติ 3 เป็นยีนบนโครโมโซม X ไม่ใช่ออโตโซมแบบด้อย ข้อมูลใดเพิ่มเติมจะทำให้มั่นใจขึ้น", "2. Why are double crossovers the rarest class in a three-point cross, and how do they tell you which gene is in the middle?": "2. ทำไมครอสซิงโอเวอร์สองครั้งเป็นคลาสที่พบน้อยที่สุดในการผสมทดสอบสามยีน และบอกได้อย่างไรว่ายีนใดอยู่ตรงกลาง", "Two unaffected parents had an affected calf, so the allele is recessive; an affected daughter with an unaffected sire rules out X-linked recessive.": "พ่อแม่ที่ไม่เป็นโรคมีลูกที่เป็นโรค อัลลีลจึงเป็นแบบด้อย และลูกเพศเมียที่เป็นโรคมีพ่อที่ไม่เป็นโรค จึงไม่ใช่ยีนบน X แบบด้อย", "Start with: can two unaffected parents have an affected calf? Then: is there an affected female whose father is unaffected?": "เริ่มจาก: พ่อแม่ที่ไม่เป็นโรคมีลูกเป็นโรคได้หรือไม่ แล้ว: มีลูกเพศเมียที่เป็นโรคแต่พ่อไม่เป็นโรคหรือไม่", "Each must pass on an a to II-2.": "แต่ละตัวต้องถ่ายทอด a ให้ II-2", "Among unaffected offspring of Aa × Aa, 2 of 3 are Aa.": "ในลูกที่ไม่เป็นโรคของ Aa × Aa มี 2 ใน 3 ที่เป็น Aa", "Leave out the aa class: he is unaffected.": "ตัดกลุ่ม aa ออก เพราะเขาไม่เป็นโรค", "2/3 (she is a carrier) × 1/4 (aa from Aa × Aa) = 1/6.": "2/3 (เธอเป็นพาหะ) × 1/4 (aa จาก Aa × Aa) = 1/6", "Multiply the chance she is a carrier by the chance two carriers have an aa calf.": "คูณโอกาสที่เธอเป็นพาหะ กับโอกาสที่พาหะสองตัวมีลูก aa", "Polled appears in every generation, every polled animal has a polled parent, and a polled sire (I-1) has a polled son (II-4): not X-linked.": "ลักษณะไม่มีเขาพบทุกรุ่น สัตว์ไม่มีเขาทุกตัวมีพ่อหรือแม่ไม่มีเขา และพ่อไม่มีเขา (I-1) มีลูกเพศผู้ไม่มีเขา (II-4): จึงไม่ใช่ยีนบน X", "Check every polled animal for a polled parent, then look for father-to-son transmission.": "ตรวจว่าสัตว์ไม่มีเขาทุกตัวมีพ่อหรือแม่ไม่มีเขา แล้วหาการถ่ายทอดจากพ่อสู่ลูกเพศผู้", "He has a horned calf (II-3), so he must carry p.": "เขามีลูกที่มีเขา (II-3) จึงต้องมี p", "III-1 is Pp (his sire II-1 is horned, pp); Pp × pp gives ½ pp.": "III-1 เป็น Pp (พ่อ II-1 มีเขา, pp); Pp × pp ได้ pp ½", "First work out III-1's genotype from his parents.": "หาจีโนไทป์ของ III-1 จากพ่อแม่ก่อน", "Only males are affected, affected males have unaffected parents, and the trait passes through unaffected females (II-4) to their sons.": "เป็นโรคเฉพาะเพศผู้ เพศผู้ที่เป็นโรคมีพ่อแม่ปกติ และลักษณะผ่านเพศเมียที่ไม่เป็นโรค (II-4) ไปสู่ลูกเพศผู้", "Who is affected: males, females or both? How did III-1 get the allele?": "ใครเป็นโรค: เพศผู้ เพศเมีย หรือทั้งคู่ III-1 ได้อัลลีลมาอย่างไร", "Her son III-1 is affected and got his only X from her.": "ลูกเพศผู้ III-1 เป็นโรคและได้ X เพียงแท่งเดียวจากเธอ", "Her mother I-2 is a carrier (she had an affected son); each daughter gets one of her two X chromosomes.": "แม่ของเธอ I-2 เป็นพาหะ (มีลูกเพศผู้เป็นโรค) ลูกเพศเมียแต่ละตัวได้ X หนึ่งในสองแท่งของแม่", "Is I-2 a carrier? Then each daughter has a 1 in 2 chance.": "I-2 เป็นพาหะหรือไม่ ถ้าใช่ ลูกเพศเมียแต่ละตัวมีโอกาส 1 ใน 2", "½ (she is a carrier) × ½ (she passes Xh) = ¼.": "½ (เธอเป็นพาหะ) × ½ (เธอถ่ายทอด Xh) = ¼", "Multiply the chance she is a carrier by the chance a carrier's son gets X^h.": "คูณโอกาสที่เธอเป็นพาหะ กับโอกาสที่ลูกเพศผู้ของพาหะได้ X^h", "(92 + 98) ÷ 1,000 × 100 = 19% = 19 cM.": "(92 + 98) ÷ 1,000 × 100 = 19% = 19 cM", "Recombinants are the two smallest classes: A b and a B.": "รีคอมบิแนนต์คือสองคลาสที่เล็กที่สุด: A b และ a B", "The two largest classes.": "สองคลาสที่ใหญ่ที่สุด", "The two smallest classes.": "สองคลาสที่เล็กที่สุด", "Compare D E F with the double crossover D E f: only F has swapped, so F is in the middle. Order: D – F – E.": "เทียบ D E F กับครอสซิงโอเวอร์สองครั้ง D E f: มีเพียง F ที่สลับ F จึงอยู่ตรงกลาง ลำดับ: D – F – E", "In a double crossover only the middle gene changes partners.": "ในครอสซิงโอเวอร์สองครั้ง มีเพียงยีนตรงกลางที่เปลี่ยนคู่", "Crossovers between D and F: D e f + d E F + the doubles = (62 + 58 + 16 + 14) ÷ 1,000 = 15%.": "ครอสซิงโอเวอร์ระหว่าง D และ F: D e f + d E F + สองครั้ง = (62 + 58 + 16 + 14) ÷ 1,000 = 15%", "Count classes where D has a new partner at F, including the double crossovers.": "นับคลาสที่ D มีคู่ใหม่ที่ F รวมครอสซิงโอเวอร์สองครั้งด้วย", "Count classes where F and E have new partners, including the double crossovers.": "นับคลาสที่ F และ E มีคู่ใหม่ รวมครอสซิงโอเวอร์สองครั้งด้วย", "15 + 25 = 40 cM.": "15 + 25 = 40 cM", "0.15 × 0.25 × 1,000 = 37.5; only 30 were seen, so one crossover slightly reduces the chance of another nearby (interference).": "0.15 × 0.25 × 1,000 = 37.5 แต่พบเพียง 30 แสดงว่าครอสซิงโอเวอร์หนึ่งครั้งลดโอกาสการเกิดอีกครั้งที่อยู่ใกล้ (interference)", "2 cM = 2% recombination between marker and gene.": "2 cM = รีคอมบิเนชัน 2% ระหว่างเครื่องหมายกับยีน", "Read two animal pedigrees to find how a trait is inherited and who carries it, then turn test-cross counts into recombination frequencies and a gene map. The core path takes about 95 minutes, including the three-point cross (D4). Part C is extra practice. Answers save in this browser, so use the same device for the whole session.": "อ่านพันธุประวัติสัตว์ 2 ชุด เพื่อหาว่าลักษณะถ่ายทอดอย่างไรและใครเป็นพาหะ แล้วแปลงจำนวนลูกจากการผสมทดสอบเป็นความถี่การรีคอมบิเนชันและแผนที่ยีน เส้นทางหลักใช้เวลาประมาณ 95 นาที รวมการผสมทดสอบสามยีน (D4) ส่วน C เป็นแบบฝึกเสริม คำตอบบันทึกในเบราว์เซอร์นี้ จึงควรใช้อุปกรณ์เดิมตลอดคาบ", "Your details and the mission": "ข้อมูลของคุณและภารกิจ", "optional": "ไม่บังคับ", "Challenge": "ข้อท้าทาย", "Three-point cross (not graded, closed until you open it)": "การผสมทดสอบสามยีน (ไม่คิดคะแนน ปิดอยู่จนกว่าจะเปิด)", "Core path: Start, A, B, D and E": "เส้นทางหลัก: เริ่ม, A, B, D และ E", "Optional: Part C, haemophilia in dogs": "ไม่บังคับ: ส่วน C ฮีโมฟีเลียในสุนัข", "Optional part. Do it if you have time or want more practice. It is not in the 95-minute core.": "ส่วนไม่บังคับ ทำถ้ามีเวลาหรืออยากฝึกเพิ่ม ไม่อยู่ในเส้นทางหลัก 95 นาที", "Rounding: keep the full value on your calculator while you work. Round only your final answer, to 3 significant figures.": "การปัดเศษ: เก็บค่าเต็มในเครื่องคิดเลขระหว่างคำนวณ ปัดเฉพาะคำตอบสุดท้าย เป็นเลขนัยสำคัญ 3 ตัว", "D1 · Two genes, guided": "D1 · สองยีน มีขั้นตอนนำ", "Class": "ประเภท", "parental": "แบบพ่อแม่", "recombinant": "รีคอมบิแนนต์", "The two recombinant classes are marked for you. Follow the steps and fill every blank.": "คลาสรีคอมบิแนนต์ทั้งสองถูกทำเครื่องหมายให้แล้ว ทำตามขั้นตอนและเติมให้ครบทุกช่อง", "1. Number of recombinant chicks: A b + a B = 92 + 98 =": "1. จำนวนลูกไก่รีคอมบิแนนต์: A b + a B = 92 + 98 =", "Add the two recombinant classes marked in the table.": "บวกสองคลาสรีคอมบิแนนต์ที่ทำเครื่องหมายไว้ในตาราง", "92 + 98 = 190 recombinant chicks.": "92 + 98 = 190 ตัว เป็นลูกไก่รีคอมบิแนนต์", "2. Total number of chicks: 412 + 398 + 92 + 98 =": "2. จำนวนลูกไก่ทั้งหมด: 412 + 398 + 92 + 98 =", "Add all four classes.": "บวกทั้งสี่คลาส", "412 + 398 + 92 + 98 = 1,000 chicks.": "412 + 398 + 92 + 98 = 1,000 ตัว", "3. Recombination frequency (%) = recombinants ÷ total × 100": "3. ความถี่การรีคอมบิเนชัน (%) = รีคอมบิแนนต์ ÷ ทั้งหมด × 100", "Divide step 1 by step 2, then multiply by 100. Round only your final answer to 3 significant figures.": "นำข้อ 1 หารด้วยข้อ 2 แล้วคูณ 100 ปัดเฉพาะคำตอบสุดท้าย เป็นเลขนัยสำคัญ 3 ตัว", "(92 + 98) ÷ 1,000 × 100 = 19.0%.": "(92 + 98) ÷ 1,000 × 100 = 19.0%", "4. Map distance between A and B (cM). 1% recombination = 1 cM": "4. ระยะแผนที่ระหว่าง A และ B (cM) รีคอมบิเนชัน 1% = 1 cM", "The number of cM is the same as the recombination frequency in %.": "จำนวน cM เท่ากับความถี่การรีคอมบิเนชันเป็น %", "19.0% recombination = 19.0 cM.": "รีคอมบิเนชัน 19.0% = 19.0 cM", "5. Are A and B linked?": "5. A และ B มีลิงค์เกจกันหรือไม่", "D2 · Two genes, on your own": "D2 · สองยีน ทำเอง", "A mare heterozygous for two linked genes, GH/gh, is test-crossed to a gh/gh stallion. Her 600 foals (teaching example, the numbers are invented):": "ม้าตัวเมียที่เป็นเฮเทอโรไซโกตของสองยีนที่มีลิงค์เกจกัน GH/gh ผสมทดสอบกับม้าตัวผู้ gh/gh ได้ลูกม้า 600 ตัว (ตัวอย่างสำหรับการสอน ตัวเลขสมมติ):", "Foal phenotype": "ลักษณะของลูกม้า", "1. Which two classes are the recombinants?": "1. คลาสใดสองคลาสเป็นรีคอมบิแนนต์", "The recombinants are the two smallest classes: G h and g H.": "รีคอมบิแนนต์คือสองคลาสที่เล็กที่สุด: G h และ g H", "The parental classes are the two largest. The recombinants are the other two.": "คลาสแบบพ่อแม่คือสองคลาสที่ใหญ่ที่สุด รีคอมบิแนนต์คือสองคลาสที่เหลือ", "2. Recombination frequency between G and H (%)": "2. ความถี่การรีคอมบิเนชันระหว่าง G และ H (%)", "(41 + 39) ÷ 600 × 100 = 13.3333…, so 13.3% = 13.3 cM (3 significant figures).": "(41 + 39) ÷ 600 × 100 = 13.3333… จึงเป็น 13.3% = 13.3 cM (เลขนัยสำคัญ 3 ตัว)", "Add the recombinants, divide by 600, then multiply by 100. Round only your final answer to 3 significant figures.": "บวกรีคอมบิแนนต์ หารด้วย 600 แล้วคูณ 100 ปัดเฉพาะคำตอบสุดท้าย เป็นเลขนัยสำคัญ 3 ตัว", "D3 · Using map distance": "D3 · การใช้ระยะแผนที่", "Not graded, and not counted in your progress or completion. Open it if you finish early.": "ไม่คิดคะแนน และไม่นับในความคืบหน้าหรือการทำครบ เปิดดูถ้าทำเสร็จก่อน", "Challenge · Three genes": "ข้อท้าทาย · สามยีน", "Fill in Challenge questions 3–6, then draw.": "ตอบข้อ 3-6 ของข้อท้าทายก่อน แล้วจึงวาด", "Answer Challenge questions 3–5 first.": "ตอบข้อ 3-5 ของข้อท้าทายก่อน", "Check challenge (not graded)": "ตรวจข้อท้าทาย (ไม่คิดคะแนน)", "2. What does a recombination frequency of 50% tell you about two genes, and why is it never above 50%?": "2. ความถี่การรีคอมบิเนชัน 50% บอกอะไรเกี่ยวกับสองยีน และทำไมจึงไม่เกิน 50%", "Part C · haemophilia pedigree (optional)": "ส่วน C · พันธุประวัติฮีโมฟีเลีย (ไม่บังคับ)", "Part D · gene maps (two genes)": "ส่วน D · แผนที่ยีน (สองยีน)", "Challenge · three-point cross (not graded)": "ข้อท้าทาย · การผสมทดสอบสามยีน (ไม่คิดคะแนน)", "Core score (A + B + D)": "คะแนนส่วนหลัก (A + B + D)", "not attempted (optional)": "ยังไม่ได้ทำ (ไม่บังคับ)", "not attempted (not graded)": "ยังไม่ได้ทำ (ไม่คิดคะแนน)", "(112 + 108 + 16 + 14) ÷ 1,000 = 25%.": "(112 + 108 + 16 + 14) ÷ 1,000 = 25%", "Your map, as you entered it. Check Part D to see whether it is right.": "แผนที่ยีนตามที่คุณกรอก ตรวจส่วน D เพื่อดูว่าถูกหรือไม่", "Name not entered": "ยังไม่ได้ใส่ชื่อ", "(not entered)": "(ยังไม่ได้ใส่)", "Gene maps: two-gene test crosses and a three-point cross (D4)": "แผนที่ยีน: การผสมทดสอบสองยีนและการผสมทดสอบสามยีน (D4)", "D4 · Three genes: a three-point cross": "D4 · สามยีน: การผสมทดสอบสามยีน", "Fill in D4 questions 3–5, then draw.": "ตอบข้อ 3-5 ของ D4 ก่อน แล้วจึงวาด", "Answer D4 questions 3–5 first.": "ตอบข้อ 3-5 ของ D4 ก่อน", "Part D · gene maps (two genes and three-point cross)": "ส่วน D · แผนที่ยีน (สองยีนและการผสมทดสอบสามยีน)"};</script><script>(function(){
 var TH = window.__TH || {};
+var LKEY="lab_lang";
+function getLang(){try{return localStorage.getItem(LKEY)==="en"?"en":"both"}catch(e){return "both"}}
+var LANG=getLang();
+function optSync(){document.querySelectorAll("option[data-en]").forEach(function(o){var t=LANG==="en"?o.getAttribute("data-en"):o.getAttribute("data-en")+" \u00b7 "+o.getAttribute("data-th");if(o.textContent!==t)o.textContent=t;o.setAttribute("data-thk",o.textContent);});}
+function setLang(m){LANG=m==="en"?"en":"both";document.documentElement.setAttribute("data-lang",LANG);try{localStorage.setItem(LKEY,LANG)}catch(e){}
+  document.querySelectorAll(".langsw button").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-l")===LANG));});optSync();}
+function buildSwitch(){if(document.querySelector(".langsw"))return;var bar=document.querySelector(".bar");if(!bar)return;var d=document.createElement("div");d.className="langsw no-th";d.setAttribute("role","group");d.setAttribute("aria-label","Language");
+  d.innerHTML='<button type="button" data-l="both">EN + \u0e44\u0e17\u0e22</button><button type="button" data-l="en">EN</button>';d.addEventListener("click",function(e){var b=e.target.closest("button");if(b)setLang(b.getAttribute("data-l"));});bar.appendChild(d);}
+var PARE=/\s?\([^()]*[\u0E00-\u0E7F][^()]*\)/g;
+function wrapParen(){var root=document.querySelector("main");if(!root)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),list=[],n;
+  while((n=w.nextNode())){var v=n.nodeValue;if(v.indexOf("(")<0||!/[\u0E00-\u0E7F]/.test(v))continue;var p=n.parentNode;if(!p||!p.closest||p.closest("script,style,textarea,option,svg,.th2,.th,.thi,.no-th,.aln,.mrna,.seq,#steps"))continue;list.push(n);}
+  list.forEach(function(n){var v=n.nodeValue,last=0,frag=document.createDocumentFragment(),m,hit=false;PARE.lastIndex=0;
+    while((m=PARE.exec(v))){hit=true;if(m.index>last)frag.appendChild(document.createTextNode(v.slice(last,m.index)));var sp=document.createElement("span");sp.className="thi";sp.textContent=m[0];frag.appendChild(sp);last=m.index+m[0].length;}
+    if(!hit)return;if(last<v.length)frag.appendChild(document.createTextNode(v.slice(last)));n.parentNode.replaceChild(frag,n);});}
+var HINTIDX=null;
+function strip(h){return norm(String(h).replace(/<[^>]+>/g,""));}
+function buildHintIndex(){var idx={},seen=typeof WeakSet==="function"?new WeakSet():null;var src=[];try{src=window.__HQ?window.__HQ():[];}catch(e){}
+  function isQ(q){return q&&typeof q.k==="string"&&(typeof q.why==="string"||typeof q.hint==="string"||(typeof q.q==="string"&&("a" in q)));}
+  function walk(v,d){try{if(!v||typeof v!=="object"||v.nodeType||d>3)return;if(seen){if(seen.has(v))return;seen.add(v);}
+    if(Array.isArray(v)){v.forEach(function(x){walk(x,d+1);});return;}
+    if(isQ(v)&&!(v.k in idx))idx[v.k]=v;
+    Object.keys(v).forEach(function(key){var x;try{x=v[key];}catch(e){return;}if(x&&typeof x==="object")walk(x,d+1);});}catch(e){}}
+  src.forEach(function(v){walk(v,0);});
+  src.forEach(function(v){try{if(!v||typeof v!=="object"||Array.isArray(v)||isQ(v))return;var ks=Object.keys(v);if(ks.length<3)return;var hit=0;ks.forEach(function(k2){if(idx[k2]&&typeof v[k2]==="string")hit++;});if(hit===ks.length)ks.forEach(function(k2){if(!idx[k2].why)idx[k2].why=v[k2];});}catch(e){}});
+  return idx;}
+var NUDGE={mc:["Rule out the options you are sure are wrong, then reread the question.","\u0e15\u0e31\u0e14\u0e15\u0e31\u0e27\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e17\u0e35\u0e48\u0e41\u0e19\u0e48\u0e43\u0e08\u0e27\u0e48\u0e32\u0e1c\u0e34\u0e14\u0e2d\u0e2d\u0e01\u0e01\u0e48\u0e2d\u0e19 \u0e41\u0e25\u0e49\u0e27\u0e2d\u0e48\u0e32\u0e19\u0e42\u0e08\u0e17\u0e22\u0e4c\u0e2d\u0e35\u0e01\u0e04\u0e23\u0e31\u0e49\u0e07"],
+ num:["Write down what is given, choose the rule or formula from your notes, then calculate one step at a time. Check the units.","\u0e40\u0e02\u0e35\u0e22\u0e19\u0e2a\u0e34\u0e48\u0e07\u0e17\u0e35\u0e48\u0e42\u0e08\u0e17\u0e22\u0e4c\u0e43\u0e2b\u0e49\u0e21\u0e32 \u0e40\u0e25\u0e37\u0e2d\u0e01\u0e01\u0e0e\u0e2b\u0e23\u0e37\u0e2d\u0e2a\u0e39\u0e15\u0e23\u0e08\u0e32\u0e01\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01 \u0e41\u0e25\u0e49\u0e27\u0e04\u0e33\u0e19\u0e27\u0e13\u0e17\u0e35\u0e25\u0e30\u0e02\u0e31\u0e49\u0e19 \u0e41\u0e25\u0e30\u0e15\u0e23\u0e27\u0e08\u0e2b\u0e19\u0e48\u0e27\u0e22"],
+ txt:["Work it out on paper first, one base or letter at a time, then type your answer.","\u0e17\u0e33\u0e1a\u0e19\u0e01\u0e23\u0e30\u0e14\u0e32\u0e29\u0e01\u0e48\u0e2d\u0e19\u0e17\u0e35\u0e25\u0e30\u0e40\u0e1a\u0e2a\u0e2b\u0e23\u0e37\u0e2d\u0e17\u0e35\u0e25\u0e30\u0e15\u0e31\u0e27\u0e2d\u0e31\u0e01\u0e29\u0e23 \u0e41\u0e25\u0e49\u0e27\u0e08\u0e36\u0e07\u0e1e\u0e34\u0e21\u0e1e\u0e4c\u0e04\u0e33\u0e15\u0e2d\u0e1a"]};
+NUDGE.sel=NUDGE.mc;
+var TRYFIRST=["Try an answer and press Check first. Then the method opens.","\u0e25\u0e2d\u0e07\u0e15\u0e2d\u0e1a\u0e41\u0e25\u0e30\u0e01\u0e14\u0e15\u0e23\u0e27\u0e08\u0e01\u0e48\u0e2d\u0e19 \u0e41\u0e25\u0e49\u0e27\u0e27\u0e34\u0e18\u0e35\u0e04\u0e34\u0e14\u0e08\u0e30\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e2b\u0e49\u0e14\u0e39"];
+function hbox(label,labelTh,en,th){return '<p><b>'+label+'<span class="thi"> \u00b7 '+labelTh+'</span></b> '+en+(th?'<span class="th2">'+th+'</span>':'')+'</p>';}
+function hintScan(){var fbs=document.querySelectorAll('.fb[id^="fb-"]:not([data-hs])');if(!fbs.length)return;var rebuilt=false;if(!HINTIDX)HINTIDX=buildHintIndex();
+  fbs.forEach(function(fb){fb.setAttribute("data-hs","1");var segs=fb.id.slice(3).split("-");function find(){for(var i=1;i<segs.length;i++){var c=HINTIDX[segs.slice(i).join("-")];if(c)return c;}return null;}var q=find();if(!q&&!rebuilt){HINTIDX=buildHintIndex();rebuilt=true;q=find();}if(!q)return;
+    var row=document.createElement("div");row.className="hintrow no-th";row._fb=fb;row.innerHTML='<button type="button" class="hintbtn">Hint<span class="thi"> \u00b7 \u0e04\u0e33\u0e43\u0e1a\u0e49</span></button><div class="hintbox" hidden></div>';
+    fb.parentNode.insertBefore(row,fb.nextSibling);var btn=row.firstChild,box=row.lastChild,step=0;
+    btn.addEventListener("click",function(){
+      if(step===0){var ty=NUDGE[q.t]?q.t:(q.o?"mc":"num"),en=q.hint||NUDGE[ty][0],th=q.hint?lookup(strip(q.hint)):NUDGE[ty][1];box.innerHTML=hbox("Hint 1","\u0e04\u0e33\u0e43\u0e1a\u0e49 1",en,th);box.hidden=false;step=1;btn.innerHTML='Show the method<span class="thi"> \u00b7 \u0e27\u0e34\u0e18\u0e35\u0e04\u0e34\u0e14</span>';return;}
+      if(step===1){if(!fb.classList.contains("show")){box.innerHTML=box.innerHTML.split("<p class=\"tf\">")[0]+'<p class="tf">'+TRYFIRST[0]+'<span class="th2">'+TRYFIRST[1]+'</span></p>';return;}
+        var w=q.why||"Ask your instructor to go through this one with you.";box.innerHTML=hbox("Method","\u0e27\u0e34\u0e18\u0e35\u0e04\u0e34\u0e14",w,q.why?lookup(strip(q.why)):null);step=2;btn.hidden=true;}
+    });});}
+function hintSync(){document.querySelectorAll(".hintrow").forEach(function(r){r.hidden=!!(r._fb&&r._fb.classList.contains("ok"));});}
+var STARTS=[["My results show\u2026 because\u2026","\u0e1c\u0e25\u0e02\u0e2d\u0e07\u0e09\u0e31\u0e19\u0e41\u0e2a\u0e14\u0e07\u0e27\u0e48\u0e32\u2026 \u0e40\u0e1e\u0e23\u0e32\u0e30\u2026"],
+ ["This happened because\u2026","\u0e2a\u0e34\u0e48\u0e07\u0e19\u0e35\u0e49\u0e40\u0e01\u0e34\u0e14\u0e02\u0e36\u0e49\u0e19\u0e40\u0e1e\u0e23\u0e32\u0e30\u2026"],
+ ["Compared with \u2026, \u2026 is higher/lower because\u2026","\u0e40\u0e21\u0e37\u0e48\u0e2d\u0e40\u0e17\u0e35\u0e22\u0e1a\u0e01\u0e31\u0e1a \u2026 \u2026 \u0e2a\u0e39\u0e07\u0e01\u0e27\u0e48\u0e32/\u0e15\u0e48\u0e33\u0e01\u0e27\u0e48\u0e32 \u0e40\u0e1e\u0e23\u0e32\u0e30\u2026"],
+ ["On a farm, this means\u2026","\u0e43\u0e19\u0e1f\u0e32\u0e23\u0e4c\u0e21 \u0e2a\u0e34\u0e48\u0e07\u0e19\u0e35\u0e49\u0e2b\u0e21\u0e32\u0e22\u0e04\u0e27\u0e32\u0e21\u0e27\u0e48\u0e32\u2026"],
+ ["One thing I would test next is\u2026","\u0e2a\u0e34\u0e48\u0e07\u0e17\u0e35\u0e48\u0e2d\u0e22\u0e32\u0e01\u0e17\u0e14\u0e2a\u0e2d\u0e1a\u0e15\u0e48\u0e2d\u0e44\u0e1b\u0e04\u0e37\u0e2d\u2026"]];
+var LINEMSG=["Hello! In simple words: \u2026 So on your farm, I suggest \u2026","\u0e2a\u0e27\u0e31\u0e2a\u0e14\u0e35\u0e04\u0e23\u0e31\u0e1a/\u0e04\u0e48\u0e30 \u0e1e\u0e39\u0e14\u0e07\u0e48\u0e32\u0e22 \u0e46 \u0e04\u0e37\u0e2d \u2026 \u0e14\u0e31\u0e07\u0e19\u0e31\u0e49\u0e19\u0e43\u0e19\u0e1f\u0e32\u0e23\u0e4c\u0e21\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13 \u0e41\u0e19\u0e30\u0e19\u0e33\u0e43\u0e2b\u0e49 \u2026"];
+function insertAtCursor(ta,txt){var s=ta.selectionStart==null?ta.value.length:ta.selectionStart,e=ta.selectionEnd==null?s:ta.selectionEnd;var pre=ta.value.slice(0,s),post=ta.value.slice(e);var sep=pre&&!/\s$/.test(pre)?" ":"";ta.value=pre+sep+txt+post;var pos=(pre+sep+txt).length;try{ta.focus();ta.setSelectionRange(pos,pos);}catch(x){}ta.dispatchEvent(new Event("input",{bubbles:true}));}
+function chipRow(ta,idx,cls){var row=document.createElement("div");row.className="starters no-th "+cls;var lab=document.createElement("span");lab.className="stl";lab.textContent=idx===0?"Sentence starters:":"\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04\u0e40\u0e23\u0e34\u0e48\u0e21\u0e15\u0e49\u0e19:";row.appendChild(lab);
+  STARTS.forEach(function(p){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=p[idx];b.addEventListener("click",function(){insertAtCursor(ta,p[idx]);});row.appendChild(b);});
+  var l=document.createElement("button");l.type="button";l.className="chip line";l.textContent=idx===0?"Write it as a LINE message to a farmer":"\u0e40\u0e02\u0e35\u0e22\u0e19\u0e40\u0e1b\u0e47\u0e19\u0e02\u0e49\u0e2d\u0e04\u0e27\u0e32\u0e21 LINE \u0e16\u0e36\u0e07\u0e40\u0e01\u0e29\u0e15\u0e23\u0e01\u0e23";l.addEventListener("click",function(){insertAtCursor(ta,LINEMSG[idx]);});row.appendChild(l);return row;}
+function starterScan(){document.querySelectorAll("section.step").forEach(function(sec){var ti=sec.getAttribute("data-title")||"";if(!/Explain|Reflect/i.test(ti))return;
+  sec.querySelectorAll("textarea:not([data-st])").forEach(function(ta){ta.setAttribute("data-st","1");var r1=chipRow(ta,0,""),r2=chipRow(ta,1,"thi");ta.parentNode.insertBefore(r1,ta.nextSibling);ta.parentNode.insertBefore(r2,r1.nextSibling);});});}
+function progressSync(){var nav=document.getElementById("steps");if(!nav)return;var btns=[].slice.call(nav.querySelectorAll("button"));if(btns.length<4)return;var parts=btns.slice(1,-1);
+  function isOpt(b){var e=document.getElementById("s-"+b.dataset.step);return !!(e&&e.hasAttribute("data-opt"));}
+  var core=parts.filter(function(b){return !isOpt(b);});
+  var prog=document.getElementById("prog");if(!prog){prog=document.createElement("div");prog.id="prog";prog.className="prog no-th";prog.setAttribute("aria-live","polite");nav.parentNode.insertBefore(prog,nav.nextSibling);}
+  var curB=null;parts.forEach(function(b){if(b.getAttribute("aria-current")==="step")curB=b;});prog.hidden=!curB;if(!curB)return;
+  var ci=core.indexOf(curB);
+  var seg="";core.forEach(function(b,i){seg+='<i class="'+(i===ci?"cur":(b.classList.contains("done")?"done":""))+'"></i>';});
+  var h=(ci<0?'<span class="ptxt">Optional part, not counted in the progress bar<span class="thi"> \u00b7 \u0e2a\u0e48\u0e27\u0e19\u0e44\u0e21\u0e48\u0e1a\u0e31\u0e07\u0e04\u0e31\u0e1a \u0e44\u0e21\u0e48\u0e19\u0e31\u0e1a\u0e43\u0e19\u0e41\u0e16\u0e1a\u0e04\u0e27\u0e32\u0e21\u0e04\u0e37\u0e1a\u0e2b\u0e19\u0e49\u0e32</span></span>'
+    :'<span class="ptxt">Core part '+(ci+1)+' of '+core.length+'<span class="thi"> \u00b7 \u0e2a\u0e48\u0e27\u0e19\u0e2b\u0e25\u0e31\u0e01\u0e17\u0e35\u0e48 '+(ci+1)+' \u0e08\u0e32\u0e01 '+core.length+'</span></span>')+'<span class="pbar">'+seg+'</span>';
+  if(prog.getAttribute("data-s")!==h){prog.innerHTML=h;prog.setAttribute("data-s",h);}}
+function partSetup(){var tt={},oo={};document.querySelectorAll("#s-start table tr").forEach(function(tr){var c=tr.querySelectorAll("td");if(c.length<3)return;var L=c[0].textContent.trim();var m=c[2].textContent.match(/(\d+)\s*min/);if(/^[A-F]$/.test(L)){if(m)tt[L]=m[1];else if(/optional/i.test(c[2].textContent))oo[L]=1;}});
+  document.querySelectorAll("section.step[data-title]").forEach(function(sec){if(sec.hasAttribute("data-pp"))return;var m=(sec.getAttribute("data-title")||"").match(/^([A-F]) \u00b7/);if(!m)return;sec.setAttribute("data-pp","1");var h2=sec.querySelector("h2");if(!h2)return;var ins=h2,t=tt[m[1]];
+    if(t){var p=document.createElement("p");p.className="ptime no-th";p.innerHTML='Suggested time: about '+t+' min<span class="thi"> \u00b7 \u0e40\u0e27\u0e25\u0e32\u0e17\u0e35\u0e48\u0e41\u0e19\u0e30\u0e19\u0e33 \u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 '+t+' \u0e19\u0e32\u0e17\u0e35</span>';h2.parentNode.insertBefore(p,h2.nextSibling);ins=p;}
+    else if(oo[m[1]]){var p2=document.createElement("p");p2.className="ptime no-th";p2.innerHTML='Optional: not part of the 95-minute core<span class="thi"> \u00b7 \u0e44\u0e21\u0e48\u0e1a\u0e31\u0e07\u0e04\u0e31\u0e1a \u0e44\u0e21\u0e48\u0e2d\u0e22\u0e39\u0e48\u0e43\u0e19\u0e40\u0e2a\u0e49\u0e19\u0e17\u0e32\u0e07\u0e2b\u0e25\u0e31\u0e01 95 \u0e19\u0e32\u0e17\u0e35</span>';h2.parentNode.insertBefore(p2,h2.nextSibling);ins=p2;}
+    var d=document.createElement("div");d.className="partdone no-th";d.hidden=true;d.innerHTML='\u2713 Part complete: every question is correct<span class="thi"> \u00b7 \u0e17\u0e33\u0e04\u0e23\u0e1a\u0e41\u0e25\u0e49\u0e27 \u0e15\u0e2d\u0e1a\u0e16\u0e39\u0e01\u0e17\u0e38\u0e01\u0e02\u0e49\u0e2d\u0e43\u0e19\u0e2a\u0e48\u0e27\u0e19\u0e19\u0e35\u0e49</span>';ins.parentNode.insertBefore(d,ins.nextSibling);});}
+function partSync(){document.querySelectorAll("section.step[data-pp]").forEach(function(sec){var b=sec.querySelector(".partdone");if(!b)return;var rows=[].filter.call(sec.querySelectorAll(".hintrow"),function(r){return !r.closest(".chal");});var done=rows.length>0;rows.forEach(function(r){if(!(r._fb&&r._fb.classList.contains("ok")))done=false;});b.hidden=!done;});}
+var progWired=false;
+function progressAll(){partSetup();partSync();progressSync();if(!progWired){progWired=true;["click","change","input"].forEach(function(ev){document.addEventListener(ev,function(){setTimeout(function(){partSync();progressSync();},40);});});}}
+var THRE=/\s*\u00b7\s*[^\u00b7]*[\u0E00-\u0E7F][^\u00b7]*$/;
+function wrapInline(){var root=document.querySelector("main");if(!root)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),list=[],n;
+  while((n=w.nextNode())){var v=n.nodeValue;if(v.indexOf("\u00b7")<0||!/[\u0E00-\u0E7F]/.test(v))continue;var p=n.parentNode;if(!p||!p.closest||p.closest("script,style,textarea,option,svg,.th2,.th,.thi,.no-th,.aln,.mrna,.seq,#steps"))continue;list.push(n);}
+  list.forEach(function(n){var v=n.nodeValue,m=v.match(THRE);if(!m)return;var sp=document.createElement("span");sp.className="thi";sp.textContent=m[0];n.nodeValue=v.slice(0,v.length-m[0].length);n.parentNode.insertBefore(sp,n.nextSibling);});}
+
 var RULES = [
-  [/^(\d+) min$/, "$1 นาที"], [/^Check Part ([A-F])$/, "ตรวจส่วน $1"], [/^Next: Part ([A-F])$/, "ถัดไป: ส่วน $1"], [/^Start Part ([A-F])$/, "เริ่มส่วน $1"],
+  [/^(\d+) min$/, "$1 นาที"], [/^(\d+) \/ (\d+) \(optional\)$/, "$1 / $2 (ไม่บังคับ)"], [/^(\d+) \/ (\d+) \(not graded\)$/, "$1 / $2 (ไม่คิดคะแนน)"], [/^Check Part ([A-F])$/, "ตรวจส่วน $1"], [/^Next: Part ([A-F])$/, "ถัดไป: ส่วน $1"], [/^Start Part ([A-F])$/, "เริ่มส่วน $1"],
   [/^Score: (.+)$/, "คะแนน: $1"], [/^Breed generation (\d+)$/, "ผสมพันธุ์รุ่นที่ $1"], [/^Flagged: (\d+) of (\d+)$/, "ทำเครื่องหมายแล้ว: $1 จาก $2"],
   [/^Load exactly (\d+) tubes\.$/, "ใส่ให้ครบ $1 หลอด"], [/^Mistakes found: (\d+) of (\d+)\..*$/, "พบที่ผิด $1 จาก $2 ตำแหน่ง เทียบแต่ละเบสกับเบสคู่บนแม่แบบ"],
   [/^(\d+) of (\d+) boxes correct \((\d+) of (\d+) chromosomes placed\)\..*$/, "ถูก $1 จาก $2 ช่อง (วางแล้ว $3 จาก $4 แท่ง) นับโครโมโซมใหม่ก่อนบันทึก 2n และเลือกเพศของสัตว์"],
   [/^(\d+) of (\d+) boxes correct\. Count the microchromosomes.*$/, "ถูก $1 จาก $2 ช่อง นับไมโครโครโมโซมใหม่ (ทำเครื่องหมายทีละจุด) 2n = โครโมโซมในคาริโอแกรมรวมไมโครโครโมโซม และเลือกเพศของนก"],
   [/^Microchromosomes marked: (\d+)$/, "ทำเครื่องหมายไมโครโครโมโซมแล้ว: $1"], [/^Gel (\d+)$/, "เจล $1"], [/^Run (\d+)$/, "ครั้งที่ $1"], [/^Copied$/, "คัดลอกแล้ว"], [/^Tap again to (.+)$/, "แตะอีกครั้งเพื่อยืนยัน"],
-  [/^Part ([A-F]) · (.+)$/, function(m){ var r = look(m[2]); return "ส่วน " + m[1] + (r ? " · " + r : ""); }]
+  [/^Part ([A-F]) · (.+)$/, function(m){ var r = look(m[2]); return "ส่วน " + m[1] + (r ? " · " + r : ""); }],
+  [/^Created (.+)$/, "สร้างเมื่อ $1"],
+  [/^Optional: (\d+) \/ (\d+)$/, "ไม่บังคับ: $1 / $2"],
+  [/^([A-Za-z](?: [A-Za-z])*) and ([A-Za-z](?: [A-Za-z])*)$/, "$1 และ $2"],
+  /*PFX*/[/^[\s\S]{30,}$/, function(m){ var s = m[0], best = null; for (var k in TH){ if (k.length >= 30 && k.length < s.length && s.indexOf(k) === 0 && (!best || k.length > best.length)) best = k; } return best ? TH[best] : null; }]
 ];
 function norm(s){ return String(s).replace(/\s+/g, " ").trim(); }
 function look(s){ if (Object.prototype.hasOwnProperty.call(TH, s)) return TH[s]; return null; }
@@ -413,28 +593,48 @@ function fbThai(s){
   return pre + (rest ? " " + rest : "");
 }
 function baseText(el){ var t = ""; el.childNodes.forEach(function(n){ if (n.nodeType === 1 && n.classList && (n.classList.contains("th2") || n.classList.contains("badge") || n.classList.contains("ddh") || n.classList.contains("ddb"))) return; t += n.textContent; }); return norm(t); }
-var SEL = "h1, h3, p, li, label.field, th, td, .opts label span, .chk span, button, option, .key span, .legend span, .tag, .fb, .ddt, .mtn, .mtf";
+var SEL = "h1, h2, summary, .score, .who, h3, p, li, label.field, th, td, .opts label span, .chk span, button, option, .key span, .legend span, .tag, .fb, .ddt, .mtn, .mtf";
 var SKIP = "#steps, .no-th, .aln, .mrna, .seq, svg, .copybox";
 function apply(){
   document.querySelectorAll(SEL).forEach(function(el){
     if (el.closest(SKIP) || el.classList.contains("dditem")) return;
-    if (el.querySelector("p, li, div, table, h3, ul, ol, select, input, textarea")) return;
+    if (el.classList.contains("fb") && el.querySelector("p, div, table")){
+      var own = norm(Array.prototype.filter.call(el.childNodes, function(n){ return n.nodeType === 3; }).map(function(n){ return n.nodeValue; }).join(""));
+      if (!own || /[\u0E00-\u0E7F]/.test(own)) return;
+      var oldO = el.querySelector(":scope > .th2.own");
+      if (el.getAttribute("data-thk") === own && oldO) return;
+      el.setAttribute("data-thk", own);
+      if (oldO) oldO.remove();
+      var thO = fbThai(own); if (!thO) return;
+      var spO = document.createElement("span"); spO.className = "th2 own"; spO.textContent = thO;
+      el.insertBefore(spO, el.querySelector(":scope > p, :scope > div, :scope > table")); return;
+    }
+    if (el.querySelector("p, li, div, table, h3, ul, ol, select, textarea") || (el.tagName !== "LABEL" && el.querySelector("input"))) return;
     var key = baseText(el); if (!key) return;
-    if (el.getAttribute("data-thk") === key) return;
+    if (el.getAttribute("data-thk") === key && (el.tagName === "OPTION" || el.querySelector(":scope > .th2"))) return;
     el.setAttribute("data-thk", key);
     if (/[\u0E00-\u0E7F]/.test(key) && el.tagName !== "BUTTON") return;
     var th = el.classList.contains("fb") ? fbThai(key) : lookup(key);
     var old = el.querySelector(":scope > .th2"); if (old) old.remove();
     if (!th) return;
-    if (el.tagName === "OPTION"){ el.textContent = key + " · " + th; el.setAttribute("data-thk", el.textContent); return; }
-    var sp = document.createElement("span"); sp.className = "th2" + (el.tagName === "BUTTON" || el.classList.contains("mtn") || el.classList.contains("mtf") ? " inl" : ""); sp.textContent = th; el.appendChild(sp);
+    if (el.tagName === "OPTION"){ el.setAttribute("data-en", key); el.setAttribute("data-th", th); el.textContent = LANG === "en" ? key : key + " · " + th; el.setAttribute("data-thk", el.textContent); return; }
+    var sp = document.createElement("span"); sp.className = "th2" + (el.tagName === "BUTTON" || el.classList.contains("score") || el.classList.contains("who") || el.classList.contains("mtn") || el.classList.contains("mtf") ? " inl" : ""); sp.textContent = th; el.appendChild(sp);
   });
+  wrapInline();
+  wrapParen();
+  hintScan();
+  hintSync();
+  starterScan();
+  progressAll();
 }
 var pend = false;
 function schedule(){ if (pend) return; pend = true; (window.requestAnimationFrame || setTimeout)(function(){ pend = false; apply(); }); }
 if (window.MutationObserver) new MutationObserver(function(muts){ for (var i = 0; i < muts.length; i++){ var t = muts[i].target; if (t && t.classList && t.classList.contains("th2")) continue; schedule(); return; } }).observe(document.body, {childList:true, subtree:true, characterData:true});
+buildSwitch();
+setLang(LANG);
 apply();
 window.__thApply = apply;
+window.__setLang = setLang;
 })();
 </script><!--/BIL-JS-->
 </body>

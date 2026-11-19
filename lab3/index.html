@@ -141,10 +141,51 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
 .homebtn:hover{border-color:var(--brand)}
 .sitefoot{margin:40px auto 24px;max-width:880px;padding:18px 20px;border-top:1px solid var(--line);text-align:center;font-size:13px;line-height:1.6;color:var(--muted,#5E6E68)}
 .sitefoot p{margin:2px 0}.sitefoot b{color:var(--brand)}
-</style><!--/BIL-CSS--></head>
+
+html[data-lang="en"] .th2,html[data-lang="en"] .th,html[data-lang="en"] .thi{display:none!important}
+.langsw{margin-left:auto;display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.langsw button{font:inherit;font-size:13px;font-weight:700;border:0;background:transparent;color:var(--muted,#5E6E68);padding:6px 12px;cursor:pointer;white-space:nowrap}
+.langsw button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink,#fff)}
+.mission{border-left:6px solid var(--gold,#C99A2E);background:var(--brand-soft,#EEF3F0);border-radius:12px;padding:14px 18px;margin:16px 0}
+.mission .mtag{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--brand)}
+.mission .mtext{margin:0;font-weight:600;line-height:1.5}
+.mission .th2{margin-top:6px}
+.hintrow{margin:4px 0 0}
+.hintbtn{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--brand);border-radius:999px;padding:3px 12px;cursor:pointer}
+.hintbtn:hover{border-color:var(--brand)}
+.hintbox{margin-top:6px;padding:8px 12px;border-left:4px solid var(--gold,#C99A2E);background:var(--brand-soft,#EEF3F0);border-radius:8px;font-size:15px}
+.hintbox p{margin:0 0 6px}.hintbox p:last-child{margin-bottom:0}.hintbox .th2{margin-top:2px}
+.starters{flex-wrap:wrap;gap:6px;margin:6px 0 4px;align-items:center}
+.starters:not(.thi),html:not([data-lang="en"]) .starters.thi{display:flex}
+.starters .stl{font-size:13px;color:var(--muted,#5E6E68);margin-right:2px}
+.starters .chip{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--brand);border-radius:999px;padding:3px 10px;cursor:pointer}
+.starters .chip:hover{border-color:var(--brand)}
+.starters .chip.line{border-color:var(--gold,#C99A2E)}
+.prog{max-width:1080px;margin:0 auto;padding:0 20px 10px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted,#5E6E68)}
+.prog[hidden]{display:none}
+.prog .ptxt{white-space:nowrap;font-weight:600}
+.prog .pbar{display:flex;gap:4px;flex:1;max-width:320px}
+.prog .pbar i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.prog .pbar i.done{background:var(--ok,#1E6B4A)}.prog .pbar i.cur{background:var(--gold,#C99A2E)}
+.ptime{margin:0 0 10px;font-size:14px;color:var(--muted,#5E6E68)}
+.partdone{margin:10px 0;padding:8px 12px;border-radius:10px;background:var(--ok-soft,#DDEFE6);font-weight:600}
+.partdone[hidden]{display:none}
+.need{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 18px;margin:12px 0}
+.need .ntag{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--brand)}
+.need ul{margin:0;padding-left:0;list-style:none}
+.need li{padding:3px 0}
+.need li::before{content:"\2610\00a0";color:var(--brand)}
+input.auto{background:var(--brand-soft,#EEF3F0)}
+.target{margin:12px 0;padding:10px 16px;border-left:6px solid var(--gold,#C99A2E);background:var(--brand-soft,#EEF3F0);border-radius:12px}
+.target .ttag{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--brand)}
+.target .rank{margin:8px 0 0}
+.medal{display:inline-block;color:#fff;font-weight:700;border-radius:999px;padding:2px 12px;margin-left:6px}
+details.chal{border:1px dashed var(--gold);border-radius:14px;padding:10px 16px;margin:22px 0;background:var(--surface)}
+details.chal>summary{cursor:pointer;font-weight:700;font-size:18px}
+</style><script>try{if(localStorage.getItem("lab_lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script><!--/BIL-CSS--></head>
 <body>
 <header>
-  <div class="bar"><!--BIL-HOME--><a class="homebtn" href="../index.html">← Home · หน้าหลัก</a><!--/BIL-HOME-->
+  <div class="bar"><!--BIL-HOME--><a class="homebtn" href="../index.html">← Home<span class="thi"> · หน้าหลัก</span></a><!--/BIL-HOME-->
     <h1>Lab Worksheet 3 · Gene interaction</h1>
     <span class="who" id="who">710 114 Animal Genetics</span>
   </div>
@@ -154,7 +195,10 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
 
 <section class="step" id="s-start" data-title="Start">
   <h2>Before you begin <span class="th">· ก่อนเริ่ม</span></h2>
-  <p class="lead">Solve problems on incomplete dominance, multiple alleles, lethal alleles and epistasis, then breed virtual chickens to uncover hidden genotypes and test a modified ratio with chi-square. Answers save in this browser, so use the same device for the whole session.</p>
+  <p class="ptime no-th">Suggested time: about 5 min<span class="thi"> · เวลาที่แนะนำ ประมาณ 5 นาที</span></p>
+  <p class="lead">Breed virtual chickens to uncover hidden genotypes, solve problems on the three taught ratios (9 : 3 : 3 : 1, 9 : 3 : 4 and 13 : 3), then test a modified ratio with chi-square. The core path takes about 90 minutes. Answers save in this browser, so use the same device for the whole session.</p>
+  <div class="mission no-th"><p class="mtag">MISSION <span class="th2 inl">· ภารกิจ</span></p><p class="mtext">Six chickens have combs you can see, but their genotypes are hidden. Breed them, read the chicks, and unmask every genotype with as few matings as you can. The core path takes about 90 minutes. The other problems are a Challenge, not graded.</p><p class="th2">ไก่หกตัวมีหงอนที่มองเห็นได้ แต่จีโนไทป์ถูกซ่อนไว้ ผสมพันธุ์ ดูลูกไก่ และหาจีโนไทป์ให้ครบทุกตัวโดยใช้การผสมให้น้อยที่สุด เส้นทางหลักใช้เวลาประมาณ 90 นาที โจทย์อื่นเป็นข้อท้าทาย ไม่คิดคะแนน</p></div>
+  <div class="need no-th"><p class="ntag">WHAT YOU NEED <span class="th2 inl">· สิ่งที่ต้องเตรียม</span></p><ul><li>Laptop or tablet (recommended)<span class="thi"> · แล็ปท็อปหรือแท็บเล็ต (แนะนำ)</span></li><li>Calculator for the chi-square test in Part C<span class="thi"> · เครื่องคิดเลขสำหรับการทดสอบไคสแควร์ในส่วน C</span></li><li>Class 3 slides for reference<span class="thi"> · สไลด์ครั้งที่ 3 ไว้เปิดดู</span></li></ul></div>
   <div class="card">
     <label class="field" for="f-name">Full name</label><input type="text" id="f-name" autocomplete="name">
     <label class="field" for="f-id">Student ID</label><input type="text" id="f-id" inputmode="numeric">
@@ -162,26 +206,48 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
   </div>
   <table class="tbl" aria-label="Parts of this worksheet">
     <tr><th>Part</th><th>What you do</th><th>Time</th></tr>
-    <tr><td>A</td><td>Problem set · โจทย์</td><td>40 min</td></tr>
-    <tr><td>B</td><td>Comb detective: breed chickens to find six genotypes · หาจีโนไทป์หงอนไก่</td><td>70 min</td></tr>
-    <tr><td>C</td><td>Two white breeds: F2 ratio and χ² · ไก่ขาวสองสายพันธุ์</td><td>40 min</td></tr>
-    <tr><td>D</td><td>Explain your reasoning · อธิบาย</td><td>30 min</td></tr>
+    <tr><td>Start</td><td>Your details and the mission</td><td>5 min</td></tr>
+    <tr><td>A</td><td>Comb detective: breed chickens to find six genotypes · หาจีโนไทป์หงอนไก่</td><td>40 min</td></tr>
+    <tr><td>B</td><td>Problem set: 9 : 3 : 3 : 1, 9 : 3 : 4 and 13 : 3 · โจทย์</td><td>15 min</td></tr>
+    <tr><td>Challenge</td><td>Other gene-interaction problems (not graded, closed until you open it)</td><td>optional</td></tr>
+    <tr><td>C</td><td>Two white breeds: F2 ratio and χ² · ไก่ขาวสองสายพันธุ์</td><td>20 min</td></tr>
+    <tr><td>D</td><td>Explain your reasoning · อธิบาย</td><td>10 min</td></tr>
+    <tr><th>Total</th><th>Core path: Start, A, B, C and D</th><th>90 min</th></tr>
   </table>
-  <div class="row"><button class="btn" data-go="A">Start Part A</button></div>
+  <div class="row"><button class="btn" data-go="B">Start Part A</button></div>
 </section>
 
-<section class="step" id="s-A" data-title="A · Problems">
-  <h2>Part A · Problem set <span class="th">· โจทย์</span></h2>
-  <p class="lead">Type fractions (for example 3/16) or decimals, or choose an option. Check as often as you like.</p>
-  <div id="A-fill"></div>
+<section class="step" id="s-A" data-title="B · Problems">
+  <h2>Part B · Problem set <span class="th">· โจทย์</span></h2>
+  <p class="lead">Five problems on the three ratios from the lecture: 9 : 3 : 3 : 1, 9 : 3 : 4 and 13 : 3.</p>
+  <ol class="note">
+    <li>Type fractions (3/16) or decimals, or choose an option.</li>
+    <li>Round only a final decimal answer, to 3 significant figures.</li>
+    <li>Check as often as you like.</li>
+  </ol>
   <div id="A-qs"></div>
-  <div class="row"><button class="btn" id="A-check">Check Part A</button><span class="score" id="A-score"></span></div>
-  <div class="row"><button class="btn ghost" data-go="B">Next: Part B</button></div>
+  <details class="chal" id="A-fillbox2"><summary>Optional: fill the 16-box square for the Labrador cross</summary><div id="A-fill2"></div></details>
+  <div class="row"><button class="btn" id="A-check">Check Part B</button><span class="score" id="A-score"></span></div>
+  <details class="chal" id="A-chal">
+    <summary>Challenge (not graded): other gene-interaction problems<span class="thi"> · ข้อท้าทาย (ไม่คิดคะแนน): โจทย์ปฏิสัมพันธ์ของยีนแบบอื่น</span></summary>
+    <p class="note">Not graded, and not counted in your progress or completion. Open it if you finish early.</p>
+    <div id="A-fill"></div>
+    <div id="A-qs-chal"></div>
+    <div class="row"><button class="btn ghost" id="AC-check" type="button">Check challenge (not graded)</button><span class="score" id="AC-score"></span></div>
+  </details>
+  <div class="row"><button class="btn ghost" data-go="C">Next: Part C</button></div>
 </section>
 
-<section class="step" id="s-B" data-title="B · Comb detective">
-  <h2>Part B · Comb detective <span class="th">· นักสืบหงอนไก่</span></h2>
-  <p class="lead">Comb shape depends on two genes: R_P_ walnut, R_pp rose, rrP_ pea, rrpp single. You can see each bird's comb but not its genotype. Pick one rooster and one hen, hatch 24 chicks, and repeat until you can name every genotype. Use as few crosses as you can.</p>
+<section class="step" id="s-B" data-title="A · Comb detective">
+  <h2>Part A · Comb detective <span class="th">· นักสืบหงอนไก่</span></h2>
+  <p class="lead">Comb shape depends on two genes: R_P_ walnut, R_pp rose, rrP_ pea, rrpp single. You can see each bird's comb but not its genotype.</p>
+  <ol class="note">
+    <li>Pick one rooster and one hen.</li>
+    <li>Hatch 24 chicks and read their combs.</li>
+    <li>Repeat until you can name every genotype.</li>
+    <li>Use as few crosses as you can.</li>
+  </ol>
+  <div class="target no-th"><p class="ttag">TARGET<span class="thi"> · เป้าหมาย</span></p><p style="margin:0"><b>Name all five hidden genotypes in 4 crosses or fewer.</b> Gold: 4 or fewer. Silver: 5 or 6. Bronze: 7 or more. Compare your number with the other groups; the fewest crosses wins.<span class="thi"><br>หาจีโนไทป์ที่ซ่อนอยู่ทั้ง 5 ตัวให้ได้ภายใน 4 ครั้งหรือน้อยกว่า ทอง: 4 ครั้งหรือน้อยกว่า เงิน: 5 หรือ 6 ครั้ง ทองแดง: 7 ครั้งขึ้นไป เทียบจำนวนครั้งกับกลุ่มอื่น กลุ่มที่ใช้น้อยที่สุดชนะ</span></p><p class="rank" id="B-rank"></p></div>
   <h3>Roosters</h3><div class="birds" id="B-roosters"></div>
   <h3>Hens</h3><div class="birds" id="B-hens"></div>
   <div class="row"><button class="btn" id="B-hatch" disabled>Hatch 24 chicks</button><span class="note" id="B-pair">Choose a rooster and a hen.</span></div>
@@ -189,12 +255,17 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
   <div class="card"><h3 style="margin-top:0">Your crosses</h3><table class="log" id="B-log"></table></div>
   <div class="card"><h3 style="margin-top:0">Your answers</h3><p class="note">Hen D has a single comb, so she must be rrpp.</p><div class="two" id="B-ans"></div>
     <div class="row"><button class="btn" id="B-check">Check genotypes</button><span class="score" id="B-score"></span></div><div class="fb" id="B-fb"></div></div>
-  <div class="row"><button class="btn ghost" data-go="C">Next: Part C</button></div>
+  <div class="row"><button class="btn ghost" data-go="A">Next: Part B</button></div>
 </section>
 
 <section class="step" id="s-C" data-title="C · 13 : 3">
   <h2>Part C · Two white breeds <span class="th">· ไก่ขาวสองสายพันธุ์</span></h2>
-  <p class="lead">White Leghorns and White Wyandottes are both white. A breeder crosses them; all the F1 chicks are white. The F1 are then mated together. Hatch 160 F2 chicks and work out which ratio they follow.</p>
+  <p class="lead">White Leghorns and White Wyandottes are both white. A breeder crosses them; all the F1 chicks are white. The F1 are then mated together.</p>
+  <ol class="note">
+    <li>Hatch all 160 F2 chicks.</li>
+    <li>Choose the ratio that fits your counts (Step 1).</li>
+    <li>Test that ratio with chi-square (Step 2).</li>
+  </ol>
   <div class="card" id="C-top"></div>
   <div class="draw">
     <button class="btn" id="C-d1">Hatch 1 chick</button><button class="btn ghost" id="C-d10">Hatch 10</button><button class="btn quiet" id="C-dall" disabled>Hatch the rest</button>
@@ -210,11 +281,19 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
     <select id="C-hyp" style="max-width:420px"><option value="">Choose a ratio</option><option value="9:7">9 coloured : 7 white</option><option value="13:3">13 white : 3 coloured</option><option value="15:1">15 white : 1 coloured</option><option value="3:1">3 white : 1 coloured</option></select>
     <div class="fb" id="C-hypfb"></div>
     <h3>Step 2 · Chi-square test of that ratio</h3>
-    <p class="note">H₀: the F2 follows the ratio you chose. Round to 2 decimal places. Critical values: df 1 = 3.84, df 2 = 5.99, df 3 = 7.81.</p>
+    <p class="note">H₀: the F2 follows the ratio you chose. Rounding: keep full values while you work. Round only your final χ² to 3 significant figures. Critical values at the 5% level: df 1 = 3.84, df 2 = 5.99, df 3 = 7.81.</p>
+    <ol class="note">
+      <li>Copy your counts into the O column.</li>
+      <li>E = 160 × the fraction for that group.</li>
+      <li>Work out (O − E)² ÷ E for each group.</li>
+      <li>Add the last column to get χ².</li>
+      <li>df = number of groups − 1.</li>
+      <li>Compare χ² with the critical value, then decide.</li>
+    </ol>
     <table class="chi" id="C-chi"></table>
     <div class="two" style="margin-top:10px">
       <div><label class="field" for="C-df">Degrees of freedom (df)</label><input type="number" id="C-df"></div>
-      <div><label class="field" for="C-cv">Critical value at p = 0.05</label><input type="text" id="C-cv" inputmode="decimal"></div>
+      <div><label class="field" for="C-cv">Critical value at the 5% level</label><input type="text" id="C-cv" inputmode="decimal"></div>
       <div><label class="field" for="C-dec">Decision</label><select id="C-dec"><option value="">Choose</option><option value="keep">Fail to reject H₀: the F2 fits the ratio</option><option value="reject">Reject H₀: the F2 does not fit the ratio</option></select></div>
     </div>
     <div class="row"><button class="btn" id="C-check">Check my chi-square</button><span class="score" id="C-score"></span></div>
@@ -240,10 +319,10 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
 
 </main>
 <!--BIL-FOOT--><footer class="sitefoot no-th">
-  <p><b>Asst. Prof. Pawat Seritrakul, PhD</b> · ผศ.ดร.ภวัต เสรีตระกูล</p>
-  <p>710 114 Animal Genetics · พันธุศาสตร์สัตว์</p>
-  <p>Animal Science Program · หลักสูตรสัตวศาสตร์</p>
-  <p>Faculty of Animal Sciences and Agricultural Technology, Silpakorn University · คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร</p>
+  <p><b>Asst. Prof. Pawat Seritrakul, PhD</b><span class="thi"> · ผศ.ดร.ภวัต เสรีตระกูล</span></p>
+  <p>710 114 Animal Genetics<span class="thi"> · พันธุศาสตร์สัตว์</span></p>
+  <p>Animal Science Program<span class="thi"> · หลักสูตรสัตวศาสตร์</span></p>
+  <p>Faculty of Animal Sciences and Agricultural Technology, Silpakorn University<span class="thi"> · คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร</span></p>
 </footer>
 <!--/BIL-FOOT-->
 
@@ -262,7 +341,7 @@ function parseNum(s){ if (s == null) return NaN; s = String(s).trim().replace(",
 function close(a, b, tol){ return isFinite(a) && Math.abs(a - b) <= tol; }
 
 /* ---------- navigation ---------- */
-var order = ["start","A","B","C","D","R"], stepsNav = $("steps");
+var order = ["start","B","A","C","D","R"], stepsNav = $("steps");
 order.forEach(function(s){ var b = document.createElement("button"); b.type = "button"; b.dataset.step = s; b.textContent = $("s-"+s).dataset.title; b.addEventListener("click", function(){ go(s); }); stepsNav.appendChild(b); });
 function refreshNav(){ stepsNav.querySelectorAll("button").forEach(function(b){ if (b.dataset.step === state.step) b.setAttribute("aria-current","step"); else b.removeAttribute("aria-current"); b.classList.toggle("done", !!state.checked[b.dataset.step]); }); }
 function go(s){ state.step = s; save(); order.forEach(function(x){ $("s-"+x).classList.toggle("on", x === s); }); refreshNav(); if (s === "R") renderSummary(); try{ window.scrollTo(0,0); }catch(e){} }
@@ -330,7 +409,7 @@ function feedbackWithSquare(part, q, ok, why, hint){
   var f = $("fb-" + part + "-" + q.k); if (!f) return;
   var showSq = ok || t[q.k] >= 2;
   f.className = "fb show " + (ok ? "ok" : "bad");
-  f.innerHTML = esc((ok ? "Correct. " + why : "Not yet. " + hint + (showSq ? " Worked square:" : " The worked square appears after your next try."))) + (showSq ? workedBlock(q) : "");
+  f.innerHTML = esc((ok ? "Correct. " + why : "Not yet. " + hint + (showSq ? " Worked square:" : " The worked square appears after your next try."))) + (showSq ? workedBlock(q) : ""); f.removeAttribute("data-thk");
 }
 
 /* fillable square, auto-checked */
@@ -345,7 +424,7 @@ function Fillable(cfg){
   var html = '<div class="card"><h3 style="margin-top:0">' + cfg.title + '</h3><p class="note">' + cfg.note + '</p>' +
     tttHTML(cfg.top.map(function(_, c){ return inp("t" + c, "gamete across " + (c + 1)); }), cfg.side.map(function(_, r){ return inp("s" + r, "gamete down " + (r + 1)); }),
       function(r, c){ return inp("c" + r + "_" + c, "box row " + (r + 1) + " column " + (c + 1)); }, cfg.cw, cfg.hw) + asks +
-    '<div class="row"><button class="btn ghost" id="' + id + '-check" type="button">Check my square</button><span class="score" id="' + id + '-score"></span></div><div class="fb" id="' + id + '-fb"></div></div>';
+    '<div class="row"><button class="btn ghost" id="' + id + '-check" type="button">Check my square</button>' + (m >= 3 ? '<button class="btn quiet" id="' + id + '-rest" type="button">Fill the rest for me</button>' : '') + '<span class="score" id="' + id + '-score"></span></div><div class="fb" id="' + id + '-fb"></div></div>';
   $(cfg.host).insertAdjacentHTML("beforeend", html);
   var keys = [];
   for (var c = 0; c < n; c++) keys.push("t" + c);
@@ -375,8 +454,20 @@ function Fillable(cfg){
   };
   var self = this;
   $(id + "-check").addEventListener("click", function(){ self.check(true); save(); });
+  if (m >= 3){ $(id + "-rest").addEventListener("click", function(){
+    var tIn = cfg.top.map(function(_, c){ return canon(v["t" + c]); });
+    var okT = tIn.slice().sort().join() === cfg.top.map(canon).sort().join();
+    var side = cfg.side.map(canon), s0 = canon(v.s0), fb = $(id + "-fb");
+    var okRow = okT && side.indexOf(s0) >= 0 && tIn.every(function(t, c){ return canon(v["c0_" + c]) === canon(s0 + t); });
+    if (!okRow){ fb.className = "fb show bad"; fb.textContent = "Not yet. First type the gametes across the top, one gamete down the side and the first row correctly. Then I fill the rest."; return; }
+    var rest = side.slice(); rest.splice(side.indexOf(s0), 1);
+    for (var r = 1; r < m; r++){ var g = rest[r - 1]; v["s" + r] = g; var es = $(id + "-s" + r); es.value = g; es.classList.add("auto"); es.classList.remove("ok", "bad");
+      for (var c = 0; c < n; c++){ var val = canon(g + tIn[c]); v["c" + r + "_" + c] = val; var ec = $(id + "-c" + r + "_" + c); ec.value = val; ec.classList.add("auto"); ec.classList.remove("ok", "bad"); } }
+    save(); fb.className = "fb show ok"; fb.textContent = "The page filled the rest from your first row. Check that each box is the gamete on its row plus the gamete above its column.";
+  }); }
   FILLS.push(this);
 }
+function fillTouched(){ var t = false; var f = state.A.fill; if (f) Object.keys(f).forEach(function(id){ Object.keys(f[id]).forEach(function(k){ if (f[id][k]) t = true; }); }); return t; }
 function fillLine(){
   var g = 0, t = 0; FILLS.forEach(function(f){ var r = f.check(false); g += r.good; t += r.total; });
   return g + " / " + t + " boxes and answers correct";
@@ -384,6 +475,13 @@ function fillLine(){
 
 /* ---------- PART A ---------- */
 var AQ = [
+ {k:"p1", t:"num", q:"Comb cross RrPp × RrPp (9 : 3 : 3 : 1): fraction of chicks with a <b>walnut</b> comb (R_P_)?", a:9/16, why:"R_ is ¾ and P_ is ¾, so walnut is ¾ × ¾ = 9/16.", hint:"Multiply the chance of R_ by the chance of P_."},
+ {k:"a8", t:"num", q:"Labradors BbEe × BbEe: fraction of puppies that are <b>chocolate</b>?", a:3/16, why:"bbE_ = ¼ × ¾ = 3/16."},
+ {k:"a9", t:"num", q:"Labradors BbEe × bbee: fraction of puppies that are <b>yellow</b>?", a:0.5, why:"ee needs e from both: Ee × ee gives ee ½, whatever B is."},
+ {k:"p3", t:"mc", q:"160 Labrador puppies (teaching example): 90 black, 27 chocolate, 43 yellow. Multiply each by 16 ÷ 160. Which ratio fits?", o:["9 : 3 : 3 : 1","9 : 3 : 4","13 : 3"], a:1, why:"× 16 ÷ 160 gives 9.0 : 2.7 : 4.3, about 9 : 3 : 4 (recessive epistasis).", hint:"Convert each count to 16ths, then match the nearest ratio."},
+ {k:"p2", t:"num", q:"F1 IiCc × IiCc (White Leghorn × White Wyandotte, 13 : 3): fraction of F2 chicks that are <b>white</b>?", a:13/16, why:"Coloured needs ii and C_: ¼ × ¾ = 3/16. White is the rest: 1 − 3/16 = 13/16.", hint:"Work out the coloured chicks first (ii and C_), then subtract from 1."}
+];
+var AQC = [
  {k:"a1", t:"num", q:"Blue Andalusian × blue Andalusian: fraction of chicks that are <b>blue</b>?", a:0.5, why:"Blue is the heterozygote: 1 black : 2 blue : 1 splash, so ½."},
  {k:"a2", t:"num", q:"Chestnut × cremello horses: fraction of foals that are <b>palomino</b>?", a:1, why:"Every foal gets one cream allele: all palomino."},
  {k:"a3", t:"num", q:"Roan × white Shorthorn: fraction of calves that are <b>roan</b>?", a:0.5, why:"RW × WW gives RW and WW, ½ each."},
@@ -391,26 +489,25 @@ var AQ = [
  {k:"a5", t:"num", q:"Chinchilla rabbit cᶜʰcʰ × Himalayan cʰc: fraction of young that are <b>Himalayan</b>?", a:0.5, why:"cᶜʰcʰ, cᶜʰc are chinchilla; cʰcʰ, cʰc are Himalayan: ½."},
  {k:"a6", t:"num", q:"Creeper × creeper chickens: fraction of <b>hatched</b> chicks that are creepers?", a:2/3, why:"CpCp dies in the egg; of the three that hatch, two are Cp+: ⅔."},
  {k:"a7", t:"num", q:"Dexter carrier × carrier: fraction of <b>pregnancies lost</b> (bulldog calves)?", a:0.25, why:"Two copies of the allele: ¼."},
- {k:"a8", t:"num", q:"Labradors BbEe × BbEe: fraction of puppies that are <b>chocolate</b>?", a:3/16, why:"bbE_ = ¼ × ¾ = 3/16."},
- {k:"a9", t:"num", q:"Labradors BbEe × bbee: fraction of puppies that are <b>yellow</b>?", a:0.5, why:"ee needs e from both: Ee × ee gives ee ½, whatever B is."},
  {k:"a10", t:"mc", q:"An F2 shows 12 : 3 : 1. This points to…", o:["Recessive epistasis","Dominant epistasis","Complementary genes","Codominance"], a:1, why:"One dominant allele hides the other gene's effect: 12 : 3 : 1."},
  {k:"a11", t:"mc", q:"A heterozygote shows both parental phenotypes side by side. This is…", o:["Incomplete dominance","Codominance","Epistasis","Incomplete penetrance"], a:1, why:"Both alleles are fully expressed: codominance (e.g., roan)."},
  {k:"a12", t:"mc", q:"The grey gene in horses also raises the risk of melanoma. This is an example of…", o:["Pleiotropy","Penetrance","Epistasis","Multiple alleles"], a:0, why:"One gene, several effects: pleiotropy."}
 ];
-(function(){
+function buildQList(list, hostId){
   var h = "";
-  AQ.forEach(function(q, i){
+  list.forEach(function(q, i){
     h += "<div class='q'>";
     if (q.t === "num") h += "<label class='field' for='A-"+q.k+"'>"+(i+1)+". "+q.q+"</label><input type='text' id='A-"+q.k+"' inputmode='decimal' style='max-width:200px'>";
     else { h += "<p>"+(i+1)+". "+q.q+"</p><div class='opts'>"; q.o.forEach(function(o, j){ h += "<label><input type='radio' name='A-"+q.k+"' value='"+j+"'> <span>"+o+"</span></label>"; }); h += "</div>"; }
     h += "<div class='fb' id='fb-A-"+q.k+"'></div></div>";
   });
-  $("A-qs").innerHTML = h;
-  AQ.forEach(function(q){
+  $(hostId).innerHTML = h;
+  list.forEach(function(q){
     if (q.t === "num"){ var e = $("A-"+q.k); e.value = state.A[q.k] || ""; e.addEventListener("input", function(){ state.A[q.k] = e.value; save(); }); }
     else document.querySelectorAll("input[name='A-"+q.k+"']").forEach(function(r){ if (String(state.A[q.k]) === r.value) r.checked = true; r.addEventListener("change", function(){ state.A[q.k] = Number(r.value); save(); }); });
   });
-})();
+}
+buildQList(AQ, "A-qs"); buildQList(AQC, "A-qs-chal");
 var RANK = ["C", "cᶜʰ", "cʰ", "c"];
 function lab3join(a, b){ return a + b; }
 var WS3 = {
@@ -428,29 +525,38 @@ var WS3 = {
  a8:{ws:[{title:"B gene: Bb × Bb", top:["B","b"], side:["B","b"], join:function(a, b){ return canon(a + b); }, label:function(g){ return g === "bb" ? ["brown", true] : ["black", false]; }},
          {title:"E gene: Ee × Ee", top:["E","e"], side:["E","e"], join:function(a, b){ return canon(a + b); }, label:function(g){ return g === "ee" ? ["yellow", false] : ["colour shows", true]; }}],
      note:"Chocolate = bb and E_: ¼ × ¾ = 3/16."},
+ p1:{ws:[{title:"R gene: Rr × Rr", top:["R","r"], side:["R","r"], join:function(a, b){ return canon(a + b); }, label:function(g){ return g === "rr" ? ["rr", false] : ["R_", true]; }},
+          {title:"P gene: Pp × Pp", top:["P","p"], side:["P","p"], join:function(a, b){ return canon(a + b); }, label:function(g){ return g === "pp" ? ["pp", false] : ["P_", true]; }}],
+      note:"Walnut = R_ and P_: ¾ × ¾ = 9/16."},
+ p2:{ws:[{title:"I gene: Ii × Ii", top:["I","i"], side:["I","i"], join:function(a, b){ return canon(a + b); }, label:function(g){ return g === "ii" ? ["ii", true] : ["I_", false]; }},
+          {title:"C gene: Cc × Cc", top:["C","c"], side:["C","c"], join:function(a, b){ return canon(a + b); }, label:function(g){ return g === "cc" ? ["cc", false] : ["C_", true]; }}],
+      note:"Coloured = ii and C_: ¼ × ¾ = 3/16. White = 1 − 3/16 = 13/16."},
  a9:{ws:[{title:"E gene: Ee × ee", top:["E","e"], side:["e","e"], join:function(a, b){ return canon(a + b); }, label:function(g){ return g === "ee" ? ["yellow", true] : ["dark coat", false]; }}],
      note:"Yellow depends only on ee: ½, whatever B is."}
 };
-AQ.forEach(function(q){ if (WS3[q.k]){ q.ws = WS3[q.k].ws; q.wsNote = WS3[q.k].note; } });
-function checkA(show){
+AQ.concat(AQC).forEach(function(q){ if (WS3[q.k]){ q.ws = WS3[q.k].ws; q.wsNote = WS3[q.k].note; } });
+function checkList(list, show){
   var n = 0;
-  AQ.forEach(function(q){
+  list.forEach(function(q){
     var ok = q.t === "num" ? close(parseNum(state.A[q.k]), q.a, 0.006) : state.A[q.k] === q.a; if (ok) n++;
     if (!show) return;
     if (q.ws) feedbackWithSquare("A", q, ok, q.why, "Draw the Punnett square, then group the boxes by phenotype.");
-    else { var f = $("fb-A-"+q.k); f.className = "fb show " + (ok ? "ok" : "bad"); f.textContent = ok ? "Correct. " + q.why : "Not yet. Check the definitions on the Class 3 slides."; }
+    else { var f = $("fb-A-"+q.k); f.className = "fb show " + (ok ? "ok" : "bad"); f.textContent = ok ? "Correct. " + q.why : "Not yet. " + (q.hint || "Check the definitions on the Class 3 slides."); f.removeAttribute("data-thk"); }
   });
   return n;
 }
+function checkA(show){ return checkList(AQ, show); }
+function checkCH(show){ return checkList(AQC, show); }
 new Fillable({part:"A", id:"fA1", host:"A-fill", title:"Warm-up square 1: blue Andalusian × blue (Bb × Bb)",
   note:"B = black, b = splash white; Bb is blue (incomplete dominance). Type the gametes in the header boxes, then fill each box.",
   top:["B","b"], side:["B","b"], ask:[{k:"blue", q:"What fraction of the chicks are blue?", a:0.5, hint:"Blue chicks are the Bb boxes."}]});
-new Fillable({part:"A", id:"fA2", host:"A-fill", title:"Warm-up square 2: Labradors BbEe × BbEe",
+new Fillable({part:"A", id:"fA2", host:"A-fill2", title:"Warm-up square 2 (optional): Labradors BbEe × BbEe",
   note:"Each gamete carries one allele of each gene, for example BE. Fill all 16 boxes, then count the colours (ee = yellow).",
   top:["BE","Be","bE","be"], side:["BE","Be","bE","be"], cw:84, hw:64,
   ask:[{k:"yel", q:"How many of the 16 boxes are yellow?", a:4, hint:"Yellow boxes are ee, whatever B is."},
        {k:"blk", q:"How many are black (B_E_)?", a:9, hint:"Black boxes have at least one B and at least one E."}]});
 $("A-check").addEventListener("click", function(){ var n = checkA(true); $("A-score").textContent = "Score: " + n + " / " + AQ.length; state.checked.A = true; save(); refreshNav(); });
+$("AC-check").addEventListener("click", function(){ var n = checkCH(true); $("AC-score").innerHTML = "Practice score: " + n + " / " + AQC.length + " (not graded)<span class='thi'> · คะแนนฝึก " + n + " จาก " + AQC.length + " ไม่คิดคะแนน</span>"; state.checked.AC = true; save(); });
 
 /* ---------- PART B: comb detective ---------- */
 var BIRDS = {
@@ -474,11 +580,16 @@ var CL = ["walnut","rose","pea","single"];
 function showClutch(entry){
   $("B-last").innerHTML = "<span class='note'>Rooster "+entry.r+" × Hen "+entry.h+":</span>" + CL.map(function(c){ return "<div class='res'>"+head(c, 64)+"<span>"+c+"</span><b>"+entry.c[c]+"</b></div>"; }).join("");
 }
+function rankOf(n){ return n <= 4 ? ["Gold","\u0e17\u0e2d\u0e07","#C99A2E"] : (n <= 6 ? ["Silver","\u0e40\u0e07\u0e34\u0e19","#8C8F89"] : ["Bronze","\u0e17\u0e2d\u0e07\u0e41\u0e14\u0e07","#A8683A"]); }
+function updRank(){ var n = state.B.log.length, el = $("B-rank"); if (!el) return;
+  var h = 'Crosses used so far: <b>' + n + '</b><span class="thi"> \u00b7 \u0e43\u0e0a\u0e49\u0e01\u0e32\u0e23\u0e1c\u0e2a\u0e21\u0e44\u0e1b\u0e41\u0e25\u0e49\u0e27 ' + n + ' \u0e04\u0e23\u0e31\u0e49\u0e07</span>';
+  if (state.checked.B && checkB(false) === 5){ var r = rankOf(n); h += ' <span class="medal" style="background:' + r[2] + '">' + r[0] + ' detective<span class="thi"> \u00b7 \u0e19\u0e31\u0e01\u0e2a\u0e37\u0e1a\u0e23\u0e30\u0e14\u0e31\u0e1a' + r[1] + '</span></span>'; }
+  el.innerHTML = h; }
 function renderLog(){
   var h = "<tr><th>#</th><th>Cross</th><th>walnut</th><th>rose</th><th>pea</th><th>single</th></tr>";
   state.B.log.forEach(function(e, i){ h += "<tr><td>"+(i+1)+"</td><td>"+e.r+" × "+e.h+"</td><td>"+e.c.walnut+"</td><td>"+e.c.rose+"</td><td>"+e.c.pea+"</td><td>"+e.c.single+"</td></tr>"; });
   if (!state.B.log.length) h += "<tr><td colspan='6' class='note'>No crosses yet.</td></tr>";
-  $("B-log").innerHTML = h;
+  $("B-log").innerHTML = h; updRank();
 }
 $("B-hatch").addEventListener("click", function(){
   var r = state.B.sel.r, h = state.B.sel.h; if (!r || !h) return;
@@ -505,7 +616,7 @@ function checkB(show){
   }
   return n;
 }
-$("B-check").addEventListener("click", function(){ var n = checkB(true); $("B-score").textContent = "Correct: " + n + " / 5 · crosses used: " + state.B.log.length; state.checked.B = true; save(); refreshNav(); });
+$("B-check").addEventListener("click", function(){ var n = checkB(true); $("B-score").textContent = "Correct: " + n + " / 5 · crosses used: " + state.B.log.length; state.checked.B = true; save(); refreshNav(); updRank(); });
 syncSel(); renderLog(); if (state.B.log.length) showClutch(state.B.log[state.B.log.length-1]);
 
 /* ---------- PART C: 13 : 3 ---------- */
@@ -560,7 +671,7 @@ function checkC(show){
   var okCv = mark("C-cv", close(parseNum(state.C.chi["C-cv"]), 3.84, 0.005)); if (!okCv) msgs.push("Use the critical value for your df.");
   var right = trueChi >= 3.84 ? "reject" : "keep", okDec = mark("C-dec", state.C.chi["C-dec"] === right); if (!okDec) msgs.push("Below the critical value: fail to reject H₀.");
   if (show){ var fb = $("C-fb"); fb.className = "fb show " + (good === total ? "ok" : "bad");
-    fb.textContent = good === total ? ("All correct. χ² = " + trueChi.toFixed(2) + " with df = 1.") : msgs.filter(function(m, i){ return msgs.indexOf(m) === i; }).slice(0, 3).join(" ");
+    fb.removeAttribute("data-thk"); fb.textContent = good === total ? ("All correct. χ² = " + Number(trueChi.toPrecision(3)) + " with df = 1.") : msgs.filter(function(m, i){ return msgs.indexOf(m) === i; }).slice(0, 3).join(" ");
     $("C-score").textContent = "Steps correct: " + good + " / " + total; }
   return {good:good, total:total, chi:trueChi};
 }
@@ -569,7 +680,7 @@ renderC();
 
 /* ---------- PART D ---------- */
 var EQ = [
- {k:"d1", q:"Choose one bird from Part B (for example Hen E or Rooster A). Which cross told you its genotype, and why was that cross informative?"},
+ {k:"d1", q:"Choose one bird from Part A (for example Hen E or Rooster A). Which cross told you its genotype, and why was that cross informative?"},
  {k:"d2", q:"Using the I and C genes, explain how two white breeds can produce coloured chicks in the F2, and why the ratio is 13 : 3."}
 ];
 (function(){
@@ -583,10 +694,11 @@ var EQ = [
 function renderSummary(){
   var i = state.info, c = countsC(), cr = state.C.draws.length >= C.n ? checkC(false) : null;
   var rows = [["Name", esc(i.name || "(not entered)")], ["Student ID", esc(i.id || "(not entered)")], ["Lab group", esc(i.group || "(not entered)")],
-    ["Part A · problems", checkA(false) + " / " + AQ.length],
-    ["Punnett squares (fill-in)", fillLine()],
-    ["Part B · genotypes", checkB(false) + " / 5 correct; " + state.B.log.length + " crosses used"],
-    ["Part C · F2 chicks", cr ? ("white " + c.white + ", coloured " + c.col + "; ratio chosen " + esc(state.C.hyp || "?") + "; true χ² (13 : 3) = " + cr.chi.toFixed(2) + "; steps correct " + cr.good + " / " + cr.total) : ("not finished (" + state.C.draws.length + " of 160 chicks)")]];
+    ["Part A · genotypes", checkB(false) + " / 5 correct; " + state.B.log.length + " crosses used"],
+    ["Part B · problems (9 : 3 : 3 : 1, 9 : 3 : 4, 13 : 3)", checkA(false) + " / " + AQ.length],
+    ["Challenge · other problems (not graded)", state.checked.AC ? checkCH(false) + " / " + AQC.length + " (not graded)" : "not attempted (not graded)"],
+    ["Punnett squares (fill-in, optional)", fillTouched() ? fillLine() + " (optional)" : "not attempted (optional)"],
+    ["Part C · F2 chicks", cr ? ("white " + c.white + ", coloured " + c.col + "; ratio chosen " + esc(state.C.hyp || "?") + "; true χ² (13 : 3) = " + Number(cr.chi.toPrecision(3)) + "; steps correct " + cr.good + " / " + cr.total) : ("not finished (" + state.C.draws.length + " of 160 chicks)")]];
   var h = "<table class='tbl'>" + rows.map(function(r){ return "<tr><th style='width:30%'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("") + "</table><h3>Part D · written answers</h3>";
   EQ.forEach(function(q, n){ h += "<p><b>" + (n+1) + ".</b> " + esc(q.q) + "<br>" + esc(state.D[q.k] || "(no answer)").replace(/\n/g, "<br>") + "</p>"; });
   h += "<p class='note'>Created " + new Date().toLocaleString() + "</p>";
@@ -600,19 +712,109 @@ $("R-copy").addEventListener("click", function(){ var t = $("R-text"), done = fu
 confirmTap($("R-reset"), "Tap again to erase everything", function(){ try{ localStorage.removeItem(KEY); }catch(e){} location.reload(); });
 
 go(order.indexOf(state.step) >= 0 ? state.step : "start");
+window.__HQ=function(){var o=[];[function(){return order},function(){return COMB},function(){return loci},function(){return FILLS},function(){return keys},function(){return AQ},function(){return AQC},function(){return RANK},function(){return WS3},function(){return BIRDS},function(){return OPTS},function(){return CL},function(){return c},function(){return e},function(){return C},function(){return catsC},function(){return ids},function(){return EQ},function(){return rows}].forEach(function(f){try{o.push(f())}catch(e){}});return o;};
 })();
 </script>
 
-<!--BIL-JS--><script>window.__TH = {"Check": "ตรวจคำตอบ", "Choose": "เลือก", "Choose…": "เลือก…", "Copy summary as text": "คัดลอกสรุปเป็นข้อความ", "Count": "นับ", "Critical value at p = 0.05": "ค่าวิกฤตที่ p = 0.05", "Decision": "ผลการตัดสิน", "Degrees of freedom (df)": "องศาอิสระ (df)", "Expected (E)": "ค่าคาดหวัง (E)", "Full name": "ชื่อ-นามสกุล", "Lab group": "กลุ่มปฏิบัติการ", "Observed (O)": "ค่าที่สังเกตได้ (O)", "One": "หนึ่ง", "Part": "ส่วน", "Reset": "เริ่มใหม่", "Run": "รัน", "See my summary": "ดูสรุปของฉัน", "Start": "เริ่ม", "Start over on this device": "เริ่มใหม่ทั้งหมดบนเครื่องนี้", "Steps": "ขั้นตอน", "Student ID": "รหัสนักศึกษา", "Take a screenshot of this page, or copy the summary text, and submit it the way your instructor tells you.": "ถ่ายภาพหน้าจอหน้านี้ หรือคัดลอกข้อความสรุป แล้วส่งตามที่อาจารย์กำหนด", "Time": "เวลา", "Total": "รวม", "What you do": "สิ่งที่ทำ", "Write 2–4 sentences for each, in English or Thai, using your own results.": "เขียนข้อละ 2-4 ประโยค เป็นภาษาอังกฤษหรือไทย โดยใช้ผลของตัวเอง", "Write 2–4 sentences for each, in English or Thai.": "เขียนข้อละ 2-4 ประโยค เป็นภาษาอังกฤษหรือไทย", "χ² (total)": "χ² (รวม)", "Check my chi-square": "ตรวจค่าไคสแควร์ของฉัน", "Check my square": "ตรวจตารางของฉัน", "About 5": "ประมาณ 5", "Name": "ชื่อ", "Lab group number": "หมายเลขกลุ่ม", "Copy record as text": "คัดลอกบันทึกเป็นข้อความ", "Copy result as text": "คัดลอกผลเป็นข้อความ", "Before you begin": "ก่อนเริ่ม", "Yes": "ใช่", "No": "ไม่ใช่", "Clear": "ล้าง", "Back": "ย้อนกลับ", "Next": "ถัดไป", "New set": "ชุดใหม่", "See results": "ดูผล", "Full name(s) of your group": "ชื่อ-นามสกุลสมาชิกกลุ่ม", "Student ID(s)": "รหัสนักศึกษา", "Bench / group number": "โต๊ะ / หมายเลขกลุ่ม", "Round (time slot)": "รอบ (ช่วงเวลา)", "Name (optional)": "ชื่อ (ไม่บังคับ)", "Student ID (optional)": "รหัสนักศึกษา (ไม่บังคับ)", "Group (optional)": "กลุ่ม (ไม่บังคับ)", "Erase all on this device": "ลบทั้งหมดบนเครื่องนี้", "Drag the cards, or use ▲ ▼, so that step 1 is at the top.": "ลากการ์ด หรือกด ▲ ▼ ให้ขั้นที่ 1 อยู่บนสุด", "Drag the cards, or use ▲ ▼, so that the first event is at the top.": "ลากการ์ด หรือกด ▲ ▼ ให้เหตุการณ์แรกอยู่บนสุด", "Each parent's gametes carry one allele of each gene; list every kind once. Each box = the gamete on its row + the gamete above its column.": "เซลล์สืบพันธุ์ของพ่อแม่แต่ละตัวมีอัลลีลของแต่ละยีนหนึ่งตัว เขียนแต่ละแบบครั้งเดียว แต่ละช่อง = เซลล์สืบพันธุ์ของแถว + เซลล์สืบพันธุ์ของคอลัมน์", "Red boxes need another look. Tip: a cross with single-comb Hen D (rrpp) shows exactly which alleles the rooster carries.": "ช่องสีแดงต้องดูใหม่ เคล็ดลับ: ผสมกับไก่ตัวเมีย D หงอนจักร (rrpp) จะเห็นชัดว่าไก่ตัวผู้มีอัลลีลใด", "Your sequence should be 8–30 letters, using only A, C, G and T. Tick the box once your model is folded and shown.": "ลำดับควรยาว 8-30 ตัวอักษร ใช้เฉพาะ A, C, G และ T ทำเครื่องหมายในช่องเมื่อพับแบบจำลองและให้อาจารย์ดูแล้ว", "Finish Part A1 first.": "ทำส่วน A1 ให้เสร็จก่อน", "Lab Worksheet 3 · Gene interaction": "ใบงานปฏิบัติการที่ 3 · ปฏิกิริยาระหว่างยีน", "Solve problems on incomplete dominance, multiple alleles, lethal alleles and epistasis, then breed virtual chickens to uncover hidden genotypes and test a modified ratio with chi-square. Answers save in this browser, so use the same device for the whole session.": "แก้โจทย์การข่มไม่สมบูรณ์ มัลติเพิลแอลลีล อัลลีลตาย และเอพิสตาซิส แล้วผสมพันธุ์ไก่เสมือนเพื่อหาจีโนไทป์ที่ซ่อนอยู่ และทดสอบอัตราส่วนที่เปลี่ยนไปด้วยไคสแควร์ คำตอบบันทึกในเบราว์เซอร์นี้ จึงควรใช้อุปกรณ์เดิมตลอดคาบ", "Type fractions (for example 3/16) or decimals, or choose an option. Check as often as you like.": "พิมพ์เศษส่วน (เช่น 3/16) หรือทศนิยม หรือเลือกตัวเลือก ตรวจได้หลายครั้ง", "Warm-up square 1: blue Andalusian × blue (Bb × Bb)": "ตารางอุ่นเครื่อง 1: ไก่อันดาลูเซียนสีฟ้า × สีฟ้า (Bb × Bb)", "B = black, b = splash white; Bb is blue (incomplete dominance). Type the gametes in the header boxes, then fill each box.": "B = ดำ, b = ขาวด่าง; Bb เป็นสีฟ้า (การข่มไม่สมบูรณ์) พิมพ์เซลล์สืบพันธุ์ในช่องหัวตาราง แล้วเติมทุกช่อง", "What fraction of the chicks are blue?": "ลูกไก่สีฟ้าเป็นสัดส่วนเท่าใด", "Warm-up square 2: Labradors BbEe × BbEe": "ตารางอุ่นเครื่อง 2: สุนัขลาบราดอร์ BbEe × BbEe", "Each gamete carries one allele of each gene, for example BE. Fill all 16 boxes, then count the colours (ee = yellow).": "เซลล์สืบพันธุ์แต่ละอันมีอัลลีลของแต่ละยีนหนึ่งตัว เช่น BE เติมให้ครบ 16 ช่อง แล้วนับสี (ee = สีเหลือง)", "How many of the 16 boxes are yellow?": "16 ช่องเป็นสีเหลืองกี่ช่อง", "How many are black (B_E_)?": "เป็นสีดำ (B_E_) กี่ช่อง", "1. Blue Andalusian × blue Andalusian: fraction of chicks that are blue?": "1. ไก่อันดาลูเซียนสีฟ้า × สีฟ้า: ลูกไก่สีฟ้าเป็นสัดส่วนเท่าใด", "2. Chestnut × cremello horses: fraction of foals that are palomino?": "2. ม้าสีเกาลัด × ครีเมลโล: ลูกม้าสีพาโลมิโนเป็นสัดส่วนเท่าใด", "3. Roan × white Shorthorn: fraction of calves that are roan?": "3. โคชอร์ตฮอร์นสีโรน × สีขาว: ลูกโคสีโรนเป็นสัดส่วนเท่าใด", "4. The rabbit C gene has 4 alleles. How many genotypes are possible?": "4. ยีน C ของกระต่ายมี 4 อัลลีล มีจีโนไทป์ที่เป็นไปได้กี่แบบ", "5. Chinchilla rabbit cᶜʰcʰ × Himalayan cʰc: fraction of young that are Himalayan?": "5. กระต่ายชินชิลลา cᶜʰcʰ × หิมาลายัน cʰc: ลูกที่เป็นหิมาลายันเป็นสัดส่วนเท่าใด", "6. Creeper × creeper chickens: fraction of hatched chicks that are creepers?": "6. ไก่ครีปเปอร์ × ครีปเปอร์: ลูกไก่ที่ฟักออกเป็นครีปเปอร์สัดส่วนเท่าใด", "7. Dexter carrier × carrier: fraction of pregnancies lost (bulldog calves)?": "7. โคเด็กซ์เตอร์พาหะ × พาหะ: สัดส่วนการตั้งท้องที่สูญเสีย (ลูกโคบูลด็อก)", "8. Labradors BbEe × BbEe: fraction of puppies that are chocolate?": "8. ลาบราดอร์ BbEe × BbEe: ลูกสุนัขสีช็อกโกแลตเป็นสัดส่วนเท่าใด", "9. Labradors BbEe × bbee: fraction of puppies that are yellow?": "9. ลาบราดอร์ BbEe × bbee: ลูกสุนัขสีเหลืองเป็นสัดส่วนเท่าใด", "10. An F2 shows 12 : 3 : 1. This points to…": "10. รุ่น F2 แสดงอัตราส่วน 12 : 3 : 1 บ่งชี้ถึง…", "Recessive epistasis": "เอพิสตาซิสแบบด้อย", "Dominant epistasis": "เอพิสตาซิสแบบเด่น", "Complementary genes": "ยีนเสริมกัน", "Codominance": "การข่มร่วม", "11. A heterozygote shows both parental phenotypes side by side. This is…": "11. เฮเทอโรไซโกตแสดงลักษณะของพ่อและแม่พร้อมกัน คือ…", "Incomplete dominance": "การข่มไม่สมบูรณ์", "Epistasis": "เอพิสตาซิส", "Incomplete penetrance": "การแสดงออกไม่สมบูรณ์ (incomplete penetrance)", "12. The grey gene in horses also raises the risk of melanoma. This is an example of…": "12. ยีนสีเทาในม้าเพิ่มความเสี่ยงมะเร็งผิวหนังด้วย เป็นตัวอย่างของ…", "Pleiotropy": "พลีโอโทรปี", "Penetrance": "การแสดงออก (penetrance)", "Multiple alleles": "มัลติเพิลแอลลีล", "Comb shape depends on two genes: R_P_ walnut, R_pp rose, rrP_ pea, rrpp single. You can see each bird's comb but not its genotype. Pick one rooster and one hen, hatch 24 chicks, and repeat until you can name every genotype. Use as few crosses as you can.": "รูปหงอนขึ้นกับสองยีน: R_P_ หงอนวอลนัท, R_pp หงอนกุหลาบ, rrP_ หงอนถั่ว, rrpp หงอนจักร มองเห็นหงอนแต่ไม่เห็นจีโนไทป์ เลือกไก่ตัวผู้หนึ่งตัวและตัวเมียหนึ่งตัว ฟักลูก 24 ตัว ทำซ้ำจนบอกจีโนไทป์ได้ทุกตัว ใช้การผสมให้น้อยที่สุด", "Roosters": "ไก่ตัวผู้", "Rooster Arose comb": "ไก่ตัวผู้ A หงอนกุหลาบ", "Rooster Cwalnut comb": "ไก่ตัวผู้ C หงอนวอลนัท", "Rooster Fpea comb": "ไก่ตัวผู้ F หงอนถั่ว", "Hens": "ไก่ตัวเมีย", "Hen Bpea comb": "ไก่ตัวเมีย B หงอนถั่ว", "Hen Dsingle comb": "ไก่ตัวเมีย D หงอนจักร", "Hen Erose comb": "ไก่ตัวเมีย E หงอนกุหลาบ", "Hatch 24 chicks": "ฟักลูก 24 ตัว", "Latest clutch": "ครอกล่าสุด", "Your crosses": "การผสมของฉัน", "Cross": "การผสม", "walnut": "วอลนัท", "rose": "กุหลาบ", "pea": "ถั่ว", "single": "จักร", "No crosses yet.": "ยังไม่มีการผสม", "Your answers": "คำตอบของฉัน", "Hen D has a single comb, so she must be rrpp.": "ไก่ตัวเมีย D มีหงอนจักร จึงต้องเป็น rrpp", "Rooster A (rose)": "ไก่ตัวผู้ A (กุหลาบ)", "Hen B (pea)": "ไก่ตัวเมีย B (ถั่ว)", "Rooster C (walnut)": "ไก่ตัวผู้ C (วอลนัท)", "Hen E (rose)": "ไก่ตัวเมีย E (กุหลาบ)", "Rooster F (pea)": "ไก่ตัวผู้ F (ถั่ว)", "Check genotypes": "ตรวจจีโนไทป์", "White Leghorns and White Wyandottes are both white. A breeder crosses them; all the F1 chicks are white. The F1 are then mated together. Hatch 160 F2 chicks and work out which ratio they follow.": "ไก่ไวต์เลกฮอร์นและไวต์ไวยันดอตต์เป็นสีขาวทั้งคู่ ผู้เลี้ยงผสมกัน ลูก F1 เป็นสีขาวทั้งหมด แล้วนำ F1 มาผสมกัน ฟักลูก F2 160 ตัว แล้วหาว่าเป็นไปตามอัตราส่วนใด", "I = dominant white (blocks colour). c = recessive white (no pigment). Now: F1 × F1.": "I = ขาวแบบเด่น (ยับยั้งสี) c = ขาวแบบด้อย (ไม่มีเม็ดสี) ขณะนี้: F1 × F1", "Hatch 1 chick": "ฟักลูก 1 ตัว", "Hatch 10": "ฟักลูก 10 ตัว", "Hatch the rest": "ฟักที่เหลือทั้งหมด", "Last chick": "ลูกไก่ตัวล่าสุด", "Your F2 so far": "รุ่น F2 ของฉันขณะนี้", "Chicks": "ลูกไก่", "white": "ขาว", "coloured": "มีสี", "Step 1 · Which ratio fits your F2?": "ขั้นที่ 1 · อัตราส่วนใดเข้ากับ F2 ของฉัน", "Divide each count by the total and multiply by 16.": "หารแต่ละจำนวนด้วยผลรวม แล้วคูณด้วย 16", "Choose a ratio": "เลือกอัตราส่วน", "9 coloured : 7 white": "มีสี 9 : ขาว 7", "13 white : 3 coloured": "ขาว 13 : มีสี 3", "15 white : 1 coloured": "ขาว 15 : มีสี 1", "3 white : 1 coloured": "ขาว 3 : มีสี 1", "Step 2 · Chi-square test of that ratio": "ขั้นที่ 2 · ทดสอบอัตราส่วนนั้นด้วยไคสแควร์", "H₀: the F2 follows the ratio you chose. Round to 2 decimal places. Critical values: df 1 = 3.84, df 2 = 5.99, df 3 = 7.81.": "H₀: F2 เป็นไปตามอัตราส่วนที่เลือก ปัดทศนิยม 2 ตำแหน่ง ค่าวิกฤต: df 1 = 3.84, df 2 = 5.99, df 3 = 7.81", "Fail to reject H₀: the F2 fits the ratio": "ไม่ปฏิเสธ H₀: F2 เข้ากับอัตราส่วน", "Reject H₀: the F2 does not fit the ratio": "ปฏิเสธ H₀: F2 ไม่เข้ากับอัตราส่วน", "1. Choose one bird from Part B (for example Hen E or Rooster A). Which cross told you its genotype, and why was that cross informative?": "1. เลือกไก่หนึ่งตัวจากส่วน B (เช่น ไก่ตัวเมีย E หรือไก่ตัวผู้ A) การผสมใดบอกจีโนไทป์ของมัน และทำไมการผสมนั้นจึงให้ข้อมูล", "2. Using the I and C genes, explain how two white breeds can produce coloured chicks in the F2, and why the ratio is 13 : 3.": "2. ใช้ยีน I และ C อธิบายว่าไก่ขาวสองสายพันธุ์ให้ลูกมีสีใน F2 ได้อย่างไร และทำไมอัตราส่วนเป็น 13 : 3", "Blue is the heterozygote: 1 black : 2 blue : 1 splash, so ½.": "สีฟ้าคือเฮเทอโรไซโกต: ดำ 1 : ฟ้า 2 : ขาวด่าง 1 จึงเป็น ½", "Every foal gets one cream allele: all palomino.": "ลูกม้าทุกตัวได้อัลลีลครีมหนึ่งตัว: เป็นพาโลมิโนทั้งหมด", "RW × WW gives RW and WW, ½ each.": "RW × WW ได้ RW และ WW อย่างละ ½", "cᶜʰcʰ, cᶜʰc are chinchilla; cʰcʰ, cʰc are Himalayan: ½.": "cᶜʰcʰ, cᶜʰc เป็นชินชิลลา; cʰcʰ, cʰc เป็นหิมาลายัน: ½", "CpCp dies in the egg; of the three that hatch, two are Cp+: ⅔.": "CpCp ตายในไข่ จากสามส่วนที่ฟักออก สองส่วนเป็น Cp+: ⅔", "Two copies of the allele: ¼.": "มีอัลลีลสองชุด: ¼", "bbE_ = ¼ × ¾ = 3/16.": "bbE_ = ¼ × ¾ = 3/16", "ee needs e from both: Ee × ee gives ee ½, whatever B is.": "ee ต้องได้ e จากทั้งพ่อและแม่: Ee × ee ได้ ee ½ ไม่ว่า B เป็นอะไร", "One dominant allele hides the other gene's effect: 12 : 3 : 1.": "อัลลีลเด่นหนึ่งตัวบดบังผลของอีกยีน: 12 : 3 : 1", "Both alleles are fully expressed: codominance (e.g., roan).": "ทั้งสองอัลลีลแสดงออกเต็มที่: การข่มร่วม (เช่น สีโรน)", "One gene, several effects: pleiotropy.": "ยีนเดียว หลายผล: พลีโอโทรปี", "Not yet. Check the definitions on the Class 3 slides.": "ยังไม่ถูก ทบทวนนิยามในสไลด์ครั้งที่ 3", "Blue chicks are the Bb boxes.": "ลูกไก่สีฟ้าคือช่อง Bb", "Yellow boxes are ee, whatever B is.": "ช่องสีเหลืองคือ ee ไม่ว่า B เป็นอะไร", "Black boxes have at least one B and at least one E.": "ช่องสีดำมี B อย่างน้อยหนึ่งตัวและ E อย่างน้อยหนึ่งตัว", "Check the definitions on the Class 3 slides.": "ทบทวนนิยามในสไลด์ครั้งที่ 3"};</script><script>(function(){
+<!--BIL-JS--><script>window.__TH = {"Check": "ตรวจคำตอบ", "Choose": "เลือก", "Choose…": "เลือก…", "Copy summary as text": "คัดลอกสรุปเป็นข้อความ", "Count": "นับ", "Decision": "ผลการตัดสิน", "Degrees of freedom (df)": "องศาอิสระ (df)", "Expected (E)": "ค่าคาดหวัง (E)", "Full name": "ชื่อ-นามสกุล", "Lab group": "กลุ่มปฏิบัติการ", "Observed (O)": "ค่าที่สังเกตได้ (O)", "One": "หนึ่ง", "Part": "ส่วน", "Reset": "เริ่มใหม่", "Run": "รัน", "See my summary": "ดูสรุปของฉัน", "Start": "เริ่ม", "Start over on this device": "เริ่มใหม่ทั้งหมดบนเครื่องนี้", "Steps": "ขั้นตอน", "Student ID": "รหัสนักศึกษา", "Take a screenshot of this page, or copy the summary text, and submit it the way your instructor tells you.": "ถ่ายภาพหน้าจอหน้านี้ หรือคัดลอกข้อความสรุป แล้วส่งตามที่อาจารย์กำหนด", "Time": "เวลา", "Total": "รวม", "What you do": "สิ่งที่ทำ", "Write 2–4 sentences for each, in English or Thai, using your own results.": "เขียนข้อละ 2-4 ประโยค เป็นภาษาอังกฤษหรือไทย โดยใช้ผลของตัวเอง", "Write 2–4 sentences for each, in English or Thai.": "เขียนข้อละ 2-4 ประโยค เป็นภาษาอังกฤษหรือไทย", "χ² (total)": "χ² (รวม)", "Check my chi-square": "ตรวจค่าไคสแควร์ของฉัน", "Check my square": "ตรวจตารางของฉัน", "About 5": "ประมาณ 5", "Name": "ชื่อ", "Lab group number": "หมายเลขกลุ่ม", "Copy record as text": "คัดลอกบันทึกเป็นข้อความ", "Copy result as text": "คัดลอกผลเป็นข้อความ", "Before you begin": "ก่อนเริ่ม", "Yes": "ใช่", "No": "ไม่ใช่", "Clear": "ล้าง", "Back": "ย้อนกลับ", "Next": "ถัดไป", "New set": "ชุดใหม่", "See results": "ดูผล", "Full name(s) of your group": "ชื่อ-นามสกุลสมาชิกกลุ่ม", "Student ID(s)": "รหัสนักศึกษา", "Bench / group number": "โต๊ะ / หมายเลขกลุ่ม", "Round (time slot)": "รอบ (ช่วงเวลา)", "Name (optional)": "ชื่อ (ไม่บังคับ)", "Student ID (optional)": "รหัสนักศึกษา (ไม่บังคับ)", "Group (optional)": "กลุ่ม (ไม่บังคับ)", "Erase all on this device": "ลบทั้งหมดบนเครื่องนี้", "Drag the cards, or use ▲ ▼, so that step 1 is at the top.": "ลากการ์ด หรือกด ▲ ▼ ให้ขั้นที่ 1 อยู่บนสุด", "Drag the cards, or use ▲ ▼, so that the first event is at the top.": "ลากการ์ด หรือกด ▲ ▼ ให้เหตุการณ์แรกอยู่บนสุด", "Each parent's gametes carry one allele of each gene; list every kind once. Each box = the gamete on its row + the gamete above its column.": "เซลล์สืบพันธุ์ของพ่อแม่แต่ละตัวมีอัลลีลของแต่ละยีนหนึ่งตัว เขียนแต่ละแบบครั้งเดียว แต่ละช่อง = เซลล์สืบพันธุ์ของแถว + เซลล์สืบพันธุ์ของคอลัมน์", "Red boxes need another look. Tip: a cross with single-comb Hen D (rrpp) shows exactly which alleles the rooster carries.": "ช่องสีแดงต้องดูใหม่ เคล็ดลับ: ผสมกับไก่ตัวเมีย D หงอนจักร (rrpp) จะเห็นชัดว่าไก่ตัวผู้มีอัลลีลใด", "Your sequence should be 8–30 letters, using only A, C, G and T. Tick the box once your model is folded and shown.": "ลำดับควรยาว 8-30 ตัวอักษร ใช้เฉพาะ A, C, G และ T ทำเครื่องหมายในช่องเมื่อพับแบบจำลองและให้อาจารย์ดูแล้ว", "Finish Part A1 first.": "ทำส่วน A1 ให้เสร็จก่อน", "Lab Worksheet 3 · Gene interaction": "ใบงานปฏิบัติการที่ 3 · ปฏิกิริยาระหว่างยีน", "Solve problems on incomplete dominance, multiple alleles, lethal alleles and epistasis, then breed virtual chickens to uncover hidden genotypes and test a modified ratio with chi-square. Answers save in this browser, so use the same device for the whole session.": "แก้โจทย์การข่มไม่สมบูรณ์ มัลติเพิลอัลลีล อัลลีลตาย และเอพิสตาซิส แล้วผสมพันธุ์ไก่เสมือนเพื่อหาจีโนไทป์ที่ซ่อนอยู่ และทดสอบอัตราส่วนที่เปลี่ยนไปด้วยไคสแควร์ คำตอบบันทึกในเบราว์เซอร์นี้ จึงควรใช้อุปกรณ์เดิมตลอดคาบ", "Type fractions (for example 3/16) or decimals, or choose an option. Check as often as you like.": "พิมพ์เศษส่วน (เช่น 3/16) หรือทศนิยม หรือเลือกตัวเลือก ตรวจได้หลายครั้ง", "Warm-up square 1: blue Andalusian × blue (Bb × Bb)": "ตารางอุ่นเครื่อง 1: ไก่อันดาลูเซียนสีฟ้า × สีฟ้า (Bb × Bb)", "B = black, b = splash white; Bb is blue (incomplete dominance). Type the gametes in the header boxes, then fill each box.": "B = ดำ, b = ขาวด่าง; Bb เป็นสีฟ้า (การข่มไม่สมบูรณ์) พิมพ์เซลล์สืบพันธุ์ในช่องหัวตาราง แล้วเติมทุกช่อง", "What fraction of the chicks are blue?": "ลูกไก่สีฟ้าเป็นสัดส่วนเท่าใด", "Warm-up square 2: Labradors BbEe × BbEe": "ตารางอุ่นเครื่อง 2: สุนัขลาบราดอร์ BbEe × BbEe", "Each gamete carries one allele of each gene, for example BE. Fill all 16 boxes, then count the colours (ee = yellow).": "เซลล์สืบพันธุ์แต่ละอันมีอัลลีลของแต่ละยีนหนึ่งตัว เช่น BE เติมให้ครบ 16 ช่อง แล้วนับสี (ee = สีเหลือง)", "How many of the 16 boxes are yellow?": "16 ช่องเป็นสีเหลืองกี่ช่อง", "How many are black (B_E_)?": "เป็นสีดำ (B_E_) กี่ช่อง", "1. Blue Andalusian × blue Andalusian: fraction of chicks that are blue?": "1. ไก่อันดาลูเซียนสีฟ้า × สีฟ้า: ลูกไก่สีฟ้าเป็นสัดส่วนเท่าใด", "2. Chestnut × cremello horses: fraction of foals that are palomino?": "2. ม้าสีเกาลัด × ครีเมลโล: ลูกม้าสีพาโลมิโนเป็นสัดส่วนเท่าใด", "3. Roan × white Shorthorn: fraction of calves that are roan?": "3. โคชอร์ตฮอร์นสีโรน × สีขาว: ลูกโคสีโรนเป็นสัดส่วนเท่าใด", "4. The rabbit C gene has 4 alleles. How many genotypes are possible?": "4. ยีน C ของกระต่ายมี 4 อัลลีล มีจีโนไทป์ที่เป็นไปได้กี่แบบ", "5. Chinchilla rabbit cᶜʰcʰ × Himalayan cʰc: fraction of young that are Himalayan?": "5. กระต่ายชินชิลลา cᶜʰcʰ × หิมาลายัน cʰc: ลูกที่เป็นหิมาลายันเป็นสัดส่วนเท่าใด", "6. Creeper × creeper chickens: fraction of hatched chicks that are creepers?": "6. ไก่ครีปเปอร์ × ครีปเปอร์: ลูกไก่ที่ฟักออกเป็นครีปเปอร์สัดส่วนเท่าใด", "7. Dexter carrier × carrier: fraction of pregnancies lost (bulldog calves)?": "7. โคเด็กซ์เตอร์พาหะ × พาหะ: สัดส่วนการตั้งท้องที่สูญเสีย (ลูกโคบูลด็อก)", "Recessive epistasis": "เอพิสตาซิสแบบด้อย", "Dominant epistasis": "เอพิสตาซิสแบบเด่น", "Complementary genes": "ยีนเสริมกัน", "Codominance": "การข่มร่วม", "Incomplete dominance": "การข่มไม่สมบูรณ์", "Epistasis": "เอพิสตาซิส", "Incomplete penetrance": "การแสดงออกไม่สมบูรณ์ (incomplete penetrance)", "Pleiotropy": "พลีโอโทรปี", "Penetrance": "การแสดงออก (penetrance)", "Multiple alleles": "มัลติเพิลอัลลีล", "Comb shape depends on two genes: R_P_ walnut, R_pp rose, rrP_ pea, rrpp single. You can see each bird's comb but not its genotype. Pick one rooster and one hen, hatch 24 chicks, and repeat until you can name every genotype. Use as few crosses as you can.": "รูปหงอนขึ้นกับสองยีน: R_P_ หงอนวอลนัท, R_pp หงอนกุหลาบ, rrP_ หงอนถั่ว, rrpp หงอนจักร มองเห็นหงอนแต่ไม่เห็นจีโนไทป์ เลือกไก่ตัวผู้หนึ่งตัวและตัวเมียหนึ่งตัว ฟักลูก 24 ตัว ทำซ้ำจนบอกจีโนไทป์ได้ทุกตัว ใช้การผสมให้น้อยที่สุด", "Roosters": "ไก่ตัวผู้", "Rooster Arose comb": "ไก่ตัวผู้ A หงอนกุหลาบ", "Rooster Cwalnut comb": "ไก่ตัวผู้ C หงอนวอลนัท", "Rooster Fpea comb": "ไก่ตัวผู้ F หงอนถั่ว", "Hens": "ไก่ตัวเมีย", "Hen Bpea comb": "ไก่ตัวเมีย B หงอนถั่ว", "Hen Dsingle comb": "ไก่ตัวเมีย D หงอนจักร", "Hen Erose comb": "ไก่ตัวเมีย E หงอนกุหลาบ", "Hatch 24 chicks": "ฟักลูก 24 ตัว", "Latest clutch": "ครอกล่าสุด", "Your crosses": "การผสมของฉัน", "Cross": "การผสม", "walnut": "วอลนัท", "rose": "กุหลาบ", "pea": "ถั่ว", "single": "จักร", "No crosses yet.": "ยังไม่มีการผสม", "Your answers": "คำตอบของฉัน", "Hen D has a single comb, so she must be rrpp.": "ไก่ตัวเมีย D มีหงอนจักร จึงต้องเป็น rrpp", "Rooster A (rose)": "ไก่ตัวผู้ A (กุหลาบ)", "Hen B (pea)": "ไก่ตัวเมีย B (ถั่ว)", "Rooster C (walnut)": "ไก่ตัวผู้ C (วอลนัท)", "Hen E (rose)": "ไก่ตัวเมีย E (กุหลาบ)", "Rooster F (pea)": "ไก่ตัวผู้ F (ถั่ว)", "Check genotypes": "ตรวจจีโนไทป์", "White Leghorns and White Wyandottes are both white. A breeder crosses them; all the F1 chicks are white. The F1 are then mated together. Hatch 160 F2 chicks and work out which ratio they follow.": "ไก่ไวต์เลกฮอร์นและไวต์ไวยันดอตต์เป็นสีขาวทั้งคู่ ผู้เลี้ยงผสมกัน ลูก F1 เป็นสีขาวทั้งหมด แล้วนำ F1 มาผสมกัน ฟักลูก F2 160 ตัว แล้วหาว่าเป็นไปตามอัตราส่วนใด", "I = dominant white (blocks colour). c = recessive white (no pigment). Now: F1 × F1.": "I = ขาวแบบเด่น (ยับยั้งสี) c = ขาวแบบด้อย (ไม่มีเม็ดสี) ขณะนี้: F1 × F1", "Hatch 1 chick": "ฟักลูก 1 ตัว", "Hatch 10": "ฟักลูก 10 ตัว", "Hatch the rest": "ฟักที่เหลือทั้งหมด", "Last chick": "ลูกไก่ตัวล่าสุด", "Your F2 so far": "รุ่น F2 ของฉันขณะนี้", "Chicks": "ลูกไก่", "white": "ขาว", "coloured": "มีสี", "Step 1 · Which ratio fits your F2?": "ขั้นที่ 1 · อัตราส่วนใดเข้ากับ F2 ของฉัน", "Divide each count by the total and multiply by 16.": "หารแต่ละจำนวนด้วยผลรวม แล้วคูณด้วย 16", "Choose a ratio": "เลือกอัตราส่วน", "9 coloured : 7 white": "มีสี 9 : ขาว 7", "13 white : 3 coloured": "ขาว 13 : มีสี 3", "15 white : 1 coloured": "ขาว 15 : มีสี 1", "3 white : 1 coloured": "ขาว 3 : มีสี 1", "Step 2 · Chi-square test of that ratio": "ขั้นที่ 2 · ทดสอบอัตราส่วนนั้นด้วยไคสแควร์", "Fail to reject H₀: the F2 fits the ratio": "ไม่ปฏิเสธ H₀: F2 เข้ากับอัตราส่วน", "Reject H₀: the F2 does not fit the ratio": "ปฏิเสธ H₀: F2 ไม่เข้ากับอัตราส่วน", "1. Choose one bird from Part B (for example Hen E or Rooster A). Which cross told you its genotype, and why was that cross informative?": "1. เลือกไก่หนึ่งตัวจากส่วน B (เช่น ไก่ตัวเมีย E หรือไก่ตัวผู้ A) การผสมใดบอกจีโนไทป์ของมัน และทำไมการผสมนั้นจึงให้ข้อมูล", "2. Using the I and C genes, explain how two white breeds can produce coloured chicks in the F2, and why the ratio is 13 : 3.": "2. ใช้ยีน I และ C อธิบายว่าไก่ขาวสองสายพันธุ์ให้ลูกมีสีใน F2 ได้อย่างไร และทำไมอัตราส่วนเป็น 13 : 3", "Blue is the heterozygote: 1 black : 2 blue : 1 splash, so ½.": "สีฟ้าคือเฮเทอโรไซโกต: ดำ 1 : ฟ้า 2 : ขาวด่าง 1 จึงเป็น ½", "Every foal gets one cream allele: all palomino.": "ลูกม้าทุกตัวได้อัลลีลครีมหนึ่งตัว: เป็นพาโลมิโนทั้งหมด", "RW × WW gives RW and WW, ½ each.": "RW × WW ได้ RW และ WW อย่างละ ½", "cᶜʰcʰ, cᶜʰc are chinchilla; cʰcʰ, cʰc are Himalayan: ½.": "cᶜʰcʰ, cᶜʰc เป็นชินชิลลา; cʰcʰ, cʰc เป็นหิมาลายัน: ½", "CpCp dies in the egg; of the three that hatch, two are Cp+: ⅔.": "CpCp ตายในไข่ จากสามส่วนที่ฟักออก สองส่วนเป็น Cp+: ⅔", "Two copies of the allele: ¼.": "มีอัลลีลสองชุด: ¼", "bbE_ = ¼ × ¾ = 3/16.": "bbE_ = ¼ × ¾ = 3/16", "ee needs e from both: Ee × ee gives ee ½, whatever B is.": "ee ต้องได้ e จากทั้งพ่อและแม่: Ee × ee ได้ ee ½ ไม่ว่า B เป็นอะไร", "One dominant allele hides the other gene's effect: 12 : 3 : 1.": "อัลลีลเด่นหนึ่งตัวบดบังผลของอีกยีน: 12 : 3 : 1", "Both alleles are fully expressed: codominance (e.g., roan).": "ทั้งสองอัลลีลแสดงออกเต็มที่: การข่มร่วม (เช่น สีโรน)", "One gene, several effects: pleiotropy.": "ยีนเดียว หลายผล: พลีโอโทรปี", "Not yet. Check the definitions on the Class 3 slides.": "ยังไม่ถูก ทบทวนนิยามในสไลด์ครั้งที่ 3", "Blue chicks are the Bb boxes.": "ลูกไก่สีฟ้าคือช่อง Bb", "Yellow boxes are ee, whatever B is.": "ช่องสีเหลืองคือ ee ไม่ว่า B เป็นอะไร", "Black boxes have at least one B and at least one E.": "ช่องสีดำมี B อย่างน้อยหนึ่งตัวและ E อย่างน้อยหนึ่งตัว", "Check the definitions on the Class 3 slides.": "ทบทวนนิยามในสไลด์ครั้งที่ 3", "Breed virtual chickens to uncover hidden genotypes, solve problems on incomplete dominance, multiple alleles, lethal alleles and epistasis, then test a modified ratio with chi-square.": "ผสมพันธุ์ไก่เสมือนเพื่อหาจีโนไทป์ที่ซ่อนอยู่ แก้โจทย์เรื่องการข่มไม่สมบูรณ์ มัลติเพิลอัลลีล อัลลีลตาย และเอพิสตาซิส แล้วทดสอบอัตราส่วนที่เปลี่ยนไปด้วยไคสแควร์ คำตอบบันทึกในเบราว์เซอร์นี้ จึงควรใช้อุปกรณ์เดิมตลอดคาบ", "1. Choose one bird from Part A (for example Hen E or Rooster A). Which cross told you its genotype, and why was that cross informative?": "1. เลือกไก่หนึ่งตัวจากส่วน A (เช่น ไก่ตัวเมีย E หรือไก่ตัวผู้ A) การผสมใดบอกจีโนไทป์ของมัน และทำไมการผสมนั้นจึงให้ข้อมูล", "Warm-up square 2 (optional challenge): Labradors BbEe × BbEe": "ตารางอุ่นเครื่อง 2 (ท้าทาย ไม่บังคับ): สุนัขลาบราดอร์ BbEe × BbEe", "Fill the rest for me": "เติมส่วนที่เหลือให้", "Not yet. First type the gametes across the top, one gamete down the side and the first row correctly. Then I fill the rest.": "ยังไม่ถูก พิมพ์เซลล์สืบพันธุ์ด้านบน หนึ่งเซลล์สืบพันธุ์ด้านข้าง และแถวแรกให้ถูกก่อน แล้วระบบจะเติมส่วนที่เหลือให้", "The page filled the rest from your first row. Check that each box is the gamete on its row plus the gamete above its column.": "ระบบเติมส่วนที่เหลือจากแถวแรกของคุณแล้ว ตรวจดูว่าแต่ละช่องคือเซลล์สืบพันธุ์ของแถวบวกเซลล์สืบพันธุ์ของคอลัมน์", "8. An F2 shows 12 : 3 : 1. This points to…": "8. รุ่น F2 แสดงอัตราส่วน 12 : 3 : 1 บ่งชี้ถึง…", "9. A heterozygote shows both parental phenotypes side by side. This is…": "9. เฮเทอโรไซโกตแสดงลักษณะของพ่อและแม่พร้อมกัน คือ…", "10. The grey gene in horses also raises the risk of melanoma. This is an example of…": "10. ยีนสีเทาในม้าเพิ่มความเสี่ยงมะเร็งผิวหนังด้วย เป็นตัวอย่างของ…", "2. Labradors BbEe × BbEe: fraction of puppies that are chocolate?": "2. ลาบราดอร์ BbEe × BbEe: ลูกสุนัขสีช็อกโกแลตเป็นสัดส่วนเท่าใด", "3. Labradors BbEe × bbee: fraction of puppies that are yellow?": "3. ลาบราดอร์ BbEe × bbee: ลูกสุนัขสีเหลืองเป็นสัดส่วนเท่าใด", "Breed virtual chickens to uncover hidden genotypes, solve problems on the three taught ratios (9 : 3 : 3 : 1, 9 : 3 : 4 and 13 : 3), then test a modified ratio with chi-square. The core path takes about 90 minutes. Answers save in this browser, so use the same device for the whole session.": "ผสมพันธุ์ไก่เสมือนเพื่อหาจีโนไทป์ที่ซ่อนอยู่ แก้โจทย์สามอัตราส่วนที่เรียนมา (9 : 3 : 3 : 1, 9 : 3 : 4 และ 13 : 3) แล้วทดสอบอัตราส่วนดัดแปลงด้วยไคสแควร์ เส้นทางหลักใช้เวลาประมาณ 90 นาที คำตอบบันทึกในเบราว์เซอร์นี้ จึงควรใช้อุปกรณ์เดิมตลอดคาบ", "Your details and the mission": "ข้อมูลของคุณและภารกิจ", "optional": "ไม่บังคับ", "Challenge": "ข้อท้าทาย", "Problem set: 9 : 3 : 3 : 1, 9 : 3 : 4 and 13 : 3": "ชุดโจทย์: 9 : 3 : 3 : 1, 9 : 3 : 4 และ 13 : 3", "Other gene-interaction problems (not graded, closed until you open it)": "โจทย์ปฏิสัมพันธ์ของยีนแบบอื่น (ไม่คิดคะแนน ปิดอยู่จนกว่าจะเปิด)", "Core path: Start, A, B, C and D": "เส้นทางหลัก: เริ่ม, A, B, C และ D", "Five problems on the three ratios from the lecture: 9 : 3 : 3 : 1, 9 : 3 : 4 and 13 : 3.": "โจทย์ 5 ข้อเกี่ยวกับสามอัตราส่วนจากคาบเรียน: 9 : 3 : 3 : 1, 9 : 3 : 4 และ 13 : 3", "Type fractions (3/16) or decimals, or choose an option.": "พิมพ์เศษส่วน (3/16) หรือทศนิยม หรือเลือกตัวเลือก", "Round only a final decimal answer, to 3 significant figures.": "ปัดเฉพาะคำตอบทศนิยมสุดท้าย เป็นเลขนัยสำคัญ 3 ตัว", "Check as often as you like.": "ตรวจได้บ่อยเท่าที่ต้องการ", "Optional: fill the 16-box square for the Labrador cross": "ไม่บังคับ: เติมตาราง 16 ช่องของการผสมลาบราดอร์", "Warm-up square 2 (optional): Labradors BbEe × BbEe": "ตารางอุ่นเครื่อง 2 (ไม่บังคับ): สุนัขลาบราดอร์ BbEe × BbEe", "Not graded, and not counted in your progress or completion. Open it if you finish early.": "ไม่คิดคะแนน และไม่นับในความคืบหน้าหรือการทำครบ เปิดดูถ้าทำเสร็จเร็ว", "Check challenge (not graded)": "ตรวจข้อท้าทาย (ไม่คิดคะแนน)", "Comb shape depends on two genes: R_P_ walnut, R_pp rose, rrP_ pea, rrpp single. You can see each bird's comb but not its genotype.": "รูปหงอนขึ้นกับสองยีน: R_P_ หงอนวอลนัท, R_pp หงอนกุหลาบ, rrP_ หงอนถั่ว, rrpp หงอนเดี่ยว มองเห็นหงอนของไก่แต่ละตัวได้ แต่ไม่เห็นจีโนไทป์", "Pick one rooster and one hen.": "เลือกพ่อไก่หนึ่งตัวและแม่ไก่หนึ่งตัว", "Hatch 24 chicks and read their combs.": "ฟักลูกไก่ 24 ตัวและดูหงอนของลูกไก่", "Repeat until you can name every genotype.": "ทำซ้ำจนบอกจีโนไทป์ได้ครบทุกตัว", "Use as few crosses as you can.": "ใช้จำนวนครั้งที่ผสมให้น้อยที่สุด", "H₀: the F2 follows the ratio you chose. Rounding: keep full values while you work. Round only your final χ² to 3 significant figures. Critical values at the 5% level: df 1 = 3.84, df 2 = 5.99, df 3 = 7.81.": "H₀: F2 เป็นไปตามอัตราส่วนที่เลือก การปัดเศษ: เก็บค่าเต็มระหว่างคำนวณ ปัดเฉพาะ χ² สุดท้ายเป็นเลขนัยสำคัญ 3 ตัว ค่าวิกฤตที่ระดับ 5%: df 1 = 3.84, df 2 = 5.99, df 3 = 7.81", "Copy your counts into the O column.": "คัดลอกจำนวนที่นับได้ลงในคอลัมน์ O", "E = 160 × the fraction for that group.": "E = 160 × สัดส่วนของกลุ่มนั้น", "Work out (O − E)² ÷ E for each group.": "คำนวณ (O − E)² ÷ E ของแต่ละกลุ่ม", "Add the last column to get χ².": "บวกคอลัมน์สุดท้ายเพื่อให้ได้ χ²", "df = number of groups − 1.": "df = จำนวนกลุ่ม − 1", "Compare χ² with the critical value, then decide.": "เทียบ χ² กับค่าวิกฤต แล้วตัดสินใจ", "Critical value at the 5% level": "ค่าวิกฤตที่ระดับ 5%", "White Leghorns and White Wyandottes are both white. A breeder crosses them; all the F1 chicks are white. The F1 are then mated together.": "ไก่ไวต์เลกฮอร์นและไวต์ไวยันดอตต์เป็นสีขาวทั้งคู่ ผู้เลี้ยงผสมกัน ลูก F1 เป็นสีขาวทั้งหมด จากนั้นนำ F1 มาผสมกันเอง", "Hatch all 160 F2 chicks.": "ฟักลูก F2 ให้ครบ 160 ตัว", "Choose the ratio that fits your counts (Step 1).": "เลือกอัตราส่วนที่เข้ากับจำนวนที่นับได้ (ขั้นที่ 1)", "Test that ratio with chi-square (Step 2).": "ทดสอบอัตราส่วนนั้นด้วยไคสแควร์ (ขั้นที่ 2)", "1. Comb cross RrPp × RrPp (9 : 3 : 3 : 1): fraction of chicks with a walnut comb (R_P_)?": "1. ผสมหงอน RrPp × RrPp (9 : 3 : 3 : 1): ลูกไก่หงอนวอลนัท (R_P_) เป็นสัดส่วนเท่าใด", "R_ is ¾ and P_ is ¾, so walnut is ¾ × ¾ = 9/16.": "R_ คือ ¾ และ P_ คือ ¾ จึงได้หงอนวอลนัท ¾ × ¾ = 9/16", "Multiply the chance of R_ by the chance of P_.": "คูณโอกาสของ R_ กับโอกาสของ P_", "4. 160 Labrador puppies (teaching example): 90 black, 27 chocolate, 43 yellow. Multiply each by 16 ÷ 160. Which ratio fits?": "4. ลูกลาบราดอร์ 160 ตัว (ตัวเลขสมมติเพื่อการสอน): ดำ 90 ช็อกโกแลต 27 เหลือง 43 คูณแต่ละจำนวนด้วย 16 ÷ 160 เข้ากับอัตราส่วนใด", "× 16 ÷ 160 gives 9.0 : 2.7 : 4.3, about 9 : 3 : 4 (recessive epistasis).": "× 16 ÷ 160 ได้ 9.0 : 2.7 : 4.3 ใกล้เคียง 9 : 3 : 4 (เอพิสตาซิสแบบด้อย)", "Convert each count to 16ths, then match the nearest ratio.": "แปลงแต่ละจำนวนเป็นส่วนใน 16 แล้วเลือกอัตราส่วนที่ใกล้ที่สุด", "5. F1 IiCc × IiCc (White Leghorn × White Wyandotte, 13 : 3): fraction of F2 chicks that are white?": "5. F1 IiCc × IiCc (ไวต์เลกฮอร์น × ไวต์ไวยันดอตต์, 13 : 3): ลูก F2 สีขาวเป็นสัดส่วนเท่าใด", "Coloured needs ii and C_: ¼ × ¾ = 3/16. White is the rest: 1 − 3/16 = 13/16.": "ลูกมีสีต้องเป็น ii และ C_: ¼ × ¾ = 3/16 ที่เหลือเป็นสีขาว: 1 − 3/16 = 13/16", "Work out the coloured chicks first (ii and C_), then subtract from 1.": "หาลูกที่มีสีก่อน (ii และ C_) แล้วนำไปลบจาก 1", "Challenge (not graded): other gene-interaction problems": "ข้อท้าทาย (ไม่คิดคะแนน): โจทย์ปฏิสัมพันธ์ของยีนแบบอื่น", "Part B · problems (9 : 3 : 3 : 1, 9 : 3 : 4, 13 : 3)": "ส่วน B · โจทย์ (9 : 3 : 3 : 1, 9 : 3 : 4, 13 : 3)", "Challenge · other problems (not graded)": "ข้อท้าทาย · โจทย์อื่น (ไม่คิดคะแนน)", "not attempted (not graded)": "ยังไม่ได้ทำ (ไม่คิดคะแนน)", "Punnett squares (fill-in, optional)": "ตารางพันเนตต์ (เติมช่อง, ไม่บังคับ)", "not attempted (optional)": "ยังไม่ได้ทำ (ไม่บังคับ)", "Choose a rooster and a hen.": "เลือกไก่ตัวผู้และไก่ตัวเมีย", "No chicks yet.": "ยังไม่มีลูกไก่", "White Leghorn": "ไวต์เลกฮอร์น", "White Wyandotte": "ไวต์ไวแอนดอตต์", "F1: all white": "F1: ขาวทั้งหมด", "Compare your counts × 16 ÷ total with each option.": "เทียบจำนวนที่นับได้ × 16 ÷ ผลรวม กับแต่ละตัวเลือก", "Every box is NCr: all palomino.": "ทุกช่องเป็น NCr: พาลาโลมีโนทั้งหมด", "Bb × Bb (B = black, b = splash)": "Bb × Bb (B = ดำ, b = สแปลช)", "chestnut NN × cremello CrCr": "สีเกาลัด NN × ครีมเมลโล CrCr", "roan RW × white WW": "โรน RW × ขาว WW", "carrier × carrier (D = dwarfism allele)": "พาหะ × พาหะ (D = อัลลีลแคระ)", "Choose the ratio that fits your counts first. Copy the observed counts from your F2 table. χ² is the sum of the last column.": "เลือกอัตราส่วนที่เข้ากับจำนวนที่นับได้ก่อน คัดลอกค่าที่สังเกตได้จากตาราง F2 ค่า χ² คือผลรวมของคอลัมน์สุดท้าย", "Name not entered": "ยังไม่ได้ใส่ชื่อ", "(not entered)": "(ยังไม่ได้ใส่)"};</script><script>(function(){
 var TH = window.__TH || {};
+var LKEY="lab_lang";
+function getLang(){try{return localStorage.getItem(LKEY)==="en"?"en":"both"}catch(e){return "both"}}
+var LANG=getLang();
+function optSync(){document.querySelectorAll("option[data-en]").forEach(function(o){var t=LANG==="en"?o.getAttribute("data-en"):o.getAttribute("data-en")+" \u00b7 "+o.getAttribute("data-th");if(o.textContent!==t)o.textContent=t;o.setAttribute("data-thk",o.textContent);});}
+function setLang(m){LANG=m==="en"?"en":"both";document.documentElement.setAttribute("data-lang",LANG);try{localStorage.setItem(LKEY,LANG)}catch(e){}
+  document.querySelectorAll(".langsw button").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-l")===LANG));});optSync();}
+function buildSwitch(){if(document.querySelector(".langsw"))return;var bar=document.querySelector(".bar");if(!bar)return;var d=document.createElement("div");d.className="langsw no-th";d.setAttribute("role","group");d.setAttribute("aria-label","Language");
+  d.innerHTML='<button type="button" data-l="both">EN + \u0e44\u0e17\u0e22</button><button type="button" data-l="en">EN</button>';d.addEventListener("click",function(e){var b=e.target.closest("button");if(b)setLang(b.getAttribute("data-l"));});bar.appendChild(d);}
+var PARE=/\s?\([^()]*[\u0E00-\u0E7F][^()]*\)/g;
+function wrapParen(){var root=document.querySelector("main");if(!root)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),list=[],n;
+  while((n=w.nextNode())){var v=n.nodeValue;if(v.indexOf("(")<0||!/[\u0E00-\u0E7F]/.test(v))continue;var p=n.parentNode;if(!p||!p.closest||p.closest("script,style,textarea,option,svg,.th2,.th,.thi,.no-th,.aln,.mrna,.seq,#steps"))continue;list.push(n);}
+  list.forEach(function(n){var v=n.nodeValue,last=0,frag=document.createDocumentFragment(),m,hit=false;PARE.lastIndex=0;
+    while((m=PARE.exec(v))){hit=true;if(m.index>last)frag.appendChild(document.createTextNode(v.slice(last,m.index)));var sp=document.createElement("span");sp.className="thi";sp.textContent=m[0];frag.appendChild(sp);last=m.index+m[0].length;}
+    if(!hit)return;if(last<v.length)frag.appendChild(document.createTextNode(v.slice(last)));n.parentNode.replaceChild(frag,n);});}
+var HINTIDX=null;
+function strip(h){return norm(String(h).replace(/<[^>]+>/g,""));}
+function buildHintIndex(){var idx={},seen=typeof WeakSet==="function"?new WeakSet():null;var src=[];try{src=window.__HQ?window.__HQ():[];}catch(e){}
+  function isQ(q){return q&&typeof q.k==="string"&&(typeof q.why==="string"||typeof q.hint==="string"||(typeof q.q==="string"&&("a" in q)));}
+  function walk(v,d){try{if(!v||typeof v!=="object"||v.nodeType||d>3)return;if(seen){if(seen.has(v))return;seen.add(v);}
+    if(Array.isArray(v)){v.forEach(function(x){walk(x,d+1);});return;}
+    if(isQ(v)&&!(v.k in idx))idx[v.k]=v;
+    Object.keys(v).forEach(function(key){var x;try{x=v[key];}catch(e){return;}if(x&&typeof x==="object")walk(x,d+1);});}catch(e){}}
+  src.forEach(function(v){walk(v,0);});
+  src.forEach(function(v){try{if(!v||typeof v!=="object"||Array.isArray(v)||isQ(v))return;var ks=Object.keys(v);if(ks.length<3)return;var hit=0;ks.forEach(function(k2){if(idx[k2]&&typeof v[k2]==="string")hit++;});if(hit===ks.length)ks.forEach(function(k2){if(!idx[k2].why)idx[k2].why=v[k2];});}catch(e){}});
+  return idx;}
+var NUDGE={mc:["Rule out the options you are sure are wrong, then reread the question.","\u0e15\u0e31\u0e14\u0e15\u0e31\u0e27\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e17\u0e35\u0e48\u0e41\u0e19\u0e48\u0e43\u0e08\u0e27\u0e48\u0e32\u0e1c\u0e34\u0e14\u0e2d\u0e2d\u0e01\u0e01\u0e48\u0e2d\u0e19 \u0e41\u0e25\u0e49\u0e27\u0e2d\u0e48\u0e32\u0e19\u0e42\u0e08\u0e17\u0e22\u0e4c\u0e2d\u0e35\u0e01\u0e04\u0e23\u0e31\u0e49\u0e07"],
+ num:["Write down what is given, choose the rule or formula from your notes, then calculate one step at a time. Check the units.","\u0e40\u0e02\u0e35\u0e22\u0e19\u0e2a\u0e34\u0e48\u0e07\u0e17\u0e35\u0e48\u0e42\u0e08\u0e17\u0e22\u0e4c\u0e43\u0e2b\u0e49\u0e21\u0e32 \u0e40\u0e25\u0e37\u0e2d\u0e01\u0e01\u0e0e\u0e2b\u0e23\u0e37\u0e2d\u0e2a\u0e39\u0e15\u0e23\u0e08\u0e32\u0e01\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01 \u0e41\u0e25\u0e49\u0e27\u0e04\u0e33\u0e19\u0e27\u0e13\u0e17\u0e35\u0e25\u0e30\u0e02\u0e31\u0e49\u0e19 \u0e41\u0e25\u0e30\u0e15\u0e23\u0e27\u0e08\u0e2b\u0e19\u0e48\u0e27\u0e22"],
+ txt:["Work it out on paper first, one base or letter at a time, then type your answer.","\u0e17\u0e33\u0e1a\u0e19\u0e01\u0e23\u0e30\u0e14\u0e32\u0e29\u0e01\u0e48\u0e2d\u0e19\u0e17\u0e35\u0e25\u0e30\u0e40\u0e1a\u0e2a\u0e2b\u0e23\u0e37\u0e2d\u0e17\u0e35\u0e25\u0e30\u0e15\u0e31\u0e27\u0e2d\u0e31\u0e01\u0e29\u0e23 \u0e41\u0e25\u0e49\u0e27\u0e08\u0e36\u0e07\u0e1e\u0e34\u0e21\u0e1e\u0e4c\u0e04\u0e33\u0e15\u0e2d\u0e1a"]};
+NUDGE.sel=NUDGE.mc;
+var TRYFIRST=["Try an answer and press Check first. Then the method opens.","\u0e25\u0e2d\u0e07\u0e15\u0e2d\u0e1a\u0e41\u0e25\u0e30\u0e01\u0e14\u0e15\u0e23\u0e27\u0e08\u0e01\u0e48\u0e2d\u0e19 \u0e41\u0e25\u0e49\u0e27\u0e27\u0e34\u0e18\u0e35\u0e04\u0e34\u0e14\u0e08\u0e30\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e2b\u0e49\u0e14\u0e39"];
+function hbox(label,labelTh,en,th){return '<p><b>'+label+'<span class="thi"> \u00b7 '+labelTh+'</span></b> '+en+(th?'<span class="th2">'+th+'</span>':'')+'</p>';}
+function hintScan(){var fbs=document.querySelectorAll('.fb[id^="fb-"]:not([data-hs])');if(!fbs.length)return;var rebuilt=false;if(!HINTIDX)HINTIDX=buildHintIndex();
+  fbs.forEach(function(fb){fb.setAttribute("data-hs","1");var segs=fb.id.slice(3).split("-");function find(){for(var i=1;i<segs.length;i++){var c=HINTIDX[segs.slice(i).join("-")];if(c)return c;}return null;}var q=find();if(!q&&!rebuilt){HINTIDX=buildHintIndex();rebuilt=true;q=find();}if(!q)return;
+    var row=document.createElement("div");row.className="hintrow no-th";row._fb=fb;row.innerHTML='<button type="button" class="hintbtn">Hint<span class="thi"> \u00b7 \u0e04\u0e33\u0e43\u0e1a\u0e49</span></button><div class="hintbox" hidden></div>';
+    fb.parentNode.insertBefore(row,fb.nextSibling);var btn=row.firstChild,box=row.lastChild,step=0;
+    btn.addEventListener("click",function(){
+      if(step===0){var ty=NUDGE[q.t]?q.t:(q.o?"mc":"num"),en=q.hint||NUDGE[ty][0],th=q.hint?lookup(strip(q.hint)):NUDGE[ty][1];box.innerHTML=hbox("Hint 1","\u0e04\u0e33\u0e43\u0e1a\u0e49 1",en,th);box.hidden=false;step=1;btn.innerHTML='Show the method<span class="thi"> \u00b7 \u0e27\u0e34\u0e18\u0e35\u0e04\u0e34\u0e14</span>';return;}
+      if(step===1){if(!fb.classList.contains("show")){box.innerHTML=box.innerHTML.split("<p class=\"tf\">")[0]+'<p class="tf">'+TRYFIRST[0]+'<span class="th2">'+TRYFIRST[1]+'</span></p>';return;}
+        var w=q.why||"Ask your instructor to go through this one with you.";box.innerHTML=hbox("Method","\u0e27\u0e34\u0e18\u0e35\u0e04\u0e34\u0e14",w,q.why?lookup(strip(q.why)):null);step=2;btn.hidden=true;}
+    });});}
+function hintSync(){document.querySelectorAll(".hintrow").forEach(function(r){r.hidden=!!(r._fb&&r._fb.classList.contains("ok"));});}
+var STARTS=[["My results show\u2026 because\u2026","\u0e1c\u0e25\u0e02\u0e2d\u0e07\u0e09\u0e31\u0e19\u0e41\u0e2a\u0e14\u0e07\u0e27\u0e48\u0e32\u2026 \u0e40\u0e1e\u0e23\u0e32\u0e30\u2026"],
+ ["This happened because\u2026","\u0e2a\u0e34\u0e48\u0e07\u0e19\u0e35\u0e49\u0e40\u0e01\u0e34\u0e14\u0e02\u0e36\u0e49\u0e19\u0e40\u0e1e\u0e23\u0e32\u0e30\u2026"],
+ ["Compared with \u2026, \u2026 is higher/lower because\u2026","\u0e40\u0e21\u0e37\u0e48\u0e2d\u0e40\u0e17\u0e35\u0e22\u0e1a\u0e01\u0e31\u0e1a \u2026 \u2026 \u0e2a\u0e39\u0e07\u0e01\u0e27\u0e48\u0e32/\u0e15\u0e48\u0e33\u0e01\u0e27\u0e48\u0e32 \u0e40\u0e1e\u0e23\u0e32\u0e30\u2026"],
+ ["On a farm, this means\u2026","\u0e43\u0e19\u0e1f\u0e32\u0e23\u0e4c\u0e21 \u0e2a\u0e34\u0e48\u0e07\u0e19\u0e35\u0e49\u0e2b\u0e21\u0e32\u0e22\u0e04\u0e27\u0e32\u0e21\u0e27\u0e48\u0e32\u2026"],
+ ["One thing I would test next is\u2026","\u0e2a\u0e34\u0e48\u0e07\u0e17\u0e35\u0e48\u0e2d\u0e22\u0e32\u0e01\u0e17\u0e14\u0e2a\u0e2d\u0e1a\u0e15\u0e48\u0e2d\u0e44\u0e1b\u0e04\u0e37\u0e2d\u2026"]];
+var LINEMSG=["Hello! In simple words: \u2026 So on your farm, I suggest \u2026","\u0e2a\u0e27\u0e31\u0e2a\u0e14\u0e35\u0e04\u0e23\u0e31\u0e1a/\u0e04\u0e48\u0e30 \u0e1e\u0e39\u0e14\u0e07\u0e48\u0e32\u0e22 \u0e46 \u0e04\u0e37\u0e2d \u2026 \u0e14\u0e31\u0e07\u0e19\u0e31\u0e49\u0e19\u0e43\u0e19\u0e1f\u0e32\u0e23\u0e4c\u0e21\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13 \u0e41\u0e19\u0e30\u0e19\u0e33\u0e43\u0e2b\u0e49 \u2026"];
+function insertAtCursor(ta,txt){var s=ta.selectionStart==null?ta.value.length:ta.selectionStart,e=ta.selectionEnd==null?s:ta.selectionEnd;var pre=ta.value.slice(0,s),post=ta.value.slice(e);var sep=pre&&!/\s$/.test(pre)?" ":"";ta.value=pre+sep+txt+post;var pos=(pre+sep+txt).length;try{ta.focus();ta.setSelectionRange(pos,pos);}catch(x){}ta.dispatchEvent(new Event("input",{bubbles:true}));}
+function chipRow(ta,idx,cls){var row=document.createElement("div");row.className="starters no-th "+cls;var lab=document.createElement("span");lab.className="stl";lab.textContent=idx===0?"Sentence starters:":"\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04\u0e40\u0e23\u0e34\u0e48\u0e21\u0e15\u0e49\u0e19:";row.appendChild(lab);
+  STARTS.forEach(function(p){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=p[idx];b.addEventListener("click",function(){insertAtCursor(ta,p[idx]);});row.appendChild(b);});
+  var l=document.createElement("button");l.type="button";l.className="chip line";l.textContent=idx===0?"Write it as a LINE message to a farmer":"\u0e40\u0e02\u0e35\u0e22\u0e19\u0e40\u0e1b\u0e47\u0e19\u0e02\u0e49\u0e2d\u0e04\u0e27\u0e32\u0e21 LINE \u0e16\u0e36\u0e07\u0e40\u0e01\u0e29\u0e15\u0e23\u0e01\u0e23";l.addEventListener("click",function(){insertAtCursor(ta,LINEMSG[idx]);});row.appendChild(l);return row;}
+function starterScan(){document.querySelectorAll("section.step").forEach(function(sec){var ti=sec.getAttribute("data-title")||"";if(!/Explain|Reflect/i.test(ti))return;
+  sec.querySelectorAll("textarea:not([data-st])").forEach(function(ta){ta.setAttribute("data-st","1");var r1=chipRow(ta,0,""),r2=chipRow(ta,1,"thi");ta.parentNode.insertBefore(r1,ta.nextSibling);ta.parentNode.insertBefore(r2,r1.nextSibling);});});}
+function progressSync(){var nav=document.getElementById("steps");if(!nav)return;var btns=[].slice.call(nav.querySelectorAll("button"));if(btns.length<4)return;var parts=btns.slice(1,-1);
+  function isOpt(b){var e=document.getElementById("s-"+b.dataset.step);return !!(e&&e.hasAttribute("data-opt"));}
+  var core=parts.filter(function(b){return !isOpt(b);});
+  var prog=document.getElementById("prog");if(!prog){prog=document.createElement("div");prog.id="prog";prog.className="prog no-th";prog.setAttribute("aria-live","polite");nav.parentNode.insertBefore(prog,nav.nextSibling);}
+  var curB=null;parts.forEach(function(b){if(b.getAttribute("aria-current")==="step")curB=b;});prog.hidden=!curB;if(!curB)return;
+  var ci=core.indexOf(curB);
+  var seg="";core.forEach(function(b,i){seg+='<i class="'+(i===ci?"cur":(b.classList.contains("done")?"done":""))+'"></i>';});
+  var h=(ci<0?'<span class="ptxt">Optional part, not counted in the progress bar<span class="thi"> \u00b7 \u0e2a\u0e48\u0e27\u0e19\u0e44\u0e21\u0e48\u0e1a\u0e31\u0e07\u0e04\u0e31\u0e1a \u0e44\u0e21\u0e48\u0e19\u0e31\u0e1a\u0e43\u0e19\u0e41\u0e16\u0e1a\u0e04\u0e27\u0e32\u0e21\u0e04\u0e37\u0e1a\u0e2b\u0e19\u0e49\u0e32</span></span>'
+    :'<span class="ptxt">Core part '+(ci+1)+' of '+core.length+'<span class="thi"> \u00b7 \u0e2a\u0e48\u0e27\u0e19\u0e2b\u0e25\u0e31\u0e01\u0e17\u0e35\u0e48 '+(ci+1)+' \u0e08\u0e32\u0e01 '+core.length+'</span></span>')+'<span class="pbar">'+seg+'</span>';
+  if(prog.getAttribute("data-s")!==h){prog.innerHTML=h;prog.setAttribute("data-s",h);}}
+function partSetup(){var tt={},oo={};document.querySelectorAll("#s-start table tr").forEach(function(tr){var c=tr.querySelectorAll("td");if(c.length<3)return;var L=c[0].textContent.trim();var m=c[2].textContent.match(/(\d+)\s*min/);if(/^[A-F]$/.test(L)){if(m)tt[L]=m[1];else if(/optional/i.test(c[2].textContent))oo[L]=1;}});
+  document.querySelectorAll("section.step[data-title]").forEach(function(sec){if(sec.hasAttribute("data-pp"))return;var m=(sec.getAttribute("data-title")||"").match(/^([A-F]) \u00b7/);if(!m)return;sec.setAttribute("data-pp","1");var h2=sec.querySelector("h2");if(!h2)return;var ins=h2,t=tt[m[1]];
+    if(t){var p=document.createElement("p");p.className="ptime no-th";p.innerHTML='Suggested time: about '+t+' min<span class="thi"> \u00b7 \u0e40\u0e27\u0e25\u0e32\u0e17\u0e35\u0e48\u0e41\u0e19\u0e30\u0e19\u0e33 \u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 '+t+' \u0e19\u0e32\u0e17\u0e35</span>';h2.parentNode.insertBefore(p,h2.nextSibling);ins=p;}
+    else if(oo[m[1]]){var p2=document.createElement("p");p2.className="ptime no-th";p2.innerHTML='Optional: not part of the 90-minute core<span class="thi"> \u00b7 \u0e44\u0e21\u0e48\u0e1a\u0e31\u0e07\u0e04\u0e31\u0e1a \u0e44\u0e21\u0e48\u0e2d\u0e22\u0e39\u0e48\u0e43\u0e19\u0e40\u0e2a\u0e49\u0e19\u0e17\u0e32\u0e07\u0e2b\u0e25\u0e31\u0e01 90 \u0e19\u0e32\u0e17\u0e35</span>';h2.parentNode.insertBefore(p2,h2.nextSibling);ins=p2;}
+    var d=document.createElement("div");d.className="partdone no-th";d.hidden=true;d.innerHTML='\u2713 Part complete: every question is correct<span class="thi"> \u00b7 \u0e17\u0e33\u0e04\u0e23\u0e1a\u0e41\u0e25\u0e49\u0e27 \u0e15\u0e2d\u0e1a\u0e16\u0e39\u0e01\u0e17\u0e38\u0e01\u0e02\u0e49\u0e2d\u0e43\u0e19\u0e2a\u0e48\u0e27\u0e19\u0e19\u0e35\u0e49</span>';ins.parentNode.insertBefore(d,ins.nextSibling);});}
+function partSync(){document.querySelectorAll("section.step[data-pp]").forEach(function(sec){var b=sec.querySelector(".partdone");if(!b)return;var rows=[].filter.call(sec.querySelectorAll(".hintrow"),function(r){return !r.closest(".chal");});var done=rows.length>0;rows.forEach(function(r){if(!(r._fb&&r._fb.classList.contains("ok")))done=false;});b.hidden=!done;});}
+var progWired=false;
+function progressAll(){partSetup();partSync();progressSync();if(!progWired){progWired=true;["click","change","input"].forEach(function(ev){document.addEventListener(ev,function(){setTimeout(function(){partSync();progressSync();},40);});});}}
+var THRE=/\s*\u00b7\s*[^\u00b7]*[\u0E00-\u0E7F][^\u00b7]*$/;
+function wrapInline(){var root=document.querySelector("main");if(!root)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),list=[],n;
+  while((n=w.nextNode())){var v=n.nodeValue;if(v.indexOf("\u00b7")<0||!/[\u0E00-\u0E7F]/.test(v))continue;var p=n.parentNode;if(!p||!p.closest||p.closest("script,style,textarea,option,svg,.th2,.th,.thi,.no-th,.aln,.mrna,.seq,#steps"))continue;list.push(n);}
+  list.forEach(function(n){var v=n.nodeValue,m=v.match(THRE);if(!m)return;var sp=document.createElement("span");sp.className="thi";sp.textContent=m[0];n.nodeValue=v.slice(0,v.length-m[0].length);n.parentNode.insertBefore(sp,n.nextSibling);});}
+
 var RULES = [
-  [/^(\d+) min$/, "$1 นาที"], [/^Check Part ([A-F])$/, "ตรวจส่วน $1"], [/^Next: Part ([A-F])$/, "ถัดไป: ส่วน $1"], [/^Start Part ([A-F])$/, "เริ่มส่วน $1"],
+  [/^(\d+) min$/, "$1 นาที"], [/^(\d+) \/ (\d+) \(optional\)$/, "$1 / $2 (ไม่บังคับ)"], [/^(\d+) \/ (\d+) \(not graded\)$/, "$1 / $2 (ไม่คิดคะแนน)"], [/^Check Part ([A-F])$/, "ตรวจส่วน $1"], [/^Next: Part ([A-F])$/, "ถัดไป: ส่วน $1"], [/^Start Part ([A-F])$/, "เริ่มส่วน $1"],
   [/^Score: (.+)$/, "คะแนน: $1"], [/^Breed generation (\d+)$/, "ผสมพันธุ์รุ่นที่ $1"], [/^Flagged: (\d+) of (\d+)$/, "ทำเครื่องหมายแล้ว: $1 จาก $2"],
   [/^Load exactly (\d+) tubes\.$/, "ใส่ให้ครบ $1 หลอด"], [/^Mistakes found: (\d+) of (\d+)\..*$/, "พบที่ผิด $1 จาก $2 ตำแหน่ง เทียบแต่ละเบสกับเบสคู่บนแม่แบบ"],
   [/^(\d+) of (\d+) boxes correct \((\d+) of (\d+) chromosomes placed\)\..*$/, "ถูก $1 จาก $2 ช่อง (วางแล้ว $3 จาก $4 แท่ง) นับโครโมโซมใหม่ก่อนบันทึก 2n และเลือกเพศของสัตว์"],
   [/^(\d+) of (\d+) boxes correct\. Count the microchromosomes.*$/, "ถูก $1 จาก $2 ช่อง นับไมโครโครโมโซมใหม่ (ทำเครื่องหมายทีละจุด) 2n = โครโมโซมในคาริโอแกรมรวมไมโครโครโมโซม และเลือกเพศของนก"],
   [/^Microchromosomes marked: (\d+)$/, "ทำเครื่องหมายไมโครโครโมโซมแล้ว: $1"], [/^Gel (\d+)$/, "เจล $1"], [/^Run (\d+)$/, "ครั้งที่ $1"], [/^Copied$/, "คัดลอกแล้ว"], [/^Tap again to (.+)$/, "แตะอีกครั้งเพื่อยืนยัน"],
-  [/^Part ([A-F]) · (.+)$/, function(m){ var r = look(m[2]); return "ส่วน " + m[1] + (r ? " · " + r : ""); }]
+  [/^Part ([A-F]) · (.+)$/, function(m){ var r = look(m[2]); return "ส่วน " + m[1] + (r ? " · " + r : ""); }],
+  [/^Created (.+)$/, "สร้างเมื่อ $1"],
+  [/^Optional: (\d+) \/ (\d+)$/, "ไม่บังคับ: $1 / $2"],
+  [/^Hatch all (\d+) chicks first\.$/, "ฟักลูกไก่ให้ครบ $1 ตัวก่อน"],
+  [/^(\d+) \/ (\d+) correct; (\d+) crosses used$/, "ถูก $1 / $2; ผสมไปแล้ว $3 ครั้ง"],
+  [/^(\d+) \/ (\d+) boxes and answers correct \(optional\)$/, "ถูก $1 / $2 ช่องและคำตอบ (ไม่บังคับ)"],
+  [/^white (\d+), coloured (\d+); ratio chosen (.+); true χ² \((.+)\) = (.+); steps correct (\d+) \/ (\d+)$/, "ขาว $1, มีสี $2; อัตราส่วนที่เลือก $3; χ² ที่ถูกต้อง ($4) = $5; ขั้นตอนที่ถูก $6 / $7"],
+  [/^Rooster ([A-Z]) × Hen ([A-Z])(:?)$/, "ไก่ตัวผู้ $1 × ไก่ตัวเมีย $2$3"],
+  [/^Correct: (\d+) \/ (\d+) · crosses used: (\d+)$/, "ถูก: $1 / $2 · ผสมไปแล้ว: $3 ครั้ง"],
+  [/^Correct: (\d+) \/ (\d+)$/, "ถูก: $1 / $2"],
+  [/^Steps correct: (\d+) \/ (\d+)$/, "ขั้นตอนที่ถูก: $1 / $2"],
+  [/^([A-Za-z]) gene: (.+)$/, "ยีน $1: $2"],
+  [/^not finished \((\d+) of (\d+) chicks\)$/, "ยังไม่เสร็จ ($1 จาก $2 ตัว)"],
+  /*PFX*/[/^[\s\S]{30,}$/, function(m){ var s = m[0], best = null; for (var k in TH){ if (k.length >= 30 && k.length < s.length && s.indexOf(k) === 0 && (!best || k.length > best.length)) best = k; } return best ? TH[best] : null; }]
 ];
 function norm(s){ return String(s).replace(/\s+/g, " ").trim(); }
 function look(s){ if (Object.prototype.hasOwnProperty.call(TH, s)) return TH[s]; return null; }
@@ -625,28 +827,48 @@ function fbThai(s){
   return pre + (rest ? " " + rest : "");
 }
 function baseText(el){ var t = ""; el.childNodes.forEach(function(n){ if (n.nodeType === 1 && n.classList && (n.classList.contains("th2") || n.classList.contains("badge") || n.classList.contains("ddh") || n.classList.contains("ddb"))) return; t += n.textContent; }); return norm(t); }
-var SEL = "h1, h3, p, li, label.field, th, td, .opts label span, .chk span, button, option, .key span, .legend span, .tag, .fb, .ddt, .mtn, .mtf";
+var SEL = ".res > span, span.note, h1, h2, summary, .score, .who, h3, p, li, label.field, th, td, .opts label span, .chk span, button, option, .key span, .legend span, .tag, .fb, .ddt, .mtn, .mtf";
 var SKIP = "#steps, .no-th, .aln, .mrna, .seq, svg, .copybox";
 function apply(){
   document.querySelectorAll(SEL).forEach(function(el){
     if (el.closest(SKIP) || el.classList.contains("dditem")) return;
-    if (el.querySelector("p, li, div, table, h3, ul, ol, select, input, textarea")) return;
+    if (el.classList.contains("fb") && el.querySelector("p, div, table")){
+      var own = norm(Array.prototype.filter.call(el.childNodes, function(n){ return n.nodeType === 3; }).map(function(n){ return n.nodeValue; }).join(""));
+      if (!own || /[\u0E00-\u0E7F]/.test(own)) return;
+      var oldO = el.querySelector(":scope > .th2.own");
+      if (el.getAttribute("data-thk") === own && oldO) return;
+      el.setAttribute("data-thk", own);
+      if (oldO) oldO.remove();
+      var thO = fbThai(own); if (!thO) return;
+      var spO = document.createElement("span"); spO.className = "th2 own"; spO.textContent = thO;
+      el.insertBefore(spO, el.querySelector(":scope > p, :scope > div, :scope > table")); return;
+    }
+    if (el.querySelector("p, li, div, table, h3, ul, ol, select, textarea") || (el.tagName !== "LABEL" && el.querySelector("input"))) return;
     var key = baseText(el); if (!key) return;
-    if (el.getAttribute("data-thk") === key) return;
+    if (el.getAttribute("data-thk") === key && (el.tagName === "OPTION" || el.querySelector(":scope > .th2"))) return;
     el.setAttribute("data-thk", key);
     if (/[\u0E00-\u0E7F]/.test(key) && el.tagName !== "BUTTON") return;
     var th = el.classList.contains("fb") ? fbThai(key) : lookup(key);
     var old = el.querySelector(":scope > .th2"); if (old) old.remove();
     if (!th) return;
-    if (el.tagName === "OPTION"){ el.textContent = key + " · " + th; el.setAttribute("data-thk", el.textContent); return; }
-    var sp = document.createElement("span"); sp.className = "th2" + (el.tagName === "BUTTON" || el.classList.contains("mtn") || el.classList.contains("mtf") ? " inl" : ""); sp.textContent = th; el.appendChild(sp);
+    if (el.tagName === "OPTION"){ el.setAttribute("data-en", key); el.setAttribute("data-th", th); el.textContent = LANG === "en" ? key : key + " · " + th; el.setAttribute("data-thk", el.textContent); return; }
+    var sp = document.createElement("span"); sp.className = "th2" + (el.tagName === "BUTTON" || el.classList.contains("score") || el.classList.contains("who") || el.classList.contains("mtn") || el.classList.contains("mtf") ? " inl" : ""); sp.textContent = th; el.appendChild(sp);
   });
+  wrapInline();
+  wrapParen();
+  hintScan();
+  hintSync();
+  starterScan();
+  progressAll();
 }
 var pend = false;
 function schedule(){ if (pend) return; pend = true; (window.requestAnimationFrame || setTimeout)(function(){ pend = false; apply(); }); }
 if (window.MutationObserver) new MutationObserver(function(muts){ for (var i = 0; i < muts.length; i++){ var t = muts[i].target; if (t && t.classList && t.classList.contains("th2")) continue; schedule(); return; } }).observe(document.body, {childList:true, subtree:true, characterData:true});
+buildSwitch();
+setLang(LANG);
 apply();
 window.__thApply = apply;
+window.__setLang = setLang;
 })();
 </script><!--/BIL-JS-->
 </body>

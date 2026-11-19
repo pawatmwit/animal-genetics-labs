@@ -123,10 +123,46 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
 .homebtn:hover{border-color:var(--brand)}
 .sitefoot{margin:40px auto 24px;max-width:880px;padding:18px 20px;border-top:1px solid var(--line);text-align:center;font-size:13px;line-height:1.6;color:var(--muted,#5E6E68)}
 .sitefoot p{margin:2px 0}.sitefoot b{color:var(--brand)}
-</style><!--/BIL-CSS--></head>
+
+html[data-lang="en"] .th2,html[data-lang="en"] .th,html[data-lang="en"] .thi{display:none!important}
+.langsw{margin-left:auto;display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.langsw button{font:inherit;font-size:13px;font-weight:700;border:0;background:transparent;color:var(--muted,#5E6E68);padding:6px 12px;cursor:pointer;white-space:nowrap}
+.langsw button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink,#fff)}
+.mission{border-left:6px solid var(--gold,#C99A2E);background:var(--brand-soft,#EEF3F0);border-radius:12px;padding:14px 18px;margin:16px 0}
+.mission .mtag{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--brand)}
+.mission .mtext{margin:0;font-weight:600;line-height:1.5}
+.mission .th2{margin-top:6px}
+.hintrow{margin:4px 0 0}
+.hintbtn{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--brand);border-radius:999px;padding:3px 12px;cursor:pointer}
+.hintbtn:hover{border-color:var(--brand)}
+.hintbox{margin-top:6px;padding:8px 12px;border-left:4px solid var(--gold,#C99A2E);background:var(--brand-soft,#EEF3F0);border-radius:8px;font-size:15px}
+.hintbox p{margin:0 0 6px}.hintbox p:last-child{margin-bottom:0}.hintbox .th2{margin-top:2px}
+.starters{flex-wrap:wrap;gap:6px;margin:6px 0 4px;align-items:center}
+.starters:not(.thi),html:not([data-lang="en"]) .starters.thi{display:flex}
+.starters .stl{font-size:13px;color:var(--muted,#5E6E68);margin-right:2px}
+.starters .chip{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--brand);border-radius:999px;padding:3px 10px;cursor:pointer}
+.starters .chip:hover{border-color:var(--brand)}
+.starters .chip.line{border-color:var(--gold,#C99A2E)}
+.prog{max-width:1080px;margin:0 auto;padding:0 20px 10px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted,#5E6E68)}
+.prog[hidden]{display:none}
+.prog .ptxt{white-space:nowrap;font-weight:600}
+.prog .pbar{display:flex;gap:4px;flex:1;max-width:320px}
+.prog .pbar i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.prog .pbar i.done{background:var(--ok,#1E6B4A)}.prog .pbar i.cur{background:var(--gold,#C99A2E)}
+.ptime{margin:0 0 10px;font-size:14px;color:var(--muted,#5E6E68)}
+.partdone{margin:10px 0;padding:8px 12px;border-radius:10px;background:var(--ok-soft,#DDEFE6);font-weight:600}
+.partdone[hidden]{display:none}
+.need{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 18px;margin:12px 0}
+.need .ntag{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--brand)}
+.need ul{margin:0;padding-left:0;list-style:none}
+.need li{padding:3px 0}
+.need li::before{content:"\2610\00a0";color:var(--brand)}
+details.chal{border:1px dashed var(--gold);border-radius:14px;padding:10px 16px;margin:22px 0;background:var(--surface)}
+details.chal>summary{cursor:pointer;font-weight:700;font-size:18px}
+</style><script>try{if(localStorage.getItem("lab_lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script><!--/BIL-CSS--></head>
 <body>
 <header>
-  <div class="bar"><!--BIL-HOME--><a class="homebtn" href="../index.html">← Home · หน้าหลัก</a><!--/BIL-HOME-->
+  <div class="bar"><!--BIL-HOME--><a class="homebtn" href="../index.html">← Home<span class="thi"> · หน้าหลัก</span></a><!--/BIL-HOME-->
     <h1>Lab Worksheet 8 · Translating mRNA</h1>
     <span class="who" id="who">710 114 Animal Genetics</span>
   </div>
@@ -136,7 +172,10 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
 
 <section class="step" id="s-start" data-title="Start">
   <h2>Before you begin <span class="th">· ก่อนเริ่ม</span></h2>
-  <p class="lead">Translate short mRNAs by hand, then translate mRNAs that code for the real A and B chains of cattle insulin and check them with ExPASy Translate. Answers save in this browser, so use the same device for the whole session.</p>
+  <p class="ptime no-th">Suggested time: about 5 min<span class="thi"> · เวลาที่แนะนำ ประมาณ 5 นาที</span></p>
+  <p class="lead">Translate short mRNAs by hand, then the real cattle insulin A and B chains, and check them with ExPASy. The core path takes about 90 minutes. Answers save in this browser, so use the same device.</p>
+  <div class="mission no-th"><p class="mtag">MISSION <span class="th2 inl">· ภารกิจ</span></p><p class="mtext">Decode the message. Translate mRNAs by hand, then read the real insulin chains of cattle and compare them with pig and human insulin.</p><p class="th2">ถอดรหัสข้อความ แปลรหัส mRNA ด้วยมือ แล้วอ่านสายอินซูลินจริงของโค และเทียบกับอินซูลินของสุกรและคน</p></div>
+  <div class="need no-th"><p class="ntag">WHAT YOU NEED <span class="th2 inl">· สิ่งที่ต้องเตรียม</span></p><ul><li>Laptop with internet (Parts B and C use ExPASy Translate)<span class="thi"> · แล็ปท็อปที่ต่ออินเทอร์เน็ตได้ (ส่วน B และ C ใช้ ExPASy Translate)</span></li><li>The codon table (open it from each part)<span class="thi"> · ตารางโคดอน (เปิดดูได้ในแต่ละส่วน)</span></li><li>Class 8 slides for reference<span class="thi"> · สไลด์ครั้งที่ 8 ไว้เปิดดู</span></li></ul></div>
   <div class="card">
     <label class="field" for="f-name">Full name</label><input type="text" id="f-name" autocomplete="name">
     <label class="field" for="f-id">Student ID</label><input type="text" id="f-id" inputmode="numeric">
@@ -144,11 +183,13 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
   </div>
   <table class="tbl" aria-label="Parts of this worksheet">
     <tr><th>Part</th><th>What you do</th><th>Time</th></tr>
-    <tr><td>A</td><td>Short mRNAs · mRNA สั้น</td><td>40 min</td></tr>
-    <tr><td>B</td><td>Cattle insulin A chain by hand · แปลรหัสด้วยมือ</td><td>50 min</td></tr>
-    <tr><td>C</td><td>B chain with ExPASy; compare species · เปรียบเทียบอินซูลิน</td><td>30 min</td></tr>
-    <tr><td>D</td><td>Gene regulation · การควบคุมยีน</td><td>25 min</td></tr>
-    <tr><td>E</td><td>Explain · อธิบาย</td><td>20 min</td></tr>
+    <tr><td>Start</td><td>Your details and the mission</td><td>5 min</td></tr>
+    <tr><td>A</td><td>Short mRNAs · mRNA สั้น</td><td>25 min</td></tr>
+    <tr><td>B</td><td>Cattle insulin A chain by hand · แปลรหัสด้วยมือ</td><td>25 min</td></tr>
+    <tr><td>C</td><td>B chain with ExPASy; compare species · เปรียบเทียบอินซูลิน</td><td>15 min</td></tr>
+    <tr><td>D</td><td>Gene regulation · การควบคุมยีน</td><td>10 min</td></tr>
+    <tr><td>E</td><td>Explain · อธิบาย</td><td>10 min</td></tr>
+    <tr><th>Total</th><th>Core path: Start, A, B, C, D and E</th><th>90 min</th></tr>
   </table>
   <div class="card"><h3 style="margin-top:0">How to type proteins</h3>
     <p style="margin:4px 0">Use one-letter codes, e.g. <b>MFKGW</b>, or three-letter codes with dashes, e.g. <b>Met-Phe-Lys-Gly-Trp</b>. Do not type the stop.</p>
@@ -159,6 +200,11 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
 <section class="step" id="s-A" data-title="A · Short mRNAs">
   <h2>Part A · Short mRNAs <span class="th">· แปลรหัส mRNA สั้น</span></h2>
   <details class="card ct"><summary><b>Codon table</b></summary><div class="cthost"></div></details>
+  <div class="secret no-th card"><h3 style="margin-top:0">Warm-up: a secret message<span class="thi"> · อุ่นเครื่อง: ข้อความลับ</span></h3>
+    <p style="margin:0 0 6px">Cut this mRNA into codons (groups of 3 bases) and look each one up in the codon table. Write the amino acids as one-letter codes: they spell a word from this course. This one is not scored.<span class="thi"><br>แบ่ง mRNA นี้เป็นโคดอน (กลุ่มละ 3 เบส) และหากรดอนแต่ละตัวในตารางโคดอน เขียนกรดอะมิโนเป็นรหัสตัวอักษรเดียว จะสะกดเป็นคำที่พบในวิชานี้ ข้อนี้ไม่มีคะแนน</span></p>
+    <div class="mrna" style="margin:6px 0">5′-GGUGAAAACGAGACUAUUUGUUCC-3′</div>
+    <div class="row" style="margin:6px 0"><input type="text" id="S-word" maxlength="12" autocomplete="off" spellcheck="false" aria-label="Secret word" style="max-width:200px;text-transform:uppercase"><button class="btn quiet" id="S-go" type="button">Reveal<span class="thi"> · เปิดเฉลย</span></button><button class="btn quiet" id="S-hint" type="button">Hint<span class="thi"> · คำใบ้</span></button></div>
+    <p class="note" id="S-fb" role="status" style="margin:0"></p></div>
   <div id="A-qs"></div>
   <div class="row"><button class="btn" id="A-check">Check Part A</button><span class="score" id="A-score"></span></div>
   <div class="row"><button class="btn ghost" data-go="B">Next: Part B</button></div>
@@ -173,9 +219,14 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
   <div id="B-qs"></div>
   <div class="card links">
     <h3 style="margin-top:0">Check with ExPASy Translate</h3>
-    <p style="margin:4px 0">Open <a href="https://web.expasy.org/translate/" target="_blank" rel="noopener">web.expasy.org/translate</a>, paste the sequence, and press Translate. Look at the three 5′3′ frames; the protein is highlighted from Met.</p>
+    <p style="margin:4px 0">Open <a href="https://web.expasy.org/translate/" target="_blank" rel="noopener">web.expasy.org/translate</a>, paste the sequence, and press Translate.</p>
   </div>
-  <div id="B-qs2"></div>
+  <details class="chal" id="B-more">
+    <summary>ExPASy frame and preproinsulin (optional)</summary>
+    <p class="note">Optional. Two extra questions. Not in the 90-minute core.</p>
+    <div id="B-qs2"></div>
+    <div class="row"><span class="score" id="B-score-opt"></span></div>
+  </details>
   <div class="row"><button class="btn" id="B-check">Check Part B</button><span class="score" id="B-score"></span></div>
   <div class="row"><button class="btn ghost" data-go="C">Next: Part C</button></div>
 </section>
@@ -189,9 +240,16 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
   <div class="card">
     <h3 style="margin-top:0">Human and pig insulin</h3>
     <div class="seqcmp"><b>Human A</b>GIVEQCCTSICSLYQLENYCN<br><b>Pig A</b>GIVEQCCTSICSLYQLENYCN<br><b>Human B</b>FVNQHLCGSHLVEALYLVCGERGFFYTPKT<br><b>Pig B</b>FVNQHLCGSHLVEALYLVCGERGFFYTPKA</div>
+    <p class="note no-th"><span class="thi">Human = มนุษย์ · Pig = สุกร · A, B = สายโซ่ A, B (chain)</span></p>
     <p class="note" style="margin:6px 0 0">Your cattle sequences come from Parts B and C. Position A8 = 8th amino acid of the A chain.</p>
   </div>
   <div id="C-qs"></div>
+  <details class="chal" id="C-more">
+    <summary>More species questions (optional)</summary>
+    <p class="note">Optional. A codon change and a history question. Not in the 90-minute core.</p>
+    <div id="C-qs-opt"></div>
+    <div class="row"><span class="score" id="C-score-opt"></span></div>
+  </details>
   <div class="row"><button class="btn" id="C-check">Check Part C</button><span class="score" id="C-score"></span></div>
   <div class="row"><button class="btn ghost" data-go="D">Next: Part D</button></div>
 </section>
@@ -201,6 +259,12 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
   <p class="lead">Put the events that switch on the casein gene in a cow's udder in order, then answer the questions.</p>
   <div class="card"><h3 style="margin-top:0">Put the five events in order</h3><p class="note" style="margin:0 0 4px">Drag the cards, or use ▲ ▼, so that the first event is at the top.</p><div id="D-order"></div><div class="fb" id="fb-D-order"></div></div>
   <div id="D-qs"></div>
+  <details class="chal" id="D-more">
+    <summary>More regulation questions (optional)</summary>
+    <p class="note">Optional. Transcription factors and enhancer mutations. Not in the 90-minute core.</p>
+    <div id="D-qs-opt"></div>
+    <div class="row"><span class="score" id="D-score-opt"></span></div>
+  </details>
   <div class="row"><button class="btn" id="D-check">Check Part D</button><span class="score" id="D-score"></span></div>
   <div class="row"><button class="btn ghost" data-go="E">Next: Part E</button></div>
 </section>
@@ -222,10 +286,10 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
 
 </main>
 <!--BIL-FOOT--><footer class="sitefoot no-th">
-  <p><b>Asst. Prof. Pawat Seritrakul, PhD</b> · ผศ.ดร.ภวัต เสรีตระกูล</p>
-  <p>710 114 Animal Genetics · พันธุศาสตร์สัตว์</p>
-  <p>Animal Science Program · หลักสูตรสัตวศาสตร์</p>
-  <p>Faculty of Animal Sciences and Agricultural Technology, Silpakorn University · คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร</p>
+  <p><b>Asst. Prof. Pawat Seritrakul, PhD</b><span class="thi"> · ผศ.ดร.ภวัต เสรีตระกูล</span></p>
+  <p>710 114 Animal Genetics<span class="thi"> · พันธุศาสตร์สัตว์</span></p>
+  <p>Animal Science Program<span class="thi"> · หลักสูตรสัตวศาสตร์</span></p>
+  <p>Faculty of Animal Sciences and Agricultural Technology, Silpakorn University<span class="thi"> · คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร</span></p>
 </footer>
 <!--/BIL-FOOT-->
 
@@ -284,15 +348,17 @@ copyBtn($("B-copy"), MA); copyBtn($("B-copyd"), MA.replace(/U/g, "T")); copyBtn(
 
 /* ---------- generic questions ---------- */
 function buildQs(part, host, list){
-  var h = "";
+  var h = "", ho = "";
   list.forEach(function(q){
+    var hh = h; h = "";
     h += "<div class='q'>";
     if (q.t === "mc"){ h += "<p>" + q.n + ". " + q.q + "</p><div class='opts'>"; q.o.forEach(function(o, j){ h += "<label><input type='radio' name='" + part + "-" + q.k + "' value='" + j + "'> <span>" + o + "</span></label>"; }); h += "</div>"; }
     else if (q.t === "sel"){ h += "<label class='field' for='" + part + "-" + q.k + "'>" + q.n + ". " + q.q + "</label><select id='" + part + "-" + q.k + "' style='max-width:200px'><option value=''>Choose…</option>" + q.o.map(function(o, j){ return "<option value='" + j + "'>" + o + "</option>"; }).join("") + "</select>"; }
     else h += "<label class='field' for='" + part + "-" + q.k + "'>" + q.n + ". " + q.q + "</label><input type='text' id='" + part + "-" + q.k + "' " + (q.t === "num" ? "inputmode='decimal' style='max-width:200px'" : "class='mono' autocomplete='off' spellcheck='false'") + ">";
     h += "<div class='fb' id='fb-" + part + "-" + q.k + "'></div></div>";
+    if (q.opt && $(host + "-opt")){ ho += h; h = hh; } else h = hh + h;
   });
-  $(host).innerHTML = h;
+  $(host).innerHTML = h; if ($(host + "-opt")) $(host + "-opt").innerHTML = ho;
   list.forEach(function(q){
     if (q.t === "mc") document.querySelectorAll("input[name='" + part + "-" + q.k + "']").forEach(function(r){ if (String(state[part][q.k]) === r.value) r.checked = true; r.addEventListener("change", function(){ state[part][q.k] = Number(r.value); save(); }); });
     else if (q.t === "sel"){ var s = $(part + "-" + q.k); if (state[part][q.k] != null) s.value = String(state[part][q.k]); s.addEventListener("change", function(){ state[part][q.k] = s.value === "" ? null : Number(s.value); save(); }); }
@@ -313,8 +379,8 @@ function checkList(part, list, show){
     else if (q.t === "txt") ok = String(v || "").toUpperCase().replace(/[^A-Z]/g, "") === q.a;
     else ok = close(parseNum(v), q.a, q.tol || 0);
     if (ok) n++;
-    if (show){ var f = $("fb-" + part + "-" + q.k); f.className = "fb show " + (ok ? "ok" : "bad");
-      f.textContent = ok ? "Correct. " + (q.why || "") : "Not yet. " + (q.t === "prot" ? protFeedback(prot(v), q.a) : (q.hint || "Check the codon table and try again.")); }
+    if (show && !(q.opt && (state[part][q.k] == null || state[part][q.k] === ""))){ var f = $("fb-" + part + "-" + q.k); f.className = "fb show " + (ok ? "ok" : "bad");
+      f.removeAttribute("data-thk"); f.textContent = ok ? "Correct. " + (q.why || "") : "Not yet. " + (q.t === "prot" ? protFeedback(prot(v), q.a) : (q.hint || "Check the codon table and try again.")); }
   });
   return n;
 }
@@ -324,7 +390,7 @@ var AQ = [
  {n:1, k:"a1", t:"prot", q:"Translate 5′-GCGCUAUGUUUAAAGGCUGGUAGCCU-3′ (start at the first AUG).", a:translate("GCGCUAUGUUUAAAGGCUGGUAGCCU"), why:"AUG UUU AAA GGC UGG, then UAG stops."},
  {n:2, k:"a2", t:"prot", q:"mRNA X: 5′-AUGCUUGGAAAAUAA-3′. Translate it.", a:translate("AUGCUUGGAAAAUAA")},
  {n:3, k:"a3", t:"prot", q:"mRNA Y: 5′-AUGCUGGGCAAGUGA-3′. Translate it.", a:translate("AUGCUGGGCAAGUGA")},
- {n:4, k:"a4", t:"num", q:"At how many positions do mRNA X and mRNA Y differ?", a:4, why:"The third base of every codon after AUG differs, including the stop codon.", hint:"Line them up and compare base by base."},
+ {n:4, k:"a4", t:"num", q:"At how many positions do mRNA X and mRNA Y differ?", a:4, why:"Three codons differ at the third base (CUU/CUG, GGA/GGC, AAA/AAG), and the stop codons (UAA, UGA) differ at the second base.", hint:"Line them up and compare base by base."},
  {n:5, k:"a5", t:"mc", q:"Why do X and Y make the same peptide?", o:["They are the same mRNA","The code is redundant: several codons code for the same amino acid","Ribosomes ignore the third base completely"], a:1, why:"Most differences are in the third base, which often does not change the amino acid."},
  {n:6, k:"a6", t:"prot", q:"This is a gene's coding strand (DNA): 5′-ATGGAATCTCATTGA-3′. Write the protein it codes for.", a:translate("AUGGAAUCUCAUUGA"), why:"Change T to U, then translate: AUG GAA UCU CAU UGA.", hint:"First turn the coding strand into mRNA by changing T to U."}
 ];
@@ -341,12 +407,14 @@ var BQ = [
  {n:4, k:"b4", t:"txt", q:"Which stop codon ends it? (3 letters)", a:"UAA", why:""}
 ];
 var BQ2 = [
- {n:5, k:"b5", t:"mc", q:"In ExPASy, which 5′3′ frame shows the full protein?", o:["Frame 1","Frame 2","Frame 3"], a:((startA - 1) % 3), why:"The AUG starts at base " + startA + ", so the frame is " + (((startA - 1) % 3) + 1) + "."},
- {n:6, k:"b6", t:"mc", q:"The insulin A chain in a cow's blood starts with G, not M. Why?", o:["The ribosome skips Met in cattle","The real protein is made as preproinsulin and cut; the A chain sits at its end","ExPASy adds Met by mistake"], a:1, why:"This exercise mRNA codes only for the A chain; in the cow it is cut from a larger protein."}
+ {n:5, k:"b5", opt:1, t:"mc", q:"In ExPASy, which 5′3′ frame shows the full protein?", o:["Frame 1","Frame 2","Frame 3"], a:((startA - 1) % 3), why:"The AUG starts at base " + startA + ", so the frame is " + (((startA - 1) % 3) + 1) + "."},
+ {n:6, k:"b6", opt:1, t:"mc", q:"The insulin A chain in a cow's blood starts with G, not M. Why?", o:["The ribosome skips Met in cattle","It is cut from a longer protein (preproinsulin)","ExPASy adds Met by mistake"], a:1, why:"This exercise mRNA codes only for the A chain; in the cow it is cut from a larger protein."}
 ];
 buildQs("B", "B-qs", BQ); buildQs("B", "B-qs2", BQ2);
-function checkB(show){ return checkList("B", BQ, show) + checkList("B", BQ2, show); }
-$("B-check").addEventListener("click", function(){ var n = checkB(true); $("B-score").textContent = "Score: " + n + " / " + (BQ.length + BQ2.length); state.checked.B = true; save(); refreshNav(); });
+var BCORE = BQ.length, BOPT = BQ2.length;
+function checkB(show){ return checkList("B", BQ, show); }
+function checkBO(show){ return checkList("B", BQ2, show); }
+$("B-check").addEventListener("click", function(){ var n = checkB(true), no = checkBO(true); $("B-score").textContent = "Score: " + n + " / " + BCORE; $("B-score-opt").textContent = "Optional: " + no + " / " + BOPT; state.checked.B = true; save(); refreshNav(); });
 
 /* ---------- PART C ---------- */
 var PB = translate(MB);
@@ -355,12 +423,14 @@ var CQ = [
  {n:2, k:"c2", t:"num", q:"Counting all of A and B chains, at how many positions does cattle insulin differ from human?", a:3, why:"A8, A10 and B30."},
  {n:3, k:"c3", t:"num", q:"At how many positions does pig insulin differ from human?", a:1, why:"Only B30."},
  {n:4, k:"c4", t:"mc", q:"Which positions differ between cattle and human insulin?", o:["A1, A2, B1","A8, A10, B30","B28, B29, B30"], a:1, why:"Cattle: A8 Ala, A10 Val, B30 Ala; human: Thr, Ile, Thr."},
- {n:5, k:"c5", t:"num", q:"The cattle B30 codon in this mRNA is GCC (Ala). What is the fewest base changes that make it a Thr codon?", a:1, why:"GCC → ACC (Thr): one change in the first base.", hint:"Find the Thr codons (ACx) in the table."},
- {n:6, k:"c6", t:"mc", q:"For people with diabetes, pig insulin worked better than cattle insulin mainly because…", o:["pigs make more insulin","it differs from human insulin at fewer positions, so it is less likely to trigger an immune reaction","it has no B chain"], a:1, why:""}
+ {n:5, k:"c5", opt:1, t:"num", q:"The cattle B30 codon in this mRNA is GCC (Ala). What is the fewest base changes that make it a Thr codon?", a:1, why:"GCC → ACC (Thr): one change in the first base.", hint:"Find the Thr codons (ACx) in the table."},
+ {n:6, k:"c6", opt:1, t:"mc", q:"For people with diabetes, pig insulin worked better than cattle insulin mainly because…", o:["pigs make more insulin","it differs from human insulin at fewer positions","it has no B chain"], a:1, why:"Fewer differences from human insulin mean less chance of an immune reaction."}
 ];
 buildQs("C", "C-qs", CQ);
-function checkC(show){ return checkList("C", CQ, show); }
-$("C-check").addEventListener("click", function(){ var n = checkC(true); $("C-score").textContent = "Score: " + n + " / " + CQ.length; state.checked.C = true; save(); refreshNav(); });
+var CCORE = CQ.filter(function(q){ return !q.opt; }).length, COPT = CQ.length - CCORE;
+function checkC(show){ return checkList("C", CQ.filter(function(q){ return !q.opt; }), show); }
+function checkCO(show){ return checkList("C", CQ.filter(function(q){ return q.opt; }), show); }
+$("C-check").addEventListener("click", function(){ var n = checkC(true), no = checkCO(true); $("C-score").textContent = "Score: " + n + " / " + CCORE; $("C-score-opt").textContent = "Optional: " + no + " / " + COPT; state.checked.C = true; save(); refreshNav(); });
 
 /* ---------- drag-and-drop ordering and tap-to-pair matching ---------- */
 function ddOrder(host, items, store, key, onChange){
@@ -423,16 +493,18 @@ var EVTORD = EVTKEY.map(function(_, i){ return i; }).sort(function(a, b){ return
 var dOrder = ddOrder($("D-order"), EVT, state.D, "ord", save);
 DQ.push({n:1, k:"d1", t:"mc", q:"An enhancer is…", o:["the start codon of a gene","a DNA region that binds activator proteins and can lie far from the gene","the protein that copies DNA"], a:1, why:""});
 DQ.push({n:2, k:"d2", t:"mc", q:"A cow's liver cells carry the casein gene. Why don't they make casein?", o:["Liver cells lost the casein gene","They lack the udder's prolactin signalling and transcription factors needed at the casein control regions","Casein mRNA cannot be translated in liver"], a:1, why:"Same genome, different set of active factors."});
-DQ.push({n:3, k:"d3", t:"mc", q:"Which of these is a transcription factor itself?", o:["The estrogen receptor","The prolactin receptor","Ovalbumin"], a:0, why:"Estrogen enters the cell; its receptor binds DNA directly."});
-DQ.push({n:4, k:"d4", t:"mc", q:"A mutation deletes an enhancer of the ovalbumin gene but leaves its coding sequence intact. What is most likely?", o:["Ovalbumin's amino-acid sequence changes","Less ovalbumin is made in response to estrogen, but the protein is normal","The hen lays no eggs at all"], a:1, why:"Regulatory changes alter how much protein is made, not its sequence."});
+DQ.push({n:3, k:"d3", opt:1, t:"mc", q:"Which of these is a transcription factor itself?", o:["The estrogen receptor","The prolactin receptor","Ovalbumin"], a:0, why:"Estrogen enters the cell; its receptor binds DNA directly."});
+DQ.push({n:4, k:"d4", opt:1, t:"mc", q:"A mutation deletes an enhancer of the ovalbumin gene but leaves its coding sequence intact. What is most likely?", o:["Ovalbumin's amino-acid sequence changes","Less ovalbumin is made in response to estrogen, but the protein is normal","The hen lays no eggs at all"], a:1, why:"Regulatory changes alter how much protein is made, not its sequence."});
 buildQs("D", "D-qs", DQ);
+var DCORE = DQ.filter(function(q){ return !q.opt; }).length, DOPT = DQ.length - DCORE;
+function checkDO(show){ return checkList("D", DQ.filter(function(q){ return q.opt; }), show); }
 function checkD(show){
   var o = dOrder.score(EVTORD);
   if (show){ dOrder.show(EVTORD); var f = $("fb-D-order"); f.className = "fb show " + (o === 5 ? "ok" : "bad");
     f.textContent = o === 5 ? "Correct. Hormones change, prolactin binds, JAK2 activates STAT5, STAT5 switches on casein, casein is made." : "Not yet. " + o + " of 5 in the right place. Start with the hormone change at calving."; }
-  return o + checkList("D", DQ, show);
+  return o + checkList("D", DQ.filter(function(q){ return !q.opt; }), show);
 }
-$("D-check").addEventListener("click", function(){ var n = checkD(true); $("D-score").textContent = "Score: " + n + " / " + (DQ.length + 5); state.checked.D = true; save(); refreshNav(); });
+$("D-check").addEventListener("click", function(){ var n = checkD(true), no = checkDO(true); $("D-score").textContent = "Score: " + n + " / " + (DCORE + 5); $("D-score-opt").textContent = "Optional: " + no + " / " + DOPT; state.checked.D = true; save(); refreshNav(); });
 
 /* ---------- PART E ---------- */
 var EQ = [
@@ -451,9 +523,13 @@ function renderSummary(){
   var i = state.info;
   var rows = [["Name", esc(i.name || "(not entered)")], ["Student ID", esc(i.id || "(not entered)")], ["Lab group", esc(i.group || "(not entered)")],
     ["Part A · short mRNAs", checkA(false) + " / " + AQ.length],
-    ["Part B · insulin A chain", checkB(false) + " / " + (BQ.length + BQ2.length)],
-    ["Part C · species comparison", checkC(false) + " / " + CQ.length],
-    ["Part D · gene regulation", checkD(false) + " / " + (DQ.length + 5)]];
+    ["Part B · insulin A chain", checkB(false) + " / " + BCORE],
+    ["Part B · extra questions (optional)", BQ2.some(function(q){ return state.B[q.k] != null && state.B[q.k] !== ""; }) ? checkBO(false) + " / " + BOPT + " (optional)" : "not attempted (optional)"],
+    ["Part C · species comparison", checkC(false) + " / " + CCORE],
+    ["Part C · more species questions (optional)", CQ.some(function(q){ return q.opt && state.C[q.k] != null && state.C[q.k] !== ""; }) ? checkCO(false) + " / " + COPT + " (optional)" : "not attempted (optional)"],
+    ["Part D · gene regulation", checkD(false) + " / " + (DCORE + 5)],
+    ["Part D · more regulation questions (optional)", DQ.some(function(q){ return q.opt && state.D[q.k] != null && state.D[q.k] !== ""; }) ? checkDO(false) + " / " + DOPT + " (optional)" : "not attempted (optional)"],
+    ["Core score (A to D)", (checkA(false) + checkB(false) + checkC(false) + checkD(false)) + " / " + (AQ.length + BCORE + CCORE + DCORE + 5)]];
   var h = "<table class='tbl'>" + rows.map(function(r){ return "<tr><th style='width:34%'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("") + "</table><h3>Part E · written answers</h3>";
   EQ.forEach(function(q, n){ h += "<p><b>" + (n+1) + ".</b> " + esc(q.q) + "<br>" + esc(state.E[q.k] || "(no answer)").replace(/\n/g, "<br>") + "</p>"; });
   h += "<p class='note'>Created " + new Date().toLocaleString() + "</p>";
@@ -467,19 +543,111 @@ $("R-copy").addEventListener("click", function(){ var t = $("R-text"), done = fu
 confirmTap($("R-reset"), "Tap again to erase everything", function(){ try{ localStorage.removeItem(KEY); }catch(e){} location.reload(); });
 
 go(order.indexOf(state.step) >= 0 ? state.step : "start");
+window.__HQ=function(){var o=[];[function(){return A3},function(){return A1},function(){return order},function(){return AQ},function(){return BQ},function(){return BQ2},function(){return CQ},function(){return used},function(){return EVT},function(){return EVTKEY},function(){return DQ},function(){return EQ},function(){return rows}].forEach(function(f){try{o.push(f())}catch(e){}});return o;};
 })();
 </script>
 
-<!--BIL-JS--><script>window.__TH = {"Check": "ตรวจคำตอบ", "Choose": "เลือก", "Choose…": "เลือก…", "Copy summary as text": "คัดลอกสรุปเป็นข้อความ", "Count": "นับ", "Critical value at p = 0.05": "ค่าวิกฤตที่ p = 0.05", "Decision": "ผลการตัดสิน", "Degrees of freedom (df)": "องศาอิสระ (df)", "Expected (E)": "ค่าคาดหวัง (E)", "Full name": "ชื่อ-นามสกุล", "Lab group": "กลุ่มปฏิบัติการ", "Observed (O)": "ค่าที่สังเกตได้ (O)", "One": "หนึ่ง", "Part": "ส่วน", "Reset": "เริ่มใหม่", "Run": "รัน", "See my summary": "ดูสรุปของฉัน", "Start": "เริ่ม", "Start over on this device": "เริ่มใหม่ทั้งหมดบนเครื่องนี้", "Steps": "ขั้นตอน", "Student ID": "รหัสนักศึกษา", "Take a screenshot of this page, or copy the summary text, and submit it the way your instructor tells you.": "ถ่ายภาพหน้าจอหน้านี้ หรือคัดลอกข้อความสรุป แล้วส่งตามที่อาจารย์กำหนด", "Time": "เวลา", "Total": "รวม", "What you do": "สิ่งที่ทำ", "Write 2–4 sentences for each, in English or Thai, using your own results.": "เขียนข้อละ 2-4 ประโยค เป็นภาษาอังกฤษหรือไทย โดยใช้ผลของตัวเอง", "Write 2–4 sentences for each, in English or Thai.": "เขียนข้อละ 2-4 ประโยค เป็นภาษาอังกฤษหรือไทย", "χ² (total)": "χ² (รวม)", "Check my chi-square": "ตรวจค่าไคสแควร์ของฉัน", "Check my square": "ตรวจตารางของฉัน", "About 5": "ประมาณ 5", "Name": "ชื่อ", "Lab group number": "หมายเลขกลุ่ม", "Copy record as text": "คัดลอกบันทึกเป็นข้อความ", "Copy result as text": "คัดลอกผลเป็นข้อความ", "Before you begin": "ก่อนเริ่ม", "Yes": "ใช่", "No": "ไม่ใช่", "Clear": "ล้าง", "Back": "ย้อนกลับ", "Next": "ถัดไป", "New set": "ชุดใหม่", "See results": "ดูผล", "Full name(s) of your group": "ชื่อ-นามสกุลสมาชิกกลุ่ม", "Student ID(s)": "รหัสนักศึกษา", "Bench / group number": "โต๊ะ / หมายเลขกลุ่ม", "Round (time slot)": "รอบ (ช่วงเวลา)", "Name (optional)": "ชื่อ (ไม่บังคับ)", "Student ID (optional)": "รหัสนักศึกษา (ไม่บังคับ)", "Group (optional)": "กลุ่ม (ไม่บังคับ)", "Erase all on this device": "ลบทั้งหมดบนเครื่องนี้", "Drag the cards, or use ▲ ▼, so that step 1 is at the top.": "ลากการ์ด หรือกด ▲ ▼ ให้ขั้นที่ 1 อยู่บนสุด", "Drag the cards, or use ▲ ▼, so that the first event is at the top.": "ลากการ์ด หรือกด ▲ ▼ ให้เหตุการณ์แรกอยู่บนสุด", "Each parent's gametes carry one allele of each gene; list every kind once. Each box = the gamete on its row + the gamete above its column.": "เซลล์สืบพันธุ์ของพ่อแม่แต่ละตัวมีอัลลีลของแต่ละยีนหนึ่งตัว เขียนแต่ละแบบครั้งเดียว แต่ละช่อง = เซลล์สืบพันธุ์ของแถว + เซลล์สืบพันธุ์ของคอลัมน์", "Red boxes need another look. Tip: a cross with single-comb Hen D (rrpp) shows exactly which alleles the rooster carries.": "ช่องสีแดงต้องดูใหม่ เคล็ดลับ: ผสมกับไก่ตัวเมีย D หงอนจักร (rrpp) จะเห็นชัดว่าไก่ตัวผู้มีอัลลีลใด", "Your sequence should be 8–30 letters, using only A, C, G and T. Tick the box once your model is folded and shown.": "ลำดับควรยาว 8-30 ตัวอักษร ใช้เฉพาะ A, C, G และ T ทำเครื่องหมายในช่องเมื่อพับแบบจำลองและให้อาจารย์ดูแล้ว", "Finish Part A1 first.": "ทำส่วน A1 ให้เสร็จก่อน", "Lab Worksheet 8 · Translating mRNA": "ใบงานปฏิบัติการที่ 8 · การแปลรหัส mRNA", "Translate short mRNAs by hand, then translate mRNAs that code for the real A and B chains of cattle insulin and check them with ExPASy Translate. Answers save in this browser, so use the same device for the whole session.": "แปลรหัส mRNA สั้น ๆ ด้วยมือ แล้วแปลรหัส mRNA ที่เป็นรหัสของสาย A และ B ของอินซูลินโคจริง และตรวจด้วย ExPASy Translate คำตอบบันทึกในเบราว์เซอร์นี้ จึงควรใช้อุปกรณ์เดิมตลอดคาบ", "How to type proteins": "วิธีพิมพ์โปรตีน", "Use one-letter codes, e.g. MFKGW, or three-letter codes with dashes, e.g. Met-Phe-Lys-Gly-Trp. Do not type the stop.": "ใช้รหัสตัวอักษรเดียว เช่น MFKGW หรือรหัสสามตัวอักษรคั่นด้วยขีด เช่น Met-Phe-Lys-Gly-Trp ไม่ต้องพิมพ์โคดอนหยุด", "Every part has the codon table; tap \"Codon table\" to open it.": "ทุกส่วนมีตารางโคดอน แตะ \"Codon table\" เพื่อเปิด", "1st": "ตำแหน่งที่ 1", "2nd U": "ตำแหน่งที่ 2 U", "2nd C": "ตำแหน่งที่ 2 C", "2nd A": "ตำแหน่งที่ 2 A", "2nd G": "ตำแหน่งที่ 2 G", "1. Translate 5′-GCGCUAUGUUUAAAGGCUGGUAGCCU-3′ (start at the first AUG).": "1. แปลรหัส 5′-GCGCUAUGUUUAAAGGCUGGUAGCCU-3′ (เริ่มที่ AUG ตัวแรก)", "2. mRNA X: 5′-AUGCUUGGAAAAUAA-3′. Translate it.": "2. mRNA X: 5′-AUGCUUGGAAAAUAA-3′ แปลรหัส", "3. mRNA Y: 5′-AUGCUGGGCAAGUGA-3′. Translate it.": "3. mRNA Y: 5′-AUGCUGGGCAAGUGA-3′ แปลรหัส", "4. At how many positions do mRNA X and mRNA Y differ?": "4. mRNA X และ Y ต่างกันกี่ตำแหน่ง", "5. Why do X and Y make the same peptide?": "5. ทำไม X และ Y จึงได้เพปไทด์เดียวกัน", "They are the same mRNA": "เป็น mRNA เดียวกัน", "The code is redundant: several codons code for the same amino acid": "รหัสพันธุกรรมมีความซ้ำซ้อน: หลายโคดอนเป็นรหัสของกรดอะมิโนเดียวกัน", "Ribosomes ignore the third base completely": "ไรโบโซมไม่สนใจเบสที่สามเลย", "6. This is a gene's coding strand (DNA): 5′-ATGGAATCTCATTGA-3′. Write the protein it codes for.": "6. นี่คือสายรหัส (ดีเอ็นเอ) ของยีน: 5′-ATGGAATCTCATTGA-3′ เขียนโปรตีนที่เป็นรหัส", "This mRNA codes for the real amino-acid sequence of the cattle insulin A chain. The codons were chosen for this exercise; it is not the cow's own mRNA sequence.": "mRNA นี้เป็นรหัสของลำดับกรดอะมิโนจริงของสาย A อินซูลินโค โคดอนเลือกขึ้นสำหรับแบบฝึกนี้ ไม่ใช่ลำดับ mRNA จริงของโค", "Copy mRNA": "คัดลอก mRNA", "Copy as DNA (T for U)": "คัดลอกเป็นดีเอ็นเอ (T แทน U)", "1. At which base (counting from 1 at the 5′ end) does the start codon begin?": "1. โคดอนเริ่มอยู่ที่เบสที่เท่าใด (นับ 1 จากปลาย 5′)", "2. Translate the mRNA by hand, from Met to just before the stop.": "2. แปลรหัส mRNA ด้วยมือ ตั้งแต่ Met จนก่อนโคดอนหยุด", "3. How many codons are read, including the stop codon?": "3. อ่านกี่โคดอน รวมโคดอนหยุด", "4. Which stop codon ends it? (3 letters)": "4. โคดอนหยุดใดปิดท้าย (3 ตัวอักษร)", "Check with ExPASy Translate": "ตรวจด้วย ExPASy Translate", "Open web.expasy.org/translate, paste the sequence, and press Translate. Look at the three 5′3′ frames; the protein is highlighted from Met.": "เปิด web.expasy.org/translate วางลำดับ แล้วกด Translate ดูกรอบ 5′3′ ทั้งสาม โปรตีนจะถูกเน้นตั้งแต่ Met", "5. In ExPASy, which 5′3′ frame shows the full protein?": "5. ใน ExPASy กรอบ 5′3′ ใดแสดงโปรตีนครบ", "Frame 1": "กรอบ 1", "Frame 2": "กรอบ 2", "Frame 3": "กรอบ 3", "6. The insulin A chain in a cow's blood starts with G, not M. Why?": "6. สาย A ของอินซูลินในเลือดโคเริ่มด้วย G ไม่ใช่ M เพราะอะไร", "The ribosome skips Met in cattle": "ไรโบโซมข้าม Met ในโค", "The real protein is made as preproinsulin and cut; the A chain sits at its end": "โปรตีนจริงสร้างเป็นพรีโปรอินซูลินแล้วถูกตัด สาย A อยู่ที่ปลาย", "ExPASy adds Met by mistake": "ExPASy เติม Met ผิดพลาด", "Translate this B-chain mRNA with ExPASy (no need to do it by hand), then compare insulin from three species.": "แปลรหัส mRNA สาย B นี้ด้วย ExPASy (ไม่ต้องทำด้วยมือ) แล้วเปรียบเทียบอินซูลินจากสามสปีชีส์", "Human and pig insulin": "อินซูลินคนและสุกร", "Your cattle sequences come from Parts B and C. Position A8 = 8th amino acid of the A chain.": "ลำดับของโคมาจากส่วน B และ C ตำแหน่ง A8 = กรดอะมิโนตัวที่ 8 ของสาย A", "1. Type the protein ExPASy shows, from Met to just before the stop.": "1. พิมพ์โปรตีนที่ ExPASy แสดง ตั้งแต่ Met จนก่อนโคดอนหยุด", "2. Counting all of A and B chains, at how many positions does cattle insulin differ from human?": "2. นับทั้งสาย A และ B อินซูลินโคต่างจากของคนกี่ตำแหน่ง", "3. At how many positions does pig insulin differ from human?": "3. อินซูลินสุกรต่างจากของคนกี่ตำแหน่ง", "4. Which positions differ between cattle and human insulin?": "4. ตำแหน่งใดที่ต่างกันระหว่างอินซูลินโคกับคน", "5. The cattle B30 codon in this mRNA is GCC (Ala). What is the fewest base changes that make it a Thr codon?": "5. โคดอน B30 ของโคใน mRNA นี้คือ GCC (Ala) ต้องเปลี่ยนเบสน้อยที่สุดกี่ตำแหน่งจึงเป็นโคดอนของ Thr", "6. For people with diabetes, pig insulin worked better than cattle insulin mainly because…": "6. สำหรับผู้ป่วยเบาหวาน อินซูลินสุกรใช้ได้ดีกว่าอินซูลินโค ส่วนใหญ่เพราะ…", "pigs make more insulin": "สุกรสร้างอินซูลินมากกว่า", "it differs from human insulin at fewer positions, so it is less likely to trigger an immune reaction": "ต่างจากอินซูลินคนน้อยตำแหน่งกว่า จึงกระตุ้นภูมิคุ้มกันน้อยกว่า", "it has no B chain": "ไม่มีสาย B", "Put the events that switch on the casein gene in a cow's udder in order, then answer the questions.": "เรียงลำดับเหตุการณ์ที่เปิดการทำงานของยีนเคซีนในเต้านมโค แล้วตอบคำถาม", "Put the five events in order": "เรียงลำดับเหตุการณ์ทั้งห้า", "1. An enhancer is…": "1. เอนแฮนเซอร์ (enhancer) คือ…", "the start codon of a gene": "โคดอนเริ่มของยีน", "a DNA region that binds activator proteins and can lie far from the gene": "บริเวณดีเอ็นเอที่จับโปรตีนกระตุ้น และอาจอยู่ไกลจากยีน", "the protein that copies DNA": "โปรตีนที่คัดลอกดีเอ็นเอ", "2. A cow's liver cells carry the casein gene. Why don't they make casein?": "2. เซลล์ตับของโคมียีนเคซีน ทำไมจึงไม่สร้างเคซีน", "Liver cells lost the casein gene": "เซลล์ตับสูญเสียยีนเคซีน", "They lack the udder's prolactin signalling and transcription factors needed at the casein control regions": "ขาดการส่งสัญญาณโพรแลกทินและแฟกเตอร์ถอดรหัสของเต้านมที่ต้องใช้ที่บริเวณควบคุมของยีนเคซีน", "Casein mRNA cannot be translated in liver": "mRNA เคซีนแปลรหัสในตับไม่ได้", "3. Which of these is a transcription factor itself?": "3. ข้อใดเป็นแฟกเตอร์ถอดรหัสเอง", "The estrogen receptor": "ตัวรับเอสโตรเจน", "The prolactin receptor": "ตัวรับโพรแลกทิน", "Ovalbumin": "โอวัลบูมิน", "4. A mutation deletes an enhancer of the ovalbumin gene but leaves its coding sequence intact. What is most likely?": "4. การกลายพันธุ์ลบเอนแฮนเซอร์ของยีนโอวัลบูมิน แต่ลำดับรหัสยังครบ ผลที่น่าจะเกิดที่สุดคือ", "Ovalbumin's amino-acid sequence changes": "ลำดับกรดอะมิโนของโอวัลบูมินเปลี่ยน", "Less ovalbumin is made in response to estrogen, but the protein is normal": "สร้างโอวัลบูมินน้อยลงเมื่อมีเอสโตรเจน แต่โปรตีนปกติ", "The hen lays no eggs at all": "แม่ไก่ไม่ไข่เลย", "1. mRNAs X and Y in Part A differ at four bases yet make the same peptide. Explain why, and what this means when a single base in a gene changes.": "1. mRNA X และ Y ในส่วน A ต่างกันสี่เบสแต่ได้เพปไทด์เดียวกัน อธิบายเหตุผล และสิ่งนี้มีความหมายอย่างไรเมื่อเบสหนึ่งตัวในยีนเปลี่ยน", "2. A bull and a cow both carry casein genes, but only the lactating cow's udder makes casein. Explain using transcription factors, enhancers and hormones.": "2. โคตัวผู้และตัวเมียมียีนเคซีนทั้งคู่ แต่เฉพาะเต้านมของแม่โคที่ให้นมจึงสร้างเคซีน อธิบายด้วยแฟกเตอร์ถอดรหัส เอนแฮนเซอร์ และฮอร์โมน", "AUG UUU AAA GGC UGG, then UAG stops.": "AUG UUU AAA GGC UGG แล้ว UAG หยุด", "The third base of every codon after AUG differs, including the stop codon.": "เบสที่สามของทุกโคดอนหลัง AUG ต่างกัน รวมทั้งโคดอนหยุด", "Line them up and compare base by base.": "เรียงให้ตรงกันแล้วเทียบทีละเบส", "Most differences are in the third base, which often does not change the amino acid.": "ความต่างส่วนใหญ่อยู่ที่เบสที่สาม ซึ่งมักไม่เปลี่ยนกรดอะมิโน", "Change T to U, then translate: AUG GAA UCU CAU UGA.": "เปลี่ยน T เป็น U แล้วแปลรหัส: AUG GAA UCU CAU UGA", "First turn the coding strand into mRNA by changing T to U.": "เปลี่ยนสายรหัสเป็น mRNA ก่อน โดยเปลี่ยน T เป็น U", "Met + the 21 amino acids of the cattle insulin A chain.": "Met + กรดอะมิโน 21 ตัวของสาย A อินซูลินโค", "The AUG starts at base": "AUG เริ่มที่เบส", "This exercise mRNA codes only for the A chain; in the cow it is cut from a larger protein.": "mRNA ของแบบฝึกนี้เป็นรหัสเฉพาะสาย A ในโค สาย A ถูกตัดออกจากโปรตีนที่ใหญ่กว่า", "Met + the 30 amino acids of the cattle insulin B chain.": "Met + กรดอะมิโน 30 ตัวของสาย B อินซูลินโค", "A8, A10 and B30.": "A8, A10 และ B30", "Only B30.": "เฉพาะ B30", "Cattle: A8 Ala, A10 Val, B30 Ala; human: Thr, Ile, Thr.": "โค: A8 Ala, A10 Val, B30 Ala; คน: Thr, Ile, Thr", "GCC → ACC (Thr): one change in the first base.": "GCC → ACC (Thr): เปลี่ยนหนึ่งตำแหน่งที่เบสแรก", "Find the Thr codons (ACx) in the table.": "หาโคดอนของ Thr (ACx) ในตาราง", "Same genome, different set of active factors.": "จีโนมเดียวกัน แต่ชุดแฟกเตอร์ที่ทำงานต่างกัน", "Estrogen enters the cell; its receptor binds DNA directly.": "เอสโตรเจนเข้าเซลล์ และตัวรับของมันจับดีเอ็นเอโดยตรง", "Regulatory changes alter how much protein is made, not its sequence.": "การเปลี่ยนแปลงส่วนควบคุมเปลี่ยนปริมาณโปรตีนที่สร้าง ไม่ใช่ลำดับของโปรตีน", "Hormones change, prolactin binds, JAK2 activates STAT5, STAT5 switches on casein, casein is made.": "ฮอร์โมนเปลี่ยน โพรแลกทินจับตัวรับ JAK2 กระตุ้น STAT5 STAT5 เปิดยีนเคซีน แล้วสร้างเคซีน", "STAT5 binds the casein gene's control region and switches transcription on": "STAT5 จับบริเวณควบคุมของยีนเคซีนและเปิดการถอดรหัส", "JAK2 activates STAT5, which moves into the nucleus": "JAK2 กระตุ้น STAT5 ซึ่งเคลื่อนเข้าสู่นิวเคลียส", "Casein mRNA is translated on polysomes and casein is secreted into milk": "mRNA เคซีนถูกแปลรหัสบนพอลิโซม และเคซีนถูกหลั่งเข้าสู่น้ำนม", "Around calving, progesterone falls and prolactin rises": "ช่วงคลอด โพรเจสเตอโรนลดลงและโพรแลกทินเพิ่มขึ้น", "Prolactin binds its receptor on udder cells": "โพรแลกทินจับตัวรับบนเซลล์เต้านม"};</script><script>(function(){
+<script>
+(function(){
+  var fb = document.getElementById("S-fb"), inp = document.getElementById("S-word");
+  if (!fb || !inp) return;
+  document.getElementById("S-go").addEventListener("click", function(){
+    var v = inp.value.replace(/[^A-Za-z]/g, "").toUpperCase();
+    if (v === "GENETICS") fb.innerHTML = '<b>GENETICS.</b> The genetic code turned 24 bases into 8 letters.<span class="thi"> \u00b7 \u0e23\u0e2b\u0e31\u0e2a\u0e1e\u0e31\u0e19\u0e18\u0e38\u0e01\u0e23\u0e23\u0e21\u0e41\u0e1b\u0e25\u0e07\u0e40\u0e1a\u0e2a 24 \u0e15\u0e31\u0e27\u0e40\u0e1b\u0e47\u0e19\u0e2d\u0e31\u0e01\u0e29\u0e23 8 \u0e15\u0e31\u0e27</span>';
+    else fb.innerHTML = 'Not yet. Split the message into groups of 3 bases first.<span class="thi"> \u00b7 \u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e16\u0e39\u0e01 \u0e41\u0e1a\u0e48\u0e07\u0e02\u0e49\u0e2d\u0e04\u0e27\u0e32\u0e21\u0e40\u0e1b\u0e47\u0e19\u0e01\u0e25\u0e38\u0e48\u0e21\u0e25\u0e30 3 \u0e40\u0e1a\u0e2a\u0e01\u0e48\u0e2d\u0e19</span>';
+  });
+  document.getElementById("S-hint").addEventListener("click", function(){ fb.innerHTML = 'The first codon is GGU. Look it up in the table: that is your first letter. The word has 8 letters.<span class="thi"> \u00b7 \u0e42\u0e04\u0e14\u0e2d\u0e19\u0e41\u0e23\u0e01\u0e04\u0e37\u0e2d GGU \u0e2b\u0e32\u0e43\u0e19\u0e15\u0e32\u0e23\u0e32\u0e07 \u0e19\u0e31\u0e48\u0e19\u0e04\u0e37\u0e2d\u0e15\u0e31\u0e27\u0e2d\u0e31\u0e01\u0e29\u0e23\u0e41\u0e23\u0e01 \u0e04\u0e33\u0e19\u0e35\u0e49\u0e21\u0e35 8 \u0e15\u0e31\u0e27\u0e2d\u0e31\u0e01\u0e29\u0e23</span>'; });
+})();
+</script>
+<!--BIL-JS--><script>window.__TH = {"Check": "ตรวจคำตอบ", "Choose": "เลือก", "Choose…": "เลือก…", "Copy summary as text": "คัดลอกสรุปเป็นข้อความ", "Count": "นับ", "Critical value at p = 0.05": "ค่าวิกฤตที่ p = 0.05", "Decision": "ผลการตัดสิน", "Degrees of freedom (df)": "องศาอิสระ (df)", "Expected (E)": "ค่าคาดหวัง (E)", "Full name": "ชื่อ-นามสกุล", "Lab group": "กลุ่มปฏิบัติการ", "Observed (O)": "ค่าที่สังเกตได้ (O)", "One": "หนึ่ง", "Part": "ส่วน", "Reset": "เริ่มใหม่", "Run": "รัน", "See my summary": "ดูสรุปของฉัน", "Start": "เริ่ม", "Start over on this device": "เริ่มใหม่ทั้งหมดบนเครื่องนี้", "Steps": "ขั้นตอน", "Student ID": "รหัสนักศึกษา", "Take a screenshot of this page, or copy the summary text, and submit it the way your instructor tells you.": "ถ่ายภาพหน้าจอหน้านี้ หรือคัดลอกข้อความสรุป แล้วส่งตามที่อาจารย์กำหนด", "Time": "เวลา", "Total": "รวม", "What you do": "สิ่งที่ทำ", "Write 2–4 sentences for each, in English or Thai, using your own results.": "เขียนข้อละ 2-4 ประโยค เป็นภาษาอังกฤษหรือไทย โดยใช้ผลของตัวเอง", "Write 2–4 sentences for each, in English or Thai.": "เขียนข้อละ 2-4 ประโยค เป็นภาษาอังกฤษหรือไทย", "χ² (total)": "χ² (รวม)", "Check my chi-square": "ตรวจค่าไคสแควร์ของฉัน", "Check my square": "ตรวจตารางของฉัน", "About 5": "ประมาณ 5", "Name": "ชื่อ", "Lab group number": "หมายเลขกลุ่ม", "Copy record as text": "คัดลอกบันทึกเป็นข้อความ", "Copy result as text": "คัดลอกผลเป็นข้อความ", "Before you begin": "ก่อนเริ่ม", "Yes": "ใช่", "No": "ไม่ใช่", "Clear": "ล้าง", "Back": "ย้อนกลับ", "Next": "ถัดไป", "New set": "ชุดใหม่", "See results": "ดูผล", "Full name(s) of your group": "ชื่อ-นามสกุลสมาชิกกลุ่ม", "Student ID(s)": "รหัสนักศึกษา", "Bench / group number": "โต๊ะ / หมายเลขกลุ่ม", "Round (time slot)": "รอบ (ช่วงเวลา)", "Name (optional)": "ชื่อ (ไม่บังคับ)", "Student ID (optional)": "รหัสนักศึกษา (ไม่บังคับ)", "Group (optional)": "กลุ่ม (ไม่บังคับ)", "Erase all on this device": "ลบทั้งหมดบนเครื่องนี้", "Drag the cards, or use ▲ ▼, so that step 1 is at the top.": "ลากการ์ด หรือกด ▲ ▼ ให้ขั้นที่ 1 อยู่บนสุด", "Drag the cards, or use ▲ ▼, so that the first event is at the top.": "ลากการ์ด หรือกด ▲ ▼ ให้เหตุการณ์แรกอยู่บนสุด", "Each parent's gametes carry one allele of each gene; list every kind once. Each box = the gamete on its row + the gamete above its column.": "เซลล์สืบพันธุ์ของพ่อแม่แต่ละตัวมีอัลลีลของแต่ละยีนหนึ่งตัว เขียนแต่ละแบบครั้งเดียว แต่ละช่อง = เซลล์สืบพันธุ์ของแถว + เซลล์สืบพันธุ์ของคอลัมน์", "Red boxes need another look. Tip: a cross with single-comb Hen D (rrpp) shows exactly which alleles the rooster carries.": "ช่องสีแดงต้องดูใหม่ เคล็ดลับ: ผสมกับไก่ตัวเมีย D หงอนจักร (rrpp) จะเห็นชัดว่าไก่ตัวผู้มีอัลลีลใด", "Your sequence should be 8–30 letters, using only A, C, G and T. Tick the box once your model is folded and shown.": "ลำดับควรยาว 8-30 ตัวอักษร ใช้เฉพาะ A, C, G และ T ทำเครื่องหมายในช่องเมื่อพับแบบจำลองและให้อาจารย์ดูแล้ว", "Finish Part A1 first.": "ทำส่วน A1 ให้เสร็จก่อน", "Lab Worksheet 8 · Translating mRNA": "ใบงานปฏิบัติการที่ 8 · การแปลรหัส mRNA", "How to type proteins": "วิธีพิมพ์โปรตีน", "Use one-letter codes, e.g. MFKGW, or three-letter codes with dashes, e.g. Met-Phe-Lys-Gly-Trp. Do not type the stop.": "ใช้รหัสตัวอักษรเดียว เช่น MFKGW หรือรหัสสามตัวอักษรคั่นด้วยขีด เช่น Met-Phe-Lys-Gly-Trp ไม่ต้องพิมพ์โคดอนหยุด", "Every part has the codon table; tap \"Codon table\" to open it.": "ทุกส่วนมีตารางโคดอน แตะ \"Codon table\" เพื่อเปิด", "1st": "ตำแหน่งที่ 1", "2nd U": "ตำแหน่งที่ 2 U", "2nd C": "ตำแหน่งที่ 2 C", "2nd A": "ตำแหน่งที่ 2 A", "2nd G": "ตำแหน่งที่ 2 G", "1. Translate 5′-GCGCUAUGUUUAAAGGCUGGUAGCCU-3′ (start at the first AUG).": "1. แปลรหัส 5′-GCGCUAUGUUUAAAGGCUGGUAGCCU-3′ (เริ่มที่ AUG ตัวแรก)", "2. mRNA X: 5′-AUGCUUGGAAAAUAA-3′. Translate it.": "2. mRNA X: 5′-AUGCUUGGAAAAUAA-3′ แปลรหัส", "3. mRNA Y: 5′-AUGCUGGGCAAGUGA-3′. Translate it.": "3. mRNA Y: 5′-AUGCUGGGCAAGUGA-3′ แปลรหัส", "4. At how many positions do mRNA X and mRNA Y differ?": "4. mRNA X และ Y ต่างกันกี่ตำแหน่ง", "5. Why do X and Y make the same peptide?": "5. ทำไม X และ Y จึงได้เพปไทด์เดียวกัน", "They are the same mRNA": "เป็น mRNA เดียวกัน", "The code is redundant: several codons code for the same amino acid": "รหัสพันธุกรรมมีความซ้ำซ้อน: หลายโคดอนเป็นรหัสของกรดอะมิโนเดียวกัน", "Ribosomes ignore the third base completely": "ไรโบโซมไม่สนใจเบสที่สามเลย", "6. This is a gene's coding strand (DNA): 5′-ATGGAATCTCATTGA-3′. Write the protein it codes for.": "6. นี่คือสายรหัส (ดีเอ็นเอ) ของยีน: 5′-ATGGAATCTCATTGA-3′ เขียนโปรตีนที่เป็นรหัส", "This mRNA codes for the real amino-acid sequence of the cattle insulin A chain. The codons were chosen for this exercise; it is not the cow's own mRNA sequence.": "mRNA นี้เป็นรหัสของลำดับกรดอะมิโนจริงของสาย A อินซูลินโค โคดอนเลือกขึ้นสำหรับแบบฝึกนี้ ไม่ใช่ลำดับ mRNA จริงของโค", "Copy mRNA": "คัดลอก mRNA", "Copy as DNA (T for U)": "คัดลอกเป็นดีเอ็นเอ (T แทน U)", "1. At which base (counting from 1 at the 5′ end) does the start codon begin?": "1. โคดอนเริ่มอยู่ที่เบสที่เท่าใด (นับ 1 จากปลาย 5′)", "2. Translate the mRNA by hand, from Met to just before the stop.": "2. แปลรหัส mRNA ด้วยมือ ตั้งแต่ Met จนก่อนโคดอนหยุด", "3. How many codons are read, including the stop codon?": "3. อ่านกี่โคดอน รวมโคดอนหยุด", "4. Which stop codon ends it? (3 letters)": "4. โคดอนหยุดใดปิดท้าย (3 ตัวอักษร)", "Check with ExPASy Translate": "ตรวจด้วย ExPASy Translate", "Open web.expasy.org/translate, paste the sequence, and press Translate. Look at the three 5′3′ frames; the protein is highlighted from Met.": "เปิด web.expasy.org/translate วางลำดับ แล้วกด Translate ดูกรอบ 5′3′ ทั้งสาม โปรตีนจะถูกเน้นตั้งแต่ Met", "5. In ExPASy, which 5′3′ frame shows the full protein?": "5. ใน ExPASy กรอบ 5′3′ ใดแสดงโปรตีนครบ", "Frame 1": "กรอบ 1", "Frame 2": "กรอบ 2", "Frame 3": "กรอบ 3", "6. The insulin A chain in a cow's blood starts with G, not M. Why?": "6. สาย A ของอินซูลินในเลือดโคเริ่มด้วย G ไม่ใช่ M เพราะอะไร", "The ribosome skips Met in cattle": "ไรโบโซมข้าม Met ในโค", "The real protein is made as preproinsulin and cut; the A chain sits at its end": "โปรตีนจริงสร้างเป็นพรีโปรอินซูลินแล้วถูกตัด สาย A อยู่ที่ปลาย", "ExPASy adds Met by mistake": "ExPASy เติม Met ผิดพลาด", "Translate this B-chain mRNA with ExPASy (no need to do it by hand), then compare insulin from three species.": "แปลรหัส mRNA สาย B นี้ด้วย ExPASy (ไม่ต้องทำด้วยมือ) แล้วเปรียบเทียบอินซูลินจากสามสปีชีส์", "Human and pig insulin": "อินซูลินคนและสุกร", "Your cattle sequences come from Parts B and C. Position A8 = 8th amino acid of the A chain.": "ลำดับของโคมาจากส่วน B และ C ตำแหน่ง A8 = กรดอะมิโนตัวที่ 8 ของสาย A", "1. Type the protein ExPASy shows, from Met to just before the stop.": "1. พิมพ์โปรตีนที่ ExPASy แสดง ตั้งแต่ Met จนก่อนโคดอนหยุด", "2. Counting all of A and B chains, at how many positions does cattle insulin differ from human?": "2. นับทั้งสาย A และ B อินซูลินโคต่างจากของคนกี่ตำแหน่ง", "3. At how many positions does pig insulin differ from human?": "3. อินซูลินสุกรต่างจากของคนกี่ตำแหน่ง", "4. Which positions differ between cattle and human insulin?": "4. ตำแหน่งใดที่ต่างกันระหว่างอินซูลินโคกับคน", "5. The cattle B30 codon in this mRNA is GCC (Ala). What is the fewest base changes that make it a Thr codon?": "5. โคดอน B30 ของโคใน mRNA นี้คือ GCC (Ala) ต้องเปลี่ยนเบสน้อยที่สุดกี่ตำแหน่งจึงเป็นโคดอนของ Thr", "6. For people with diabetes, pig insulin worked better than cattle insulin mainly because…": "6. สำหรับผู้ป่วยเบาหวาน อินซูลินสุกรใช้ได้ดีกว่าอินซูลินโค ส่วนใหญ่เพราะ…", "pigs make more insulin": "สุกรสร้างอินซูลินมากกว่า", "it differs from human insulin at fewer positions, so it is less likely to trigger an immune reaction": "ต่างจากอินซูลินคนน้อยตำแหน่งกว่า จึงกระตุ้นภูมิคุ้มกันน้อยกว่า", "it has no B chain": "ไม่มีสาย B", "Put the events that switch on the casein gene in a cow's udder in order, then answer the questions.": "เรียงลำดับเหตุการณ์ที่เปิดการทำงานของยีนเคซีนในเต้านมโค แล้วตอบคำถาม", "Put the five events in order": "เรียงลำดับเหตุการณ์ทั้งห้า", "1. An enhancer is…": "1. เอนแฮนเซอร์ (enhancer) คือ…", "the start codon of a gene": "โคดอนเริ่มของยีน", "a DNA region that binds activator proteins and can lie far from the gene": "บริเวณดีเอ็นเอที่จับโปรตีนกระตุ้น และอาจอยู่ไกลจากยีน", "the protein that copies DNA": "โปรตีนที่คัดลอกดีเอ็นเอ", "2. A cow's liver cells carry the casein gene. Why don't they make casein?": "2. เซลล์ตับของโคมียีนเคซีน ทำไมจึงไม่สร้างเคซีน", "Liver cells lost the casein gene": "เซลล์ตับสูญเสียยีนเคซีน", "They lack the udder's prolactin signalling and transcription factors needed at the casein control regions": "ขาดการส่งสัญญาณโพรแลกทินและแฟกเตอร์ถอดรหัสของเต้านมที่ต้องใช้ที่บริเวณควบคุมของยีนเคซีน", "Casein mRNA cannot be translated in liver": "mRNA เคซีนแปลรหัสในตับไม่ได้", "3. Which of these is a transcription factor itself?": "3. ข้อใดเป็นแฟกเตอร์ถอดรหัสเอง", "The estrogen receptor": "ตัวรับเอสโตรเจน", "The prolactin receptor": "ตัวรับโพรแลกทิน", "Ovalbumin": "โอวัลบูมิน", "4. A mutation deletes an enhancer of the ovalbumin gene but leaves its coding sequence intact. What is most likely?": "4. การกลายพันธุ์ลบเอนแฮนเซอร์ของยีนโอวัลบูมิน แต่ลำดับรหัสยังครบ ผลที่น่าจะเกิดที่สุดคือ", "Ovalbumin's amino-acid sequence changes": "ลำดับกรดอะมิโนของโอวัลบูมินเปลี่ยน", "Less ovalbumin is made in response to estrogen, but the protein is normal": "สร้างโอวัลบูมินน้อยลงเมื่อมีเอสโตรเจน แต่โปรตีนปกติ", "The hen lays no eggs at all": "แม่ไก่ไม่ไข่เลย", "1. mRNAs X and Y in Part A differ at four bases yet make the same peptide. Explain why, and what this means when a single base in a gene changes.": "1. mRNA X และ Y ในส่วน A ต่างกันสี่เบสแต่ได้เพปไทด์เดียวกัน อธิบายเหตุผล และสิ่งนี้มีความหมายอย่างไรเมื่อเบสหนึ่งตัวในยีนเปลี่ยน", "2. A bull and a cow both carry casein genes, but only the lactating cow's udder makes casein. Explain using transcription factors, enhancers and hormones.": "2. โคตัวผู้และตัวเมียมียีนเคซีนทั้งคู่ แต่เฉพาะเต้านมของแม่โคที่ให้นมจึงสร้างเคซีน อธิบายด้วยแฟกเตอร์ถอดรหัส เอนแฮนเซอร์ และฮอร์โมน", "AUG UUU AAA GGC UGG, then UAG stops.": "AUG UUU AAA GGC UGG แล้ว UAG หยุด", "Three codons differ at the third base (CUU/CUG, GGA/GGC, AAA/AAG), and the stop codons (UAA, UGA) differ at the second base.": "โคดอน 3 ตัวต่างกันที่เบสที่สาม (CUU/CUG, GGA/GGC, AAA/AAG) ส่วนโคดอนหยุด (UAA, UGA) ต่างกันที่เบสที่สอง", "Line them up and compare base by base.": "เรียงให้ตรงกันแล้วเทียบทีละเบส", "Most differences are in the third base, which often does not change the amino acid.": "ความต่างส่วนใหญ่อยู่ที่เบสที่สาม ซึ่งมักไม่เปลี่ยนกรดอะมิโน", "Change T to U, then translate: AUG GAA UCU CAU UGA.": "เปลี่ยน T เป็น U แล้วแปลรหัส: AUG GAA UCU CAU UGA", "First turn the coding strand into mRNA by changing T to U.": "เปลี่ยนสายรหัสเป็น mRNA ก่อน โดยเปลี่ยน T เป็น U", "Met + the 21 amino acids of the cattle insulin A chain.": "Met + กรดอะมิโน 21 ตัวของสาย A อินซูลินโค", "The AUG starts at base": "AUG เริ่มที่เบส", "This exercise mRNA codes only for the A chain; in the cow it is cut from a larger protein.": "mRNA ของแบบฝึกนี้เป็นรหัสเฉพาะสาย A ในโค สาย A ถูกตัดออกจากโปรตีนที่ใหญ่กว่า", "Met + the 30 amino acids of the cattle insulin B chain.": "Met + กรดอะมิโน 30 ตัวของสาย B อินซูลินโค", "A8, A10 and B30.": "A8, A10 และ B30", "Only B30.": "เฉพาะ B30", "Cattle: A8 Ala, A10 Val, B30 Ala; human: Thr, Ile, Thr.": "โค: A8 Ala, A10 Val, B30 Ala; คน: Thr, Ile, Thr", "GCC → ACC (Thr): one change in the first base.": "GCC → ACC (Thr): เปลี่ยนหนึ่งตำแหน่งที่เบสแรก", "Find the Thr codons (ACx) in the table.": "หาโคดอนของ Thr (ACx) ในตาราง", "Same genome, different set of active factors.": "จีโนมเดียวกัน แต่ชุดแฟกเตอร์ที่ทำงานต่างกัน", "Estrogen enters the cell; its receptor binds DNA directly.": "เอสโตรเจนเข้าเซลล์ และตัวรับของมันจับดีเอ็นเอโดยตรง", "Regulatory changes alter how much protein is made, not its sequence.": "การเปลี่ยนแปลงส่วนควบคุมเปลี่ยนปริมาณโปรตีนที่สร้าง ไม่ใช่ลำดับของโปรตีน", "Hormones change, prolactin binds, JAK2 activates STAT5, STAT5 switches on casein, casein is made.": "ฮอร์โมนเปลี่ยน โพรแลกทินจับตัวรับ JAK2 กระตุ้น STAT5 STAT5 เปิดยีนเคซีน แล้วสร้างเคซีน", "STAT5 binds the casein gene's control region and switches transcription on": "STAT5 จับบริเวณควบคุมของยีนเคซีนและเปิดการถอดรหัส", "JAK2 activates STAT5, which moves into the nucleus": "JAK2 กระตุ้น STAT5 ซึ่งเคลื่อนเข้าสู่นิวเคลียส", "Casein mRNA is translated on polysomes and casein is secreted into milk": "mRNA เคซีนถูกแปลรหัสบนพอลิโซม และเคซีนถูกหลั่งเข้าสู่น้ำนม", "Around calving, progesterone falls and prolactin rises": "ช่วงคลอด โพรเจสเตอโรนลดลงและโพรแลกทินเพิ่มขึ้น", "Prolactin binds its receptor on udder cells": "โพรแลกทินจับตัวรับบนเซลล์เต้านม", "It is cut from a longer protein (preproinsulin)": "ถูกตัดออกจากโปรตีนที่ยาวกว่า (พรีโปรอินซูลิน)", "it differs from human insulin at fewer positions": "ต่างจากอินซูลินคนน้อยตำแหน่งกว่า", "Fewer differences from human insulin mean less chance of an immune reaction.": "ต่างจากอินซูลินคนน้อยกว่า จึงมีโอกาสกระตุ้นภูมิคุ้มกันน้อยกว่า", "Open web.expasy.org/translate, paste the sequence, and press Translate.": "เปิด web.expasy.org/translate วางลำดับ แล้วกด Translate", "Translate short mRNAs by hand, then the real cattle insulin A and B chains, and check them with ExPASy. The core path takes about 90 minutes. Answers save in this browser, so use the same device.": "แปลรหัส mRNA สั้น ๆ ด้วยมือ แล้วแปลสายเอและสายบีของอินซูลินโคจริง และตรวจด้วย ExPASy เส้นทางหลักใช้เวลาประมาณ 90 นาที คำตอบบันทึกในเบราว์เซอร์นี้ จึงควรใช้อุปกรณ์เครื่องเดิม", "Your details and the mission": "ข้อมูลของคุณและภารกิจ", "optional": "ไม่บังคับ", "Core path: Start, A, B, C, D and E": "เส้นทางหลัก: เริ่ม, A, B, C, D และ E", "ExPASy frame and preproinsulin (optional)": "เฟรม ExPASy และพรีโปรอินซูลิน (ไม่บังคับ)", "Optional. Two extra questions. Not in the 90-minute core.": "ไม่บังคับ คำถามเพิ่มสองข้อ ไม่อยู่ในเส้นทางหลัก 90 นาที", "More species questions (optional)": "คำถามเรื่องชนิดสัตว์เพิ่มเติม (ไม่บังคับ)", "Optional. A codon change and a history question. Not in the 90-minute core.": "ไม่บังคับ การเปลี่ยนโคดอนและคำถามประวัติ ไม่อยู่ในเส้นทางหลัก 90 นาที", "More regulation questions (optional)": "คำถามเรื่องการควบคุมยีนเพิ่มเติม (ไม่บังคับ)", "Optional. Transcription factors and enhancer mutations. Not in the 90-minute core.": "ไม่บังคับ แฟกเตอร์การถอดรหัสและการกลายพันธุ์ของเอนฮานเซอร์ ไม่อยู่ในเส้นทางหลัก 90 นาที", "Part B · extra questions (optional)": "ส่วน B · คำถามเพิ่ม (ไม่บังคับ)", "Part C · more species questions (optional)": "ส่วน C · คำถามชนิดสัตว์เพิ่ม (ไม่บังคับ)", "Part D · more regulation questions (optional)": "ส่วน D · คำถามการควบคุมยีนเพิ่ม (ไม่บังคับ)", "not attempted (optional)": "ยังไม่ได้ทำ (ไม่บังคับ)", "Core score (A to D)": "คะแนนส่วนหลัก (A ถึง D)", "Codon table": "ตารางโคดอน", "Name not entered": "ยังไม่ได้ใส่ชื่อ", "(not entered)": "(ยังไม่ได้ใส่)"};</script><script>(function(){
 var TH = window.__TH || {};
+var LKEY="lab_lang";
+function getLang(){try{return localStorage.getItem(LKEY)==="en"?"en":"both"}catch(e){return "both"}}
+var LANG=getLang();
+function optSync(){document.querySelectorAll("option[data-en]").forEach(function(o){var t=LANG==="en"?o.getAttribute("data-en"):o.getAttribute("data-en")+" \u00b7 "+o.getAttribute("data-th");if(o.textContent!==t)o.textContent=t;o.setAttribute("data-thk",o.textContent);});}
+function setLang(m){LANG=m==="en"?"en":"both";document.documentElement.setAttribute("data-lang",LANG);try{localStorage.setItem(LKEY,LANG)}catch(e){}
+  document.querySelectorAll(".langsw button").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-l")===LANG));});optSync();}
+function buildSwitch(){if(document.querySelector(".langsw"))return;var bar=document.querySelector(".bar");if(!bar)return;var d=document.createElement("div");d.className="langsw no-th";d.setAttribute("role","group");d.setAttribute("aria-label","Language");
+  d.innerHTML='<button type="button" data-l="both">EN + \u0e44\u0e17\u0e22</button><button type="button" data-l="en">EN</button>';d.addEventListener("click",function(e){var b=e.target.closest("button");if(b)setLang(b.getAttribute("data-l"));});bar.appendChild(d);}
+var PARE=/\s?\([^()]*[\u0E00-\u0E7F][^()]*\)/g;
+function wrapParen(){var root=document.querySelector("main");if(!root)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),list=[],n;
+  while((n=w.nextNode())){var v=n.nodeValue;if(v.indexOf("(")<0||!/[\u0E00-\u0E7F]/.test(v))continue;var p=n.parentNode;if(!p||!p.closest||p.closest("script,style,textarea,option,svg,.th2,.th,.thi,.no-th,.aln,.mrna,.seq,#steps"))continue;list.push(n);}
+  list.forEach(function(n){var v=n.nodeValue,last=0,frag=document.createDocumentFragment(),m,hit=false;PARE.lastIndex=0;
+    while((m=PARE.exec(v))){hit=true;if(m.index>last)frag.appendChild(document.createTextNode(v.slice(last,m.index)));var sp=document.createElement("span");sp.className="thi";sp.textContent=m[0];frag.appendChild(sp);last=m.index+m[0].length;}
+    if(!hit)return;if(last<v.length)frag.appendChild(document.createTextNode(v.slice(last)));n.parentNode.replaceChild(frag,n);});}
+var HINTIDX=null;
+function strip(h){return norm(String(h).replace(/<[^>]+>/g,""));}
+function buildHintIndex(){var idx={},seen=typeof WeakSet==="function"?new WeakSet():null;var src=[];try{src=window.__HQ?window.__HQ():[];}catch(e){}
+  function isQ(q){return q&&typeof q.k==="string"&&(typeof q.why==="string"||typeof q.hint==="string"||(typeof q.q==="string"&&("a" in q)));}
+  function walk(v,d){try{if(!v||typeof v!=="object"||v.nodeType||d>3)return;if(seen){if(seen.has(v))return;seen.add(v);}
+    if(Array.isArray(v)){v.forEach(function(x){walk(x,d+1);});return;}
+    if(isQ(v)&&!(v.k in idx))idx[v.k]=v;
+    Object.keys(v).forEach(function(key){var x;try{x=v[key];}catch(e){return;}if(x&&typeof x==="object")walk(x,d+1);});}catch(e){}}
+  src.forEach(function(v){walk(v,0);});
+  src.forEach(function(v){try{if(!v||typeof v!=="object"||Array.isArray(v)||isQ(v))return;var ks=Object.keys(v);if(ks.length<3)return;var hit=0;ks.forEach(function(k2){if(idx[k2]&&typeof v[k2]==="string")hit++;});if(hit===ks.length)ks.forEach(function(k2){if(!idx[k2].why)idx[k2].why=v[k2];});}catch(e){}});
+  return idx;}
+var NUDGE={mc:["Rule out the options you are sure are wrong, then reread the question.","\u0e15\u0e31\u0e14\u0e15\u0e31\u0e27\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e17\u0e35\u0e48\u0e41\u0e19\u0e48\u0e43\u0e08\u0e27\u0e48\u0e32\u0e1c\u0e34\u0e14\u0e2d\u0e2d\u0e01\u0e01\u0e48\u0e2d\u0e19 \u0e41\u0e25\u0e49\u0e27\u0e2d\u0e48\u0e32\u0e19\u0e42\u0e08\u0e17\u0e22\u0e4c\u0e2d\u0e35\u0e01\u0e04\u0e23\u0e31\u0e49\u0e07"],
+ num:["Write down what is given, choose the rule or formula from your notes, then calculate one step at a time. Check the units.","\u0e40\u0e02\u0e35\u0e22\u0e19\u0e2a\u0e34\u0e48\u0e07\u0e17\u0e35\u0e48\u0e42\u0e08\u0e17\u0e22\u0e4c\u0e43\u0e2b\u0e49\u0e21\u0e32 \u0e40\u0e25\u0e37\u0e2d\u0e01\u0e01\u0e0e\u0e2b\u0e23\u0e37\u0e2d\u0e2a\u0e39\u0e15\u0e23\u0e08\u0e32\u0e01\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01 \u0e41\u0e25\u0e49\u0e27\u0e04\u0e33\u0e19\u0e27\u0e13\u0e17\u0e35\u0e25\u0e30\u0e02\u0e31\u0e49\u0e19 \u0e41\u0e25\u0e30\u0e15\u0e23\u0e27\u0e08\u0e2b\u0e19\u0e48\u0e27\u0e22"],
+ txt:["Work it out on paper first, one base or letter at a time, then type your answer.","\u0e17\u0e33\u0e1a\u0e19\u0e01\u0e23\u0e30\u0e14\u0e32\u0e29\u0e01\u0e48\u0e2d\u0e19\u0e17\u0e35\u0e25\u0e30\u0e40\u0e1a\u0e2a\u0e2b\u0e23\u0e37\u0e2d\u0e17\u0e35\u0e25\u0e30\u0e15\u0e31\u0e27\u0e2d\u0e31\u0e01\u0e29\u0e23 \u0e41\u0e25\u0e49\u0e27\u0e08\u0e36\u0e07\u0e1e\u0e34\u0e21\u0e1e\u0e4c\u0e04\u0e33\u0e15\u0e2d\u0e1a"]};
+NUDGE.sel=NUDGE.mc;
+var TRYFIRST=["Try an answer and press Check first. Then the method opens.","\u0e25\u0e2d\u0e07\u0e15\u0e2d\u0e1a\u0e41\u0e25\u0e30\u0e01\u0e14\u0e15\u0e23\u0e27\u0e08\u0e01\u0e48\u0e2d\u0e19 \u0e41\u0e25\u0e49\u0e27\u0e27\u0e34\u0e18\u0e35\u0e04\u0e34\u0e14\u0e08\u0e30\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e2b\u0e49\u0e14\u0e39"];
+function hbox(label,labelTh,en,th){return '<p><b>'+label+'<span class="thi"> \u00b7 '+labelTh+'</span></b> '+en+(th?'<span class="th2">'+th+'</span>':'')+'</p>';}
+function hintScan(){var fbs=document.querySelectorAll('.fb[id^="fb-"]:not([data-hs])');if(!fbs.length)return;var rebuilt=false;if(!HINTIDX)HINTIDX=buildHintIndex();
+  fbs.forEach(function(fb){fb.setAttribute("data-hs","1");var segs=fb.id.slice(3).split("-");function find(){for(var i=1;i<segs.length;i++){var c=HINTIDX[segs.slice(i).join("-")];if(c)return c;}return null;}var q=find();if(!q&&!rebuilt){HINTIDX=buildHintIndex();rebuilt=true;q=find();}if(!q)return;
+    var row=document.createElement("div");row.className="hintrow no-th";row._fb=fb;row.innerHTML='<button type="button" class="hintbtn">Hint<span class="thi"> \u00b7 \u0e04\u0e33\u0e43\u0e1a\u0e49</span></button><div class="hintbox" hidden></div>';
+    fb.parentNode.insertBefore(row,fb.nextSibling);var btn=row.firstChild,box=row.lastChild,step=0;
+    btn.addEventListener("click",function(){
+      if(step===0){var ty=NUDGE[q.t]?q.t:(q.o?"mc":"num"),en=q.hint||NUDGE[ty][0],th=q.hint?lookup(strip(q.hint)):NUDGE[ty][1];box.innerHTML=hbox("Hint 1","\u0e04\u0e33\u0e43\u0e1a\u0e49 1",en,th);box.hidden=false;step=1;btn.innerHTML='Show the method<span class="thi"> \u00b7 \u0e27\u0e34\u0e18\u0e35\u0e04\u0e34\u0e14</span>';return;}
+      if(step===1){if(!fb.classList.contains("show")){box.innerHTML=box.innerHTML.split("<p class=\"tf\">")[0]+'<p class="tf">'+TRYFIRST[0]+'<span class="th2">'+TRYFIRST[1]+'</span></p>';return;}
+        var w=q.why||"Ask your instructor to go through this one with you.";box.innerHTML=hbox("Method","\u0e27\u0e34\u0e18\u0e35\u0e04\u0e34\u0e14",w,q.why?lookup(strip(q.why)):null);step=2;btn.hidden=true;}
+    });});}
+function hintSync(){document.querySelectorAll(".hintrow").forEach(function(r){r.hidden=!!(r._fb&&r._fb.classList.contains("ok"));});}
+var STARTS=[["My results show\u2026 because\u2026","\u0e1c\u0e25\u0e02\u0e2d\u0e07\u0e09\u0e31\u0e19\u0e41\u0e2a\u0e14\u0e07\u0e27\u0e48\u0e32\u2026 \u0e40\u0e1e\u0e23\u0e32\u0e30\u2026"],
+ ["This happened because\u2026","\u0e2a\u0e34\u0e48\u0e07\u0e19\u0e35\u0e49\u0e40\u0e01\u0e34\u0e14\u0e02\u0e36\u0e49\u0e19\u0e40\u0e1e\u0e23\u0e32\u0e30\u2026"],
+ ["Compared with \u2026, \u2026 is higher/lower because\u2026","\u0e40\u0e21\u0e37\u0e48\u0e2d\u0e40\u0e17\u0e35\u0e22\u0e1a\u0e01\u0e31\u0e1a \u2026 \u2026 \u0e2a\u0e39\u0e07\u0e01\u0e27\u0e48\u0e32/\u0e15\u0e48\u0e33\u0e01\u0e27\u0e48\u0e32 \u0e40\u0e1e\u0e23\u0e32\u0e30\u2026"],
+ ["On a farm, this means\u2026","\u0e43\u0e19\u0e1f\u0e32\u0e23\u0e4c\u0e21 \u0e2a\u0e34\u0e48\u0e07\u0e19\u0e35\u0e49\u0e2b\u0e21\u0e32\u0e22\u0e04\u0e27\u0e32\u0e21\u0e27\u0e48\u0e32\u2026"],
+ ["One thing I would test next is\u2026","\u0e2a\u0e34\u0e48\u0e07\u0e17\u0e35\u0e48\u0e2d\u0e22\u0e32\u0e01\u0e17\u0e14\u0e2a\u0e2d\u0e1a\u0e15\u0e48\u0e2d\u0e44\u0e1b\u0e04\u0e37\u0e2d\u2026"]];
+var LINEMSG=["Hello! In simple words: \u2026 So on your farm, I suggest \u2026","\u0e2a\u0e27\u0e31\u0e2a\u0e14\u0e35\u0e04\u0e23\u0e31\u0e1a/\u0e04\u0e48\u0e30 \u0e1e\u0e39\u0e14\u0e07\u0e48\u0e32\u0e22 \u0e46 \u0e04\u0e37\u0e2d \u2026 \u0e14\u0e31\u0e07\u0e19\u0e31\u0e49\u0e19\u0e43\u0e19\u0e1f\u0e32\u0e23\u0e4c\u0e21\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13 \u0e41\u0e19\u0e30\u0e19\u0e33\u0e43\u0e2b\u0e49 \u2026"];
+function insertAtCursor(ta,txt){var s=ta.selectionStart==null?ta.value.length:ta.selectionStart,e=ta.selectionEnd==null?s:ta.selectionEnd;var pre=ta.value.slice(0,s),post=ta.value.slice(e);var sep=pre&&!/\s$/.test(pre)?" ":"";ta.value=pre+sep+txt+post;var pos=(pre+sep+txt).length;try{ta.focus();ta.setSelectionRange(pos,pos);}catch(x){}ta.dispatchEvent(new Event("input",{bubbles:true}));}
+function chipRow(ta,idx,cls){var row=document.createElement("div");row.className="starters no-th "+cls;var lab=document.createElement("span");lab.className="stl";lab.textContent=idx===0?"Sentence starters:":"\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04\u0e40\u0e23\u0e34\u0e48\u0e21\u0e15\u0e49\u0e19:";row.appendChild(lab);
+  STARTS.forEach(function(p){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=p[idx];b.addEventListener("click",function(){insertAtCursor(ta,p[idx]);});row.appendChild(b);});
+  var l=document.createElement("button");l.type="button";l.className="chip line";l.textContent=idx===0?"Write it as a LINE message to a farmer":"\u0e40\u0e02\u0e35\u0e22\u0e19\u0e40\u0e1b\u0e47\u0e19\u0e02\u0e49\u0e2d\u0e04\u0e27\u0e32\u0e21 LINE \u0e16\u0e36\u0e07\u0e40\u0e01\u0e29\u0e15\u0e23\u0e01\u0e23";l.addEventListener("click",function(){insertAtCursor(ta,LINEMSG[idx]);});row.appendChild(l);return row;}
+function starterScan(){document.querySelectorAll("section.step").forEach(function(sec){var ti=sec.getAttribute("data-title")||"";if(!/Explain|Reflect/i.test(ti))return;
+  sec.querySelectorAll("textarea:not([data-st])").forEach(function(ta){ta.setAttribute("data-st","1");var r1=chipRow(ta,0,""),r2=chipRow(ta,1,"thi");ta.parentNode.insertBefore(r1,ta.nextSibling);ta.parentNode.insertBefore(r2,r1.nextSibling);});});}
+function progressSync(){var nav=document.getElementById("steps");if(!nav)return;var btns=[].slice.call(nav.querySelectorAll("button"));if(btns.length<4)return;var parts=btns.slice(1,-1);
+  function isOpt(b){var e=document.getElementById("s-"+b.dataset.step);return !!(e&&e.hasAttribute("data-opt"));}
+  var core=parts.filter(function(b){return !isOpt(b);});
+  var prog=document.getElementById("prog");if(!prog){prog=document.createElement("div");prog.id="prog";prog.className="prog no-th";prog.setAttribute("aria-live","polite");nav.parentNode.insertBefore(prog,nav.nextSibling);}
+  var curB=null;parts.forEach(function(b){if(b.getAttribute("aria-current")==="step")curB=b;});prog.hidden=!curB;if(!curB)return;
+  var ci=core.indexOf(curB);
+  var seg="";core.forEach(function(b,i){seg+='<i class="'+(i===ci?"cur":(b.classList.contains("done")?"done":""))+'"></i>';});
+  var h=(ci<0?'<span class="ptxt">Optional part, not counted in the progress bar<span class="thi"> \u00b7 \u0e2a\u0e48\u0e27\u0e19\u0e44\u0e21\u0e48\u0e1a\u0e31\u0e07\u0e04\u0e31\u0e1a \u0e44\u0e21\u0e48\u0e19\u0e31\u0e1a\u0e43\u0e19\u0e41\u0e16\u0e1a\u0e04\u0e27\u0e32\u0e21\u0e04\u0e37\u0e1a\u0e2b\u0e19\u0e49\u0e32</span></span>'
+    :'<span class="ptxt">Core part '+(ci+1)+' of '+core.length+'<span class="thi"> \u00b7 \u0e2a\u0e48\u0e27\u0e19\u0e2b\u0e25\u0e31\u0e01\u0e17\u0e35\u0e48 '+(ci+1)+' \u0e08\u0e32\u0e01 '+core.length+'</span></span>')+'<span class="pbar">'+seg+'</span>';
+  if(prog.getAttribute("data-s")!==h){prog.innerHTML=h;prog.setAttribute("data-s",h);}}
+function partSetup(){var tt={},oo={};document.querySelectorAll("#s-start table tr").forEach(function(tr){var c=tr.querySelectorAll("td");if(c.length<3)return;var L=c[0].textContent.trim();var m=c[2].textContent.match(/(\d+)\s*min/);if(/^[A-F]$/.test(L)){if(m)tt[L]=m[1];else if(/optional/i.test(c[2].textContent))oo[L]=1;}});
+  document.querySelectorAll("section.step[data-title]").forEach(function(sec){if(sec.hasAttribute("data-pp"))return;var m=(sec.getAttribute("data-title")||"").match(/^([A-F]) \u00b7/);if(!m)return;sec.setAttribute("data-pp","1");var h2=sec.querySelector("h2");if(!h2)return;var ins=h2,t=tt[m[1]];
+    if(t){var p=document.createElement("p");p.className="ptime no-th";p.innerHTML='Suggested time: about '+t+' min<span class="thi"> \u00b7 \u0e40\u0e27\u0e25\u0e32\u0e17\u0e35\u0e48\u0e41\u0e19\u0e30\u0e19\u0e33 \u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 '+t+' \u0e19\u0e32\u0e17\u0e35</span>';h2.parentNode.insertBefore(p,h2.nextSibling);ins=p;}
+    else if(oo[m[1]]){var p2=document.createElement("p");p2.className="ptime no-th";p2.innerHTML='Optional: not part of the 90-minute core<span class="thi"> \u00b7 \u0e44\u0e21\u0e48\u0e1a\u0e31\u0e07\u0e04\u0e31\u0e1a \u0e44\u0e21\u0e48\u0e2d\u0e22\u0e39\u0e48\u0e43\u0e19\u0e40\u0e2a\u0e49\u0e19\u0e17\u0e32\u0e07\u0e2b\u0e25\u0e31\u0e01 90 \u0e19\u0e32\u0e17\u0e35</span>';h2.parentNode.insertBefore(p2,h2.nextSibling);ins=p2;}
+    var d=document.createElement("div");d.className="partdone no-th";d.hidden=true;d.innerHTML='\u2713 Part complete: every question is correct<span class="thi"> \u00b7 \u0e17\u0e33\u0e04\u0e23\u0e1a\u0e41\u0e25\u0e49\u0e27 \u0e15\u0e2d\u0e1a\u0e16\u0e39\u0e01\u0e17\u0e38\u0e01\u0e02\u0e49\u0e2d\u0e43\u0e19\u0e2a\u0e48\u0e27\u0e19\u0e19\u0e35\u0e49</span>';ins.parentNode.insertBefore(d,ins.nextSibling);});}
+function partSync(){document.querySelectorAll("section.step[data-pp]").forEach(function(sec){var b=sec.querySelector(".partdone");if(!b)return;var rows=[].filter.call(sec.querySelectorAll(".hintrow"),function(r){return !r.closest(".chal");});var done=rows.length>0;rows.forEach(function(r){if(!(r._fb&&r._fb.classList.contains("ok")))done=false;});b.hidden=!done;});}
+var progWired=false;
+function progressAll(){partSetup();partSync();progressSync();if(!progWired){progWired=true;["click","change","input"].forEach(function(ev){document.addEventListener(ev,function(){setTimeout(function(){partSync();progressSync();},40);});});}}
+var THRE=/\s*\u00b7\s*[^\u00b7]*[\u0E00-\u0E7F][^\u00b7]*$/;
+function wrapInline(){var root=document.querySelector("main");if(!root)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),list=[],n;
+  while((n=w.nextNode())){var v=n.nodeValue;if(v.indexOf("\u00b7")<0||!/[\u0E00-\u0E7F]/.test(v))continue;var p=n.parentNode;if(!p||!p.closest||p.closest("script,style,textarea,option,svg,.th2,.th,.thi,.no-th,.aln,.mrna,.seq,#steps"))continue;list.push(n);}
+  list.forEach(function(n){var v=n.nodeValue,m=v.match(THRE);if(!m)return;var sp=document.createElement("span");sp.className="thi";sp.textContent=m[0];n.nodeValue=v.slice(0,v.length-m[0].length);n.parentNode.insertBefore(sp,n.nextSibling);});}
+
 var RULES = [
-  [/^(\d+) min$/, "$1 นาที"], [/^Check Part ([A-F])$/, "ตรวจส่วน $1"], [/^Next: Part ([A-F])$/, "ถัดไป: ส่วน $1"], [/^Start Part ([A-F])$/, "เริ่มส่วน $1"],
+  [/^(\d+) min$/, "$1 นาที"], [/^(\d+) \/ (\d+) \(optional\)$/, "$1 / $2 (ไม่บังคับ)"], [/^(\d+) \/ (\d+) \(not graded\)$/, "$1 / $2 (ไม่คิดคะแนน)"], [/^Check Part ([A-F])$/, "ตรวจส่วน $1"], [/^Next: Part ([A-F])$/, "ถัดไป: ส่วน $1"], [/^Start Part ([A-F])$/, "เริ่มส่วน $1"],
   [/^Score: (.+)$/, "คะแนน: $1"], [/^Breed generation (\d+)$/, "ผสมพันธุ์รุ่นที่ $1"], [/^Flagged: (\d+) of (\d+)$/, "ทำเครื่องหมายแล้ว: $1 จาก $2"],
   [/^Load exactly (\d+) tubes\.$/, "ใส่ให้ครบ $1 หลอด"], [/^Mistakes found: (\d+) of (\d+)\..*$/, "พบที่ผิด $1 จาก $2 ตำแหน่ง เทียบแต่ละเบสกับเบสคู่บนแม่แบบ"],
   [/^(\d+) of (\d+) boxes correct \((\d+) of (\d+) chromosomes placed\)\..*$/, "ถูก $1 จาก $2 ช่อง (วางแล้ว $3 จาก $4 แท่ง) นับโครโมโซมใหม่ก่อนบันทึก 2n และเลือกเพศของสัตว์"],
   [/^(\d+) of (\d+) boxes correct\. Count the microchromosomes.*$/, "ถูก $1 จาก $2 ช่อง นับไมโครโครโมโซมใหม่ (ทำเครื่องหมายทีละจุด) 2n = โครโมโซมในคาริโอแกรมรวมไมโครโครโมโซม และเลือกเพศของนก"],
   [/^Microchromosomes marked: (\d+)$/, "ทำเครื่องหมายไมโครโครโมโซมแล้ว: $1"], [/^Gel (\d+)$/, "เจล $1"], [/^Run (\d+)$/, "ครั้งที่ $1"], [/^Copied$/, "คัดลอกแล้ว"], [/^Tap again to (.+)$/, "แตะอีกครั้งเพื่อยืนยัน"],
-  [/^Part ([A-F]) · (.+)$/, function(m){ var r = look(m[2]); return "ส่วน " + m[1] + (r ? " · " + r : ""); }]
+  [/^Part ([A-F]) · (.+)$/, function(m){ var r = look(m[2]); return "ส่วน " + m[1] + (r ? " · " + r : ""); }],
+  [/^Created (.+)$/, "สร้างเมื่อ $1"],
+  [/^Optional: (\d+) \/ (\d+)$/, "ไม่บังคับ: $1 / $2"],
+  /*PFX*/[/^[\s\S]{30,}$/, function(m){ var s = m[0], best = null; for (var k in TH){ if (k.length >= 30 && k.length < s.length && s.indexOf(k) === 0 && (!best || k.length > best.length)) best = k; } return best ? TH[best] : null; }]
 ];
 function norm(s){ return String(s).replace(/\s+/g, " ").trim(); }
 function look(s){ if (Object.prototype.hasOwnProperty.call(TH, s)) return TH[s]; return null; }
@@ -492,28 +660,48 @@ function fbThai(s){
   return pre + (rest ? " " + rest : "");
 }
 function baseText(el){ var t = ""; el.childNodes.forEach(function(n){ if (n.nodeType === 1 && n.classList && (n.classList.contains("th2") || n.classList.contains("badge") || n.classList.contains("ddh") || n.classList.contains("ddb"))) return; t += n.textContent; }); return norm(t); }
-var SEL = "h1, h3, p, li, label.field, th, td, .opts label span, .chk span, button, option, .key span, .legend span, .tag, .fb, .ddt, .mtn, .mtf";
+var SEL = "h1, h2, summary, .score, .who, h3, p, li, label.field, th, td, .opts label span, .chk span, button, option, .key span, .legend span, .tag, .fb, .ddt, .mtn, .mtf";
 var SKIP = "#steps, .no-th, .aln, .mrna, .seq, svg, .copybox";
 function apply(){
   document.querySelectorAll(SEL).forEach(function(el){
     if (el.closest(SKIP) || el.classList.contains("dditem")) return;
-    if (el.querySelector("p, li, div, table, h3, ul, ol, select, input, textarea")) return;
+    if (el.classList.contains("fb") && el.querySelector("p, div, table")){
+      var own = norm(Array.prototype.filter.call(el.childNodes, function(n){ return n.nodeType === 3; }).map(function(n){ return n.nodeValue; }).join(""));
+      if (!own || /[\u0E00-\u0E7F]/.test(own)) return;
+      var oldO = el.querySelector(":scope > .th2.own");
+      if (el.getAttribute("data-thk") === own && oldO) return;
+      el.setAttribute("data-thk", own);
+      if (oldO) oldO.remove();
+      var thO = fbThai(own); if (!thO) return;
+      var spO = document.createElement("span"); spO.className = "th2 own"; spO.textContent = thO;
+      el.insertBefore(spO, el.querySelector(":scope > p, :scope > div, :scope > table")); return;
+    }
+    if (el.querySelector("p, li, div, table, h3, ul, ol, select, textarea") || (el.tagName !== "LABEL" && el.querySelector("input"))) return;
     var key = baseText(el); if (!key) return;
-    if (el.getAttribute("data-thk") === key) return;
+    if (el.getAttribute("data-thk") === key && (el.tagName === "OPTION" || el.querySelector(":scope > .th2"))) return;
     el.setAttribute("data-thk", key);
     if (/[\u0E00-\u0E7F]/.test(key) && el.tagName !== "BUTTON") return;
     var th = el.classList.contains("fb") ? fbThai(key) : lookup(key);
     var old = el.querySelector(":scope > .th2"); if (old) old.remove();
     if (!th) return;
-    if (el.tagName === "OPTION"){ el.textContent = key + " · " + th; el.setAttribute("data-thk", el.textContent); return; }
-    var sp = document.createElement("span"); sp.className = "th2" + (el.tagName === "BUTTON" || el.classList.contains("mtn") || el.classList.contains("mtf") ? " inl" : ""); sp.textContent = th; el.appendChild(sp);
+    if (el.tagName === "OPTION"){ el.setAttribute("data-en", key); el.setAttribute("data-th", th); el.textContent = LANG === "en" ? key : key + " · " + th; el.setAttribute("data-thk", el.textContent); return; }
+    var sp = document.createElement("span"); sp.className = "th2" + (el.tagName === "BUTTON" || el.classList.contains("score") || el.classList.contains("who") || el.classList.contains("mtn") || el.classList.contains("mtf") ? " inl" : ""); sp.textContent = th; el.appendChild(sp);
   });
+  wrapInline();
+  wrapParen();
+  hintScan();
+  hintSync();
+  starterScan();
+  progressAll();
 }
 var pend = false;
 function schedule(){ if (pend) return; pend = true; (window.requestAnimationFrame || setTimeout)(function(){ pend = false; apply(); }); }
 if (window.MutationObserver) new MutationObserver(function(muts){ for (var i = 0; i < muts.length; i++){ var t = muts[i].target; if (t && t.classList && t.classList.contains("th2")) continue; schedule(); return; } }).observe(document.body, {childList:true, subtree:true, characterData:true});
+buildSwitch();
+setLang(LANG);
 apply();
 window.__thApply = apply;
+window.__setLang = setLang;
 })();
 </script><!--/BIL-JS-->
 </body>

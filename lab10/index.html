@@ -112,10 +112,48 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
 .homebtn:hover{border-color:var(--brand)}
 .sitefoot{margin:40px auto 24px;max-width:880px;padding:18px 20px;border-top:1px solid var(--line);text-align:center;font-size:13px;line-height:1.6;color:var(--muted,#5E6E68)}
 .sitefoot p{margin:2px 0}.sitefoot b{color:var(--brand)}
-</style><!--/BIL-CSS--></head>
+
+html[data-lang="en"] .th2,html[data-lang="en"] .th,html[data-lang="en"] .thi{display:none!important}
+.langsw{margin-left:auto;display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.langsw button{font:inherit;font-size:13px;font-weight:700;border:0;background:transparent;color:var(--muted,#5E6E68);padding:6px 12px;cursor:pointer;white-space:nowrap}
+.langsw button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink,#fff)}
+.mission{border-left:6px solid var(--gold,#C99A2E);background:var(--brand-soft,#EEF3F0);border-radius:12px;padding:14px 18px;margin:16px 0}
+.mission .mtag{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--brand)}
+.mission .mtext{margin:0;font-weight:600;line-height:1.5}
+.mission .th2{margin-top:6px}
+.hintrow{margin:4px 0 0}
+.hintbtn{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--brand);border-radius:999px;padding:3px 12px;cursor:pointer}
+.hintbtn:hover{border-color:var(--brand)}
+.hintbox{margin-top:6px;padding:8px 12px;border-left:4px solid var(--gold,#C99A2E);background:var(--brand-soft,#EEF3F0);border-radius:8px;font-size:15px}
+.hintbox p{margin:0 0 6px}.hintbox p:last-child{margin-bottom:0}.hintbox .th2{margin-top:2px}
+.starters{flex-wrap:wrap;gap:6px;margin:6px 0 4px;align-items:center}
+.starters:not(.thi),html:not([data-lang="en"]) .starters.thi{display:flex}
+.starters .stl{font-size:13px;color:var(--muted,#5E6E68);margin-right:2px}
+.starters .chip{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--brand);border-radius:999px;padding:3px 10px;cursor:pointer}
+.starters .chip:hover{border-color:var(--brand)}
+.starters .chip.line{border-color:var(--gold,#C99A2E)}
+.prog{max-width:1080px;margin:0 auto;padding:0 20px 10px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted,#5E6E68)}
+.prog[hidden]{display:none}
+.prog .ptxt{white-space:nowrap;font-weight:600}
+.prog .pbar{display:flex;gap:4px;flex:1;max-width:320px}
+.prog .pbar i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.prog .pbar i.done{background:var(--ok,#1E6B4A)}.prog .pbar i.cur{background:var(--gold,#C99A2E)}
+.ptime{margin:0 0 10px;font-size:14px;color:var(--muted,#5E6E68)}
+.partdone{margin:10px 0;padding:8px 12px;border-radius:10px;background:var(--ok-soft,#DDEFE6);font-weight:600}
+.partdone[hidden]{display:none}
+.need{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 18px;margin:12px 0}
+.need .ntag{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--brand)}
+.need ul{margin:0;padding-left:0;list-style:none}
+.need li{padding:3px 0}
+.need li::before{content:"\2610\00a0";color:var(--brand)}
+.seq .hl.f{background:#F2D98A;border-radius:3px}.seq .hl.r{background:#BFD9EE;border-radius:3px}
+.contest .bignum{display:flex;align-items:baseline;gap:12px;margin:4px 0 8px}.contest .bignum b{font-family:var(--head);font-size:44px;color:var(--brand);line-height:1}.contest .bignum span{font-size:14px;color:var(--muted,#5E6E68)}
+details.chal{border:1px dashed var(--gold);border-radius:14px;padding:10px 16px;margin:22px 0;background:var(--surface)}
+details.chal>summary{cursor:pointer;font-weight:700;font-size:18px}
+</style><script>try{if(localStorage.getItem("lab_lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script><!--/BIL-CSS--></head>
 <body>
 <header>
-  <div class="bar"><!--BIL-HOME--><a class="homebtn" href="../index.html">← Home · หน้าหลัก</a><!--/BIL-HOME-->
+  <div class="bar"><!--BIL-HOME--><a class="homebtn" href="../index.html">← Home<span class="thi"> · หน้าหลัก</span></a><!--/BIL-HOME-->
     <h1>Lab Worksheet 10 · Tools and techniques</h1>
     <span class="who" id="who">710 114 Animal Genetics</span>
   </div>
@@ -125,7 +163,10 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
 
 <section class="step" id="s-start" data-title="Start">
   <h2>Before you begin <span class="th">· ก่อนเริ่ม</span></h2>
-  <p class="lead">Practise the instruments you will use on lab day, do the calculations for buffers and gels, design a primer pair, and read virtual gels for pig and chick DNA tests. Answers save in this browser, so use the same device for the whole session.</p>
+  <p class="ptime no-th">Suggested time: about 5 min<span class="thi"> · เวลาที่แนะนำ ประมาณ 5 นาที</span></p>
+  <p class="lead">Practise the instruments for lab day, do the buffer and gel calculations, design a primer pair, and read virtual gels. The core path takes about 90 minutes. Answers save in this browser, so use the same device.</p>
+  <div class="mission no-th"><p class="mtag">MISSION <span class="th2 inl">· ภารกิจ</span></p><p class="mtext">Next week you run a real DNA test. Today you get ready: pipette accurately, prepare your solutions, design a primer pair and read virtual gels for pig and bird DNA.</p><p class="th2">สัปดาห์หน้าคุณจะตรวจดีเอ็นเอจริง วันนี้เตรียมตัว ใช้ปิเปตให้แม่นยำ เตรียมสารละลาย ออกแบบไพรเมอร์หนึ่งคู่ และอ่านเจลเสมือนของดีเอ็นเอสุกรและสัตว์ปีก</p></div>
+  <div class="need no-th"><p class="ntag">WHAT YOU NEED <span class="th2 inl">· สิ่งที่ต้องเตรียม</span></p><ul><li>Calculator for solutions and gels<span class="thi"> · เครื่องคิดเลขสำหรับสารละลายและเจล</span></li><li>Instruments at your bench: micropipettes, balance, centrifuge (groups of 4)<span class="thi"> · เครื่องมือที่โต๊ะปฏิบัติการ: ไมโครปิเปต เครื่องชั่ง เครื่องปั่นเหวี่ยง (กลุ่มละ 4 คน)</span></li><li>Laptop or tablet (recommended)<span class="thi"> · แล็ปท็อปหรือแท็บเล็ต (แนะนำ)</span></li><li>Class 10 slides for reference<span class="thi"> · สไลด์ครั้งที่ 10 ไว้เปิดดู</span></li></ul></div>
   <div class="card">
     <label class="field" for="f-name">Full name</label><input type="text" id="f-name" autocomplete="name">
     <label class="field" for="f-id">Student ID</label><input type="text" id="f-id" inputmode="numeric">
@@ -133,11 +174,13 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
   </div>
   <table class="tbl" aria-label="Parts of this worksheet">
     <tr><th>Part</th><th>What you do</th><th>Time</th></tr>
-    <tr><td>A</td><td>Instruments: micropipettes, balance, centrifuge (hands-on, groups of 4) · เครื่องมือ</td><td>45 min</td></tr>
-    <tr><td>B</td><td>Solution calculations · คำนวณสารละลาย</td><td>25 min</td></tr>
-    <tr><td>C</td><td>Design a primer pair · ออกแบบไพรเมอร์</td><td>40 min</td></tr>
-    <tr><td>D</td><td>Virtual gel · เจลเสมือน</td><td>40 min</td></tr>
-    <tr><td>E</td><td>Explain · อธิบาย</td><td>20 min</td></tr>
+    <tr><td>Start</td><td>Your details and the mission</td><td>5 min</td></tr>
+    <tr><td>A</td><td>Instruments: micropipettes, balance, centrifuge (hands-on, groups of 4) · เครื่องมือ</td><td>25 min</td></tr>
+    <tr><td>B</td><td>Solution calculations · คำนวณสารละลาย</td><td>15 min</td></tr>
+    <tr><td>C</td><td>Design a primer pair · ออกแบบไพรเมอร์</td><td>20 min</td></tr>
+    <tr><td>D</td><td>Virtual gel · เจลเสมือน</td><td>15 min</td></tr>
+    <tr><td>E</td><td>Explain · อธิบาย</td><td>10 min</td></tr>
+    <tr><th>Total</th><th>Core path: Start, A, B, C, D and E</th><th>90 min</th></tr>
   </table>
   <p class="note">Groups waiting for the instruments start with Parts B to D, then come back to Part A.</p>
   <div class="row"><button class="btn" data-go="A">Start Part A</button></div>
@@ -147,10 +190,18 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
   <h2>Part A · Instruments <span class="th">· ไมโครปิเปต เครื่องชั่ง เครื่องปั่นเหวี่ยง</span></h2>
   <div class="card">
     <h3 style="margin-top:0">A1 · How accurate is your pipetting?</h3>
-    <p class="note" style="margin:0 0 8px">Tare a weighing boat on the balance, pipette distilled water into it, and record the mass shown <b>in grams</b>. Re-tare between readings. Water at room temperature: 1 µL ≈ 1 mg, so 0.200 g ≈ 200 µL. Use the analytical balance (0.0001 g) for the P20.</p>
+    <ol class="note">
+      <li>Tare a weighing boat on the balance.</li>
+      <li>Pipette distilled water into the boat.</li>
+      <li>Record the mass in grams, then re-tare.</li>
+      <li>Remember: 1 µL of water weighs about 1 mg.</li>
+      <li>Use the 0.0001 g balance for the P20.</li>
+    </ol>
+    <p class="note" style="margin:0 0 8px">Core: do the P200 row. The P1000 and P20 rows are optional.</p>
     <table class="ptab"><tr><th>Pipette</th><th>Set to</th><th>Rep 1 (g)</th><th>Rep 2 (g)</th><th>Rep 3 (g)</th><th>Mean (µL)</th><th>Accuracy</th><th>CV</th></tr>
       <tbody id="A-ptab"></tbody></table>
     <p class="note">Aim for accuracy 97–103% and CV ≤ 2%. Outside that, check your technique (first stop, angle, slow release) and repeat.</p>
+    <div class="contest no-th" id="A-contest"></div>
     <div id="A-qs1"></div>
   </div>
   <div class="card">
@@ -159,6 +210,12 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
     <div class="rotors" id="A-rotors"></div>
   </div>
   <div id="A-qs2"></div>
+  <details class="chal" id="A-more">
+    <summary>One more calculation (optional)</summary>
+    <p class="note">Optional. Not in the 90-minute core.</p>
+    <div id="A-qs1-opt"></div>
+    <div class="row"><span class="score" id="A-score-opt"></span></div>
+  </details>
   <div class="row"><button class="btn" id="A-check">Check Part A</button><span class="score" id="A-score"></span></div>
   <div class="row"><button class="btn ghost" data-go="B">Next: Part B</button></div>
 </section>
@@ -166,7 +223,20 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
 <section class="step" id="s-B" data-title="B · Calculations">
   <h2>Part B · Solution calculations <span class="th">· คำนวณสารละลาย</span></h2>
   <p class="lead">Use C₁V₁ = C₂V₂ and % (w/v) = grams per 100 mL.</p>
+  <div class="card"><h3 style="margin-top:0">Set up the first two answers</h3>
+    <ol class="note">
+      <li>Dilution: C₁ is the stock, C₂ the strength you want.</li>
+      <li>Then V₁ = C₂ × V₂ ÷ C₁.</li>
+      <li>Agarose: grams = % × volume (mL) ÷ 100.</li>
+      <li>Keep full values. Round only the final answer.</li>
+    </ol></div>
   <div id="B-qs"></div>
+  <details class="chal" id="B-more">
+    <summary>Two more calculations (optional)</summary>
+    <p class="note">Optional. Master mix and loading dye. Not in the 90-minute core.</p>
+    <div id="B-qs-opt"></div>
+    <div class="row"><span class="score" id="B-score-opt"></span></div>
+  </details>
   <div class="row"><button class="btn" id="B-check">Check Part B</button><span class="score" id="B-score"></span></div>
   <div class="row"><button class="btn ghost" data-go="C">Next: Part C</button></div>
 </section>
@@ -180,8 +250,15 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
     <label class="field" for="C-try">Type any primer to see its length, GC content and Tm (Wallace rule)</label>
     <input type="text" id="C-try" class="mono" autocomplete="off" spellcheck="false">
     <p id="C-tryout" class="note" style="margin:6px 0 0"></p>
+    <p id="C-bind" class="note no-th" role="status" style="margin:4px 0 0"></p>
   </div>
   <div id="C-qs"></div>
+  <details class="chal" id="C-more">
+    <summary>GC content and the reverse Tm (optional)</summary>
+    <p class="note">Optional. Not in the 90-minute core.</p>
+    <div id="C-qs-opt"></div>
+    <div class="row"><span class="score" id="C-score-opt"></span></div>
+  </details>
   <div class="row"><button class="btn" id="C-check">Check Part C</button><span class="score" id="C-score"></span></div>
   <div class="row"><button class="btn ghost" data-go="D">Next: Part D</button></div>
 </section>
@@ -191,7 +268,7 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
   <div class="card">
     <div class="gelctl">
       <label for="D-gelsel"><b>Gel</b></label>
-      <select id="D-gelsel" style="max-width:280px"><option value="0">Gel 1 · unknown sizes</option><option value="1">Gel 2 · pig halothane PCR-RFLP</option><option value="2">Gel 3 · chick CHD1 sexing</option></select>
+      <select id="D-gelsel" style="max-width:280px"><option value="0">Gel 1 · unknown sizes</option><option value="1">Gel 2 · pig halothane PCR-RFLP</option><option value="2">Gel 3 · bird CHD1 sexing</option></select>
       <label for="D-agar"><b>Agarose</b></label>
       <select id="D-agar" style="max-width:120px"><option value="1">1%</option><option value="2" selected>2%</option></select>
       <button class="btn ghost" id="D-run" type="button">Run gel</button>
@@ -200,6 +277,12 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
     <div class="gelwrap"><svg id="D-gel" width="640" height="420" viewBox="0 0 640 420" role="img" aria-label="Virtual agarose gel"></svg></div>
   </div>
   <div id="D-qs"></div>
+  <details class="chal" id="D-more">
+    <summary>More gel reading (optional)</summary>
+    <p class="note">Optional. Gel 1 size U2, two more pigs and two more birds. Not in the 90-minute core.</p>
+    <div id="D-qs-opt"></div>
+    <div class="row"><span class="score" id="D-score-opt"></span></div>
+  </details>
   <div class="row"><button class="btn" id="D-check">Check Part D</button><span class="score" id="D-score"></span></div>
   <div class="row"><button class="btn ghost" data-go="E">Next: Part E</button></div>
 </section>
@@ -221,10 +304,10 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
 
 </main>
 <!--BIL-FOOT--><footer class="sitefoot no-th">
-  <p><b>Asst. Prof. Pawat Seritrakul, PhD</b> · ผศ.ดร.ภวัต เสรีตระกูล</p>
-  <p>710 114 Animal Genetics · พันธุศาสตร์สัตว์</p>
-  <p>Animal Science Program · หลักสูตรสัตวศาสตร์</p>
-  <p>Faculty of Animal Sciences and Agricultural Technology, Silpakorn University · คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร</p>
+  <p><b>Asst. Prof. Pawat Seritrakul, PhD</b><span class="thi"> · ผศ.ดร.ภวัต เสรีตระกูล</span></p>
+  <p>710 114 Animal Genetics<span class="thi"> · พันธุศาสตร์สัตว์</span></p>
+  <p>Animal Science Program<span class="thi"> · หลักสูตรสัตวศาสตร์</span></p>
+  <p>Faculty of Animal Sciences and Agricultural Technology, Silpakorn University<span class="thi"> · คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร</span></p>
 </footer>
 <!--/BIL-FOOT-->
 
@@ -257,15 +340,17 @@ updateWho();
 
 /* ---------- generic questions ---------- */
 function buildQs(part, host, list){
-  var h = "";
+  var h = "", ho = "";
   list.forEach(function(q){
+    var hh = h; h = "";
     h += "<div class='q'>";
     if (q.t === "mc"){ h += "<p>" + q.n + ". " + q.q + "</p><div class='opts'>"; q.o.forEach(function(o, j){ h += "<label><input type='radio' name='" + part + "-" + q.k + "' value='" + j + "'> <span>" + o + "</span></label>"; }); h += "</div>"; }
     else if (q.t === "sel"){ h += "<label class='field' for='" + part + "-" + q.k + "'>" + q.n + ". " + q.q + "</label><select id='" + part + "-" + q.k + "' style='max-width:240px'><option value=''>Choose…</option>" + q.o.map(function(o, j){ return "<option value='" + j + "'>" + o + "</option>"; }).join("") + "</select>"; }
     else h += "<label class='field' for='" + part + "-" + q.k + "'>" + q.n + ". " + q.q + "</label><input type='text' id='" + part + "-" + q.k + "' " + (q.t === "txt" ? "class='mono' autocomplete='off' spellcheck='false'" : "inputmode='decimal' style='max-width:200px'") + ">";
     h += "<div class='fb' id='fb-" + part + "-" + q.k + "'></div></div>";
+    if (q.opt && $(host + "-opt")){ ho += h; h = hh; } else h = hh + h;
   });
-  $(host).innerHTML = h;
+  $(host).innerHTML = h; if ($(host + "-opt")) $(host + "-opt").innerHTML = ho;
   list.forEach(function(q){
     if (q.t === "mc") document.querySelectorAll("input[name='" + part + "-" + q.k + "']").forEach(function(r){ if (String(state[part][q.k]) === r.value) r.checked = true; r.addEventListener("change", function(){ state[part][q.k] = Number(r.value); save(); }); });
     else if (q.t === "sel"){ var s = $(part + "-" + q.k); if (state[part][q.k] != null) s.value = String(state[part][q.k]); s.addEventListener("change", function(){ state[part][q.k] = s.value === "" ? null : Number(s.value); save(); }); }
@@ -280,7 +365,7 @@ function checkList(part, list, show){
     else if (q.t === "txt") ok = clean(v) === a;
     else ok = isFinite(a) && (q.rel ? Math.abs(parseNum(v) - a) <= Math.abs(a) * q.rel : close(parseNum(v), a, q.tol || 0));
     if (ok) n++;
-    if (show){ var f = $("fb-" + part + "-" + q.k); f.className = "fb show " + (ok ? "ok" : "bad"); f.textContent = ok ? "Correct. " + (q.why || "") : "Not yet. " + (q.hint || "Check your working."); }
+    if (show && !(q.opt && (state[part][q.k] == null || state[part][q.k] === ""))){ var f = $("fb-" + part + "-" + q.k); f.className = "fb show " + (ok ? "ok" : "bad"); f.removeAttribute("data-thk"); f.textContent = ok ? "Correct. " + (q.why || "") : "Not yet. " + (q.hint || "Check your working."); }
   });
   return n;
 }
@@ -293,19 +378,25 @@ function pipStats(i){
   var m = (r[0] + r[1] + r[2]) / 3, sd = Math.sqrt(r.reduce(function(s, x){ return s + (x - m) * (x - m); }, 0) / 2);
   return {mean:m, acc:100 * m / PIPS[i][1], cv:100 * sd / m};
 }
+function drawContest(){ var el = $("A-contest"); if (!el) return; var st = pipStats(1);
+  if (!st){ el.innerHTML = ""; return; }
+  var dev = Math.abs(st.acc - 100), score = dev + st.cv, ok = st.acc >= 97 && st.acc <= 103 && st.cv <= 2;
+  el.innerHTML = '<h4 style="margin:10px 0 4px">Pipetting contest<span class="thi"> \u00b7 \u0e01\u0e32\u0e23\u0e41\u0e02\u0e48\u0e07\u0e02\u0e31\u0e19\u0e01\u0e32\u0e23\u0e43\u0e0a\u0e49\u0e1b\u0e34\u0e40\u0e1b\u0e15</span></h4>'
+   + '<div class="bignum"><b>' + score.toFixed(2) + '</b><span>your score (P200): |accuracy \u2212 100| + CV, lower is better<span class="thi"> \u00b7 \u0e04\u0e30\u0e41\u0e19\u0e19\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13 (P200) = |\u0e04\u0e27\u0e32\u0e21\u0e41\u0e21\u0e48\u0e19 \u2212 100| + CV \u0e22\u0e34\u0e48\u0e07\u0e15\u0e48\u0e33\u0e22\u0e34\u0e48\u0e07\u0e14\u0e35</span></span></div>'
+   + '<p style="margin:0">Accuracy ' + st.acc.toFixed(1) + '%, CV ' + st.cv.toFixed(1) + '%. ' + (ok ? 'Inside the aim (97\u2013103% and CV \u2264 2%).' : 'Outside the aim: check your technique and repeat.') + ' Write your group and score on the board. <b>The lowest score wins.</b><span class="thi"><br>\u0e04\u0e27\u0e32\u0e21\u0e41\u0e21\u0e48\u0e19 ' + st.acc.toFixed(1) + '% CV ' + st.cv.toFixed(1) + '% \u0e40\u0e02\u0e35\u0e22\u0e19\u0e01\u0e25\u0e38\u0e48\u0e21\u0e41\u0e25\u0e30\u0e04\u0e30\u0e41\u0e19\u0e19\u0e1a\u0e19\u0e01\u0e23\u0e30\u0e14\u0e32\u0e19 <b>\u0e04\u0e30\u0e41\u0e19\u0e19\u0e15\u0e48\u0e33\u0e17\u0e35\u0e48\u0e2a\u0e38\u0e14\u0e0a\u0e19\u0e30</b></span></p>'; }
 function drawPipRow(i){
   var s = pipStats(i), row = $("A-prow" + i);
   row.querySelector(".pm").textContent = s ? s.mean.toFixed(1) : "–";
   row.querySelector(".pa").innerHTML = s ? s.acc.toFixed(1) + "% <span class='okpill " + (s.acc >= 97 && s.acc <= 103 ? "good'>OK" : "badp'>re-check") + "</span>" : "–";
   row.querySelector(".pc").innerHTML = s ? s.cv.toFixed(1) + "% <span class='okpill " + (s.cv <= 2 ? "good'>OK" : "badp'>re-check") + "</span>" : "–";
-}
+ drawContest(); }
 $("A-ptab").innerHTML = PIPS.map(function(p, i){
   return "<tr id='A-prow" + i + "'><td><b>" + p[0] + "</b></td><td>" + p[1] + " µL</td>" + [1, 2, 3].map(function(k){ return "<td><input type='text' inputmode='decimal' id='A-p" + i + "_" + k + "' aria-label='" + p[0] + " replicate " + k + " in grams'></td>"; }).join("") + "<td class='pm'>–</td><td class='pa'>–</td><td class='pc'>–</td></tr>";
 }).join("");
 PIPS.forEach(function(p, i){ [1, 2, 3].forEach(function(k){ var e = $("A-p" + i + "_" + k); e.value = state.A.pip[i + "_" + k] || ""; e.addEventListener("input", function(){ state.A.pip[i + "_" + k] = e.value; drawPipRow(i); save(); }); }); drawPipRow(i); });
 var AQ1 = [
  {n:1, k:"a1", t:"num", q:"Using your P200 readings, calculate its accuracy (%) yourself and type it (one decimal place).", a:function(){ var s = pipStats(1); return s ? s.acc : NaN; }, tol:0.15, why:"Accuracy = mean volume ÷ set volume × 100.", hint:"Fill all three P200 readings first. Mean (in µL) ÷ 200 × 100."},
- {n:2, k:"a2", t:"num", q:"A student's P20 readings are 0.0196, 0.0201 and 0.0199 g. What is the mean volume in µL?", a:19.87, tol:0.05, why:"(19.6 + 20.1 + 19.9) ÷ 3 = 19.87 µL."}
+ {n:5, k:"a2", opt:1, t:"num", q:"A student's P20 readings are 0.0196, 0.0201 and 0.0199 g. What is the mean volume in µL?", a:19.9, tol:0.05, why:"(19.6 + 20.1 + 19.9) ÷ 3 = 19.866…, so 19.9 µL (3 significant figures)."}
 ];
 buildQs("A", "A-qs1", AQ1);
 
@@ -331,13 +422,16 @@ function checkRot(show){
   return n;
 }
 var AQ2 = [
- {n:3, k:"a3", t:"mc", q:"What goes in a balance tube?", o:["Nothing: an empty tube","Water, the same volume as the samples","Any sample tube from the next group"], a:1},
- {n:4, k:"a4", t:"mc", q:"Why can 5 equal tubes never be balanced in a 12-place rotor?", o:["5 does not divide 12 evenly, so no symmetric arrangement exists","The rotor only spins with even numbers by law","5 tubes are too light"], a:0, why:"With 12 places you can balance 2, 3, 4 and 6 tubes symmetrically; add a water tube to reach 6."},
- {n:5, k:"a5", t:"mc", q:"Before weighing, the balance should be…", o:["tared with the empty boat on it, doors closed","zeroed with the water already in the boat","calibrated by the student each time"], a:0}
+ {n:2, k:"a3", t:"mc", q:"What goes in a balance tube?", o:["Nothing: an empty tube","Water, the same volume as the samples","Any sample tube from the next group"], a:1},
+ {n:3, k:"a4", t:"mc", q:"Why can 5 equal tubes never be balanced in a 12-place rotor?", o:["5 does not divide 12 evenly, so no symmetric arrangement exists","The rotor only spins with even numbers by law","5 tubes are too light"], a:0, why:"With 12 places you can balance 2, 3, 4 and 6 tubes symmetrically; add a water tube to reach 6."},
+ {n:4, k:"a5", t:"mc", q:"Before weighing, the balance should be…", o:["tared with the empty boat on it, doors closed","zeroed with the water already in the boat","calibrated by the student each time"], a:0}
 ];
 buildQs("A", "A-qs2", AQ2);
-function checkA(show){ return checkList("A", AQ1, show) + checkRot(show) + checkList("A", AQ2, show); }
-$("A-check").addEventListener("click", function(){ var n = checkA(true); $("A-score").textContent = "Score: " + n + " / " + (AQ1.length + ROT.length + AQ2.length); state.checked.A = true; save(); refreshNav(); });
+var A1CORE = AQ1.filter(function(q){ return !q.opt; }), A1OPT = AQ1.filter(function(q){ return q.opt; });
+function checkA(show){ return checkList("A", A1CORE, show) + checkRot(show) + checkList("A", AQ2, show); }
+function checkAO(show){ return checkList("A", A1OPT, show); }
+var ACORE = A1CORE.length + ROT.length + AQ2.length;
+$("A-check").addEventListener("click", function(){ var n = checkA(true), no = checkAO(true); $("A-score").textContent = "Score: " + n + " / " + ACORE; $("A-score-opt").textContent = "Optional: " + no + " / " + A1OPT.length; state.checked.A = true; save(); refreshNav(); });
 
 /* ---------- PART B ---------- */
 var BQ = [
@@ -345,16 +439,28 @@ var BQ = [
  {n:2, k:"b2", t:"num", q:"How many grams of agarose for 50 mL of a 1.5% gel?", a:0.75, tol:0.005, why:"1.5 g per 100 mL → 0.75 g per 50 mL."},
  {n:3, k:"b3", t:"num", q:"How many grams of agarose for 100 mL of a 2% gel?", a:2, tol:0.005},
  {n:4, k:"b4", t:"num", q:"DNA is 100 ng/µL. How many µL do you need for 50 µL of 20 ng/µL?", a:10, tol:0.05, why:"100 × V₁ = 20 × 50 → 10 µL DNA + 40 µL water."},
- {n:5, k:"b5", t:"num", q:"A master mix for 23 reactions, plus 10% extra, uses 2 µL of each primer per reaction. How many µL of forward primer?", a:50.6, tol:0.15, why:"23 × 1.1 × 2 = 50.6 µL."},
- {n:6, k:"b6", t:"num", q:"How many µL of 6× loading dye do you add to 10 µL of PCR product to end at 1×?", a:2, tol:0.05, why:"6 × x = 1 × (10 + x) → x = 2 µL."}
+ {n:5, k:"b5", opt:1, t:"num", q:"A master mix for 23 reactions, plus 1 extra reaction for pipetting loss (as on lab day), uses 1 µL of each primer per reaction. How many µL of forward primer?", a:24, tol:0.05, why:"(23 + 1) × 1 µL = 24 µL."},
+ {n:6, k:"b6", opt:1, t:"num", q:"How many µL of 6× loading dye do you add to 10 µL of PCR product to end at 1×?", a:2, tol:0.05, why:"6 × x = 1 × (10 + x) → x = 2 µL."}
 ];
 buildQs("B", "B-qs", BQ);
-function checkB(show){ return checkList("B", BQ, show); }
-$("B-check").addEventListener("click", function(){ var n = checkB(true); $("B-score").textContent = "Score: " + n + " / " + BQ.length; state.checked.B = true; save(); refreshNav(); });
+var BCORE = BQ.filter(function(q){ return !q.opt; }).length, BOPT = BQ.length - BCORE;
+function checkB(show){ return checkList("B", BQ.filter(function(q){ return !q.opt; }), show); }
+function checkBO(show){ return checkList("B", BQ.filter(function(q){ return q.opt; }), show); }
+$("B-check").addEventListener("click", function(){ var n = checkB(true), no = checkBO(true); $("B-score").textContent = "Score: " + n + " / " + BCORE; $("B-score-opt").textContent = "Optional: " + no + " / " + BOPT; state.checked.B = true; save(); refreshNav(); });
 
 /* ---------- PART C ---------- */
 var CSEQ = "GCATGCAGTTCCGATTACGG" + "TGAATTCGGAACTTGCAAGCTAGTTGACCTGAAGCGTTCAATGCCGTTAGCAAGGTCGTACA" + "GCTTAACGGTCCAGTACAGC";
-(function(){ var h = ""; for (var i = 0; i < CSEQ.length; i += 10){ if (i % 50 === 0) h += (i ? "<br>" : "") + "<span class='pos'>" + (i + 1) + "</span>"; h += CSEQ.substr(i, 10) + " "; } $("C-seq").innerHTML = h; })();
+function drawSeq(hs, he, kind){ var h = ""; for (var i = 0; i < CSEQ.length; i += 10){ if (i % 50 === 0) h += (i ? "<br>" : "") + "<span class='pos'>" + (i + 1) + "</span>"; var chunk = ""; for (var j = i; j < Math.min(i + 10, CSEQ.length); j++){ var c = CSEQ[j]; chunk += (hs >= 0 && j >= hs && j < he) ? "<span class='hl " + kind + "'>" + c + "</span>" : c; } h += chunk + " "; } $("C-seq").innerHTML = h; }
+drawSeq(-1, -1, "");
+$("C-try").addEventListener("input", function(){
+  var pr = clean($("C-try").value).replace(/[^ACGT]/g, ""), b = $("C-bind");
+  if (pr.length < 6){ drawSeq(-1, -1, ""); b.innerHTML = pr ? 'Type at least 6 bases to see where it binds.<span class="thi"> \u00b7 \u0e1e\u0e34\u0e21\u0e1e\u0e4c\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e19\u0e49\u0e2d\u0e22 6 \u0e40\u0e1a\u0e2a\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e14\u0e39\u0e08\u0e38\u0e14\u0e17\u0e35\u0e48\u0e21\u0e31\u0e19\u0e08\u0e31\u0e1a</span>' : ''; return; }
+  var f = CSEQ.indexOf(pr), r = CSEQ.indexOf(revcomp(pr));
+  if (f >= 0){ drawSeq(f, f + pr.length, "f"); b.innerHTML = 'Matches the top strand at bases <b>' + (f + 1) + '\u2013' + (f + pr.length) + '</b> (gold). A forward primer for the whole target must start at base 1.<span class="thi"><br>\u0e15\u0e23\u0e07\u0e01\u0e31\u0e1a\u0e2a\u0e32\u0e22\u0e1a\u0e19\u0e17\u0e35\u0e48\u0e40\u0e1a\u0e2a ' + (f + 1) + '\u2013' + (f + pr.length) + ' (\u0e2a\u0e35\u0e17\u0e2d\u0e07) \u0e44\u0e1e\u0e23\u0e40\u0e21\u0e2d\u0e23\u0e4c\u0e1d\u0e31\u0e48\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e17\u0e31\u0e49\u0e07\u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22\u0e15\u0e49\u0e2d\u0e07\u0e40\u0e23\u0e34\u0e48\u0e21\u0e17\u0e35\u0e48\u0e40\u0e1a\u0e2a\u0e17\u0e35\u0e48 1</span>'; }
+  else if (r >= 0){ drawSeq(r, r + pr.length, "r"); b.innerHTML = 'Its reverse complement matches bases <b>' + (r + 1) + '\u2013' + (r + pr.length) + '</b> (blue): it binds the other strand there, like a reverse primer. A reverse primer for the whole target must end at base ' + CSEQ.length + '.<span class="thi"><br>\u0e23\u0e35\u0e40\u0e27\u0e2d\u0e23\u0e4c\u0e2a\u0e04\u0e2d\u0e21\u0e1e\u0e25\u0e34\u0e40\u0e21\u0e19\u0e15\u0e4c\u0e15\u0e23\u0e07\u0e01\u0e31\u0e1a\u0e40\u0e1a\u0e2a ' + (r + 1) + '\u2013' + (r + pr.length) + ' (\u0e2a\u0e35\u0e19\u0e49\u0e33\u0e40\u0e07\u0e34\u0e19) \u0e08\u0e31\u0e1a\u0e2a\u0e32\u0e22\u0e2d\u0e35\u0e01\u0e2a\u0e32\u0e22\u0e17\u0e35\u0e48\u0e19\u0e31\u0e48\u0e19 \u0e40\u0e2b\u0e21\u0e37\u0e2d\u0e19\u0e44\u0e1e\u0e23\u0e40\u0e21\u0e2d\u0e23\u0e4c\u0e1d\u0e31\u0e48\u0e07\u0e2b\u0e25\u0e31\u0e07</span>'; }
+  else { drawSeq(-1, -1, ""); b.innerHTML = 'No exact match in the target. Check each base.<span class="thi"> \u00b7 \u0e44\u0e21\u0e48\u0e1e\u0e1a\u0e17\u0e35\u0e48\u0e15\u0e23\u0e07\u0e17\u0e31\u0e49\u0e07\u0e2b\u0e21\u0e14\u0e43\u0e19\u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22 \u0e15\u0e23\u0e27\u0e08\u0e17\u0e35\u0e25\u0e30\u0e40\u0e1a\u0e2a</span>'; }
+});
+
 function pstats(p){ var a = (p.match(/[AT]/g) || []).length, g = (p.match(/[GC]/g) || []).length; return {len:p.length, gc:p.length ? 100 * g / p.length : 0, tm:2 * a + 4 * g, run:/(A{4,}|T{4,}|G{4,}|C{4,})/.test(p), end:p.slice(-1)}; }
 $("C-try").addEventListener("input", function(){ var p = clean($("C-try").value).replace(/[^ACGT]/g, ""); if (!p){ $("C-tryout").textContent = ""; return; } var s = pstats(p);
   $("C-tryout").textContent = "Length " + s.len + " nt · GC " + s.gc.toFixed(0) + "% · Tm ≈ " + s.tm + " °C · 3′ end " + s.end + (s.run ? " · has a run of 4+ identical bases" : ""); });
@@ -362,22 +468,25 @@ var FWD = ["GCATGCAGTTCCGATTACGG", "GCATG", "ATATTAAATTTAAAATATTA", "GCATGCAGTTC
 var CQ = [
  {n:1, k:"c1", t:"mc", q:"Which is the best forward primer for this target?", o:FWD.map(function(f){ return "5′-" + f + "-3′"; }), a:0, why:"20 nt, 55% GC, ends in G; it starts at base 1 of the target.", hint:"Check length, GC content, runs and whether it matches the start of the target."},
  {n:2, k:"c2", t:"num", q:"Tm of the forward primer you chose (Wallace rule, °C)", a:pstats(FWD[0]).tm, tol:0, why:"2 × (A+T) + 4 × (G+C).", hint:"Use the primer checker if you need to."},
- {n:3, k:"c3", t:"num", q:"GC content of that primer (%)", a:pstats(FWD[0]).gc, tol:0.5},
- {n:4, k:"c4", t:"txt", q:"Write the reverse primer, 5′ → 3′, that binds the last 20 bases of the target (bases " + (CSEQ.length - 19) + "–" + CSEQ.length + ").", a:revcomp(CSEQ.slice(-20)), why:"The reverse complement of the last 20 bases.", hint:"Take the last 20 bases, swap each base for its partner, then write them backwards."},
- {n:5, k:"c5", t:"num", q:"How long is the PCR product (bp)?", a:CSEQ.length, tol:0, why:"From the first base of the forward primer to the last base of the reverse primer's site."},
- {n:6, k:"c6", t:"num", q:"Tm of your reverse primer (°C)", a:pstats(revcomp(CSEQ.slice(-20))).tm, tol:0, why:"Within 5 °C of the forward primer: a good pair."},
- {n:7, k:"c7", t:"mc", q:"The target contains GAATTC (bases 22–27). What does this mean if you cut the product with EcoRI?", o:["Nothing; EcoRI cuts only in bacteria","The product is cut into two pieces","EcoRI destroys the primers"], a:1, why:"EcoRI cuts G^AATTC."}
+ {n:6, k:"c3", opt:1, t:"num", q:"GC content of that primer (%)", a:pstats(FWD[0]).gc, tol:0.5},
+ {n:3, k:"c4", t:"txt", q:"Write the reverse primer, 5′ → 3′, that binds the last 20 bases of the target (bases " + (CSEQ.length - 19) + "–" + CSEQ.length + ").", a:revcomp(CSEQ.slice(-20)), why:"The reverse complement of the last 20 bases.", hint:"Take the last 20 bases, swap each base for its partner, then write them backwards."},
+ {n:4, k:"c5", t:"num", q:"How long is the PCR product (bp)?", a:CSEQ.length, tol:0, why:"From the first base of the forward primer to the last base of the reverse primer's site."},
+ {n:7, k:"c6", opt:1, t:"num", q:"Tm of your reverse primer (°C)", a:pstats(revcomp(CSEQ.slice(-20))).tm, tol:0, why:"Within 5 °C of the forward primer: a good pair."},
+ {n:5, k:"c7", t:"mc", q:"The target contains GAATTC (bases 22–27). What does this mean if you cut the product with EcoRI?", o:["Nothing; EcoRI cuts only in bacteria","The product is cut into two pieces","EcoRI destroys the primers"], a:1, why:"EcoRI cuts G^AATTC."}
 ];
+CQ = CQ.filter(function(q){ return !q.opt; }).concat(CQ.filter(function(q){ return q.opt; }));
 buildQs("C", "C-qs", CQ);
-function checkC(show){ return checkList("C", CQ, show); }
-$("C-check").addEventListener("click", function(){ var n = checkC(true); $("C-score").textContent = "Score: " + n + " / " + CQ.length; state.checked.C = true; save(); refreshNav(); });
+var CCORE = CQ.filter(function(q){ return !q.opt; }).length, COPT = CQ.length - CCORE;
+function checkC(show){ return checkList("C", CQ.filter(function(q){ return !q.opt; }), show); }
+function checkCO(show){ return checkList("C", CQ.filter(function(q){ return q.opt; }), show); }
+$("C-check").addEventListener("click", function(){ var n = checkC(true), no = checkCO(true); $("C-score").textContent = "Score: " + n + " / " + CCORE; $("C-score-opt").textContent = "Optional: " + no + " / " + COPT; state.checked.C = true; save(); refreshNav(); });
 
 /* ---------- PART D: virtual gel ---------- */
 var LADDER = [1000, 800, 600, 500, 400, 300, 200, 100];
 var GELS = [
- {title:"Gel 1 · two unknown PCR products", lanes:[["L", LADDER], ["U1", [450]], ["U2", [250]], ["W", []]]},
- {title:"Gel 2 · pig RYR1 PCR-RFLP, 300-bp product cut by HhaI (sizes illustrative)", lanes:[["L", LADDER], ["P1", [220, 80]], ["P2", [300, 220, 80]], ["P3", [300]], ["P4", [220, 80]], ["P5", [300, 220, 80]], ["W", []]]},
- {title:"Gel 3 · chick CHD1 sexing (sizes illustrative)", lanes:[["L", LADDER], ["H+", [600, 450]], ["C+", [600]], ["1", [600, 450]], ["2", [600]], ["3", [600]], ["4", []], ["5", [600, 450]], ["W", []]]}
+ {title:"Gel 1 · two unknown PCR products", lanes:[["L", LADDER], ["U1", [450]], ["U2", [250]], ["N", []]]},
+ {title:"Gel 2 · pig RYR1 PCR-RFLP, 300-bp product cut by HhaI (sizes illustrative)", lanes:[["L", LADDER], ["P1", [220, 80]], ["P2", [300, 220, 80]], ["P3", [300]], ["P4", [220, 80]], ["P5", [300, 220, 80]], ["N", []]]},
+ {title:"Gel 3 · bird CHD1 sexing (sizes illustrative)", lanes:[["L", LADDER], ["H+", [600, 450]], ["C+", [600]], ["1", [600, 450]], ["2", [600]], ["3", [600]], ["4", []], ["5", [600, 450]], ["N", []]]}
 ];
 var gelT = 1, gelTimer = null;
 function ypos(s, agar){
@@ -397,7 +506,7 @@ function drawGel(t){
   });
   if (t >= 1 && g.lanes[0][0] === "L") LADDER.forEach(function(s){ var f = ypos(s, agar); if (f <= 1.02) h += '<text x="' + (W - 6) + '" y="' + (42 + f * (bot - 42) + 5).toFixed(0) + '" text-anchor="end" font-size="12" fill="#FFF3C8">' + s + '</text>'; });
   $("D-gel").innerHTML = h;
-  $("D-info").textContent = g.title + (t < 1 ? " · running…" : "") + " · H+ = known hen, C+ = known cock, W = water control";
+  $("D-info").textContent = g.title + (t < 1 ? " · running…" : "") + " · H+ = known hen, C+ = known cock, N = no-DNA water";
 }
 $("D-run").addEventListener("click", function(){ if (gelTimer) return; gelT = 0; gelTimer = setInterval(function(){ gelT += 0.04; if (gelT >= 1){ gelT = 1; clearInterval(gelTimer); gelTimer = null; } drawGel(gelT); }, 40); });
 $("D-gelsel").addEventListener("change", function(){ drawGel(1); });
@@ -407,14 +516,17 @@ var SEX = ["Hen (ZW)", "Cock (ZZ)", "No result: repeat the test"];
 var DQ = [
  {n:1, k:"d1", t:"mc", q:"On the gel, DNA moves toward…", o:["the black (−) electrode","the red (+) electrode","both, depending on size"], a:1, why:"DNA is negatively charged."},
  {n:2, k:"d2", t:"num", q:"Gel 1: estimated size of U1 (bp)", a:450, rel:0.1, why:"Between the 400 and 500 ladder bands."},
- {n:3, k:"d3", t:"num", q:"Gel 1: estimated size of U2 (bp)", a:250, rel:0.12, why:"Between the 200 and 300 ladder bands."},
- {n:4, k:"d4", t:"mc", q:"Switch Gel 2 between 1% and 2% agarose. Which separates the 220-bp and 300-bp bands better?", o:["1%","2%"], a:1, why:"Higher agarose % resolves small fragments better."}
+ {n:10, k:"d3", opt:1, t:"num", q:"Gel 1: estimated size of U2 (bp)", a:250, rel:0.12, why:"Between the 200 and 300 ladder bands."},
+ {n:3, k:"d4", t:"mc", q:"Switch Gel 2 between 1% and 2% agarose. Which separates the 220-bp and 300-bp bands better?", o:["1%","2%"], a:1, why:"Higher agarose % resolves small fragments better."}
 ];
-["P1","P2","P3","P4","P5"].forEach(function(p, i){ DQ.push({n:5 + i, k:"g" + i, t:"sel", q:"Gel 2: genotype of pig " + p, o:GENO, a:[0, 1, 2, 0, 1][i], hint:"Cut only = NN; uncut only = nn; both = Nn."}); });
-["1","2","3","4","5"].forEach(function(c, i){ DQ.push({n:10 + i, k:"s" + i, t:"sel", q:"Gel 3: chick " + c, o:SEX, a:[0, 1, 1, 2, 0][i], hint:"Compare with H+ and C+; an empty lane is not a result."}); });
+["P1","P2","P3","P4","P5"].forEach(function(p, i){ DQ.push({n:[4, 5, 6, 11, 12][i], opt:i > 2, k:"g" + i, t:"sel", q:"Gel 2: genotype of pig " + p, o:GENO, a:[0, 1, 2, 0, 1][i], hint:"Cut only = NN; uncut only = nn; both = Nn."}); });
+["1","2","3","4","5"].forEach(function(c, i){ DQ.push({n:[7, 8, 9, 13, 14][i], opt:i > 2, k:"s" + i, t:"sel", q:"Gel 3: bird " + c, o:SEX, a:[0, 1, 1, 2, 0][i], hint:"Compare with H+ and C+; an empty lane is not a result."}); });
+DQ = DQ.filter(function(q){ return !q.opt; }).concat(DQ.filter(function(q){ return q.opt; }));
 buildQs("D", "D-qs", DQ);
-function checkD(show){ return checkList("D", DQ, show); }
-$("D-check").addEventListener("click", function(){ var n = checkD(true); $("D-score").textContent = "Score: " + n + " / " + DQ.length; state.checked.D = true; save(); refreshNav(); });
+var DCORE = DQ.filter(function(q){ return !q.opt; }).length, DOPT = DQ.length - DCORE;
+function checkD(show){ return checkList("D", DQ.filter(function(q){ return !q.opt; }), show); }
+function checkDO(show){ return checkList("D", DQ.filter(function(q){ return q.opt; }), show); }
+$("D-check").addEventListener("click", function(){ var n = checkD(true), no = checkDO(true); $("D-score").textContent = "Score: " + n + " / " + DCORE; $("D-score-opt").textContent = "Optional: " + no + " / " + DOPT; state.checked.D = true; save(); refreshNav(); });
 
 /* ---------- PART E ---------- */
 var EQ = [
@@ -433,10 +545,15 @@ function renderSummary(){
   var i = state.info, pipLine = PIPS.map(function(p, j){ var s = pipStats(j); return p[0] + " " + (s ? s.acc.toFixed(1) + "% / CV " + s.cv.toFixed(1) + "%" : "not done"); }).join("; ");
   var rows = [["Name", esc(i.name || "(not entered)")], ["Student ID", esc(i.id || "(not entered)")], ["Lab group", esc(i.group || "(not entered)")],
     ["Pipetting (accuracy / CV)", esc(pipLine)],
-    ["Part A · instruments", checkA(false) + " / " + (AQ1.length + ROT.length + AQ2.length)],
-    ["Part B · calculations", checkB(false) + " / " + BQ.length],
-    ["Part C · primer design", checkC(false) + " / " + CQ.length],
-    ["Part D · virtual gel", checkD(false) + " / " + DQ.length]];
+    ["Part A · instruments", checkA(false) + " / " + ACORE],
+    ["Part A · one more calculation (optional)", AQ1.some(function(q){ return q.opt && state.A[q.k] != null && state.A[q.k] !== ""; }) ? checkAO(false) + " / " + A1OPT.length + " (optional)" : "not attempted (optional)"],
+    ["Part B · calculations", checkB(false) + " / " + BCORE],
+    ["Part B · two more calculations (optional)", BQ.some(function(q){ return q.opt && state.B[q.k] != null && state.B[q.k] !== ""; }) ? checkBO(false) + " / " + BOPT + " (optional)" : "not attempted (optional)"],
+    ["Part C · primer design", checkC(false) + " / " + CCORE],
+    ["Part C · GC content and reverse Tm (optional)", CQ.some(function(q){ return q.opt && state.C[q.k] != null && state.C[q.k] !== ""; }) ? checkCO(false) + " / " + COPT + " (optional)" : "not attempted (optional)"],
+    ["Part D · virtual gel", checkD(false) + " / " + DCORE],
+    ["Part D · more gel reading (optional)", DQ.some(function(q){ return q.opt && state.D[q.k] != null && state.D[q.k] !== ""; }) ? checkDO(false) + " / " + DOPT + " (optional)" : "not attempted (optional)"],
+    ["Core score (A to D)", (checkA(false) + checkB(false) + checkC(false) + checkD(false)) + " / " + (ACORE + BCORE + CCORE + DCORE)]];
   var h = "<table class='tbl'>" + rows.map(function(r){ return "<tr><th style='width:34%'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("") + "</table><h3>Part E · written answers</h3>";
   EQ.forEach(function(q, n){ h += "<p><b>" + (n+1) + ".</b> " + esc(q.q) + "<br>" + esc(state.E[q.k] || "(no answer)").replace(/\n/g, "<br>") + "</p>"; });
   h += "<p class='note'>Created " + new Date().toLocaleString() + "</p>";
@@ -451,19 +568,103 @@ confirmTap($("R-reset"), "Tap again to erase everything", function(){ try{ local
 
 drawGel(1);
 go(order.indexOf(state.step) >= 0 ? state.step : "start");
+window.__HQ=function(){var o=[];[function(){return PAIR},function(){return order},function(){return PIPS},function(){return r},function(){return AQ1},function(){return ROT},function(){return AQ2},function(){return BQ},function(){return FWD},function(){return CQ},function(){return LADDER},function(){return GELS},function(){return GENO},function(){return SEX},function(){return DQ},function(){return EQ},function(){return rows}].forEach(function(f){try{o.push(f())}catch(e){}});return o;};
 })();
 </script>
 
-<!--BIL-JS--><script>window.__TH = {"Check": "ตรวจคำตอบ", "Choose": "เลือก", "Choose…": "เลือก…", "Copy summary as text": "คัดลอกสรุปเป็นข้อความ", "Count": "นับ", "Critical value at p = 0.05": "ค่าวิกฤตที่ p = 0.05", "Decision": "ผลการตัดสิน", "Degrees of freedom (df)": "องศาอิสระ (df)", "Expected (E)": "ค่าคาดหวัง (E)", "Full name": "ชื่อ-นามสกุล", "Lab group": "กลุ่มปฏิบัติการ", "Observed (O)": "ค่าที่สังเกตได้ (O)", "One": "หนึ่ง", "Part": "ส่วน", "Reset": "เริ่มใหม่", "Run": "รัน", "See my summary": "ดูสรุปของฉัน", "Start": "เริ่ม", "Start over on this device": "เริ่มใหม่ทั้งหมดบนเครื่องนี้", "Steps": "ขั้นตอน", "Student ID": "รหัสนักศึกษา", "Take a screenshot of this page, or copy the summary text, and submit it the way your instructor tells you.": "ถ่ายภาพหน้าจอหน้านี้ หรือคัดลอกข้อความสรุป แล้วส่งตามที่อาจารย์กำหนด", "Time": "เวลา", "Total": "รวม", "What you do": "สิ่งที่ทำ", "Write 2–4 sentences for each, in English or Thai, using your own results.": "เขียนข้อละ 2-4 ประโยค เป็นภาษาอังกฤษหรือไทย โดยใช้ผลของตัวเอง", "Write 2–4 sentences for each, in English or Thai.": "เขียนข้อละ 2-4 ประโยค เป็นภาษาอังกฤษหรือไทย", "χ² (total)": "χ² (รวม)", "Check my chi-square": "ตรวจค่าไคสแควร์ของฉัน", "Check my square": "ตรวจตารางของฉัน", "About 5": "ประมาณ 5", "Name": "ชื่อ", "Lab group number": "หมายเลขกลุ่ม", "Copy record as text": "คัดลอกบันทึกเป็นข้อความ", "Copy result as text": "คัดลอกผลเป็นข้อความ", "Before you begin": "ก่อนเริ่ม", "Yes": "ใช่", "No": "ไม่ใช่", "Clear": "ล้าง", "Back": "ย้อนกลับ", "Next": "ถัดไป", "New set": "ชุดใหม่", "See results": "ดูผล", "Full name(s) of your group": "ชื่อ-นามสกุลสมาชิกกลุ่ม", "Student ID(s)": "รหัสนักศึกษา", "Bench / group number": "โต๊ะ / หมายเลขกลุ่ม", "Round (time slot)": "รอบ (ช่วงเวลา)", "Name (optional)": "ชื่อ (ไม่บังคับ)", "Student ID (optional)": "รหัสนักศึกษา (ไม่บังคับ)", "Group (optional)": "กลุ่ม (ไม่บังคับ)", "Erase all on this device": "ลบทั้งหมดบนเครื่องนี้", "Drag the cards, or use ▲ ▼, so that step 1 is at the top.": "ลากการ์ด หรือกด ▲ ▼ ให้ขั้นที่ 1 อยู่บนสุด", "Drag the cards, or use ▲ ▼, so that the first event is at the top.": "ลากการ์ด หรือกด ▲ ▼ ให้เหตุการณ์แรกอยู่บนสุด", "Each parent's gametes carry one allele of each gene; list every kind once. Each box = the gamete on its row + the gamete above its column.": "เซลล์สืบพันธุ์ของพ่อแม่แต่ละตัวมีอัลลีลของแต่ละยีนหนึ่งตัว เขียนแต่ละแบบครั้งเดียว แต่ละช่อง = เซลล์สืบพันธุ์ของแถว + เซลล์สืบพันธุ์ของคอลัมน์", "Red boxes need another look. Tip: a cross with single-comb Hen D (rrpp) shows exactly which alleles the rooster carries.": "ช่องสีแดงต้องดูใหม่ เคล็ดลับ: ผสมกับไก่ตัวเมีย D หงอนจักร (rrpp) จะเห็นชัดว่าไก่ตัวผู้มีอัลลีลใด", "Your sequence should be 8–30 letters, using only A, C, G and T. Tick the box once your model is folded and shown.": "ลำดับควรยาว 8-30 ตัวอักษร ใช้เฉพาะ A, C, G และ T ทำเครื่องหมายในช่องเมื่อพับแบบจำลองและให้อาจารย์ดูแล้ว", "Finish Part A1 first.": "ทำส่วน A1 ให้เสร็จก่อน", "Lab Worksheet 10 · Tools and techniques": "ใบงานปฏิบัติการที่ 10 · เครื่องมือและเทคนิค", "Practise the instruments you will use on lab day, do the calculations for buffers and gels, design a primer pair, and read virtual gels for pig and chick DNA tests. Answers save in this browser, so use the same device for the whole session.": "ฝึกใช้เครื่องมือที่จะใช้ในวันปฏิบัติการ คำนวณบัฟเฟอร์และเจล ออกแบบไพรเมอร์หนึ่งคู่ และอ่านเจลเสมือนของการตรวจดีเอ็นเอสุกรและลูกไก่ คำตอบบันทึกในเบราว์เซอร์นี้ จึงควรใช้อุปกรณ์เดิมตลอดคาบ", "Groups waiting for the instruments start with Parts B to D, then come back to Part A.": "กลุ่มที่รอใช้เครื่องมือให้เริ่มส่วน B ถึง D ก่อน แล้วกลับมาทำส่วน A", "A1 · How accurate is your pipetting?": "A1 · ไมโครปิเปตของฉันแม่นยำแค่ไหน", "Tare a weighing boat on the balance, pipette distilled water into it, and record the mass shown in grams. Re-tare between readings. Water at room temperature: 1 µL ≈ 1 mg, so 0.200 g ≈ 200 µL. Use the analytical balance (0.0001 g) for the P20.": "ตั้งศูนย์ถ้วยชั่งบนเครื่องชั่ง ดูดน้ำกลั่นใส่ แล้วบันทึกมวลเป็นกรัม ตั้งศูนย์ใหม่ทุกครั้ง น้ำที่อุณหภูมิห้อง 1 µL ≈ 1 mg ดังนั้น 0.200 g ≈ 200 µL ใช้เครื่องชั่งละเอียด (0.0001 g) สำหรับ P20", "Pipette": "ไมโครปิเปต", "Set to": "ตั้งค่า", "Rep 1 (g)": "ครั้งที่ 1 (g)", "Rep 2 (g)": "ครั้งที่ 2 (g)", "Rep 3 (g)": "ครั้งที่ 3 (g)", "Mean (µL)": "ค่าเฉลี่ย (µL)", "Accuracy": "ความแม่นยำ", "Aim for accuracy 97–103% and CV ≤ 2%. Outside that, check your technique (first stop, angle, slow release) and repeat.": "เป้าหมาย: ความแม่นยำ 97-103% และ CV ≤ 2% ถ้านอกช่วงนี้ ตรวจเทคนิค (จุดหยุดที่หนึ่ง มุม ปล่อยช้า ๆ) แล้วทำใหม่", "1. Using your P200 readings, calculate its accuracy (%) yourself and type it (one decimal place).": "1. ใช้ค่าจาก P200 ของตัวเอง คำนวณความแม่นยำ (%) เองแล้วพิมพ์ (ทศนิยม 1 ตำแหน่ง)", "2. A student's P20 readings are 0.0196, 0.0201 and 0.0199 g. What is the mean volume in µL?": "2. ค่าจาก P20 ของนักศึกษาคนหนึ่งคือ 0.0196, 0.0201 และ 0.0199 g ปริมาตรเฉลี่ยกี่ µL", "A2 · Balance a 12-place centrifuge rotor": "A2 · จัดสมดุลโรเตอร์เครื่องปั่นเหวี่ยง 12 ช่อง", "Tap slots to load tubes (all tubes hold the same volume). The rotor is balanced when the tubes' centre of mass is at the middle.": "แตะช่องเพื่อใส่หลอด (ทุกหลอดมีปริมาตรเท่ากัน) โรเตอร์สมดุลเมื่อจุดศูนย์กลางมวลของหลอดอยู่ตรงกลาง", "3. What goes in a balance tube?": "3. หลอดถ่วงสมดุลใส่อะไร", "Nothing: an empty tube": "ไม่ใส่อะไร เป็นหลอดเปล่า", "Water, the same volume as the samples": "น้ำ ปริมาตรเท่ากับตัวอย่าง", "Any sample tube from the next group": "หลอดตัวอย่างของกลุ่มถัดไป", "4. Why can 5 equal tubes never be balanced in a 12-place rotor?": "4. ทำไมหลอดเท่ากัน 5 หลอดจึงจัดให้สมดุลในโรเตอร์ 12 ช่องไม่ได้", "5 does not divide 12 evenly, so no symmetric arrangement exists": "5 หาร 12 ไม่ลงตัว จึงไม่มีการจัดวางที่สมมาตร", "The rotor only spins with even numbers by law": "กฎกำหนดให้โรเตอร์หมุนได้เฉพาะจำนวนคู่", "5 tubes are too light": "5 หลอดเบาเกินไป", "5. Before weighing, the balance should be…": "5. ก่อนชั่ง ต้องทำอย่างไรกับเครื่องชั่ง", "tared with the empty boat on it, doors closed": "ตั้งศูนย์โดยมีถ้วยชั่งเปล่าวางอยู่ และปิดประตู", "zeroed with the water already in the boat": "ตั้งศูนย์หลังใส่น้ำในถ้วยแล้ว", "calibrated by the student each time": "ให้นักศึกษาสอบเทียบเองทุกครั้ง", "Use C₁V₁ = C₂V₂ and % (w/v) = grams per 100 mL.": "ใช้ C₁V₁ = C₂V₂ และ % (w/v) = กรัมต่อ 100 mL", "1. How many mL of 50× TAE do you need to make 500 mL of 1× TAE?": "1. ต้องใช้ TAE 50× กี่ mL เพื่อทำ TAE 1× 500 mL", "2. How many grams of agarose for 50 mL of a 1.5% gel?": "2. เจล 1.5% ปริมาตร 50 mL ใช้อะกาโรสกี่กรัม", "3. How many grams of agarose for 100 mL of a 2% gel?": "3. เจล 2% ปริมาตร 100 mL ใช้อะกาโรสกี่กรัม", "4. DNA is 100 ng/µL. How many µL do you need for 50 µL of 20 ng/µL?": "4. ดีเอ็นเอ 100 ng/µL ต้องใช้กี่ µL เพื่อทำ 20 ng/µL ปริมาตร 50 µL", "5. A master mix for 23 reactions, plus 10% extra, uses 2 µL of each primer per reaction. How many µL of forward primer?": "5. master mix สำหรับ 23 ปฏิกิริยา เผื่อ 10% ใช้ไพรเมอร์แต่ละตัว 2 µL ต่อปฏิกิริยา ต้องใช้ไพรเมอร์หน้ากี่ µL", "6. How many µL of 6× loading dye do you add to 10 µL of PCR product to end at 1×?": "6. ต้องเติมสีย้อมโหลด 6× กี่ µL ลงในผลผลิต PCR 10 µL ให้ได้ความเข้มข้น 1×", "Target region (coding strand, 5′ → 3′), invented for this exercise. You want to amplify it from the first base to the last.": "บริเวณเป้าหมาย (สายรหัส 5′ → 3′) สร้างขึ้นสำหรับแบบฝึกนี้ ต้องการขยายตั้งแต่เบสแรกถึงเบสสุดท้าย", "Primer checker": "ตัวตรวจไพรเมอร์", "Type any primer to see its length, GC content and Tm (Wallace rule)": "พิมพ์ไพรเมอร์ใดก็ได้เพื่อดูความยาว ค่า GC และ Tm (Wallace rule)", "1. Which is the best forward primer for this target?": "1. ไพรเมอร์หน้าใดดีที่สุดสำหรับเป้าหมายนี้", "2. Tm of the forward primer you chose (Wallace rule, °C)": "2. Tm ของไพรเมอร์หน้าที่เลือก (Wallace rule, °C)", "3. GC content of that primer (%)": "3. ค่า GC ของไพรเมอร์นั้น (%)", "4. Write the reverse primer, 5′ → 3′, that binds the last 20 bases of the target (bases 83–102).": "4. เขียนไพรเมอร์ย้อนกลับ 5′ → 3′ ที่จับ 20 เบสสุดท้ายของเป้าหมาย (เบส 83-102)", "5. How long is the PCR product (bp)?": "5. ผลผลิต PCR ยาวกี่ bp", "6. Tm of your reverse primer (°C)": "6. Tm ของไพรเมอร์ย้อนกลับ (°C)", "7. The target contains GAATTC (bases 22–27). What does this mean if you cut the product with EcoRI?": "7. เป้าหมายมี GAATTC (เบส 22-27) ถ้าตัดผลผลิตด้วย EcoRI จะเกิดอะไร", "Nothing; EcoRI cuts only in bacteria": "ไม่เกิดอะไร EcoRI ตัดได้เฉพาะในแบคทีเรีย", "The product is cut into two pieces": "ผลผลิตถูกตัดเป็นสองชิ้น", "EcoRI destroys the primers": "EcoRI ทำลายไพรเมอร์", "Gel 1 · unknown sizes": "เจล 1 · ไม่ทราบขนาด", "Gel 2 · pig halothane PCR-RFLP": "เจล 2 · PCR-RFLP ยีนฮาโลเทนในสุกร", "Gel 3 · chick CHD1 sexing": "เจล 3 · ตรวจเพศลูกไก่ด้วย CHD1", "Run gel": "รันเจล", "Gel 1 · two unknown PCR products · H+ = known hen, C+ = known cock, W = water control": "เจล 1 · ผลผลิต PCR สองตัวที่ไม่ทราบขนาด · H+ = แม่ไก่ที่รู้เพศ, C+ = พ่อไก่ที่รู้เพศ, W = ตัวควบคุมน้ำ", "1. On the gel, DNA moves toward…": "1. บนเจล ดีเอ็นเอเคลื่อนไปทาง…", "the black (−) electrode": "ขั้วดำ (−)", "the red (+) electrode": "ขั้วแดง (+)", "both, depending on size": "ทั้งสองขั้ว ขึ้นกับขนาด", "2. Gel 1: estimated size of U1 (bp)": "2. เจล 1: ขนาดโดยประมาณของ U1 (bp)", "3. Gel 1: estimated size of U2 (bp)": "3. เจล 1: ขนาดโดยประมาณของ U2 (bp)", "4. Switch Gel 2 between 1% and 2% agarose. Which separates the 220-bp and 300-bp bands better?": "4. สลับเจล 2 ระหว่างอะกาโรส 1% และ 2% แบบใดแยกแถบ 220 และ 300 bp ได้ดีกว่า", "5. Gel 2: genotype of pig P1": "5. เจล 2: จีโนไทป์ของสุกร P1", "NN (normal)": "NN (ปกติ)", "Nn (carrier)": "Nn (พาหะ)", "nn (halothane-susceptible)": "nn (ไวต่อฮาโลเทน)", "6. Gel 2: genotype of pig P2": "6. เจล 2: จีโนไทป์ของสุกร P2", "7. Gel 2: genotype of pig P3": "7. เจล 2: จีโนไทป์ของสุกร P3", "8. Gel 2: genotype of pig P4": "8. เจล 2: จีโนไทป์ของสุกร P4", "9. Gel 2: genotype of pig P5": "9. เจล 2: จีโนไทป์ของสุกร P5", "10. Gel 3: chick 1": "10. เจล 3: ลูกไก่ 1", "Hen (ZW)": "แม่ไก่ (ZW)", "Cock (ZZ)": "พ่อไก่ (ZZ)", "No result: repeat the test": "ไม่มีผล: ตรวจใหม่", "11. Gel 3: chick 2": "11. เจล 3: ลูกไก่ 2", "12. Gel 3: chick 3": "12. เจล 3: ลูกไก่ 3", "13. Gel 3: chick 4": "13. เจล 3: ลูกไก่ 4", "14. Gel 3: chick 5": "14. เจล 3: ลูกไก่ 5", "1. On lab day, every gel must carry a known hen, a known cock and a water control. Explain what each one protects you from.": "1. ในวันปฏิบัติการ ทุกเจลต้องมีแม่ไก่ที่รู้เพศ พ่อไก่ที่รู้เพศ และตัวควบคุมน้ำ อธิบายว่าแต่ละตัวป้องกันความผิดพลาดอะไร", "2. Explain how a PCR-RFLP test finds a carrier pig (Nn) that looks completely normal, and why breeders want to know.": "2. อธิบายว่าการตรวจ PCR-RFLP หาสุกรพาหะ (Nn) ที่ดูปกติได้อย่างไร และทำไมผู้ปรับปรุงพันธุ์ต้องการรู้", "Accuracy = mean volume ÷ set volume × 100.": "ความแม่นยำ = ปริมาตรเฉลี่ย ÷ ปริมาตรที่ตั้ง × 100", "Fill all three P200 readings first. Mean (in µL) ÷ 200 × 100.": "กรอกค่า P200 ให้ครบสามครั้งก่อน ค่าเฉลี่ย (µL) ÷ 200 × 100", "With 12 places you can balance 2, 3, 4 and 6 tubes symmetrically; add a water tube to reach 6.": "โรเตอร์ 12 ช่องจัดสมดุลแบบสมมาตรได้ที่ 2, 3, 4 และ 6 หลอด เติมหลอดน้ำให้ครบ 6", "50 × V₁ = 1 × 500 → 10 mL, then water to 500 mL.": "50 × V₁ = 1 × 500 → 10 mL แล้วเติมน้ำจนครบ 500 mL", "1.5 g per 100 mL → 0.75 g per 50 mL.": "1.5 g ต่อ 100 mL → 0.75 g ต่อ 50 mL", "100 × V₁ = 20 × 50 → 10 µL DNA + 40 µL water.": "100 × V₁ = 20 × 50 → ดีเอ็นเอ 10 µL + น้ำ 40 µL", "20 nt, 55% GC, ends in G; it starts at base 1 of the target.": "20 นิวคลีโอไทด์ GC 55% ลงท้ายด้วย G เริ่มที่เบส 1 ของเป้าหมาย", "Check length, GC content, runs and whether it matches the start of the target.": "ตรวจความยาว ค่า GC เบสซ้ำติดกัน และตรงกับต้นเป้าหมายหรือไม่", "Use the primer checker if you need to.": "ใช้ตัวตรวจไพรเมอร์ถ้าต้องการ", "The reverse complement of the last 20 bases.": "reverse complement ของ 20 เบสสุดท้าย", "Take the last 20 bases, swap each base for its partner, then write them backwards.": "นำ 20 เบสสุดท้าย เปลี่ยนเป็นเบสคู่สม แล้วเขียนกลับลำดับ", "From the first base of the forward primer to the last base of the reverse primer's site.": "ตั้งแต่เบสแรกของไพรเมอร์หน้าถึงเบสสุดท้ายของตำแหน่งไพรเมอร์ย้อนกลับ", "Within 5 °C of the forward primer: a good pair.": "ต่างจากไพรเมอร์หน้าไม่เกิน 5 °C: เป็นคู่ที่ดี", "EcoRI cuts G^AATTC.": "EcoRI ตัด G^AATTC", "DNA is negatively charged.": "ดีเอ็นเอมีประจุลบ", "Between the 400 and 500 ladder bands.": "อยู่ระหว่างแถบ ladder 400 และ 500", "Between the 200 and 300 ladder bands.": "อยู่ระหว่างแถบ ladder 200 และ 300", "Higher agarose % resolves small fragments better.": "อะกาโรสความเข้มข้นสูงแยกชิ้นเล็กได้ดีกว่า", "Cut only = NN; uncut only = nn; both = Nn.": "ถูกตัดอย่างเดียว = NN; ไม่ถูกตัดอย่างเดียว = nn; มีทั้งสองแบบ = Nn", "Compare with H+ and C+; an empty lane is not a result.": "เทียบกับ H+ และ C+ ช่องว่างไม่ใช่ผลการตรวจ"};</script><script>(function(){
+<!--BIL-JS--><script>window.__TH = {"Check": "ตรวจคำตอบ", "Choose": "เลือก", "Choose…": "เลือก…", "Copy summary as text": "คัดลอกสรุปเป็นข้อความ", "Count": "นับ", "Critical value at p = 0.05": "ค่าวิกฤตที่ p = 0.05", "Decision": "ผลการตัดสิน", "Degrees of freedom (df)": "องศาอิสระ (df)", "Expected (E)": "ค่าคาดหวัง (E)", "Full name": "ชื่อ-นามสกุล", "Lab group": "กลุ่มปฏิบัติการ", "Observed (O)": "ค่าที่สังเกตได้ (O)", "One": "หนึ่ง", "Part": "ส่วน", "Reset": "เริ่มใหม่", "Run": "รัน", "See my summary": "ดูสรุปของฉัน", "Start": "เริ่ม", "Start over on this device": "เริ่มใหม่ทั้งหมดบนเครื่องนี้", "Steps": "ขั้นตอน", "Student ID": "รหัสนักศึกษา", "Take a screenshot of this page, or copy the summary text, and submit it the way your instructor tells you.": "ถ่ายภาพหน้าจอหน้านี้ หรือคัดลอกข้อความสรุป แล้วส่งตามที่อาจารย์กำหนด", "Time": "เวลา", "Total": "รวม", "What you do": "สิ่งที่ทำ", "Write 2–4 sentences for each, in English or Thai, using your own results.": "เขียนข้อละ 2-4 ประโยค เป็นภาษาอังกฤษหรือไทย โดยใช้ผลของตัวเอง", "Write 2–4 sentences for each, in English or Thai.": "เขียนข้อละ 2-4 ประโยค เป็นภาษาอังกฤษหรือไทย", "χ² (total)": "χ² (รวม)", "Check my chi-square": "ตรวจค่าไคสแควร์ของฉัน", "Check my square": "ตรวจตารางของฉัน", "About 5": "ประมาณ 5", "Name": "ชื่อ", "Lab group number": "หมายเลขกลุ่ม", "Copy record as text": "คัดลอกบันทึกเป็นข้อความ", "Copy result as text": "คัดลอกผลเป็นข้อความ", "Before you begin": "ก่อนเริ่ม", "Yes": "ใช่", "No": "ไม่ใช่", "Clear": "ล้าง", "Back": "ย้อนกลับ", "Next": "ถัดไป", "New set": "ชุดใหม่", "See results": "ดูผล", "Full name(s) of your group": "ชื่อ-นามสกุลสมาชิกกลุ่ม", "Student ID(s)": "รหัสนักศึกษา", "Bench / group number": "โต๊ะ / หมายเลขกลุ่ม", "Round (time slot)": "รอบ (ช่วงเวลา)", "Name (optional)": "ชื่อ (ไม่บังคับ)", "Student ID (optional)": "รหัสนักศึกษา (ไม่บังคับ)", "Group (optional)": "กลุ่ม (ไม่บังคับ)", "Erase all on this device": "ลบทั้งหมดบนเครื่องนี้", "Drag the cards, or use ▲ ▼, so that step 1 is at the top.": "ลากการ์ด หรือกด ▲ ▼ ให้ขั้นที่ 1 อยู่บนสุด", "Drag the cards, or use ▲ ▼, so that the first event is at the top.": "ลากการ์ด หรือกด ▲ ▼ ให้เหตุการณ์แรกอยู่บนสุด", "Each parent's gametes carry one allele of each gene; list every kind once. Each box = the gamete on its row + the gamete above its column.": "เซลล์สืบพันธุ์ของพ่อแม่แต่ละตัวมีอัลลีลของแต่ละยีนหนึ่งตัว เขียนแต่ละแบบครั้งเดียว แต่ละช่อง = เซลล์สืบพันธุ์ของแถว + เซลล์สืบพันธุ์ของคอลัมน์", "Red boxes need another look. Tip: a cross with single-comb Hen D (rrpp) shows exactly which alleles the rooster carries.": "ช่องสีแดงต้องดูใหม่ เคล็ดลับ: ผสมกับไก่ตัวเมีย D หงอนจักร (rrpp) จะเห็นชัดว่าไก่ตัวผู้มีอัลลีลใด", "Your sequence should be 8–30 letters, using only A, C, G and T. Tick the box once your model is folded and shown.": "ลำดับควรยาว 8-30 ตัวอักษร ใช้เฉพาะ A, C, G และ T ทำเครื่องหมายในช่องเมื่อพับแบบจำลองและให้อาจารย์ดูแล้ว", "Finish Part A1 first.": "ทำส่วน A1 ให้เสร็จก่อน", "Lab Worksheet 10 · Tools and techniques": "ใบงานปฏิบัติการที่ 10 · เครื่องมือและเทคนิค", "Groups waiting for the instruments start with Parts B to D, then come back to Part A.": "กลุ่มที่รอใช้เครื่องมือให้เริ่มส่วน B ถึง D ก่อน แล้วกลับมาทำส่วน A", "A1 · How accurate is your pipetting?": "A1 · ไมโครปิเปตของฉันแม่นยำแค่ไหน", "Tare a weighing boat on the balance, pipette distilled water into it, and record the mass shown in grams. Re-tare between readings. Water at room temperature: 1 µL ≈ 1 mg, so 0.200 g ≈ 200 µL. Use the analytical balance (0.0001 g) for the P20.": "ตั้งศูนย์ถ้วยชั่งบนเครื่องชั่ง ดูดน้ำกลั่นใส่ แล้วบันทึกมวลเป็นกรัม ตั้งศูนย์ใหม่ทุกครั้ง น้ำที่อุณหภูมิห้อง 1 µL ≈ 1 mg ดังนั้น 0.200 g ≈ 200 µL ใช้เครื่องชั่งละเอียด (0.0001 g) สำหรับ P20", "Pipette": "ไมโครปิเปต", "Set to": "ตั้งค่า", "Rep 1 (g)": "ครั้งที่ 1 (g)", "Rep 2 (g)": "ครั้งที่ 2 (g)", "Rep 3 (g)": "ครั้งที่ 3 (g)", "Mean (µL)": "ค่าเฉลี่ย (µL)", "Accuracy": "ความแม่นยำ", "Aim for accuracy 97–103% and CV ≤ 2%. Outside that, check your technique (first stop, angle, slow release) and repeat.": "เป้าหมาย: ความแม่นยำ 97-103% และ CV ≤ 2% ถ้านอกช่วงนี้ ตรวจเทคนิค (จุดหยุดที่หนึ่ง มุม ปล่อยช้า ๆ) แล้วทำใหม่", "1. Using your P200 readings, calculate its accuracy (%) yourself and type it (one decimal place).": "1. ใช้ค่าจาก P200 ของตัวเอง คำนวณความแม่นยำ (%) เองแล้วพิมพ์ (ทศนิยม 1 ตำแหน่ง)", "A2 · Balance a 12-place centrifuge rotor": "A2 · จัดสมดุลโรเตอร์เครื่องปั่นเหวี่ยง 12 ช่อง", "Tap slots to load tubes (all tubes hold the same volume). The rotor is balanced when the tubes' centre of mass is at the middle.": "แตะช่องเพื่อใส่หลอด (ทุกหลอดมีปริมาตรเท่ากัน) โรเตอร์สมดุลเมื่อจุดศูนย์กลางมวลของหลอดอยู่ตรงกลาง", "Nothing: an empty tube": "ไม่ใส่อะไร เป็นหลอดเปล่า", "Water, the same volume as the samples": "น้ำ ปริมาตรเท่ากับตัวอย่าง", "Any sample tube from the next group": "หลอดตัวอย่างของกลุ่มถัดไป", "5 does not divide 12 evenly, so no symmetric arrangement exists": "5 หาร 12 ไม่ลงตัว จึงไม่มีการจัดวางที่สมมาตร", "The rotor only spins with even numbers by law": "กฎกำหนดให้โรเตอร์หมุนได้เฉพาะจำนวนคู่", "5 tubes are too light": "5 หลอดเบาเกินไป", "tared with the empty boat on it, doors closed": "ตั้งศูนย์โดยมีถ้วยชั่งเปล่าวางอยู่ และปิดประตู", "zeroed with the water already in the boat": "ตั้งศูนย์หลังใส่น้ำในถ้วยแล้ว", "calibrated by the student each time": "ให้นักศึกษาสอบเทียบเองทุกครั้ง", "Use C₁V₁ = C₂V₂ and % (w/v) = grams per 100 mL.": "ใช้ C₁V₁ = C₂V₂ และ % (w/v) = กรัมต่อ 100 mL", "1. How many mL of 50× TAE do you need to make 500 mL of 1× TAE?": "1. ต้องใช้ TAE 50× กี่ mL เพื่อทำ TAE 1× 500 mL", "2. How many grams of agarose for 50 mL of a 1.5% gel?": "2. เจล 1.5% ปริมาตร 50 mL ใช้อะกาโรสกี่กรัม", "3. How many grams of agarose for 100 mL of a 2% gel?": "3. เจล 2% ปริมาตร 100 mL ใช้อะกาโรสกี่กรัม", "4. DNA is 100 ng/µL. How many µL do you need for 50 µL of 20 ng/µL?": "4. ดีเอ็นเอ 100 ng/µL ต้องใช้กี่ µL เพื่อทำ 20 ng/µL ปริมาตร 50 µL", "5. A master mix for 23 reactions, plus 1 extra reaction for pipetting loss (as on lab day), uses 1 µL of each primer per reaction. How many µL of forward primer?": "5. master mix สำหรับ 23 ปฏิกิริยา เผื่อ 1 ปฏิกิริยาสำหรับการสูญเสียจากการปิเปต (เหมือนวันปฏิบัติการ) ใช้ไพรเมอร์แต่ละตัว 1 µL ต่อปฏิกิริยา ต้องใช้ไพรเมอร์หน้ากี่ µL", "6. How many µL of 6× loading dye do you add to 10 µL of PCR product to end at 1×?": "6. ต้องเติมสีย้อมโหลด 6× กี่ µL ลงในผลผลิต PCR 10 µL ให้ได้ความเข้มข้น 1×", "Target region (coding strand, 5′ → 3′), invented for this exercise. You want to amplify it from the first base to the last.": "บริเวณเป้าหมาย (สายรหัส 5′ → 3′) สร้างขึ้นสำหรับแบบฝึกนี้ ต้องการขยายตั้งแต่เบสแรกถึงเบสสุดท้าย", "Primer checker": "ตัวตรวจไพรเมอร์", "Type any primer to see its length, GC content and Tm (Wallace rule)": "พิมพ์ไพรเมอร์ใดก็ได้เพื่อดูความยาว ค่า GC และ Tm (Wallace rule)", "1. Which is the best forward primer for this target?": "1. ไพรเมอร์หน้าใดดีที่สุดสำหรับเป้าหมายนี้", "2. Tm of the forward primer you chose (Wallace rule, °C)": "2. Tm ของไพรเมอร์หน้าที่เลือก (Wallace rule, °C)", "Nothing; EcoRI cuts only in bacteria": "ไม่เกิดอะไร EcoRI ตัดได้เฉพาะในแบคทีเรีย", "The product is cut into two pieces": "ผลผลิตถูกตัดเป็นสองชิ้น", "EcoRI destroys the primers": "EcoRI ทำลายไพรเมอร์", "Gel 1 · unknown sizes": "เจล 1 · ไม่ทราบขนาด", "Gel 2 · pig halothane PCR-RFLP": "เจล 2 · PCR-RFLP ยีนฮาโลเทนในสุกร", "Gel 3 · bird CHD1 sexing": "เจล 3 · ตรวจเพศสัตว์ปีกด้วย CHD1", "Run gel": "รันเจล", "Gel 1 · two unknown PCR products · H+ = known hen, C+ = known cock, N = no-DNA water": "เจล 1 · ผลผลิต PCR สองตัวที่ไม่ทราบขนาด · H+ = แม่ไก่ที่รู้เพศ, C+ = พ่อไก่ที่รู้เพศ, N = น้ำ ไม่มีดีเอ็นเอ", "1. On the gel, DNA moves toward…": "1. บนเจล ดีเอ็นเอเคลื่อนไปทาง…", "the black (−) electrode": "ขั้วดำ (−)", "the red (+) electrode": "ขั้วแดง (+)", "both, depending on size": "ทั้งสองขั้ว ขึ้นกับขนาด", "2. Gel 1: estimated size of U1 (bp)": "2. เจล 1: ขนาดโดยประมาณของ U1 (bp)", "NN (normal)": "NN (ปกติ)", "Nn (carrier)": "Nn (พาหะ)", "nn (halothane-susceptible)": "nn (ไวต่อฮาโลเทน)", "Hen (ZW)": "แม่ไก่ (ZW)", "Cock (ZZ)": "พ่อไก่ (ZZ)", "No result: repeat the test": "ไม่มีผล: ตรวจใหม่", "13. Gel 3: bird 4": "13. เจล 3: สัตว์ปีก 4", "14. Gel 3: bird 5": "14. เจล 3: สัตว์ปีก 5", "1. On lab day, every gel must carry a known hen, a known cock and a water control. Explain what each one protects you from.": "1. ในวันปฏิบัติการ ทุกเจลต้องมีแม่ไก่ที่รู้เพศ พ่อไก่ที่รู้เพศ และตัวควบคุมน้ำ อธิบายว่าแต่ละตัวป้องกันความผิดพลาดอะไร", "2. Explain how a PCR-RFLP test finds a carrier pig (Nn) that looks completely normal, and why breeders want to know.": "2. อธิบายว่าการตรวจ PCR-RFLP หาสุกรพาหะ (Nn) ที่ดูปกติได้อย่างไร และทำไมผู้ปรับปรุงพันธุ์ต้องการรู้", "Accuracy = mean volume ÷ set volume × 100.": "ความแม่นยำ = ปริมาตรเฉลี่ย ÷ ปริมาตรที่ตั้ง × 100", "Fill all three P200 readings first. Mean (in µL) ÷ 200 × 100.": "กรอกค่า P200 ให้ครบสามครั้งก่อน ค่าเฉลี่ย (µL) ÷ 200 × 100", "With 12 places you can balance 2, 3, 4 and 6 tubes symmetrically; add a water tube to reach 6.": "โรเตอร์ 12 ช่องจัดสมดุลแบบสมมาตรได้ที่ 2, 3, 4 และ 6 หลอด เติมหลอดน้ำให้ครบ 6", "50 × V₁ = 1 × 500 → 10 mL, then water to 500 mL.": "50 × V₁ = 1 × 500 → 10 mL แล้วเติมน้ำจนครบ 500 mL", "1.5 g per 100 mL → 0.75 g per 50 mL.": "1.5 g ต่อ 100 mL → 0.75 g ต่อ 50 mL", "100 × V₁ = 20 × 50 → 10 µL DNA + 40 µL water.": "100 × V₁ = 20 × 50 → ดีเอ็นเอ 10 µL + น้ำ 40 µL", "20 nt, 55% GC, ends in G; it starts at base 1 of the target.": "20 นิวคลีโอไทด์ GC 55% ลงท้ายด้วย G เริ่มที่เบส 1 ของเป้าหมาย", "Check length, GC content, runs and whether it matches the start of the target.": "ตรวจความยาว ค่า GC เบสซ้ำติดกัน และตรงกับต้นเป้าหมายหรือไม่", "Use the primer checker if you need to.": "ใช้ตัวตรวจไพรเมอร์ถ้าต้องการ", "The reverse complement of the last 20 bases.": "reverse complement ของ 20 เบสสุดท้าย", "Take the last 20 bases, swap each base for its partner, then write them backwards.": "นำ 20 เบสสุดท้าย เปลี่ยนเป็นเบสคู่สม แล้วเขียนกลับลำดับ", "From the first base of the forward primer to the last base of the reverse primer's site.": "ตั้งแต่เบสแรกของไพรเมอร์หน้าถึงเบสสุดท้ายของตำแหน่งไพรเมอร์ย้อนกลับ", "Within 5 °C of the forward primer: a good pair.": "ต่างจากไพรเมอร์หน้าไม่เกิน 5 °C: เป็นคู่ที่ดี", "EcoRI cuts G^AATTC.": "EcoRI ตัด G^AATTC", "DNA is negatively charged.": "ดีเอ็นเอมีประจุลบ", "Between the 400 and 500 ladder bands.": "อยู่ระหว่างแถบ ladder 400 และ 500", "Between the 200 and 300 ladder bands.": "อยู่ระหว่างแถบ ladder 200 และ 300", "Higher agarose % resolves small fragments better.": "อะกาโรสความเข้มข้นสูงแยกชิ้นเล็กได้ดีกว่า", "Cut only = NN; uncut only = nn; both = Nn.": "ถูกตัดอย่างเดียว = NN; ไม่ถูกตัดอย่างเดียว = nn; มีทั้งสองแบบ = Nn", "Compare with H+ and C+; an empty lane is not a result.": "เทียบกับ H+ และ C+ ช่องว่างไม่ใช่ผลการตรวจ", "Practise the instruments for lab day, do the buffer and gel calculations, design a primer pair, and read virtual gels. The core path takes about 90 minutes. Answers save in this browser, so use the same device.": "ฝึกใช้เครื่องมือสำหรับวันปฏิบัติการ คำนวณบัฟเฟอร์และเจล ออกแบบไพรเมอร์คู่หนึ่ง และอ่านเจลเสมือน เส้นทางหลักใช้เวลาประมาณ 90 นาที คำตอบบันทึกในเบราว์เซอร์นี้ จึงควรใช้อุปกรณ์เครื่องเดิม", "Your details and the mission": "ข้อมูลของคุณและภารกิจ", "optional": "ไม่บังคับ", "Core path: Start, A, B, C, D and E": "เส้นทางหลัก: เริ่ม, A, B, C, D และ E", "Tare a weighing boat on the balance.": "กดปุ่ม tare ให้ถาดชั่งบนเครื่องชั่ง", "Pipette distilled water into the boat.": "ปิเปตน้ำกลั่นใส่ถาด", "Record the mass in grams, then re-tare.": "บันทึกมวลเป็นกรัม แล้ว tare ใหม่", "Remember: 1 µL of water weighs about 1 mg.": "จำไว้: น้ำ 1 µL หนักประมาณ 1 มก.", "Use the 0.0001 g balance for the P20.": "ใช้เครื่องชั่ง 0.0001 g สำหรับ P20", "Core: do the P200 row. The P1000 and P20 rows are optional.": "ส่วนหลัก: ทำแถว P200 แถว P1000 และ P20 ไม่บังคับ", "One more calculation (optional)": "โจทย์คำนวณเพิ่มหนึ่งข้อ (ไม่บังคับ)", "Optional. Not in the 90-minute core.": "ไม่บังคับ ไม่อยู่ในเส้นทางหลัก 90 นาที", "Set up the first two answers": "วิธีตั้งต้นสองคำตอบแรก", "Dilution: C₁ is the stock, C₂ the strength you want.": "การเจือจาง: C₁ คือสารตั้งต้น C₂ คือความเข้มข้นที่ต้องการ", "Then V₁ = C₂ × V₂ ÷ C₁.": "จากนั้น V₁ = C₂ × V₂ ÷ C₁", "Agarose: grams = % × volume (mL) ÷ 100.": "อะกาโรส: กรัม = % × ปริมาตร (mL) ÷ 100", "Keep full values. Round only the final answer.": "เก็บค่าเต็มไว้ ปัดเฉพาะคำตอบสุดท้าย", "Two more calculations (optional)": "โจทย์คำนวณเพิ่มสองข้อ (ไม่บังคับ)", "Optional. Master mix and loading dye. Not in the 90-minute core.": "ไม่บังคับ มาสเตอร์มิกซ์และสีโหลด ไม่อยู่ในเส้นทางหลัก 90 นาที", "GC content and the reverse Tm (optional)": "ปริมาณ GC และ Tm ของไพรเมอร์ย้อนกลับ (ไม่บังคับ)", "More gel reading (optional)": "อ่านเจลเพิ่ม (ไม่บังคับ)", "Optional. Gel 1 size U2, two more pigs and two more birds. Not in the 90-minute core.": "ไม่บังคับ ขนาด U2 บนเจล 1 สุกรอีกสองตัวและสัตว์ปีกอีกสองตัว ไม่อยู่ในเส้นทางหลัก 90 นาที", "Part A · one more calculation (optional)": "ส่วน A · โจทย์คำนวณเพิ่ม (ไม่บังคับ)", "Part B · two more calculations (optional)": "ส่วน B · โจทย์คำนวณเพิ่มสองข้อ (ไม่บังคับ)", "Part C · GC content and reverse Tm (optional)": "ส่วน C · ปริมาณ GC และ Tm ย้อนกลับ (ไม่บังคับ)", "Part D · more gel reading (optional)": "ส่วน D · อ่านเจลเพิ่ม (ไม่บังคับ)", "not attempted (optional)": "ยังไม่ได้ทำ (ไม่บังคับ)", "Core score (A to D)": "คะแนนส่วนหลัก (A ถึง D)", "5. A student's P20 readings are 0.0196, 0.0201 and 0.0199 g. What is the mean volume in µL?": "5. ค่าจาก P20 ของนักศึกษาคนหนึ่งคือ 0.0196, 0.0201 และ 0.0199 g ปริมาตรเฉลี่ยกี่ µL", "2. What goes in a balance tube?": "2. หลอดถ่วงสมดุลใส่อะไร", "3. Why can 5 equal tubes never be balanced in a 12-place rotor?": "3. ทำไมหลอดเท่ากัน 5 หลอดจึงจัดให้สมดุลในโรเตอร์ 12 ช่องไม่ได้", "4. Before weighing, the balance should be…": "4. ก่อนชั่ง ต้องทำอย่างไรกับเครื่องชั่ง", "6. GC content of that primer (%)": "6. ค่า GC ของไพรเมอร์นั้น (%)", "3. Write the reverse primer, 5′ → 3′, that binds the last 20 bases of the target (bases 83–102).": "3. เขียนไพรเมอร์ย้อนกลับ 5′ → 3′ ที่จับ 20 เบสสุดท้ายของเป้าหมาย (เบส 83-102)", "4. How long is the PCR product (bp)?": "4. ผลผลิต PCR ยาวกี่ bp", "7. Tm of your reverse primer (°C)": "7. Tm ของไพรเมอร์ย้อนกลับ (°C)", "5. The target contains GAATTC (bases 22–27). What does this mean if you cut the product with EcoRI?": "5. เป้าหมายมี GAATTC (เบส 22-27) ถ้าตัดผลผลิตด้วย EcoRI จะเกิดอะไร", "10. Gel 1: estimated size of U2 (bp)": "10. เจล 1: ขนาดโดยประมาณของ U2 (bp)", "3. Switch Gel 2 between 1% and 2% agarose. Which separates the 220-bp and 300-bp bands better?": "3. สลับเจล 2 ระหว่างอะกาโรส 1% และ 2% แบบใดแยกแถบ 220 และ 300 bp ได้ดีกว่า", "4. Gel 2: genotype of pig P1": "4. เจล 2: จีโนไทป์ของสุกร P1", "5. Gel 2: genotype of pig P2": "5. เจล 2: จีโนไทป์ของสุกร P2", "6. Gel 2: genotype of pig P3": "6. เจล 2: จีโนไทป์ของสุกร P3", "11. Gel 2: genotype of pig P4": "11. เจล 2: จีโนไทป์ของสุกร P4", "12. Gel 2: genotype of pig P5": "12. เจล 2: จีโนไทป์ของสุกร P5", "7. Gel 3: bird 1": "7. เจล 3: สัตว์ปีก 1", "8. Gel 3: bird 2": "8. เจล 3: สัตว์ปีก 2", "9. Gel 3: bird 3": "9. เจล 3: สัตว์ปีก 3", "Gel": "เจล", "Agarose": "อะกาโรส", "Pipetting (accuracy / CV)": "การปิเปต (ความแม่นยำ / CV)", "Gel 3 · bird CHD1 sexing (sizes illustrative) · H+ = known hen, C+ = known cock, N = no-DNA water": "เจล 3 · การตรวจเพศสัตว์ปีกด้วย CHD1 (ขนาดเป็นภาพประกอบ) · H+ = ตัวเมียที่รู้เพศ, C+ = ตัวผู้ที่รู้เพศ, N = น้ำ ไม่มีดีเอ็นเอ", "Name not entered": "ยังไม่ได้ใส่ชื่อ", "(not entered)": "(ยังไม่ได้ใส่)", "(19.6 + 20.1 + 19.9) ÷ 3 = 19.866…, so 19.9 µL (3 significant figures).": "(19.6 + 20.1 + 19.9) ÷ 3 = 19.866… จึงได้ 19.9 µL (เลขนัยสำคัญ 3 ตัว)", "(23 + 1) × 1 µL = 24 µL.": "(23 + 1) × 1 µL = 24 µL"};</script><script>(function(){
 var TH = window.__TH || {};
+var LKEY="lab_lang";
+function getLang(){try{return localStorage.getItem(LKEY)==="en"?"en":"both"}catch(e){return "both"}}
+var LANG=getLang();
+function optSync(){document.querySelectorAll("option[data-en]").forEach(function(o){var t=LANG==="en"?o.getAttribute("data-en"):o.getAttribute("data-en")+" \u00b7 "+o.getAttribute("data-th");if(o.textContent!==t)o.textContent=t;o.setAttribute("data-thk",o.textContent);});}
+function setLang(m){LANG=m==="en"?"en":"both";document.documentElement.setAttribute("data-lang",LANG);try{localStorage.setItem(LKEY,LANG)}catch(e){}
+  document.querySelectorAll(".langsw button").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-l")===LANG));});optSync();}
+function buildSwitch(){if(document.querySelector(".langsw"))return;var bar=document.querySelector(".bar");if(!bar)return;var d=document.createElement("div");d.className="langsw no-th";d.setAttribute("role","group");d.setAttribute("aria-label","Language");
+  d.innerHTML='<button type="button" data-l="both">EN + \u0e44\u0e17\u0e22</button><button type="button" data-l="en">EN</button>';d.addEventListener("click",function(e){var b=e.target.closest("button");if(b)setLang(b.getAttribute("data-l"));});bar.appendChild(d);}
+var PARE=/\s?\([^()]*[\u0E00-\u0E7F][^()]*\)/g;
+function wrapParen(){var root=document.querySelector("main");if(!root)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),list=[],n;
+  while((n=w.nextNode())){var v=n.nodeValue;if(v.indexOf("(")<0||!/[\u0E00-\u0E7F]/.test(v))continue;var p=n.parentNode;if(!p||!p.closest||p.closest("script,style,textarea,option,svg,.th2,.th,.thi,.no-th,.aln,.mrna,.seq,#steps"))continue;list.push(n);}
+  list.forEach(function(n){var v=n.nodeValue,last=0,frag=document.createDocumentFragment(),m,hit=false;PARE.lastIndex=0;
+    while((m=PARE.exec(v))){hit=true;if(m.index>last)frag.appendChild(document.createTextNode(v.slice(last,m.index)));var sp=document.createElement("span");sp.className="thi";sp.textContent=m[0];frag.appendChild(sp);last=m.index+m[0].length;}
+    if(!hit)return;if(last<v.length)frag.appendChild(document.createTextNode(v.slice(last)));n.parentNode.replaceChild(frag,n);});}
+var HINTIDX=null;
+function strip(h){return norm(String(h).replace(/<[^>]+>/g,""));}
+function buildHintIndex(){var idx={},seen=typeof WeakSet==="function"?new WeakSet():null;var src=[];try{src=window.__HQ?window.__HQ():[];}catch(e){}
+  function isQ(q){return q&&typeof q.k==="string"&&(typeof q.why==="string"||typeof q.hint==="string"||(typeof q.q==="string"&&("a" in q)));}
+  function walk(v,d){try{if(!v||typeof v!=="object"||v.nodeType||d>3)return;if(seen){if(seen.has(v))return;seen.add(v);}
+    if(Array.isArray(v)){v.forEach(function(x){walk(x,d+1);});return;}
+    if(isQ(v)&&!(v.k in idx))idx[v.k]=v;
+    Object.keys(v).forEach(function(key){var x;try{x=v[key];}catch(e){return;}if(x&&typeof x==="object")walk(x,d+1);});}catch(e){}}
+  src.forEach(function(v){walk(v,0);});
+  src.forEach(function(v){try{if(!v||typeof v!=="object"||Array.isArray(v)||isQ(v))return;var ks=Object.keys(v);if(ks.length<3)return;var hit=0;ks.forEach(function(k2){if(idx[k2]&&typeof v[k2]==="string")hit++;});if(hit===ks.length)ks.forEach(function(k2){if(!idx[k2].why)idx[k2].why=v[k2];});}catch(e){}});
+  return idx;}
+var NUDGE={mc:["Rule out the options you are sure are wrong, then reread the question.","\u0e15\u0e31\u0e14\u0e15\u0e31\u0e27\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e17\u0e35\u0e48\u0e41\u0e19\u0e48\u0e43\u0e08\u0e27\u0e48\u0e32\u0e1c\u0e34\u0e14\u0e2d\u0e2d\u0e01\u0e01\u0e48\u0e2d\u0e19 \u0e41\u0e25\u0e49\u0e27\u0e2d\u0e48\u0e32\u0e19\u0e42\u0e08\u0e17\u0e22\u0e4c\u0e2d\u0e35\u0e01\u0e04\u0e23\u0e31\u0e49\u0e07"],
+ num:["Write down what is given, choose the rule or formula from your notes, then calculate one step at a time. Check the units.","\u0e40\u0e02\u0e35\u0e22\u0e19\u0e2a\u0e34\u0e48\u0e07\u0e17\u0e35\u0e48\u0e42\u0e08\u0e17\u0e22\u0e4c\u0e43\u0e2b\u0e49\u0e21\u0e32 \u0e40\u0e25\u0e37\u0e2d\u0e01\u0e01\u0e0e\u0e2b\u0e23\u0e37\u0e2d\u0e2a\u0e39\u0e15\u0e23\u0e08\u0e32\u0e01\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01 \u0e41\u0e25\u0e49\u0e27\u0e04\u0e33\u0e19\u0e27\u0e13\u0e17\u0e35\u0e25\u0e30\u0e02\u0e31\u0e49\u0e19 \u0e41\u0e25\u0e30\u0e15\u0e23\u0e27\u0e08\u0e2b\u0e19\u0e48\u0e27\u0e22"],
+ txt:["Work it out on paper first, one base or letter at a time, then type your answer.","\u0e17\u0e33\u0e1a\u0e19\u0e01\u0e23\u0e30\u0e14\u0e32\u0e29\u0e01\u0e48\u0e2d\u0e19\u0e17\u0e35\u0e25\u0e30\u0e40\u0e1a\u0e2a\u0e2b\u0e23\u0e37\u0e2d\u0e17\u0e35\u0e25\u0e30\u0e15\u0e31\u0e27\u0e2d\u0e31\u0e01\u0e29\u0e23 \u0e41\u0e25\u0e49\u0e27\u0e08\u0e36\u0e07\u0e1e\u0e34\u0e21\u0e1e\u0e4c\u0e04\u0e33\u0e15\u0e2d\u0e1a"]};
+NUDGE.sel=NUDGE.mc;
+var TRYFIRST=["Try an answer and press Check first. Then the method opens.","\u0e25\u0e2d\u0e07\u0e15\u0e2d\u0e1a\u0e41\u0e25\u0e30\u0e01\u0e14\u0e15\u0e23\u0e27\u0e08\u0e01\u0e48\u0e2d\u0e19 \u0e41\u0e25\u0e49\u0e27\u0e27\u0e34\u0e18\u0e35\u0e04\u0e34\u0e14\u0e08\u0e30\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e2b\u0e49\u0e14\u0e39"];
+function hbox(label,labelTh,en,th){return '<p><b>'+label+'<span class="thi"> \u00b7 '+labelTh+'</span></b> '+en+(th?'<span class="th2">'+th+'</span>':'')+'</p>';}
+function hintScan(){var fbs=document.querySelectorAll('.fb[id^="fb-"]:not([data-hs])');if(!fbs.length)return;var rebuilt=false;if(!HINTIDX)HINTIDX=buildHintIndex();
+  fbs.forEach(function(fb){fb.setAttribute("data-hs","1");var segs=fb.id.slice(3).split("-");function find(){for(var i=1;i<segs.length;i++){var c=HINTIDX[segs.slice(i).join("-")];if(c)return c;}return null;}var q=find();if(!q&&!rebuilt){HINTIDX=buildHintIndex();rebuilt=true;q=find();}if(!q)return;
+    var row=document.createElement("div");row.className="hintrow no-th";row._fb=fb;row.innerHTML='<button type="button" class="hintbtn">Hint<span class="thi"> \u00b7 \u0e04\u0e33\u0e43\u0e1a\u0e49</span></button><div class="hintbox" hidden></div>';
+    fb.parentNode.insertBefore(row,fb.nextSibling);var btn=row.firstChild,box=row.lastChild,step=0;
+    btn.addEventListener("click",function(){
+      if(step===0){var ty=NUDGE[q.t]?q.t:(q.o?"mc":"num"),en=q.hint||NUDGE[ty][0],th=q.hint?lookup(strip(q.hint)):NUDGE[ty][1];box.innerHTML=hbox("Hint 1","\u0e04\u0e33\u0e43\u0e1a\u0e49 1",en,th);box.hidden=false;step=1;btn.innerHTML='Show the method<span class="thi"> \u00b7 \u0e27\u0e34\u0e18\u0e35\u0e04\u0e34\u0e14</span>';return;}
+      if(step===1){if(!fb.classList.contains("show")){box.innerHTML=box.innerHTML.split("<p class=\"tf\">")[0]+'<p class="tf">'+TRYFIRST[0]+'<span class="th2">'+TRYFIRST[1]+'</span></p>';return;}
+        var w=q.why||"Ask your instructor to go through this one with you.";box.innerHTML=hbox("Method","\u0e27\u0e34\u0e18\u0e35\u0e04\u0e34\u0e14",w,q.why?lookup(strip(q.why)):null);step=2;btn.hidden=true;}
+    });});}
+function hintSync(){document.querySelectorAll(".hintrow").forEach(function(r){r.hidden=!!(r._fb&&r._fb.classList.contains("ok"));});}
+var STARTS=[["My results show\u2026 because\u2026","\u0e1c\u0e25\u0e02\u0e2d\u0e07\u0e09\u0e31\u0e19\u0e41\u0e2a\u0e14\u0e07\u0e27\u0e48\u0e32\u2026 \u0e40\u0e1e\u0e23\u0e32\u0e30\u2026"],
+ ["This happened because\u2026","\u0e2a\u0e34\u0e48\u0e07\u0e19\u0e35\u0e49\u0e40\u0e01\u0e34\u0e14\u0e02\u0e36\u0e49\u0e19\u0e40\u0e1e\u0e23\u0e32\u0e30\u2026"],
+ ["Compared with \u2026, \u2026 is higher/lower because\u2026","\u0e40\u0e21\u0e37\u0e48\u0e2d\u0e40\u0e17\u0e35\u0e22\u0e1a\u0e01\u0e31\u0e1a \u2026 \u2026 \u0e2a\u0e39\u0e07\u0e01\u0e27\u0e48\u0e32/\u0e15\u0e48\u0e33\u0e01\u0e27\u0e48\u0e32 \u0e40\u0e1e\u0e23\u0e32\u0e30\u2026"],
+ ["On a farm, this means\u2026","\u0e43\u0e19\u0e1f\u0e32\u0e23\u0e4c\u0e21 \u0e2a\u0e34\u0e48\u0e07\u0e19\u0e35\u0e49\u0e2b\u0e21\u0e32\u0e22\u0e04\u0e27\u0e32\u0e21\u0e27\u0e48\u0e32\u2026"],
+ ["One thing I would test next is\u2026","\u0e2a\u0e34\u0e48\u0e07\u0e17\u0e35\u0e48\u0e2d\u0e22\u0e32\u0e01\u0e17\u0e14\u0e2a\u0e2d\u0e1a\u0e15\u0e48\u0e2d\u0e44\u0e1b\u0e04\u0e37\u0e2d\u2026"]];
+var LINEMSG=["Hello! In simple words: \u2026 So on your farm, I suggest \u2026","\u0e2a\u0e27\u0e31\u0e2a\u0e14\u0e35\u0e04\u0e23\u0e31\u0e1a/\u0e04\u0e48\u0e30 \u0e1e\u0e39\u0e14\u0e07\u0e48\u0e32\u0e22 \u0e46 \u0e04\u0e37\u0e2d \u2026 \u0e14\u0e31\u0e07\u0e19\u0e31\u0e49\u0e19\u0e43\u0e19\u0e1f\u0e32\u0e23\u0e4c\u0e21\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13 \u0e41\u0e19\u0e30\u0e19\u0e33\u0e43\u0e2b\u0e49 \u2026"];
+function insertAtCursor(ta,txt){var s=ta.selectionStart==null?ta.value.length:ta.selectionStart,e=ta.selectionEnd==null?s:ta.selectionEnd;var pre=ta.value.slice(0,s),post=ta.value.slice(e);var sep=pre&&!/\s$/.test(pre)?" ":"";ta.value=pre+sep+txt+post;var pos=(pre+sep+txt).length;try{ta.focus();ta.setSelectionRange(pos,pos);}catch(x){}ta.dispatchEvent(new Event("input",{bubbles:true}));}
+function chipRow(ta,idx,cls){var row=document.createElement("div");row.className="starters no-th "+cls;var lab=document.createElement("span");lab.className="stl";lab.textContent=idx===0?"Sentence starters:":"\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04\u0e40\u0e23\u0e34\u0e48\u0e21\u0e15\u0e49\u0e19:";row.appendChild(lab);
+  STARTS.forEach(function(p){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=p[idx];b.addEventListener("click",function(){insertAtCursor(ta,p[idx]);});row.appendChild(b);});
+  var l=document.createElement("button");l.type="button";l.className="chip line";l.textContent=idx===0?"Write it as a LINE message to a farmer":"\u0e40\u0e02\u0e35\u0e22\u0e19\u0e40\u0e1b\u0e47\u0e19\u0e02\u0e49\u0e2d\u0e04\u0e27\u0e32\u0e21 LINE \u0e16\u0e36\u0e07\u0e40\u0e01\u0e29\u0e15\u0e23\u0e01\u0e23";l.addEventListener("click",function(){insertAtCursor(ta,LINEMSG[idx]);});row.appendChild(l);return row;}
+function starterScan(){document.querySelectorAll("section.step").forEach(function(sec){var ti=sec.getAttribute("data-title")||"";if(!/Explain|Reflect/i.test(ti))return;
+  sec.querySelectorAll("textarea:not([data-st])").forEach(function(ta){ta.setAttribute("data-st","1");var r1=chipRow(ta,0,""),r2=chipRow(ta,1,"thi");ta.parentNode.insertBefore(r1,ta.nextSibling);ta.parentNode.insertBefore(r2,r1.nextSibling);});});}
+function progressSync(){var nav=document.getElementById("steps");if(!nav)return;var btns=[].slice.call(nav.querySelectorAll("button"));if(btns.length<4)return;var parts=btns.slice(1,-1);
+  function isOpt(b){var e=document.getElementById("s-"+b.dataset.step);return !!(e&&e.hasAttribute("data-opt"));}
+  var core=parts.filter(function(b){return !isOpt(b);});
+  var prog=document.getElementById("prog");if(!prog){prog=document.createElement("div");prog.id="prog";prog.className="prog no-th";prog.setAttribute("aria-live","polite");nav.parentNode.insertBefore(prog,nav.nextSibling);}
+  var curB=null;parts.forEach(function(b){if(b.getAttribute("aria-current")==="step")curB=b;});prog.hidden=!curB;if(!curB)return;
+  var ci=core.indexOf(curB);
+  var seg="";core.forEach(function(b,i){seg+='<i class="'+(i===ci?"cur":(b.classList.contains("done")?"done":""))+'"></i>';});
+  var h=(ci<0?'<span class="ptxt">Optional part, not counted in the progress bar<span class="thi"> \u00b7 \u0e2a\u0e48\u0e27\u0e19\u0e44\u0e21\u0e48\u0e1a\u0e31\u0e07\u0e04\u0e31\u0e1a \u0e44\u0e21\u0e48\u0e19\u0e31\u0e1a\u0e43\u0e19\u0e41\u0e16\u0e1a\u0e04\u0e27\u0e32\u0e21\u0e04\u0e37\u0e1a\u0e2b\u0e19\u0e49\u0e32</span></span>'
+    :'<span class="ptxt">Core part '+(ci+1)+' of '+core.length+'<span class="thi"> \u00b7 \u0e2a\u0e48\u0e27\u0e19\u0e2b\u0e25\u0e31\u0e01\u0e17\u0e35\u0e48 '+(ci+1)+' \u0e08\u0e32\u0e01 '+core.length+'</span></span>')+'<span class="pbar">'+seg+'</span>';
+  if(prog.getAttribute("data-s")!==h){prog.innerHTML=h;prog.setAttribute("data-s",h);}}
+function partSetup(){var tt={},oo={};document.querySelectorAll("#s-start table tr").forEach(function(tr){var c=tr.querySelectorAll("td");if(c.length<3)return;var L=c[0].textContent.trim();var m=c[2].textContent.match(/(\d+)\s*min/);if(/^[A-F]$/.test(L)){if(m)tt[L]=m[1];else if(/optional/i.test(c[2].textContent))oo[L]=1;}});
+  document.querySelectorAll("section.step[data-title]").forEach(function(sec){if(sec.hasAttribute("data-pp"))return;var m=(sec.getAttribute("data-title")||"").match(/^([A-F]) \u00b7/);if(!m)return;sec.setAttribute("data-pp","1");var h2=sec.querySelector("h2");if(!h2)return;var ins=h2,t=tt[m[1]];
+    if(t){var p=document.createElement("p");p.className="ptime no-th";p.innerHTML='Suggested time: about '+t+' min<span class="thi"> \u00b7 \u0e40\u0e27\u0e25\u0e32\u0e17\u0e35\u0e48\u0e41\u0e19\u0e30\u0e19\u0e33 \u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 '+t+' \u0e19\u0e32\u0e17\u0e35</span>';h2.parentNode.insertBefore(p,h2.nextSibling);ins=p;}
+    else if(oo[m[1]]){var p2=document.createElement("p");p2.className="ptime no-th";p2.innerHTML='Optional: not part of the 90-minute core<span class="thi"> \u00b7 \u0e44\u0e21\u0e48\u0e1a\u0e31\u0e07\u0e04\u0e31\u0e1a \u0e44\u0e21\u0e48\u0e2d\u0e22\u0e39\u0e48\u0e43\u0e19\u0e40\u0e2a\u0e49\u0e19\u0e17\u0e32\u0e07\u0e2b\u0e25\u0e31\u0e01 90 \u0e19\u0e32\u0e17\u0e35</span>';h2.parentNode.insertBefore(p2,h2.nextSibling);ins=p2;}
+    var d=document.createElement("div");d.className="partdone no-th";d.hidden=true;d.innerHTML='\u2713 Part complete: every question is correct<span class="thi"> \u00b7 \u0e17\u0e33\u0e04\u0e23\u0e1a\u0e41\u0e25\u0e49\u0e27 \u0e15\u0e2d\u0e1a\u0e16\u0e39\u0e01\u0e17\u0e38\u0e01\u0e02\u0e49\u0e2d\u0e43\u0e19\u0e2a\u0e48\u0e27\u0e19\u0e19\u0e35\u0e49</span>';ins.parentNode.insertBefore(d,ins.nextSibling);});}
+function partSync(){document.querySelectorAll("section.step[data-pp]").forEach(function(sec){var b=sec.querySelector(".partdone");if(!b)return;var rows=[].filter.call(sec.querySelectorAll(".hintrow"),function(r){return !r.closest(".chal");});var done=rows.length>0;rows.forEach(function(r){if(!(r._fb&&r._fb.classList.contains("ok")))done=false;});b.hidden=!done;});}
+var progWired=false;
+function progressAll(){partSetup();partSync();progressSync();if(!progWired){progWired=true;["click","change","input"].forEach(function(ev){document.addEventListener(ev,function(){setTimeout(function(){partSync();progressSync();},40);});});}}
+var THRE=/\s*\u00b7\s*[^\u00b7]*[\u0E00-\u0E7F][^\u00b7]*$/;
+function wrapInline(){var root=document.querySelector("main");if(!root)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),list=[],n;
+  while((n=w.nextNode())){var v=n.nodeValue;if(v.indexOf("\u00b7")<0||!/[\u0E00-\u0E7F]/.test(v))continue;var p=n.parentNode;if(!p||!p.closest||p.closest("script,style,textarea,option,svg,.th2,.th,.thi,.no-th,.aln,.mrna,.seq,#steps"))continue;list.push(n);}
+  list.forEach(function(n){var v=n.nodeValue,m=v.match(THRE);if(!m)return;var sp=document.createElement("span");sp.className="thi";sp.textContent=m[0];n.nodeValue=v.slice(0,v.length-m[0].length);n.parentNode.insertBefore(sp,n.nextSibling);});}
+
 var RULES = [
-  [/^(\d+) min$/, "$1 นาที"], [/^Check Part ([A-F])$/, "ตรวจส่วน $1"], [/^Next: Part ([A-F])$/, "ถัดไป: ส่วน $1"], [/^Start Part ([A-F])$/, "เริ่มส่วน $1"],
+  [/^(\d+) min$/, "$1 นาที"], [/^(\d+) \/ (\d+) \(optional\)$/, "$1 / $2 (ไม่บังคับ)"], [/^(\d+) \/ (\d+) \(not graded\)$/, "$1 / $2 (ไม่คิดคะแนน)"], [/^Check Part ([A-F])$/, "ตรวจส่วน $1"], [/^Next: Part ([A-F])$/, "ถัดไป: ส่วน $1"], [/^Start Part ([A-F])$/, "เริ่มส่วน $1"],
   [/^Score: (.+)$/, "คะแนน: $1"], [/^Breed generation (\d+)$/, "ผสมพันธุ์รุ่นที่ $1"], [/^Flagged: (\d+) of (\d+)$/, "ทำเครื่องหมายแล้ว: $1 จาก $2"],
   [/^Load exactly (\d+) tubes\.$/, "ใส่ให้ครบ $1 หลอด"], [/^Mistakes found: (\d+) of (\d+)\..*$/, "พบที่ผิด $1 จาก $2 ตำแหน่ง เทียบแต่ละเบสกับเบสคู่บนแม่แบบ"],
   [/^(\d+) of (\d+) boxes correct \((\d+) of (\d+) chromosomes placed\)\..*$/, "ถูก $1 จาก $2 ช่อง (วางแล้ว $3 จาก $4 แท่ง) นับโครโมโซมใหม่ก่อนบันทึก 2n และเลือกเพศของสัตว์"],
   [/^(\d+) of (\d+) boxes correct\. Count the microchromosomes.*$/, "ถูก $1 จาก $2 ช่อง นับไมโครโครโมโซมใหม่ (ทำเครื่องหมายทีละจุด) 2n = โครโมโซมในคาริโอแกรมรวมไมโครโครโมโซม และเลือกเพศของนก"],
   [/^Microchromosomes marked: (\d+)$/, "ทำเครื่องหมายไมโครโครโมโซมแล้ว: $1"], [/^Gel (\d+)$/, "เจล $1"], [/^Run (\d+)$/, "ครั้งที่ $1"], [/^Copied$/, "คัดลอกแล้ว"], [/^Tap again to (.+)$/, "แตะอีกครั้งเพื่อยืนยัน"],
-  [/^Part ([A-F]) · (.+)$/, function(m){ var r = look(m[2]); return "ส่วน " + m[1] + (r ? " · " + r : ""); }]
+  [/^Part ([A-F]) · (.+)$/, function(m){ var r = look(m[2]); return "ส่วน " + m[1] + (r ? " · " + r : ""); }],
+  [/^Created (.+)$/, "สร้างเมื่อ $1"],
+  [/^Optional: (\d+) \/ (\d+)$/, "ไม่บังคับ: $1 / $2"],
+  [/^Load (\d+) tubes$/, "ใส่ $1 หลอด"],
+  [/^Loaded: (\d+)$/, "ใส่แล้ว: $1"],
+  [/^(\d+) samples \+ (\d+) water balance tube$/, "ตัวอย่าง $1 หลอด + หลอดน้ำถ่วงสมดุล $2 หลอด"],
+  [/^([\d.]+)% (OK|re-check)$/, function(m){ return m[1]+"% "+(m[2]==="OK"?"ผ่าน":"ตรวจซ้ำ"); }],
+  /*PFX*/[/^[\s\S]{30,}$/, function(m){ var s = m[0], best = null; for (var k in TH){ if (k.length >= 30 && k.length < s.length && s.indexOf(k) === 0 && (!best || k.length > best.length)) best = k; } return best ? TH[best] : null; }]
 ];
 function norm(s){ return String(s).replace(/\s+/g, " ").trim(); }
 function look(s){ if (Object.prototype.hasOwnProperty.call(TH, s)) return TH[s]; return null; }
@@ -476,28 +677,48 @@ function fbThai(s){
   return pre + (rest ? " " + rest : "");
 }
 function baseText(el){ var t = ""; el.childNodes.forEach(function(n){ if (n.nodeType === 1 && n.classList && (n.classList.contains("th2") || n.classList.contains("badge") || n.classList.contains("ddh") || n.classList.contains("ddb"))) return; t += n.textContent; }); return norm(t); }
-var SEL = "h1, h3, p, li, label.field, th, td, .opts label span, .chk span, button, option, .key span, .legend span, .tag, .fb, .ddt, .mtn, .mtf";
+var SEL = "label b, span.note, h1, h2, summary, .score, .who, h3, p, li, label.field, th, td, .opts label span, .chk span, button, option, .key span, .legend span, .tag, .fb, .ddt, .mtn, .mtf";
 var SKIP = "#steps, .no-th, .aln, .mrna, .seq, svg, .copybox";
 function apply(){
   document.querySelectorAll(SEL).forEach(function(el){
     if (el.closest(SKIP) || el.classList.contains("dditem")) return;
-    if (el.querySelector("p, li, div, table, h3, ul, ol, select, input, textarea")) return;
+    if (el.classList.contains("fb") && el.querySelector("p, div, table")){
+      var own = norm(Array.prototype.filter.call(el.childNodes, function(n){ return n.nodeType === 3; }).map(function(n){ return n.nodeValue; }).join(""));
+      if (!own || /[\u0E00-\u0E7F]/.test(own)) return;
+      var oldO = el.querySelector(":scope > .th2.own");
+      if (el.getAttribute("data-thk") === own && oldO) return;
+      el.setAttribute("data-thk", own);
+      if (oldO) oldO.remove();
+      var thO = fbThai(own); if (!thO) return;
+      var spO = document.createElement("span"); spO.className = "th2 own"; spO.textContent = thO;
+      el.insertBefore(spO, el.querySelector(":scope > p, :scope > div, :scope > table")); return;
+    }
+    if (el.querySelector("p, li, div, table, h3, ul, ol, select, textarea") || (el.tagName !== "LABEL" && el.querySelector("input"))) return;
     var key = baseText(el); if (!key) return;
-    if (el.getAttribute("data-thk") === key) return;
+    if (el.getAttribute("data-thk") === key && (el.tagName === "OPTION" || el.querySelector(":scope > .th2"))) return;
     el.setAttribute("data-thk", key);
     if (/[\u0E00-\u0E7F]/.test(key) && el.tagName !== "BUTTON") return;
     var th = el.classList.contains("fb") ? fbThai(key) : lookup(key);
     var old = el.querySelector(":scope > .th2"); if (old) old.remove();
     if (!th) return;
-    if (el.tagName === "OPTION"){ el.textContent = key + " · " + th; el.setAttribute("data-thk", el.textContent); return; }
-    var sp = document.createElement("span"); sp.className = "th2" + (el.tagName === "BUTTON" || el.classList.contains("mtn") || el.classList.contains("mtf") ? " inl" : ""); sp.textContent = th; el.appendChild(sp);
+    if (el.tagName === "OPTION"){ el.setAttribute("data-en", key); el.setAttribute("data-th", th); el.textContent = LANG === "en" ? key : key + " · " + th; el.setAttribute("data-thk", el.textContent); return; }
+    var sp = document.createElement("span"); sp.className = "th2" + (el.tagName === "BUTTON" || el.classList.contains("score") || el.classList.contains("who") || el.classList.contains("mtn") || el.classList.contains("mtf") ? " inl" : ""); sp.textContent = th; el.appendChild(sp);
   });
+  wrapInline();
+  wrapParen();
+  hintScan();
+  hintSync();
+  starterScan();
+  progressAll();
 }
 var pend = false;
 function schedule(){ if (pend) return; pend = true; (window.requestAnimationFrame || setTimeout)(function(){ pend = false; apply(); }); }
 if (window.MutationObserver) new MutationObserver(function(muts){ for (var i = 0; i < muts.length; i++){ var t = muts[i].target; if (t && t.classList && t.classList.contains("th2")) continue; schedule(); return; } }).observe(document.body, {childList:true, subtree:true, characterData:true});
+buildSwitch();
+setLang(LANG);
 apply();
 window.__thApply = apply;
+window.__setLang = setLang;
 })();
 </script><!--/BIL-JS-->
 </body>

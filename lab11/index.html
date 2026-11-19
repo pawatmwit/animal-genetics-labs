@@ -106,10 +106,46 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
 .homebtn:hover{border-color:var(--brand)}
 .sitefoot{margin:40px auto 24px;max-width:880px;padding:18px 20px;border-top:1px solid var(--line);text-align:center;font-size:13px;line-height:1.6;color:var(--muted,#5E6E68)}
 .sitefoot p{margin:2px 0}.sitefoot b{color:var(--brand)}
-</style><!--/BIL-CSS--></head>
+
+html[data-lang="en"] .th2,html[data-lang="en"] .th,html[data-lang="en"] .thi{display:none!important}
+.langsw{margin-left:auto;display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.langsw button{font:inherit;font-size:13px;font-weight:700;border:0;background:transparent;color:var(--muted,#5E6E68);padding:6px 12px;cursor:pointer;white-space:nowrap}
+.langsw button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink,#fff)}
+.mission{border-left:6px solid var(--gold,#C99A2E);background:var(--brand-soft,#EEF3F0);border-radius:12px;padding:14px 18px;margin:16px 0}
+.mission .mtag{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--brand)}
+.mission .mtext{margin:0;font-weight:600;line-height:1.5}
+.mission .th2{margin-top:6px}
+.hintrow{margin:4px 0 0}
+.hintbtn{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--brand);border-radius:999px;padding:3px 12px;cursor:pointer}
+.hintbtn:hover{border-color:var(--brand)}
+.hintbox{margin-top:6px;padding:8px 12px;border-left:4px solid var(--gold,#C99A2E);background:var(--brand-soft,#EEF3F0);border-radius:8px;font-size:15px}
+.hintbox p{margin:0 0 6px}.hintbox p:last-child{margin-bottom:0}.hintbox .th2{margin-top:2px}
+.starters{flex-wrap:wrap;gap:6px;margin:6px 0 4px;align-items:center}
+.starters:not(.thi),html:not([data-lang="en"]) .starters.thi{display:flex}
+.starters .stl{font-size:13px;color:var(--muted,#5E6E68);margin-right:2px}
+.starters .chip{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--brand);border-radius:999px;padding:3px 10px;cursor:pointer}
+.starters .chip:hover{border-color:var(--brand)}
+.starters .chip.line{border-color:var(--gold,#C99A2E)}
+.prog{max-width:1080px;margin:0 auto;padding:0 20px 10px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted,#5E6E68)}
+.prog[hidden]{display:none}
+.prog .ptxt{white-space:nowrap;font-weight:600}
+.prog .pbar{display:flex;gap:4px;flex:1;max-width:320px}
+.prog .pbar i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.prog .pbar i.done{background:var(--ok,#1E6B4A)}.prog .pbar i.cur{background:var(--gold,#C99A2E)}
+.ptime{margin:0 0 10px;font-size:14px;color:var(--muted,#5E6E68)}
+.partdone{margin:10px 0;padding:8px 12px;border-radius:10px;background:var(--ok-soft,#DDEFE6);font-weight:600}
+.partdone[hidden]{display:none}
+.need{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 18px;margin:12px 0}
+.need .ntag{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--brand)}
+.need ul{margin:0;padding-left:0;list-style:none}
+.need li{padding:3px 0}
+.need li::before{content:"\2610\00a0";color:var(--brand)}
+details.chal{border:1px dashed var(--gold);border-radius:14px;padding:10px 16px;margin:22px 0;background:var(--surface)}
+details.chal>summary{cursor:pointer;font-weight:700;font-size:18px}
+</style><script>try{if(localStorage.getItem("lab_lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script><!--/BIL-CSS--></head>
 <body>
 <header>
-  <div class="bar"><!--BIL-HOME--><a class="homebtn" href="../index.html">← Home · หน้าหลัก</a><!--/BIL-HOME-->
+  <div class="bar"><!--BIL-HOME--><a class="homebtn" href="../index.html">← Home<span class="thi"> · หน้าหลัก</span></a><!--/BIL-HOME-->
     <h1>Lab Worksheet 11 · Reading DNA sequences</h1>
     <span class="who" id="who">710 114 Animal Genetics</span>
   </div>
@@ -119,7 +155,10 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
 
 <section class="step" id="s-start" data-title="Start">
   <h2>Before you begin <span class="th">· ก่อนเริ่ม</span></h2>
-  <p class="lead">Read Sanger sequencing chromatograms base by base, find carrier animals from double peaks, then use NCBI BLAST to identify sequences and compare livestock species. Answers save in this browser, so use the same device for the whole session.</p>
+  <p class="ptime no-th">Suggested time: about 5 min<span class="thi"> · เวลาที่แนะนำ ประมาณ 5 นาที</span></p>
+  <p class="lead">Read Sanger chromatograms base by base, find carriers from double peaks, then use NCBI BLAST to identify sequences. The core path takes about 90 minutes. Answers save in this browser, so use the same device.</p>
+  <div class="mission no-th"><p class="mtag">MISSION <span class="th2 inl">· ภารกิจ</span></p><p class="mtext">Read sequences like a technician: base by base from a chromatogram, carrier bulls from double peaks, and then use BLAST to check whether meat sold as beef really is beef.</p><p class="th2">อ่านลำดับดีเอ็นเอแบบนักเทคนิค ทีละเบสจากโครมาโทแกรม หาพ่อโคพาหะจากยอดคู่ แล้วใช้ BLAST ตรวจว่าเนื้อที่ขายเป็นเนื้อโคเป็นเนื้อโคจริงหรือไม่</p></div>
+  <div class="need no-th"><p class="ntag">WHAT YOU NEED <span class="th2 inl">· สิ่งที่ต้องเตรียม</span></p><ul><li>Laptop with internet (Part C uses NCBI BLAST; NCBI pages are in English)<span class="thi"> · แล็ปท็อปที่ต่ออินเทอร์เน็ตได้ (ส่วน C ใช้ NCBI BLAST หน้าเว็บเป็นภาษาอังกฤษ)</span></li><li>Class 11 slides for reference<span class="thi"> · สไลด์ครั้งที่ 11 ไว้เปิดดู</span></li></ul></div>
   <div class="card">
     <label class="field" for="f-name">Full name</label><input type="text" id="f-name" autocomplete="name">
     <label class="field" for="f-id">Student ID</label><input type="text" id="f-id" inputmode="numeric">
@@ -127,12 +166,14 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
   </div>
   <table class="tbl" aria-label="Parts of this worksheet">
     <tr><th>Part</th><th>What you do</th><th>Time</th></tr>
-    <tr><td>A</td><td>Read chromatograms · อ่านโครมาโทแกรม</td><td>60 min</td></tr>
-    <tr><td>B</td><td>Read a BLAST result · อ่านผล BLAST</td><td>30 min</td></tr>
-    <tr><td>C</td><td>Run BLAST on NCBI · ใช้ BLAST จริง</td><td>60 min</td></tr>
-    <tr><td>D</td><td>Explain · อธิบาย</td><td>20 min</td></tr>
+    <tr><td>Start</td><td>Your details and the mission</td><td>5 min</td></tr>
+    <tr><td>A</td><td>Read chromatograms · อ่านโครมาโทแกรม</td><td>30 min</td></tr>
+    <tr><td>B</td><td>Read a BLAST result · อ่านผล BLAST</td><td>15 min</td></tr>
+    <tr><td>C</td><td>Run BLAST on NCBI · ใช้ BLAST จริง</td><td>30 min</td></tr>
+    <tr><td>D</td><td>Explain · อธิบาย</td><td>10 min</td></tr>
+    <tr><th>Total</th><th>Core path: Start, A, B, C and D</th><th>90 min</th></tr>
   </table>
-  <p class="note">Part C needs internet access and a laptop; NCBI pages are in English.</p>
+  <p class="note">Part C needs internet access and a laptop; NCBI pages are in English. If NCBI is slow, use the backup example in Part C.</p>
   <div class="row"><button class="btn" data-go="A">Start Part A</button></div>
 </section>
 
@@ -146,22 +187,53 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
     <div class="chrom" id="A-c2"></div></div>
   <div class="card"><h3 style="margin-top:0">A3 · The end of a long read</h3><div class="chrom" id="A-c3"></div></div>
   <div id="A-qs"></div>
+  <details class="chal" id="A-more">
+    <summary>Reverse-strand question (optional)</summary>
+    <p class="note">Optional. Not in the 90-minute core.</p>
+    <div id="A-qs-opt"></div>
+    <div class="row"><span class="score" id="A-score-opt"></span></div>
+  </details>
   <div class="row"><button class="btn" id="A-check">Check Part A</button><span class="score" id="A-score"></span></div>
   <div class="row"><button class="btn ghost" data-go="B">Next: Part B</button></div>
 </section>
 
 <section class="step" id="s-B" data-title="B · Read BLAST">
   <h2>Part B · Read a BLAST result <span class="th">· อ่านผล BLAST</span></h2>
-  <p class="lead">A meat inspector sequenced 400 bases of mitochondrial DNA from a minced "beef" sample and ran BLAST. This results table is an example made for teaching.</p>
+  <p class="lead">Soman and colleagues (2020) sequenced cytochrome b from meat sold in shops in India. They used BLAST to name the species. Table 1 shows what they reported. Table 2 is a teaching example.</p>
+  <p class="note"><b>Table 1 · Real results (Soman et al., 2020).</b> Top BLAST hit for retail meat. The paper gives ranges, not one value per sample.</p>
+  <div class="card" style="overflow-x:auto"><table class="btab">
+    <tr><th>Sold as</th><th>Top hit</th><th>Percent identity</th></tr>
+    <tr><td>Beef</td><td><i>Bubalus bubalis</i> (water buffalo), for 6 of 22 products</td><td>97–100%</td></tr>
+    <tr><td>Beef</td><td><i>Bos</i> (cattle)</td><td>99–100%</td></tr>
+    <tr><td>Mutton</td><td><i>Capra hircus</i> (goat) or <i>Ovis aries</i> (sheep)</td><td>99–100%</td></tr>
+    <tr><td>Pork</td><td><i>Sus scrofa</i> (pig)</td><td>99–100%</td></tr>
+  </table></div>
+  <p class="note"><b>Table 2 · Teaching example, not a real result.</b> One possible hit list for a minced "beef" sample. Query cover and E values are made up. The 99% is inside the published 97–100% range. The 86.8% is the cattle and buffalo similarity from Gowda et al. (2015).</p>
   <div class="card" style="overflow-x:auto"><table class="btab">
     <tr><th>Description</th><th>Query cover</th><th>E value</th><th>Percent identity</th></tr>
-    <tr><td><i>Sus scrofa</i> (pig) mitochondrion, complete genome</td><td>100%</td><td>0.0</td><td>99.75%</td></tr>
-    <tr><td><i>Sus scrofa domesticus</i> breed isolate cytochrome b gene</td><td>100%</td><td>0.0</td><td>99.50%</td></tr>
-    <tr><td><i>Phacochoerus africanus</i> (warthog) mitochondrion</td><td>100%</td><td>2e-160</td><td>90.25%</td></tr>
-    <tr><td><i>Bos taurus</i> (cattle) mitochondrion, complete genome</td><td>98%</td><td>5e-95</td><td>78.50%</td></tr>
+    <tr><td><i>Bubalus bubalis</i> (water buffalo) cytochrome b gene</td><td>100%</td><td>0.0</td><td>99.00%</td></tr>
+    <tr><td><i>Bos taurus</i> (cattle) cytochrome b gene</td><td>100%</td><td>2e-130</td><td>86.80%</td></tr>
   </table></div>
   <div id="B-qs"></div>
+  <details class="chal" id="B-more">
+    <summary>Two more BLAST questions (optional)</summary>
+    <p class="note">Optional. Reference sequences and mitochondrial DNA. Not in the 90-minute core.</p>
+    <p class="note"><b>Table 3 · Real values (Gowda et al., 2015).</b> Similarity between reference cytochrome b sequences. Two reference sequences are compared with each other. These are not BLAST hits.</p>
+    <table class="btab">
+      <tr><th>Pair of species</th><th>Similarity</th></tr>
+      <tr><td>Cattle and water buffalo</td><td>86.8%</td></tr>
+      <tr><td>Sheep and goat</td><td>85.9%</td></tr>
+      <tr><td>Cattle and sheep (or goat)</td><td>81.4%</td></tr>
+    </table>
+    <div id="B-qs-opt"></div>
+    <div class="row"><span class="score" id="B-score-opt"></span></div>
+  </details>
   <div class="row"><button class="btn" id="B-check">Check Part B</button><span class="score" id="B-score"></span></div>
+  <div class="card" id="B-src"><h3 style="margin-top:0">Sources</h3>
+    <ul class="refs no-th">
+      <li>Soman, M., Paul, R. J., Antony, M., &amp; Padinjarattath Sasidharan, S. (2020). Detecting mislabelling in meat products using PCR–FINS. <i>Journal of Food Science and Technology, 57</i>(11), 4286–4292. https://doi.org/10.1007/s13197-020-04641-w</li>
+      <li>Gowda, C. T. C., Fairoze, N., Girish, P. S., Karabasanavar, N., &amp; Bagale, S. S. (2015). Meat species identification using DNA based molecular techniques. <i>Indian Journal of Animal Sciences, 85</i>(7), 800–804. https://doi.org/10.56093/ijans.v85i7.50321</li>
+    </ul></div>
   <div class="row"><button class="btn ghost" data-go="C">Next: Part C</button></div>
 </section>
 
@@ -170,14 +242,27 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
   <div class="card links">
     <h3 style="margin-top:0">Steps</h3>
     <ol class="steps2">
-      <li>Open <a href="https://www.ncbi.nlm.nih.gov/gene/" target="_blank" rel="noopener">NCBI Gene</a> and search <span class="mono">MSTN Bos taurus</span>. Open the cattle myostatin gene.</li>
-      <li>Find the gene's mRNA reference sequence (its accession starts with <span class="mono">NM_</span>) and open it. Record the accession and its length below.</li>
-      <li>On that record, choose <b>Run BLAST</b> (or copy the sequence in FASTA format and paste it into <a href="https://blast.ncbi.nlm.nih.gov/Blast.cgi" target="_blank" rel="noopener">Nucleotide BLAST</a>). Search the standard nucleotide database.</li>
-      <li>When the results appear, look past the cattle hits. Record the first three <b>other</b> species and their percent identity.</li>
-      <li>Try to find a pig (<i>Sus scrofa</i>) hit further down and record its percent identity.</li>
+      <li>Open <a href="https://www.ncbi.nlm.nih.gov/gene/" target="_blank" rel="noopener">NCBI Gene</a> and search <span class="mono">MSTN Bos taurus</span>. Open the gene.</li>
+      <li>Open its mRNA record (accession starts <span class="mono">NM_</span>). Record the accession and length.</li>
+      <li>Choose <b>Run BLAST</b>, or paste the FASTA into <a href="https://blast.ncbi.nlm.nih.gov/Blast.cgi" target="_blank" rel="noopener">Nucleotide BLAST</a>. Use the standard database.</li>
+      <li>Skip the cattle hits. Record the first three <b>other</b> species and their percent identity.</li>
+      <li>Optional: find the pig hit further down and record its percent identity.</li>
     </ol>
     <p class="note">NCBI changes its pages from time to time; if a button has moved, ask your instructor.</p>
+    <p class="note">Stuck for 5 minutes? Open the backup example below and use its table.</p>
   </div>
+  <details class="card ct" id="C-backup">
+    <summary><b>Backup example if NCBI is slow or blocked</b></summary>
+    <p class="note">This backup is real published data for a different gene. It is not an NCBI result for myostatin. Gowda et al. (2015) compared the cattle cytochrome b sequence with other species. Use it to fill your record: write "backup" as the accession and "n/a" as the length.</p>
+    <table class="btab">
+      <tr><th>Species</th><th>Similarity to cattle cytochrome b</th></tr>
+      <tr><td><i>Bubalus bubalis</i> (water buffalo)</td><td>86.8%</td></tr>
+      <tr><td><i>Ovis aries</i> (sheep)</td><td>81.4%</td></tr>
+      <tr><td><i>Capra hircus</i> (goat)</td><td>81.4%</td></tr>
+      <tr><td><i>Sus scrofa</i> (pig)</td><td>79.6%</td></tr>
+    </table>
+    <p class="note">Source: Gowda et al. (2015), Table 1. Two reference sequences are compared with each other. This is not a BLAST search.</p>
+  </details>
   <div class="card">
     <h3 style="margin-top:0">Your record</h3>
     <div id="C-rec"></div>
@@ -204,10 +289,10 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
 
 </main>
 <!--BIL-FOOT--><footer class="sitefoot no-th">
-  <p><b>Asst. Prof. Pawat Seritrakul, PhD</b> · ผศ.ดร.ภวัต เสรีตระกูล</p>
-  <p>710 114 Animal Genetics · พันธุศาสตร์สัตว์</p>
-  <p>Animal Science Program · หลักสูตรสัตวศาสตร์</p>
-  <p>Faculty of Animal Sciences and Agricultural Technology, Silpakorn University · คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร</p>
+  <p><b>Asst. Prof. Pawat Seritrakul, PhD</b><span class="thi"> · ผศ.ดร.ภวัต เสรีตระกูล</span></p>
+  <p>710 114 Animal Genetics<span class="thi"> · พันธุศาสตร์สัตว์</span></p>
+  <p>Animal Science Program<span class="thi"> · หลักสูตรสัตวศาสตร์</span></p>
+  <p>Faculty of Animal Sciences and Agricultural Technology, Silpakorn University<span class="thi"> · คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร</span></p>
 </footer>
 <!--/BIL-FOOT-->
 
@@ -268,15 +353,17 @@ $("A-c3").innerHTML = chrom(null, END, {calls:true, label:"End of a read with po
 
 /* ---------- question helpers ---------- */
 function buildQs(part, host, list){
-  var h = "";
+  var h = "", ho = "";
   list.forEach(function(q){
+    var hh = h; h = "";
     h += "<div class='q'>";
     if (q.t === "mc"){ h += "<p>" + q.n + ". " + q.q + "</p><div class='opts'>"; q.o.forEach(function(o, j){ h += "<label><input type='radio' name='" + part + "-" + q.k + "' value='" + j + "'> <span>" + o + "</span></label>"; }); h += "</div>"; }
     else if (q.t === "sel"){ h += "<label class='field' for='" + part + "-" + q.k + "'>" + q.n + ". " + q.q + "</label><select id='" + part + "-" + q.k + "' style='max-width:220px'><option value=''>Choose…</option>" + q.o.map(function(o, j){ return "<option value='" + j + "'>" + o + "</option>"; }).join("") + "</select>"; }
     else h += "<label class='field' for='" + part + "-" + q.k + "'>" + q.n + ". " + q.q + "</label><input type='text' id='" + part + "-" + q.k + "' " + (q.t === "txt" ? "class='mono' autocomplete='off' spellcheck='false'" : "inputmode='decimal' style='max-width:180px'") + ">";
     h += "<div class='fb' id='fb-" + part + "-" + q.k + "'></div></div>";
+    if (q.opt && $(host + "-opt")){ ho += h; h = hh; } else h = hh + h;
   });
-  $(host).innerHTML = h;
+  $(host).innerHTML = h; if ($(host + "-opt")) $(host + "-opt").innerHTML = ho;
   list.forEach(function(q){
     if (q.t === "mc") document.querySelectorAll("input[name='" + part + "-" + q.k + "']").forEach(function(r){ if (String(state[part][q.k]) === r.value) r.checked = true; r.addEventListener("change", function(){ state[part][q.k] = Number(r.value); save(); }); });
     else if (q.t === "sel"){ var s = $(part + "-" + q.k); if (state[part][q.k] != null) s.value = String(state[part][q.k]); s.addEventListener("change", function(){ state[part][q.k] = s.value === "" ? null : Number(s.value); save(); }); }
@@ -291,7 +378,7 @@ function checkList(part, list, show){
     else if (q.t === "txt") ok = String(v || "").toUpperCase().replace(/[^A-Z]/g, "") === q.a;
     else ok = isFinite(parseNum(v)) && Math.abs(parseNum(v) - q.a) <= (q.tol || 0.01);
     if (ok) n++;
-    if (show){ var f = $("fb-" + part + "-" + q.k); f.className = "fb show " + (ok ? "ok" : "bad"); f.textContent = ok ? "Correct. " + (q.why || "") : "Not yet. " + (q.hint || "Look again."); }
+    if (show && !(q.opt && (state[part][q.k] == null || state[part][q.k] === ""))){ var f = $("fb-" + part + "-" + q.k); f.className = "fb show " + (ok ? "ok" : "bad"); f.removeAttribute("data-thk"); f.textContent = ok ? "Correct. " + (q.why || "") : "Not yet. " + (q.hint || "Look again."); }
   });
   return n;
 }
@@ -304,40 +391,49 @@ var AQ = [
  {n:3, k:"a3", t:"sel", q:"A2: Genotype of Bull 2", o:GT, a:1, why:"Two half-height peaks, blue (C) and red (T), at the same position: heterozygous."},
  {n:4, k:"a4", t:"sel", q:"A2: Genotype of Bull 3", o:GT, a:2, why:"One clean red (T) peak."},
  {n:5, k:"a5", t:"mc", q:"Software often writes a C/T double peak as a single letter. Which?", o:["N (any base)","Y (C or T)","R (A or G)"], a:1, why:"Y is the standard (IUPAC) code for C or T; R means A or G."},
- {n:6, k:"a6", t:"mc", q:"Bull 2 is also sequenced from the other strand (reverse primer). At the same site you would expect…", o:["a single G","a G/A double peak","a C/T double peak"], a:1, why:"The other strand carries the complements: G opposite C and A opposite T."},
- {n:7, k:"a7", t:"mc", q:"A3: What should you do with the last part of this read?", o:["Trust the calls: the machine reported them","Trim the low-quality end and, if the region matters, sequence it again from the other side","Report every N as a mutation"], a:1, why:"Broad, low, overlapping peaks give unreliable calls; Sanger reads lose quality after several hundred bases."},
- {n:8, k:"a8", t:"num", q:"Of 50 young AI bulls sequenced at this site, 7 show Bull 2's pattern and none show Bull 3's. What % are carriers?", a:14, tol:0.05, why:"7 ÷ 50 × 100 = 14%."}
+ {n:8, k:"a6", opt:1, t:"mc", q:"Bull 2 is also sequenced from the other strand (reverse primer). At the same site you would expect…", o:["a single G","a G/A double peak","a C/T double peak"], a:1, why:"The other strand carries the complements: G opposite C and A opposite T."},
+ {n:6, k:"a7", t:"mc", q:"A3: What should you do with the last part of this read?", o:["Trust the calls: the machine reported them","Trim the low-quality end and, if the region matters, sequence it again from the other side","Report every N as a mutation"], a:1, why:"Broad, low, overlapping peaks give unreliable calls; Sanger reads lose quality after several hundred bases."},
+ {n:7, k:"a8", t:"num", q:"Of 50 young AI bulls sequenced at this site, 7 show Bull 2's pattern and none show Bull 3's. What % are carriers?", a:14, tol:0.05, why:"7 ÷ 50 × 100 = 14%."}
 ];
+AQ = AQ.filter(function(q){ return !q.opt; }).concat(AQ.filter(function(q){ return q.opt; }));
 buildQs("A", "A-qs", AQ);
-function checkA(show){ return checkList("A", AQ, show); }
-$("A-check").addEventListener("click", function(){ var n = checkA(true); $("A-score").textContent = "Score: " + n + " / " + AQ.length; state.checked.A = true; save(); refreshNav(); });
+var ACORE = AQ.filter(function(q){ return !q.opt; }).length, AOPT = AQ.length - ACORE;
+function checkA(show){ return checkList("A", AQ.filter(function(q){ return !q.opt; }), show); }
+function checkAO(show){ return checkList("A", AQ.filter(function(q){ return q.opt; }), show); }
+$("A-check").addEventListener("click", function(){ var n = checkA(true), no = checkAO(true); $("A-score").textContent = "Score: " + n + " / " + ACORE; $("A-score-opt").textContent = "Optional: " + no + " / " + AOPT; state.checked.A = true; save(); refreshNav(); });
 
 /* ---------- PART B ---------- */
 var BQ = [
- {n:1, k:"b1", t:"mc", q:"What did the 'beef' actually contain?", o:["Cattle","Pig","Warthog"], a:1, why:"Top hits are pig at 99.5–99.75% identity over the whole query."},
- {n:2, k:"b2", t:"mc", q:"What does 'percent identity' measure?", o:["How much of the query was matched","The share of matching bases in the aligned stretch","How likely the match is to be chance"], a:1},
- {n:3, k:"b3", t:"mc", q:"An E value of 0.0 means…", o:["no match was found","a match this good is essentially never expected by chance","the sequences are 0% identical"], a:1, why:"Smaller E values mean stronger evidence; 0.0 is the strongest."},
- {n:4, k:"b4", t:"mc", q:"Why does warthog match at about 90% but cattle at only about 78%?", o:["Warthogs are pigs' close relatives; cattle split from pigs much longer ago (Class 13)","Cattle DNA was damaged by cooking","BLAST prefers African species"], a:0},
- {n:5, k:"b5", t:"mc", q:"Why is mitochondrial DNA used for testing meat species?", o:["It is the only DNA in muscle","Each cell has many copies, so it survives processing and gives a strong signal","It changes with the animal's diet"], a:1, why:"Many copies per cell (Class 5) make it easy to amplify even from processed meat."}
+ {n:1, k:"b1", t:"mc", q:"Table 1: Some products sold as beef had a different top hit. Which species?", o:["Water buffalo (Bubalus bubalis)","Pig (Sus scrofa)","Goat (Capra hircus)"], a:0, why:"6 of 22 products sold as beef had buffalo as the top hit (Soman et al., 2020).", hint:"Look at the two Beef rows in Table 1. One is not cattle."},
+ {n:2, k:"b2", t:"mc", q:"Table 2: What is the top hit, and what does the sample most likely contain?", o:["Cattle, because the label says beef","Water buffalo, because it has the highest identity","Neither, because the E values are too small to trust"], a:1, why:"The top hit is the first row: 99% identity and E value 0.0. The sequence decides, not the label."},
+ {n:3, k:"b3", t:"mc", q:"What does 'percent identity' measure?", o:["How much of the query was matched","The share of matching bases in the aligned stretch","How likely the match is to be chance"], a:1},
+ {n:4, k:"b4", t:"mc", q:"An E value of 0.0 means…", o:["no match was found","a match this good is essentially never expected by chance","the sequences are 0% identical"], a:1, why:"Smaller E values mean stronger evidence; 0.0 is the strongest."},
+ {n:5, k:"b5", t:"num", q:"6 of 22 products sold as beef had buffalo as the top hit. What percentage is that? (3 significant figures)", a:27.3, tol:0.5, why:"6 ÷ 22 × 100 = 27.27, so 27.3%."},
+ {n:6, k:"b6", opt:1, t:"mc", q:"Table 3: Which pair of species has the most different cytochrome b sequences?", o:["Cattle and water buffalo","Sheep and goat","Cattle and sheep (or goat)"], a:2, why:"The lowest similarity (81.4%) means the most differences. The cattle and sheep lineages split earlier than the cattle and buffalo lineages (Class 13).", hint:"Lower similarity means more differences."},
+ {n:7, k:"b7", opt:1, t:"mc", q:"Why is mitochondrial DNA used for testing meat species?", o:["It is the only DNA in muscle","Each cell has many copies, so it survives processing and gives a strong signal","It changes with the animal's diet"], a:1, why:"Many copies per cell (Class 5) make it easy to amplify even from processed meat."}
 ];
 buildQs("B", "B-qs", BQ);
-function checkB(show){ return checkList("B", BQ, show); }
-$("B-check").addEventListener("click", function(){ var n = checkB(true); $("B-score").textContent = "Score: " + n + " / " + BQ.length; state.checked.B = true; save(); refreshNav(); });
+var BCORE = BQ.filter(function(q){ return !q.opt; }).length, BOPT = BQ.length - BCORE;
+function checkB(show){ return checkList("B", BQ.filter(function(q){ return !q.opt; }), show); }
+function checkBO(show){ return checkList("B", BQ.filter(function(q){ return q.opt; }), show); }
+$("B-check").addEventListener("click", function(){ var n = checkB(true), no = checkBO(true); $("B-score").textContent = "Score: " + n + " / " + BCORE; $("B-score-opt").textContent = "Optional: " + no + " / " + BOPT; state.checked.B = true; save(); refreshNav(); });
 
 /* ---------- PART C ---------- */
-var REC = [["acc","mRNA accession (NM_…)"],["len","Length (bp)"],["s1","1st other species"],["p1","% identity"],["s2","2nd other species"],["p2","% identity"],["s3","3rd other species"],["p3","% identity"],["pig","Pig % identity"]];
+var REC = [["acc","mRNA accession (NM_…)"],["len","Length (bp)"],["s1","1st other species"],["p1","% identity"],["s2","2nd other species"],["p2","% identity"],["s3","3rd other species"],["p3","% identity"],["pig","Pig % identity (optional)"]];
 $("C-rec").innerHTML = REC.map(function(r){ return "<label class='field' for='C-r-" + r[0] + "'>" + r[1] + "</label><input type='text' id='C-r-" + r[0] + "' value='" + esc(state.C.rec[r[0]] || "") + "' style='max-width:320px'>"; }).join("");
 REC.forEach(function(r){ var e = $("C-r-" + r[0]); e.addEventListener("input", function(){ state.C.rec[r[0]] = e.value; save(); }); });
 var CQ = [
  {n:1, k:"c1", t:"mc", q:"Did your accession start with NM_? What does NM_ tell you?", o:["It is a curated reference mRNA sequence (RefSeq)","It is a protein sequence","It is an unverified sequence from one study"], a:0},
  {n:2, k:"c2", t:"mc", q:"Which kinds of species should appear first after cattle?", o:["Pig and horse","Other bovines (such as bison, yak, water buffalo), then sheep and goat","Chicken and fish"], a:1, why:"Closest relatives share the most sequence (Class 13)."},
  {n:3, k:"c3", t:"mc", q:"Why does myostatin match even distant mammals like the pig quite well?", o:["It is an important gene, so most changes in it were removed by selection: it is conserved","Pigs and cattle are the same species","BLAST ignores differences"], a:0},
- {n:4, k:"c4", t:"mc", q:"You recorded identities for at least two species. Is the pig % lower than your first three species?", o:["Yes","No"], a:0, why:"Expected, because the pig is a more distant relative.", hint:"Compare your own recorded numbers; ask your instructor if they look unexpected."}
+ {n:4, k:"c4", opt:1, t:"mc", q:"You recorded identities for at least two species. Is the pig % lower than your first three species?", o:["Yes","No"], a:0, why:"Expected, because the pig is a more distant relative.", hint:"Compare your own recorded numbers; ask your instructor if they look unexpected."}
 ];
 buildQs("C", "C-qs", CQ);
 function recDone(){ return REC.filter(function(r){ return String(state.C.rec[r[0]] || "").trim() !== ""; }).length; }
-function checkC(show){ return checkList("C", CQ, show); }
-$("C-check").addEventListener("click", function(){ var n = checkC(true); $("C-score").textContent = "Score: " + n + " / " + CQ.length + " · record fields filled: " + recDone() + " / " + REC.length; state.checked.C = true; save(); refreshNav(); });
+var CCORE = CQ.filter(function(q){ return !q.opt; }).length, COPT = CQ.length - CCORE;
+function checkC(show){ return checkList("C", CQ.filter(function(q){ return !q.opt; }), show); }
+function checkCO(show){ return checkList("C", CQ.filter(function(q){ return q.opt; }), show); }
+$("C-check").addEventListener("click", function(){ var n = checkC(true), no = checkCO(true); $("C-score").textContent = "Score: " + n + " / " + CCORE + " · record fields filled: " + recDone() + " / " + REC.length; state.checked.C = true; save(); refreshNav(); });
 
 /* ---------- PART D ---------- */
 var DQ = [
@@ -355,8 +451,14 @@ var DQ = [
 function renderSummary(){
   var i = state.info, rec = REC.map(function(r){ return r[1] + ": " + (state.C.rec[r[0]] || "–"); }).join("; ");
   var rows = [["Name", esc(i.name || "(not entered)")], ["Student ID", esc(i.id || "(not entered)")], ["Lab group", esc(i.group || "(not entered)")],
-    ["Part A · chromatograms", checkA(false) + " / " + AQ.length], ["Part B · BLAST result", checkB(false) + " / " + BQ.length],
-    ["Part C · NCBI questions", checkC(false) + " / " + CQ.length], ["Part C · BLAST record", esc(rec)]];
+    ["Part A · chromatograms", checkA(false) + " / " + ACORE],
+    ["Part A · reverse strand (optional)", state.A.a6 != null ? checkAO(false) + " / " + AOPT + " (optional)" : "not attempted (optional)"],
+    ["Part B · BLAST result", checkB(false) + " / " + BCORE],
+    ["Part B · two more questions (optional)", (state.B.b6 != null || state.B.b7 != null) ? checkBO(false) + " / " + BOPT + " (optional)" : "not attempted (optional)"],
+    ["Part C · NCBI questions", checkC(false) + " / " + CCORE],
+    ["Part C · pig comparison (optional)", state.C.c4 != null ? checkCO(false) + " / " + COPT + " (optional)" : "not attempted (optional)"],
+    ["Part C · BLAST record", esc(rec)],
+    ["Core score (A, B and C)", (checkA(false) + checkB(false) + checkC(false)) + " / " + (ACORE + BCORE + CCORE)]];
   var h = "<table class='tbl'>" + rows.map(function(r){ return "<tr><th style='width:30%'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("") + "</table><h3>Part D · written answers</h3>";
   DQ.forEach(function(q, n){ h += "<p><b>" + (n+1) + ".</b> " + esc(q.q) + "<br>" + esc(state.D[q.k] || "(no answer)").replace(/\n/g, "<br>") + "</p>"; });
   h += "<p class='note'>Created " + new Date().toLocaleString() + "</p>";
@@ -370,19 +472,100 @@ $("R-copy").addEventListener("click", function(){ var t = $("R-text"), done = fu
 confirmTap($("R-reset"), "Tap again to erase everything", function(){ try{ localStorage.removeItem(KEY); }catch(e){} location.reload(); });
 
 go(order.indexOf(state.step) >= 0 ? state.step : "start");
+window.__HQ=function(){var o=[];[function(){return order},function(){return COL},function(){return pts},function(){return e},function(){return GT},function(){return AQ},function(){return BQ},function(){return REC},function(){return CQ},function(){return DQ},function(){return rows}].forEach(function(f){try{o.push(f())}catch(e){}});return o;};
 })();
 </script>
 
-<!--BIL-JS--><script>window.__TH = {"Check": "ตรวจคำตอบ", "Choose": "เลือก", "Choose…": "เลือก…", "Copy summary as text": "คัดลอกสรุปเป็นข้อความ", "Count": "นับ", "Critical value at p = 0.05": "ค่าวิกฤตที่ p = 0.05", "Decision": "ผลการตัดสิน", "Degrees of freedom (df)": "องศาอิสระ (df)", "Expected (E)": "ค่าคาดหวัง (E)", "Full name": "ชื่อ-นามสกุล", "Lab group": "กลุ่มปฏิบัติการ", "Observed (O)": "ค่าที่สังเกตได้ (O)", "One": "หนึ่ง", "Part": "ส่วน", "Reset": "เริ่มใหม่", "Run": "รัน", "See my summary": "ดูสรุปของฉัน", "Start": "เริ่ม", "Start over on this device": "เริ่มใหม่ทั้งหมดบนเครื่องนี้", "Steps": "ขั้นตอน", "Student ID": "รหัสนักศึกษา", "Take a screenshot of this page, or copy the summary text, and submit it the way your instructor tells you.": "ถ่ายภาพหน้าจอหน้านี้ หรือคัดลอกข้อความสรุป แล้วส่งตามที่อาจารย์กำหนด", "Time": "เวลา", "Total": "รวม", "What you do": "สิ่งที่ทำ", "Write 2–4 sentences for each, in English or Thai, using your own results.": "เขียนข้อละ 2-4 ประโยค เป็นภาษาอังกฤษหรือไทย โดยใช้ผลของตัวเอง", "Write 2–4 sentences for each, in English or Thai.": "เขียนข้อละ 2-4 ประโยค เป็นภาษาอังกฤษหรือไทย", "χ² (total)": "χ² (รวม)", "Check my chi-square": "ตรวจค่าไคสแควร์ของฉัน", "Check my square": "ตรวจตารางของฉัน", "About 5": "ประมาณ 5", "Name": "ชื่อ", "Lab group number": "หมายเลขกลุ่ม", "Copy record as text": "คัดลอกบันทึกเป็นข้อความ", "Copy result as text": "คัดลอกผลเป็นข้อความ", "Before you begin": "ก่อนเริ่ม", "Yes": "ใช่", "No": "ไม่ใช่", "Clear": "ล้าง", "Back": "ย้อนกลับ", "Next": "ถัดไป", "New set": "ชุดใหม่", "See results": "ดูผล", "Full name(s) of your group": "ชื่อ-นามสกุลสมาชิกกลุ่ม", "Student ID(s)": "รหัสนักศึกษา", "Bench / group number": "โต๊ะ / หมายเลขกลุ่ม", "Round (time slot)": "รอบ (ช่วงเวลา)", "Name (optional)": "ชื่อ (ไม่บังคับ)", "Student ID (optional)": "รหัสนักศึกษา (ไม่บังคับ)", "Group (optional)": "กลุ่ม (ไม่บังคับ)", "Erase all on this device": "ลบทั้งหมดบนเครื่องนี้", "Drag the cards, or use ▲ ▼, so that step 1 is at the top.": "ลากการ์ด หรือกด ▲ ▼ ให้ขั้นที่ 1 อยู่บนสุด", "Drag the cards, or use ▲ ▼, so that the first event is at the top.": "ลากการ์ด หรือกด ▲ ▼ ให้เหตุการณ์แรกอยู่บนสุด", "Each parent's gametes carry one allele of each gene; list every kind once. Each box = the gamete on its row + the gamete above its column.": "เซลล์สืบพันธุ์ของพ่อแม่แต่ละตัวมีอัลลีลของแต่ละยีนหนึ่งตัว เขียนแต่ละแบบครั้งเดียว แต่ละช่อง = เซลล์สืบพันธุ์ของแถว + เซลล์สืบพันธุ์ของคอลัมน์", "Red boxes need another look. Tip: a cross with single-comb Hen D (rrpp) shows exactly which alleles the rooster carries.": "ช่องสีแดงต้องดูใหม่ เคล็ดลับ: ผสมกับไก่ตัวเมีย D หงอนจักร (rrpp) จะเห็นชัดว่าไก่ตัวผู้มีอัลลีลใด", "Your sequence should be 8–30 letters, using only A, C, G and T. Tick the box once your model is folded and shown.": "ลำดับควรยาว 8-30 ตัวอักษร ใช้เฉพาะ A, C, G และ T ทำเครื่องหมายในช่องเมื่อพับแบบจำลองและให้อาจารย์ดูแล้ว", "Finish Part A1 first.": "ทำส่วน A1 ให้เสร็จก่อน", "Lab Worksheet 11 · Reading DNA sequences": "ใบงานปฏิบัติการที่ 11 · การอ่านลำดับดีเอ็นเอ", "Read Sanger sequencing chromatograms base by base, find carrier animals from double peaks, then use NCBI BLAST to identify sequences and compare livestock species. Answers save in this browser, so use the same device for the whole session.": "อ่านโครมาโทแกรมจากการหาลำดับแบบ Sanger ทีละเบส หาสัตว์ที่เป็นพาหะจากยอดคู่ แล้วใช้ NCBI BLAST ระบุลำดับและเปรียบเทียบสปีชีส์ปศุสัตว์ คำตอบบันทึกในเบราว์เซอร์นี้ จึงควรใช้อุปกรณ์เดิมตลอดคาบ", "Part C needs internet access and a laptop; NCBI pages are in English.": "ส่วน C ต้องใช้อินเทอร์เน็ตและโน้ตบุ๊ก หน้า NCBI เป็นภาษาอังกฤษ", "Each peak is one base. Colours follow the usual code. The traces are simulated for teaching.": "แต่ละยอดคือหนึ่งเบส สีเป็นไปตามรหัสมาตรฐาน กราฟจำลองขึ้นเพื่อการสอน", "A1 · Call the bases": "A1 · อ่านเบส", "A2 · Three bulls at a known mutation site": "A2 · โคพ่อพันธุ์สามตัวที่ตำแหน่งการกลายพันธุ์ที่รู้จัก", "A recessive defect is caused by a C → T change at the base marked ▼ (sequence invented for teaching).": "โรคด้อยเกิดจากการเปลี่ยน C → T ที่เบสที่มีเครื่องหมาย ▼ (ลำดับสมมติเพื่อการสอน)", "A3 · The end of a long read": "A3 · ปลายของการอ่านที่ยาว", "1. A1: Type all 24 bases in order (5′→3′).": "1. A1: พิมพ์เบสทั้ง 24 ตัวตามลำดับ (5′→3′)", "2. A2: Genotype of Bull 1": "2. A2: จีโนไทป์ของพ่อพันธุ์ตัวที่ 1", "CC (normal)": "CC (ปกติ)", "CT (carrier)": "CT (พาหะ)", "TT (affected)": "TT (เป็นโรค)", "3. A2: Genotype of Bull 2": "3. A2: จีโนไทป์ของพ่อพันธุ์ตัวที่ 2", "4. A2: Genotype of Bull 3": "4. A2: จีโนไทป์ของพ่อพันธุ์ตัวที่ 3", "5. Software often writes a C/T double peak as a single letter. Which?": "5. ซอฟต์แวร์มักเขียนยอดคู่ C/T เป็นตัวอักษรเดียว ตัวใด", "N (any base)": "N (เบสใดก็ได้)", "Y (C or T)": "Y (C หรือ T)", "R (A or G)": "R (A หรือ G)", "6. Bull 2 is also sequenced from the other strand (reverse primer). At the same site you would expect…": "6. พ่อพันธุ์ตัวที่ 2 ถูกหาลำดับจากอีกสายด้วย (ไพรเมอร์ย้อนกลับ) ที่ตำแหน่งเดียวกันจะเห็น…", "a single G": "G ยอดเดียว", "a G/A double peak": "ยอดคู่ G/A", "a C/T double peak": "ยอดคู่ C/T", "7. A3: What should you do with the last part of this read?": "7. A3: ควรทำอย่างไรกับส่วนท้ายของการอ่านนี้", "Trust the calls: the machine reported them": "เชื่อผลที่เครื่องรายงาน", "Trim the low-quality end and, if the region matters, sequence it again from the other side": "ตัดส่วนท้ายที่คุณภาพต่ำออก และถ้าบริเวณนี้สำคัญ ให้หาลำดับใหม่จากอีกด้าน", "Report every N as a mutation": "รายงาน N ทุกตัวเป็นการกลายพันธุ์", "8. Of 50 young AI bulls sequenced at this site, 7 show Bull 2's pattern and none show Bull 3's. What % are carriers?": "8. จากพ่อโคผสมเทียมหนุ่ม 50 ตัวที่หาลำดับตำแหน่งนี้ มี 7 ตัวเหมือนพ่อพันธุ์ตัวที่ 2 และไม่มีตัวใดเหมือนตัวที่ 3 เป็นพาหะกี่เปอร์เซ็นต์", "A meat inspector sequenced 400 bases of mitochondrial DNA from a minced \"beef\" sample and ran BLAST. This results table is an example made for teaching.": "เจ้าหน้าที่ตรวจเนื้อหาลำดับดีเอ็นเอไมโทคอนเดรีย 400 เบสจากตัวอย่าง \"เนื้อโค\" บด แล้วใช้ BLAST ตารางผลนี้เป็นตัวอย่างที่ทำขึ้นเพื่อการสอน", "Description": "คำอธิบาย", "Query cover": "ความครอบคลุมของลำดับที่ค้น (Query cover)", "E value": "ค่า E", "Percent identity": "เปอร์เซ็นต์ความเหมือน", "Sus scrofa (pig) mitochondrion, complete genome": "Sus scrofa (สุกร) ไมโทคอนเดรีย จีโนมสมบูรณ์", "Sus scrofa domesticus breed isolate cytochrome b gene": "Sus scrofa domesticus ยีนไซโทโครม b", "Phacochoerus africanus (warthog) mitochondrion": "Phacochoerus africanus (หมูป่าแอฟริกา) ไมโทคอนเดรีย", "Bos taurus (cattle) mitochondrion, complete genome": "Bos taurus (โค) ไมโทคอนเดรีย จีโนมสมบูรณ์", "1. What did the 'beef' actually contain?": "1. \"เนื้อโค\" นี้จริง ๆ แล้วเป็นเนื้ออะไร", "Cattle": "โค", "Pig": "สุกร", "Warthog": "หมูป่าแอฟริกา", "2. What does 'percent identity' measure?": "2. \"เปอร์เซ็นต์ความเหมือน\" วัดอะไร", "How much of the query was matched": "สัดส่วนของลำดับที่ค้นที่จับคู่ได้", "The share of matching bases in the aligned stretch": "สัดส่วนเบสที่ตรงกันในช่วงที่เรียงเทียบ", "How likely the match is to be chance": "โอกาสที่การจับคู่เป็นเรื่องบังเอิญ", "3. An E value of 0.0 means…": "3. ค่า E เท่ากับ 0.0 หมายความว่า…", "no match was found": "ไม่พบการจับคู่", "a match this good is essentially never expected by chance": "การจับคู่ที่ดีขนาดนี้แทบไม่เกิดขึ้นโดยบังเอิญ", "the sequences are 0% identical": "ลำดับเหมือนกัน 0%", "4. Why does warthog match at about 90% but cattle at only about 78%?": "4. ทำไมหมูป่าแอฟริกาเหมือนประมาณ 90% แต่โคเหมือนเพียงประมาณ 78%", "Warthogs are pigs' close relatives; cattle split from pigs much longer ago (Class 13)": "หมูป่าแอฟริกาเป็นญาติใกล้ของสุกร ส่วนโคแยกสายจากสุกรนานกว่ามาก (ครั้งที่ 13)", "Cattle DNA was damaged by cooking": "ดีเอ็นเอโคเสียหายจากการปรุง", "BLAST prefers African species": "BLAST ชอบสปีชีส์จากแอฟริกา", "5. Why is mitochondrial DNA used for testing meat species?": "5. ทำไมใช้ดีเอ็นเอไมโทคอนเดรียตรวจชนิดของเนื้อ", "It is the only DNA in muscle": "เป็นดีเอ็นเอชนิดเดียวในกล้ามเนื้อ", "Each cell has many copies, so it survives processing and gives a strong signal": "แต่ละเซลล์มีหลายสำเนา จึงทนการแปรรูปและให้สัญญาณชัด", "It changes with the animal's diet": "เปลี่ยนตามอาหารที่สัตว์กิน", "Open NCBI Gene and search MSTN Bos taurus. Open the cattle myostatin gene.": "เปิด NCBI Gene แล้วค้น MSTN Bos taurus เปิดยีนไมโอสแตตินของโค", "Find the gene's mRNA reference sequence (its accession starts with NM_) and open it. Record the accession and its length below.": "หาลำดับอ้างอิง mRNA ของยีน (accession ขึ้นต้นด้วย NM_) แล้วเปิด บันทึก accession และความยาวด้านล่าง", "On that record, choose Run BLAST (or copy the sequence in FASTA format and paste it into Nucleotide BLAST). Search the standard nucleotide database.": "ในหน้านั้น เลือก Run BLAST (หรือคัดลอกลำดับแบบ FASTA ไปวางใน Nucleotide BLAST) ค้นในฐานข้อมูลนิวคลีโอไทด์มาตรฐาน", "When the results appear, look past the cattle hits. Record the first three other species and their percent identity.": "เมื่อผลปรากฏ ให้ข้ามผลของโค บันทึกสปีชีส์อื่นสามอันดับแรกและเปอร์เซ็นต์ความเหมือน", "Try to find a pig (Sus scrofa) hit further down and record its percent identity.": "หาผลของสุกร (Sus scrofa) ที่อยู่ถัดลงไป แล้วบันทึกเปอร์เซ็นต์ความเหมือน", "NCBI changes its pages from time to time; if a button has moved, ask your instructor.": "NCBI ปรับหน้าเว็บเป็นระยะ ถ้าปุ่มย้ายที่ ให้ถามอาจารย์", "Your record": "บันทึกของฉัน", "mRNA accession (NM_…)": "accession ของ mRNA (NM_…)", "Length (bp)": "ความยาว (bp)", "1st other species": "สปีชีส์อื่นอันดับ 1", "% identity": "% ความเหมือน", "2nd other species": "สปีชีส์อื่นอันดับ 2", "3rd other species": "สปีชีส์อื่นอันดับ 3", "Pig % identity": "% ความเหมือนของสุกร", "1. Did your accession start with NM_? What does NM_ tell you?": "1. accession ขึ้นต้นด้วย NM_ หรือไม่ NM_ บอกอะไร", "It is a curated reference mRNA sequence (RefSeq)": "เป็นลำดับ mRNA อ้างอิงที่ผ่านการตรวจสอบ (RefSeq)", "It is a protein sequence": "เป็นลำดับโปรตีน", "It is an unverified sequence from one study": "เป็นลำดับที่ยังไม่ได้ตรวจสอบจากงานวิจัยเดียว", "2. Which kinds of species should appear first after cattle?": "2. สปีชีส์กลุ่มใดควรปรากฏถัดจากโค", "Pig and horse": "สุกรและม้า", "Other bovines (such as bison, yak, water buffalo), then sheep and goat": "โคกลุ่มอื่น (เช่น ไบซัน จามรี กระบือ) แล้วจึงแกะและแพะ", "Chicken and fish": "ไก่และปลา", "3. Why does myostatin match even distant mammals like the pig quite well?": "3. ทำไมไมโอสแตตินจึงเหมือนกันค่อนข้างมากแม้กับสัตว์เลี้ยงลูกด้วยนมที่ห่างอย่างสุกร", "It is an important gene, so most changes in it were removed by selection: it is conserved": "เป็นยีนสำคัญ การเปลี่ยนแปลงส่วนใหญ่ถูกการคัดเลือกกำจัดไป จึงอนุรักษ์ไว้", "Pigs and cattle are the same species": "สุกรและโคเป็นสปีชีส์เดียวกัน", "BLAST ignores differences": "BLAST ไม่สนใจความแตกต่าง", "4. You recorded identities for at least two species. Is the pig % lower than your first three species?": "4. บันทึกความเหมือนไว้อย่างน้อยสองสปีชีส์ เปอร์เซ็นต์ของสุกรต่ำกว่าสามสปีชีส์แรกหรือไม่", "1. A bull's chromatogram shows a double peak at a known defect site. Explain what this tells a breeder and what they should do with the bull.": "1. โครมาโทแกรมของโคพ่อพันธุ์มียอดคู่ที่ตำแหน่งโรคที่รู้จัก อธิบายว่าบอกอะไรแก่ผู้ปรับปรุงพันธุ์ และควรทำอย่างไรกับพ่อพันธุ์ตัวนี้", "2. How could a government lab use DNA sequencing and BLAST to check whether processed meat sold as beef is honestly labelled?": "2. ห้องปฏิบัติการของรัฐจะใช้การหาลำดับดีเอ็นเอและ BLAST ตรวจว่าเนื้อแปรรูปที่ขายเป็นเนื้อโคติดฉลากถูกต้องได้อย่างไร", "Go left to right, one peak at a time, using the colour key. Every fifth base is numbered.": "อ่านจากซ้ายไปขวาทีละยอด ใช้รหัสสี มีเลขกำกับทุกเบสที่ห้า", "One clean blue (C) peak.": "ยอดสีน้ำเงิน (C) ชัดเจนยอดเดียว", "Two half-height peaks, blue (C) and red (T), at the same position: heterozygous.": "ยอดครึ่งความสูงสองยอด สีน้ำเงิน (C) และแดง (T) ที่ตำแหน่งเดียวกัน: เฮเทอโรไซกัส", "One clean red (T) peak.": "ยอดสีแดง (T) ชัดเจนยอดเดียว", "Y is the standard (IUPAC) code for C or T; R means A or G.": "Y คือรหัสมาตรฐาน (IUPAC) ของ C หรือ T ส่วน R หมายถึง A หรือ G", "The other strand carries the complements: G opposite C and A opposite T.": "อีกสายมีเบสคู่สม: G ตรงข้าม C และ A ตรงข้าม T", "Broad, low, overlapping peaks give unreliable calls; Sanger reads lose quality after several hundred bases.": "ยอดที่กว้าง ต่ำ และซ้อนกันอ่านเชื่อถือไม่ได้ การอ่านแบบ Sanger คุณภาพลดลงหลังหลายร้อยเบส", "Top hits are pig at 99.5–99.75% identity over the whole query.": "ผลอันดับต้นคือสุกร เหมือน 99.5-99.75% ตลอดลำดับที่ค้น", "Smaller E values mean stronger evidence; 0.0 is the strongest.": "ค่า E ยิ่งน้อยหลักฐานยิ่งแข็งแรง 0.0 แข็งแรงที่สุด", "Many copies per cell (Class 5) make it easy to amplify even from processed meat.": "แต่ละเซลล์มีหลายสำเนา (ครั้งที่ 5) จึงขยายได้ง่ายแม้จากเนื้อแปรรูป", "Closest relatives share the most sequence (Class 13).": "ญาติใกล้มีลำดับเหมือนกันมากที่สุด (ครั้งที่ 13)", "Expected, because the pig is a more distant relative.": "เป็นไปตามคาด เพราะสุกรเป็นญาติที่ห่างกว่า", "Compare your own recorded numbers; ask your instructor if they look unexpected.": "เทียบกับตัวเลขที่บันทึกเอง ถ้าดูผิดปกติให้ถามอาจารย์"};</script><script>(function(){
+<!--BIL-JS--><script>window.__TH = {"Check": "ตรวจคำตอบ", "Choose": "เลือก", "Choose…": "เลือก…", "Copy summary as text": "คัดลอกสรุปเป็นข้อความ", "Count": "นับ", "Critical value at p = 0.05": "ค่าวิกฤตที่ p = 0.05", "Decision": "ผลการตัดสิน", "Degrees of freedom (df)": "องศาอิสระ (df)", "Expected (E)": "ค่าคาดหวัง (E)", "Full name": "ชื่อ-นามสกุล", "Lab group": "กลุ่มปฏิบัติการ", "Observed (O)": "ค่าที่สังเกตได้ (O)", "One": "หนึ่ง", "Part": "ส่วน", "Reset": "เริ่มใหม่", "Run": "รัน", "See my summary": "ดูสรุปของฉัน", "Start": "เริ่ม", "Start over on this device": "เริ่มใหม่ทั้งหมดบนเครื่องนี้", "Steps": "ขั้นตอน", "Student ID": "รหัสนักศึกษา", "Take a screenshot of this page, or copy the summary text, and submit it the way your instructor tells you.": "ถ่ายภาพหน้าจอหน้านี้ หรือคัดลอกข้อความสรุป แล้วส่งตามที่อาจารย์กำหนด", "Time": "เวลา", "Total": "รวม", "What you do": "สิ่งที่ทำ", "Write 2–4 sentences for each, in English or Thai, using your own results.": "เขียนข้อละ 2-4 ประโยค เป็นภาษาอังกฤษหรือไทย โดยใช้ผลของตัวเอง", "Write 2–4 sentences for each, in English or Thai.": "เขียนข้อละ 2-4 ประโยค เป็นภาษาอังกฤษหรือไทย", "χ² (total)": "χ² (รวม)", "Check my chi-square": "ตรวจค่าไคสแควร์ของฉัน", "Check my square": "ตรวจตารางของฉัน", "About 5": "ประมาณ 5", "Name": "ชื่อ", "Lab group number": "หมายเลขกลุ่ม", "Copy record as text": "คัดลอกบันทึกเป็นข้อความ", "Copy result as text": "คัดลอกผลเป็นข้อความ", "Before you begin": "ก่อนเริ่ม", "Yes": "ใช่", "No": "ไม่ใช่", "Clear": "ล้าง", "Back": "ย้อนกลับ", "Next": "ถัดไป", "New set": "ชุดใหม่", "See results": "ดูผล", "Full name(s) of your group": "ชื่อ-นามสกุลสมาชิกกลุ่ม", "Student ID(s)": "รหัสนักศึกษา", "Bench / group number": "โต๊ะ / หมายเลขกลุ่ม", "Round (time slot)": "รอบ (ช่วงเวลา)", "Name (optional)": "ชื่อ (ไม่บังคับ)", "Student ID (optional)": "รหัสนักศึกษา (ไม่บังคับ)", "Group (optional)": "กลุ่ม (ไม่บังคับ)", "Erase all on this device": "ลบทั้งหมดบนเครื่องนี้", "Drag the cards, or use ▲ ▼, so that step 1 is at the top.": "ลากการ์ด หรือกด ▲ ▼ ให้ขั้นที่ 1 อยู่บนสุด", "Drag the cards, or use ▲ ▼, so that the first event is at the top.": "ลากการ์ด หรือกด ▲ ▼ ให้เหตุการณ์แรกอยู่บนสุด", "Each parent's gametes carry one allele of each gene; list every kind once. Each box = the gamete on its row + the gamete above its column.": "เซลล์สืบพันธุ์ของพ่อแม่แต่ละตัวมีอัลลีลของแต่ละยีนหนึ่งตัว เขียนแต่ละแบบครั้งเดียว แต่ละช่อง = เซลล์สืบพันธุ์ของแถว + เซลล์สืบพันธุ์ของคอลัมน์", "Red boxes need another look. Tip: a cross with single-comb Hen D (rrpp) shows exactly which alleles the rooster carries.": "ช่องสีแดงต้องดูใหม่ เคล็ดลับ: ผสมกับไก่ตัวเมีย D หงอนจักร (rrpp) จะเห็นชัดว่าไก่ตัวผู้มีอัลลีลใด", "Your sequence should be 8–30 letters, using only A, C, G and T. Tick the box once your model is folded and shown.": "ลำดับควรยาว 8-30 ตัวอักษร ใช้เฉพาะ A, C, G และ T ทำเครื่องหมายในช่องเมื่อพับแบบจำลองและให้อาจารย์ดูแล้ว", "Finish Part A1 first.": "ทำส่วน A1 ให้เสร็จก่อน", "Lab Worksheet 11 · Reading DNA sequences": "ใบงานปฏิบัติการที่ 11 · การอ่านลำดับดีเอ็นเอ", "Part C needs internet access and a laptop; NCBI pages are in English.": "ส่วน C ต้องใช้อินเทอร์เน็ตและโน้ตบุ๊ก หน้า NCBI เป็นภาษาอังกฤษ", "Each peak is one base. Colours follow the usual code. The traces are simulated for teaching.": "แต่ละยอดคือหนึ่งเบส สีเป็นไปตามรหัสมาตรฐาน กราฟจำลองขึ้นเพื่อการสอน", "A1 · Call the bases": "A1 · อ่านเบส", "A2 · Three bulls at a known mutation site": "A2 · โคพ่อพันธุ์สามตัวที่ตำแหน่งการกลายพันธุ์ที่รู้จัก", "A recessive defect is caused by a C → T change at the base marked ▼ (sequence invented for teaching).": "โรคด้อยเกิดจากการเปลี่ยน C → T ที่เบสที่มีเครื่องหมาย ▼ (ลำดับสมมติเพื่อการสอน)", "A3 · The end of a long read": "A3 · ปลายของการอ่านที่ยาว", "1. A1: Type all 24 bases in order (5′→3′).": "1. A1: พิมพ์เบสทั้ง 24 ตัวตามลำดับ (5′→3′)", "2. A2: Genotype of Bull 1": "2. A2: จีโนไทป์ของพ่อพันธุ์ตัวที่ 1", "CC (normal)": "CC (ปกติ)", "CT (carrier)": "CT (พาหะ)", "TT (affected)": "TT (เป็นโรค)", "3. A2: Genotype of Bull 2": "3. A2: จีโนไทป์ของพ่อพันธุ์ตัวที่ 2", "4. A2: Genotype of Bull 3": "4. A2: จีโนไทป์ของพ่อพันธุ์ตัวที่ 3", "5. Software often writes a C/T double peak as a single letter. Which?": "5. ซอฟต์แวร์มักเขียนยอดคู่ C/T เป็นตัวอักษรเดียว ตัวใด", "N (any base)": "N (เบสใดก็ได้)", "Y (C or T)": "Y (C หรือ T)", "R (A or G)": "R (A หรือ G)", "a single G": "G ยอดเดียว", "a G/A double peak": "ยอดคู่ G/A", "a C/T double peak": "ยอดคู่ C/T", "Trust the calls: the machine reported them": "เชื่อผลที่เครื่องรายงาน", "Trim the low-quality end and, if the region matters, sequence it again from the other side": "ตัดส่วนท้ายที่คุณภาพต่ำออก และถ้าบริเวณนี้สำคัญ ให้หาลำดับใหม่จากอีกด้าน", "Report every N as a mutation": "รายงาน N ทุกตัวเป็นการกลายพันธุ์", "Description": "คำอธิบาย", "Query cover": "ความครอบคลุมของลำดับที่ค้น (Query cover)", "E value": "ค่า E", "Percent identity": "เปอร์เซ็นต์ความเหมือน", "Cattle": "โค", "Pig": "สุกร", "How much of the query was matched": "สัดส่วนของลำดับที่ค้นที่จับคู่ได้", "The share of matching bases in the aligned stretch": "สัดส่วนเบสที่ตรงกันในช่วงที่เรียงเทียบ", "How likely the match is to be chance": "โอกาสที่การจับคู่เป็นเรื่องบังเอิญ", "no match was found": "ไม่พบการจับคู่", "a match this good is essentially never expected by chance": "การจับคู่ที่ดีขนาดนี้แทบไม่เกิดขึ้นโดยบังเอิญ", "the sequences are 0% identical": "ลำดับเหมือนกัน 0%", "It is the only DNA in muscle": "เป็นดีเอ็นเอชนิดเดียวในกล้ามเนื้อ", "Each cell has many copies, so it survives processing and gives a strong signal": "แต่ละเซลล์มีหลายสำเนา จึงทนการแปรรูปและให้สัญญาณชัด", "It changes with the animal's diet": "เปลี่ยนตามอาหารที่สัตว์กิน", "On that record, choose Run BLAST (or copy the sequence in FASTA format and paste it into Nucleotide BLAST). Search the standard nucleotide database.": "ในหน้านั้น เลือก Run BLAST (หรือคัดลอกลำดับแบบ FASTA ไปวางใน Nucleotide BLAST) ค้นในฐานข้อมูลนิวคลีโอไทด์มาตรฐาน", "When the results appear, look past the cattle hits. Record the first three other species and their percent identity.": "เมื่อผลปรากฏ ให้ข้ามผลของโค บันทึกสปีชีส์อื่นสามอันดับแรกและเปอร์เซ็นต์ความเหมือน", "Try to find a pig (Sus scrofa) hit further down and record its percent identity.": "หาผลของสุกร (Sus scrofa) ที่อยู่ถัดลงไป แล้วบันทึกเปอร์เซ็นต์ความเหมือน", "NCBI changes its pages from time to time; if a button has moved, ask your instructor.": "NCBI ปรับหน้าเว็บเป็นระยะ ถ้าปุ่มย้ายที่ ให้ถามอาจารย์", "Your record": "บันทึกของฉัน", "mRNA accession (NM_…)": "accession ของ mRNA (NM_…)", "Length (bp)": "ความยาว (bp)", "1st other species": "สปีชีส์อื่นอันดับ 1", "% identity": "% ความเหมือน", "2nd other species": "สปีชีส์อื่นอันดับ 2", "3rd other species": "สปีชีส์อื่นอันดับ 3", "Pig % identity": "% ความเหมือนของสุกร", "1. Did your accession start with NM_? What does NM_ tell you?": "1. accession ขึ้นต้นด้วย NM_ หรือไม่ NM_ บอกอะไร", "It is a curated reference mRNA sequence (RefSeq)": "เป็นลำดับ mRNA อ้างอิงที่ผ่านการตรวจสอบ (RefSeq)", "It is a protein sequence": "เป็นลำดับโปรตีน", "It is an unverified sequence from one study": "เป็นลำดับที่ยังไม่ได้ตรวจสอบจากงานวิจัยเดียว", "2. Which kinds of species should appear first after cattle?": "2. สปีชีส์กลุ่มใดควรปรากฏถัดจากโค", "Pig and horse": "สุกรและม้า", "Other bovines (such as bison, yak, water buffalo), then sheep and goat": "โคกลุ่มอื่น (เช่น ไบซัน จามรี กระบือ) แล้วจึงแกะและแพะ", "Chicken and fish": "ไก่และปลา", "3. Why does myostatin match even distant mammals like the pig quite well?": "3. ทำไมไมโอสแตตินจึงเหมือนกันค่อนข้างมากแม้กับสัตว์เลี้ยงลูกด้วยนมที่ห่างอย่างสุกร", "It is an important gene, so most changes in it were removed by selection: it is conserved": "เป็นยีนสำคัญ การเปลี่ยนแปลงส่วนใหญ่ถูกการคัดเลือกกำจัดไป จึงอนุรักษ์ไว้", "Pigs and cattle are the same species": "สุกรและโคเป็นสปีชีส์เดียวกัน", "BLAST ignores differences": "BLAST ไม่สนใจความแตกต่าง", "4. You recorded identities for at least two species. Is the pig % lower than your first three species?": "4. บันทึกความเหมือนไว้อย่างน้อยสองสปีชีส์ เปอร์เซ็นต์ของสุกรต่ำกว่าสามสปีชีส์แรกหรือไม่", "1. A bull's chromatogram shows a double peak at a known defect site. Explain what this tells a breeder and what they should do with the bull.": "1. โครมาโทแกรมของโคพ่อพันธุ์มียอดคู่ที่ตำแหน่งโรคที่รู้จัก อธิบายว่าบอกอะไรแก่ผู้ปรับปรุงพันธุ์ และควรทำอย่างไรกับพ่อพันธุ์ตัวนี้", "2. How could a government lab use DNA sequencing and BLAST to check whether processed meat sold as beef is honestly labelled?": "2. ห้องปฏิบัติการของรัฐจะใช้การหาลำดับดีเอ็นเอและ BLAST ตรวจว่าเนื้อแปรรูปที่ขายเป็นเนื้อโคติดฉลากถูกต้องได้อย่างไร", "Go left to right, one peak at a time, using the colour key. Every fifth base is numbered.": "อ่านจากซ้ายไปขวาทีละยอด ใช้รหัสสี มีเลขกำกับทุกเบสที่ห้า", "One clean blue (C) peak.": "ยอดสีน้ำเงิน (C) ชัดเจนยอดเดียว", "Two half-height peaks, blue (C) and red (T), at the same position: heterozygous.": "ยอดครึ่งความสูงสองยอด สีน้ำเงิน (C) และแดง (T) ที่ตำแหน่งเดียวกัน: เฮเทอโรไซกัส", "One clean red (T) peak.": "ยอดสีแดง (T) ชัดเจนยอดเดียว", "Y is the standard (IUPAC) code for C or T; R means A or G.": "Y คือรหัสมาตรฐาน (IUPAC) ของ C หรือ T ส่วน R หมายถึง A หรือ G", "The other strand carries the complements: G opposite C and A opposite T.": "อีกสายมีเบสคู่สม: G ตรงข้าม C และ A ตรงข้าม T", "Broad, low, overlapping peaks give unreliable calls; Sanger reads lose quality after several hundred bases.": "ยอดที่กว้าง ต่ำ และซ้อนกันอ่านเชื่อถือไม่ได้ การอ่านแบบ Sanger คุณภาพลดลงหลังหลายร้อยเบส", "Smaller E values mean stronger evidence; 0.0 is the strongest.": "ค่า E ยิ่งน้อยหลักฐานยิ่งแข็งแรง 0.0 แข็งแรงที่สุด", "Many copies per cell (Class 5) make it easy to amplify even from processed meat.": "แต่ละเซลล์มีหลายสำเนา (ครั้งที่ 5) จึงขยายได้ง่ายแม้จากเนื้อแปรรูป", "Closest relatives share the most sequence (Class 13).": "ญาติใกล้มีลำดับเหมือนกันมากที่สุด (ครั้งที่ 13)", "Expected, because the pig is a more distant relative.": "เป็นไปตามคาด เพราะสุกรเป็นญาติที่ห่างกว่า", "Compare your own recorded numbers; ask your instructor if they look unexpected.": "เทียบกับตัวเลขที่บันทึกเอง ถ้าดูผิดปกติให้ถามอาจารย์", "Read Sanger chromatograms base by base, find carriers from double peaks, then use NCBI BLAST to identify sequences. The core path takes about 90 minutes. Answers save in this browser, so use the same device.": "อ่านโครมาโทแกรม Sanger ทีละเบส หาพาหะจากพีกคู่ แล้วใช้ NCBI BLAST ระบุลำดับเบส เส้นทางหลักใช้เวลาประมาณ 90 นาที คำตอบบันทึกในเบราว์เซอร์นี้ จึงควรใช้อุปกรณ์เครื่องเดิม", "Your details and the mission": "ข้อมูลของคุณและภารกิจ", "optional": "ไม่บังคับ", "Core path: Start, A, B, C and D": "เส้นทางหลัก: เริ่ม, A, B, C และ D", "Part C needs internet access and a laptop; NCBI pages are in English. If NCBI is slow, use the backup example in Part C.": "ส่วน C ต้องใช้อินเทอร์เน็ตและโน้ตบุ๊ก หน้า NCBI เป็นภาษาอังกฤษ ถ้า NCBI ช้า ให้ใช้ตัวอย่างสำรองในส่วน C", "Reverse-strand question (optional)": "คำถามสายตรงข้าม (ไม่บังคับ)", "Optional. Not in the 90-minute core.": "ไม่บังคับ ไม่อยู่ในเส้นทางหลัก 90 นาที", "Two more BLAST questions (optional)": "คำถาม BLAST เพิ่มสองข้อ (ไม่บังคับ)", "Open NCBI Gene and search MSTN Bos taurus. Open the gene.": "เปิด NCBI Gene แล้วค้น MSTN Bos taurus เปิดหน้ายีน", "Open its mRNA record (accession starts NM_). Record the accession and length.": "เปิดเรกคอร์ด mRNA (accession ขึ้นต้นด้วย NM_) บันทึก accession และความยาว", "Choose Run BLAST, or paste the FASTA into Nucleotide BLAST. Use the standard database.": "เลือก Run BLAST หรือวาง FASTA ใน Nucleotide BLAST ใช้ฐานข้อมูลมาตรฐาน", "Skip the cattle hits. Record the first three other species and their percent identity.": "ข้ามผลของโค บันทึกสามชนิดอื่นแรกและค่าเปอร์เซ็นต์ความเหมือน", "Optional: find the pig hit further down and record its percent identity.": "ไม่บังคับ: หาผลของสุกรที่อยู่ถัดลงไป แล้วบันทึกค่าเปอร์เซ็นต์ความเหมือน", "Stuck for 5 minutes? Open the backup example below and use its table.": "ติดนาน 5 นาที เปิดตัวอย่างสำรองด้านล่างแล้วใช้ตารางนั้น", "Backup example if NCBI is slow or blocked": "ตัวอย่างสำรองถ้า NCBI ช้าหรือเข้าไม่ได้", "Pig % identity (optional)": "% ความเหมือนของสุกร (ไม่บังคับ)", "Part A · reverse strand (optional)": "ส่วน A · สายตรงข้าม (ไม่บังคับ)", "Part B · two more questions (optional)": "ส่วน B · คำถามเพิ่มสองข้อ (ไม่บังคับ)", "Part C · pig comparison (optional)": "ส่วน C · เทียบกับสุกร (ไม่บังคับ)", "not attempted (optional)": "ยังไม่ได้ทำ (ไม่บังคับ)", "Core score (A, B and C)": "คะแนนส่วนหลัก (A, B และ C)", "8. Bull 2 is also sequenced from the other strand (reverse primer). At the same site you would expect…": "8. พ่อพันธุ์ตัวที่ 2 ถูกหาลำดับจากอีกสายด้วย (ไพรเมอร์ย้อนกลับ) ที่ตำแหน่งเดียวกันจะเห็น…", "6. A3: What should you do with the last part of this read?": "6. A3: ควรทำอย่างไรกับส่วนท้ายของการอ่านนี้", "7. Of 50 young AI bulls sequenced at this site, 7 show Bull 2's pattern and none show Bull 3's. What % are carriers?": "7. จากพ่อโคผสมเทียมหนุ่ม 50 ตัวที่หาลำดับตำแหน่งนี้ มี 7 ตัวเหมือนพ่อพันธุ์ตัวที่ 2 และไม่มีตัวใดเหมือนตัวที่ 3 เป็นพาหะกี่เปอร์เซ็นต์", "Name not entered": "ยังไม่ได้ใส่ชื่อ", "Soman and colleagues (2020) sequenced cytochrome b from meat sold in shops in India. They used BLAST to name the species. Table 1 shows what they reported. Table 2 is a teaching example.": "Soman และคณะ (2020) หาลำดับยีนไซโทโครมบี (cytochrome b) จากเนื้อที่ขายตามร้านในอินเดีย แล้วใช้ BLAST ระบุชนิดสัตว์ ตารางที่ 1 คือสิ่งที่รายงานไว้ ตารางที่ 2 เป็นตัวอย่างเพื่อการสอน", "Table 1 · Real results (Soman et al., 2020). Top BLAST hit for retail meat. The paper gives ranges, not one value per sample.": "ตารางที่ 1 · ผลจริง (Soman et al., 2020) อันดับหนึ่งของ BLAST สำหรับเนื้อที่ขายปลีก งานวิจัยรายงานเป็นช่วง ไม่ใช่ค่าของแต่ละตัวอย่าง", "Sold as": "ขายในชื่อ", "Top hit": "อันดับหนึ่ง (Top hit)", "Beef": "เนื้อโค", "Mutton": "เนื้อแพะหรือแกะ", "Pork": "เนื้อสุกร", "Bubalus bubalis (water buffalo), for 6 of 22 products": "Bubalus bubalis (กระบือ) ใน 6 จาก 22 ผลิตภัณฑ์", "Bos (cattle)": "Bos (โค)", "Capra hircus (goat) or Ovis aries (sheep)": "Capra hircus (แพะ) หรือ Ovis aries (แกะ)", "Sus scrofa (pig)": "Sus scrofa (สุกร)", "Table 2 · Teaching example, not a real result. One possible hit list for a minced \"beef\" sample. Query cover and E values are made up. The 99% is inside the published 97–100% range. The 86.8% is the cattle and buffalo similarity from Gowda et al. (2015).": "ตารางที่ 2 · ตัวอย่างเพื่อการสอน ไม่ใช่ผลจริง รายการผลที่เป็นไปได้ของตัวอย่าง \"เนื้อโค\" บด ค่า query cover และค่า E เป็นตัวเลขสมมติ ค่า 99% อยู่ในช่วง 97–100% ที่รายงานไว้ ส่วน 86.8% คือความเหมือนระหว่างโคกับกระบือจาก Gowda et al. (2015)", "Bubalus bubalis (water buffalo) cytochrome b gene": "ยีนไซโทโครมบี (cytochrome b) ของ Bubalus bubalis (กระบือ)", "Bos taurus (cattle) cytochrome b gene": "ยีนไซโทโครมบี (cytochrome b) ของ Bos taurus (โค)", "Optional. Reference sequences and mitochondrial DNA. Not in the 90-minute core.": "ไม่บังคับ ลำดับอ้างอิงและดีเอ็นเอไมโทคอนเดรีย ไม่อยู่ในเส้นทางหลัก 90 นาที", "Table 3 · Real values (Gowda et al., 2015). Similarity between reference cytochrome b sequences. Two reference sequences are compared with each other. These are not BLAST hits.": "ตารางที่ 3 · ค่าจริง (Gowda et al., 2015) ความเหมือนระหว่างลำดับอ้างอิงของยีนไซโทโครมบี เป็นการเทียบลำดับอ้างอิงสองลำดับกันเอง ไม่ใช่ผล BLAST", "Pair of species": "คู่สปีชีส์", "Similarity": "ความเหมือน", "Cattle and water buffalo": "โคและกระบือ", "Sheep and goat": "แกะและแพะ", "Cattle and sheep (or goat)": "โคและแกะ (หรือแพะ)", "Sources": "แหล่งอ้างอิง", "This backup is real published data for a different gene. It is not an NCBI result for myostatin. Gowda et al. (2015) compared the cattle cytochrome b sequence with other species. Use it to fill your record: write \"backup\" as the accession and \"n/a\" as the length.": "ตัวอย่างสำรองนี้เป็นข้อมูลจริงที่ตีพิมพ์แล้ว แต่เป็นของยีนอื่น ไม่ใช่ผล NCBI ของไมโอสแตติน Gowda et al. (2015) เทียบลำดับไซโทโครมบีของโคกับสัตว์ชนิดอื่น ใช้กรอกบันทึกของคุณ โดยเขียนคำว่า \"backup\" ในช่อง accession และ \"n/a\" ในช่องความยาว", "Species": "สปีชีส์", "Similarity to cattle cytochrome b": "ความเหมือนกับไซโทโครมบีของโค", "Bubalus bubalis (water buffalo)": "Bubalus bubalis (กระบือ)", "Ovis aries (sheep)": "Ovis aries (แกะ)", "Capra hircus (goat)": "Capra hircus (แพะ)", "Source: Gowda et al. (2015), Table 1. Two reference sequences are compared with each other. This is not a BLAST search.": "ที่มา: Gowda et al. (2015) ตารางที่ 1 เป็นการเทียบลำดับอ้างอิงสองลำดับกันเอง ไม่ใช่การค้นด้วย BLAST", "1. Table 1: Some products sold as beef had a different top hit. Which species?": "1. ตารางที่ 1: ผลิตภัณฑ์ที่ขายเป็นเนื้อโคบางส่วนมีอันดับหนึ่งเป็นสัตว์อื่น เป็นสปีชีส์ใด", "Water buffalo (Bubalus bubalis)": "กระบือ (Bubalus bubalis)", "Pig (Sus scrofa)": "สุกร (Sus scrofa)", "Goat (Capra hircus)": "แพะ (Capra hircus)", "6 of 22 products sold as beef had buffalo as the top hit (Soman et al., 2020).": "6 จาก 22 ผลิตภัณฑ์ที่ขายเป็นเนื้อโคมีอันดับหนึ่งเป็นกระบือ (Soman et al., 2020)", "Look at the two Beef rows in Table 1. One is not cattle.": "ดูสองแถวของเนื้อโคในตารางที่ 1 แถวหนึ่งไม่ใช่โค", "2. Table 2: What is the top hit, and what does the sample most likely contain?": "2. ตารางที่ 2: อันดับหนึ่งคืออะไร และตัวอย่างนี้น่าจะเป็นเนื้ออะไร", "Cattle, because the label says beef": "โค เพราะฉลากเขียนว่าเนื้อโค", "Water buffalo, because it has the highest identity": "กระบือ เพราะมีค่าความเหมือนสูงที่สุด", "Neither, because the E values are too small to trust": "ไม่ใช่ทั้งสองอย่าง เพราะค่า E น้อยเกินกว่าจะเชื่อถือ", "The top hit is the first row: 99% identity and E value 0.0. The sequence decides, not the label.": "อันดับหนึ่งคือแถวแรก ความเหมือน 99% และค่า E 0.0 ลำดับดีเอ็นเอเป็นตัวตัดสิน ไม่ใช่ฉลาก", "3. What does 'percent identity' measure?": "3. \"เปอร์เซ็นต์ความเหมือน\" วัดอะไร", "4. An E value of 0.0 means…": "4. ค่า E เท่ากับ 0.0 หมายความว่า…", "5. 6 of 22 products sold as beef had buffalo as the top hit. What percentage is that? (3 significant figures)": "5. 6 จาก 22 ผลิตภัณฑ์ที่ขายเป็นเนื้อโคมีอันดับหนึ่งเป็นกระบือ คิดเป็นกี่เปอร์เซ็นต์ (ตัวเลขนัยสำคัญ 3 ตำแหน่ง)", "6 ÷ 22 × 100 = 27.27, so 27.3%.": "6 ÷ 22 × 100 = 27.27 ดังนั้น 27.3%", "6. Table 3: Which pair of species has the most different cytochrome b sequences?": "6. ตารางที่ 3: คู่สปีชีส์ใดมีลำดับไซโทโครมบีต่างกันมากที่สุด", "The lowest similarity (81.4%) means the most differences. The cattle and sheep lineages split earlier than the cattle and buffalo lineages (Class 13).": "ความเหมือนต่ำสุด (81.4%) หมายถึงต่างกันมากที่สุด สายพันธุ์โคและแกะแยกจากกันก่อนสายโคและกระบือ (ครั้งที่ 13)", "Lower similarity means more differences.": "ความเหมือนต่ำ หมายถึงต่างกันมาก", "7. Why is mitochondrial DNA used for testing meat species?": "7. ทำไมใช้ดีเอ็นเอไมโทคอนเดรียตรวจชนิดของเนื้อ", "(not entered)": "(ยังไม่ได้ใส่)"};</script><script>(function(){
 var TH = window.__TH || {};
+var LKEY="lab_lang";
+function getLang(){try{return localStorage.getItem(LKEY)==="en"?"en":"both"}catch(e){return "both"}}
+var LANG=getLang();
+function optSync(){document.querySelectorAll("option[data-en]").forEach(function(o){var t=LANG==="en"?o.getAttribute("data-en"):o.getAttribute("data-en")+" \u00b7 "+o.getAttribute("data-th");if(o.textContent!==t)o.textContent=t;o.setAttribute("data-thk",o.textContent);});}
+function setLang(m){LANG=m==="en"?"en":"both";document.documentElement.setAttribute("data-lang",LANG);try{localStorage.setItem(LKEY,LANG)}catch(e){}
+  document.querySelectorAll(".langsw button").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-l")===LANG));});optSync();}
+function buildSwitch(){if(document.querySelector(".langsw"))return;var bar=document.querySelector(".bar");if(!bar)return;var d=document.createElement("div");d.className="langsw no-th";d.setAttribute("role","group");d.setAttribute("aria-label","Language");
+  d.innerHTML='<button type="button" data-l="both">EN + \u0e44\u0e17\u0e22</button><button type="button" data-l="en">EN</button>';d.addEventListener("click",function(e){var b=e.target.closest("button");if(b)setLang(b.getAttribute("data-l"));});bar.appendChild(d);}
+var PARE=/\s?\([^()]*[\u0E00-\u0E7F][^()]*\)/g;
+function wrapParen(){var root=document.querySelector("main");if(!root)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),list=[],n;
+  while((n=w.nextNode())){var v=n.nodeValue;if(v.indexOf("(")<0||!/[\u0E00-\u0E7F]/.test(v))continue;var p=n.parentNode;if(!p||!p.closest||p.closest("script,style,textarea,option,svg,.th2,.th,.thi,.no-th,.aln,.mrna,.seq,#steps"))continue;list.push(n);}
+  list.forEach(function(n){var v=n.nodeValue,last=0,frag=document.createDocumentFragment(),m,hit=false;PARE.lastIndex=0;
+    while((m=PARE.exec(v))){hit=true;if(m.index>last)frag.appendChild(document.createTextNode(v.slice(last,m.index)));var sp=document.createElement("span");sp.className="thi";sp.textContent=m[0];frag.appendChild(sp);last=m.index+m[0].length;}
+    if(!hit)return;if(last<v.length)frag.appendChild(document.createTextNode(v.slice(last)));n.parentNode.replaceChild(frag,n);});}
+var HINTIDX=null;
+function strip(h){return norm(String(h).replace(/<[^>]+>/g,""));}
+function buildHintIndex(){var idx={},seen=typeof WeakSet==="function"?new WeakSet():null;var src=[];try{src=window.__HQ?window.__HQ():[];}catch(e){}
+  function isQ(q){return q&&typeof q.k==="string"&&(typeof q.why==="string"||typeof q.hint==="string"||(typeof q.q==="string"&&("a" in q)));}
+  function walk(v,d){try{if(!v||typeof v!=="object"||v.nodeType||d>3)return;if(seen){if(seen.has(v))return;seen.add(v);}
+    if(Array.isArray(v)){v.forEach(function(x){walk(x,d+1);});return;}
+    if(isQ(v)&&!(v.k in idx))idx[v.k]=v;
+    Object.keys(v).forEach(function(key){var x;try{x=v[key];}catch(e){return;}if(x&&typeof x==="object")walk(x,d+1);});}catch(e){}}
+  src.forEach(function(v){walk(v,0);});
+  src.forEach(function(v){try{if(!v||typeof v!=="object"||Array.isArray(v)||isQ(v))return;var ks=Object.keys(v);if(ks.length<3)return;var hit=0;ks.forEach(function(k2){if(idx[k2]&&typeof v[k2]==="string")hit++;});if(hit===ks.length)ks.forEach(function(k2){if(!idx[k2].why)idx[k2].why=v[k2];});}catch(e){}});
+  return idx;}
+var NUDGE={mc:["Rule out the options you are sure are wrong, then reread the question.","\u0e15\u0e31\u0e14\u0e15\u0e31\u0e27\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e17\u0e35\u0e48\u0e41\u0e19\u0e48\u0e43\u0e08\u0e27\u0e48\u0e32\u0e1c\u0e34\u0e14\u0e2d\u0e2d\u0e01\u0e01\u0e48\u0e2d\u0e19 \u0e41\u0e25\u0e49\u0e27\u0e2d\u0e48\u0e32\u0e19\u0e42\u0e08\u0e17\u0e22\u0e4c\u0e2d\u0e35\u0e01\u0e04\u0e23\u0e31\u0e49\u0e07"],
+ num:["Write down what is given, choose the rule or formula from your notes, then calculate one step at a time. Check the units.","\u0e40\u0e02\u0e35\u0e22\u0e19\u0e2a\u0e34\u0e48\u0e07\u0e17\u0e35\u0e48\u0e42\u0e08\u0e17\u0e22\u0e4c\u0e43\u0e2b\u0e49\u0e21\u0e32 \u0e40\u0e25\u0e37\u0e2d\u0e01\u0e01\u0e0e\u0e2b\u0e23\u0e37\u0e2d\u0e2a\u0e39\u0e15\u0e23\u0e08\u0e32\u0e01\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01 \u0e41\u0e25\u0e49\u0e27\u0e04\u0e33\u0e19\u0e27\u0e13\u0e17\u0e35\u0e25\u0e30\u0e02\u0e31\u0e49\u0e19 \u0e41\u0e25\u0e30\u0e15\u0e23\u0e27\u0e08\u0e2b\u0e19\u0e48\u0e27\u0e22"],
+ txt:["Work it out on paper first, one base or letter at a time, then type your answer.","\u0e17\u0e33\u0e1a\u0e19\u0e01\u0e23\u0e30\u0e14\u0e32\u0e29\u0e01\u0e48\u0e2d\u0e19\u0e17\u0e35\u0e25\u0e30\u0e40\u0e1a\u0e2a\u0e2b\u0e23\u0e37\u0e2d\u0e17\u0e35\u0e25\u0e30\u0e15\u0e31\u0e27\u0e2d\u0e31\u0e01\u0e29\u0e23 \u0e41\u0e25\u0e49\u0e27\u0e08\u0e36\u0e07\u0e1e\u0e34\u0e21\u0e1e\u0e4c\u0e04\u0e33\u0e15\u0e2d\u0e1a"]};
+NUDGE.sel=NUDGE.mc;
+var TRYFIRST=["Try an answer and press Check first. Then the method opens.","\u0e25\u0e2d\u0e07\u0e15\u0e2d\u0e1a\u0e41\u0e25\u0e30\u0e01\u0e14\u0e15\u0e23\u0e27\u0e08\u0e01\u0e48\u0e2d\u0e19 \u0e41\u0e25\u0e49\u0e27\u0e27\u0e34\u0e18\u0e35\u0e04\u0e34\u0e14\u0e08\u0e30\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e2b\u0e49\u0e14\u0e39"];
+function hbox(label,labelTh,en,th){return '<p><b>'+label+'<span class="thi"> \u00b7 '+labelTh+'</span></b> '+en+(th?'<span class="th2">'+th+'</span>':'')+'</p>';}
+function hintScan(){var fbs=document.querySelectorAll('.fb[id^="fb-"]:not([data-hs])');if(!fbs.length)return;var rebuilt=false;if(!HINTIDX)HINTIDX=buildHintIndex();
+  fbs.forEach(function(fb){fb.setAttribute("data-hs","1");var segs=fb.id.slice(3).split("-");function find(){for(var i=1;i<segs.length;i++){var c=HINTIDX[segs.slice(i).join("-")];if(c)return c;}return null;}var q=find();if(!q&&!rebuilt){HINTIDX=buildHintIndex();rebuilt=true;q=find();}if(!q)return;
+    var row=document.createElement("div");row.className="hintrow no-th";row._fb=fb;row.innerHTML='<button type="button" class="hintbtn">Hint<span class="thi"> \u00b7 \u0e04\u0e33\u0e43\u0e1a\u0e49</span></button><div class="hintbox" hidden></div>';
+    fb.parentNode.insertBefore(row,fb.nextSibling);var btn=row.firstChild,box=row.lastChild,step=0;
+    btn.addEventListener("click",function(){
+      if(step===0){var ty=NUDGE[q.t]?q.t:(q.o?"mc":"num"),en=q.hint||NUDGE[ty][0],th=q.hint?lookup(strip(q.hint)):NUDGE[ty][1];box.innerHTML=hbox("Hint 1","\u0e04\u0e33\u0e43\u0e1a\u0e49 1",en,th);box.hidden=false;step=1;btn.innerHTML='Show the method<span class="thi"> \u00b7 \u0e27\u0e34\u0e18\u0e35\u0e04\u0e34\u0e14</span>';return;}
+      if(step===1){if(!fb.classList.contains("show")){box.innerHTML=box.innerHTML.split("<p class=\"tf\">")[0]+'<p class="tf">'+TRYFIRST[0]+'<span class="th2">'+TRYFIRST[1]+'</span></p>';return;}
+        var w=q.why||"Ask your instructor to go through this one with you.";box.innerHTML=hbox("Method","\u0e27\u0e34\u0e18\u0e35\u0e04\u0e34\u0e14",w,q.why?lookup(strip(q.why)):null);step=2;btn.hidden=true;}
+    });});}
+function hintSync(){document.querySelectorAll(".hintrow").forEach(function(r){r.hidden=!!(r._fb&&r._fb.classList.contains("ok"));});}
+var STARTS=[["My results show\u2026 because\u2026","\u0e1c\u0e25\u0e02\u0e2d\u0e07\u0e09\u0e31\u0e19\u0e41\u0e2a\u0e14\u0e07\u0e27\u0e48\u0e32\u2026 \u0e40\u0e1e\u0e23\u0e32\u0e30\u2026"],
+ ["This happened because\u2026","\u0e2a\u0e34\u0e48\u0e07\u0e19\u0e35\u0e49\u0e40\u0e01\u0e34\u0e14\u0e02\u0e36\u0e49\u0e19\u0e40\u0e1e\u0e23\u0e32\u0e30\u2026"],
+ ["Compared with \u2026, \u2026 is higher/lower because\u2026","\u0e40\u0e21\u0e37\u0e48\u0e2d\u0e40\u0e17\u0e35\u0e22\u0e1a\u0e01\u0e31\u0e1a \u2026 \u2026 \u0e2a\u0e39\u0e07\u0e01\u0e27\u0e48\u0e32/\u0e15\u0e48\u0e33\u0e01\u0e27\u0e48\u0e32 \u0e40\u0e1e\u0e23\u0e32\u0e30\u2026"],
+ ["On a farm, this means\u2026","\u0e43\u0e19\u0e1f\u0e32\u0e23\u0e4c\u0e21 \u0e2a\u0e34\u0e48\u0e07\u0e19\u0e35\u0e49\u0e2b\u0e21\u0e32\u0e22\u0e04\u0e27\u0e32\u0e21\u0e27\u0e48\u0e32\u2026"],
+ ["One thing I would test next is\u2026","\u0e2a\u0e34\u0e48\u0e07\u0e17\u0e35\u0e48\u0e2d\u0e22\u0e32\u0e01\u0e17\u0e14\u0e2a\u0e2d\u0e1a\u0e15\u0e48\u0e2d\u0e44\u0e1b\u0e04\u0e37\u0e2d\u2026"]];
+var LINEMSG=["Hello! In simple words: \u2026 So on your farm, I suggest \u2026","\u0e2a\u0e27\u0e31\u0e2a\u0e14\u0e35\u0e04\u0e23\u0e31\u0e1a/\u0e04\u0e48\u0e30 \u0e1e\u0e39\u0e14\u0e07\u0e48\u0e32\u0e22 \u0e46 \u0e04\u0e37\u0e2d \u2026 \u0e14\u0e31\u0e07\u0e19\u0e31\u0e49\u0e19\u0e43\u0e19\u0e1f\u0e32\u0e23\u0e4c\u0e21\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13 \u0e41\u0e19\u0e30\u0e19\u0e33\u0e43\u0e2b\u0e49 \u2026"];
+function insertAtCursor(ta,txt){var s=ta.selectionStart==null?ta.value.length:ta.selectionStart,e=ta.selectionEnd==null?s:ta.selectionEnd;var pre=ta.value.slice(0,s),post=ta.value.slice(e);var sep=pre&&!/\s$/.test(pre)?" ":"";ta.value=pre+sep+txt+post;var pos=(pre+sep+txt).length;try{ta.focus();ta.setSelectionRange(pos,pos);}catch(x){}ta.dispatchEvent(new Event("input",{bubbles:true}));}
+function chipRow(ta,idx,cls){var row=document.createElement("div");row.className="starters no-th "+cls;var lab=document.createElement("span");lab.className="stl";lab.textContent=idx===0?"Sentence starters:":"\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04\u0e40\u0e23\u0e34\u0e48\u0e21\u0e15\u0e49\u0e19:";row.appendChild(lab);
+  STARTS.forEach(function(p){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=p[idx];b.addEventListener("click",function(){insertAtCursor(ta,p[idx]);});row.appendChild(b);});
+  var l=document.createElement("button");l.type="button";l.className="chip line";l.textContent=idx===0?"Write it as a LINE message to a farmer":"\u0e40\u0e02\u0e35\u0e22\u0e19\u0e40\u0e1b\u0e47\u0e19\u0e02\u0e49\u0e2d\u0e04\u0e27\u0e32\u0e21 LINE \u0e16\u0e36\u0e07\u0e40\u0e01\u0e29\u0e15\u0e23\u0e01\u0e23";l.addEventListener("click",function(){insertAtCursor(ta,LINEMSG[idx]);});row.appendChild(l);return row;}
+function starterScan(){document.querySelectorAll("section.step").forEach(function(sec){var ti=sec.getAttribute("data-title")||"";if(!/Explain|Reflect/i.test(ti))return;
+  sec.querySelectorAll("textarea:not([data-st])").forEach(function(ta){ta.setAttribute("data-st","1");var r1=chipRow(ta,0,""),r2=chipRow(ta,1,"thi");ta.parentNode.insertBefore(r1,ta.nextSibling);ta.parentNode.insertBefore(r2,r1.nextSibling);});});}
+function progressSync(){var nav=document.getElementById("steps");if(!nav)return;var btns=[].slice.call(nav.querySelectorAll("button"));if(btns.length<4)return;var parts=btns.slice(1,-1);
+  function isOpt(b){var e=document.getElementById("s-"+b.dataset.step);return !!(e&&e.hasAttribute("data-opt"));}
+  var core=parts.filter(function(b){return !isOpt(b);});
+  var prog=document.getElementById("prog");if(!prog){prog=document.createElement("div");prog.id="prog";prog.className="prog no-th";prog.setAttribute("aria-live","polite");nav.parentNode.insertBefore(prog,nav.nextSibling);}
+  var curB=null;parts.forEach(function(b){if(b.getAttribute("aria-current")==="step")curB=b;});prog.hidden=!curB;if(!curB)return;
+  var ci=core.indexOf(curB);
+  var seg="";core.forEach(function(b,i){seg+='<i class="'+(i===ci?"cur":(b.classList.contains("done")?"done":""))+'"></i>';});
+  var h=(ci<0?'<span class="ptxt">Optional part, not counted in the progress bar<span class="thi"> \u00b7 \u0e2a\u0e48\u0e27\u0e19\u0e44\u0e21\u0e48\u0e1a\u0e31\u0e07\u0e04\u0e31\u0e1a \u0e44\u0e21\u0e48\u0e19\u0e31\u0e1a\u0e43\u0e19\u0e41\u0e16\u0e1a\u0e04\u0e27\u0e32\u0e21\u0e04\u0e37\u0e1a\u0e2b\u0e19\u0e49\u0e32</span></span>'
+    :'<span class="ptxt">Core part '+(ci+1)+' of '+core.length+'<span class="thi"> \u00b7 \u0e2a\u0e48\u0e27\u0e19\u0e2b\u0e25\u0e31\u0e01\u0e17\u0e35\u0e48 '+(ci+1)+' \u0e08\u0e32\u0e01 '+core.length+'</span></span>')+'<span class="pbar">'+seg+'</span>';
+  if(prog.getAttribute("data-s")!==h){prog.innerHTML=h;prog.setAttribute("data-s",h);}}
+function partSetup(){var tt={},oo={};document.querySelectorAll("#s-start table tr").forEach(function(tr){var c=tr.querySelectorAll("td");if(c.length<3)return;var L=c[0].textContent.trim();var m=c[2].textContent.match(/(\d+)\s*min/);if(/^[A-F]$/.test(L)){if(m)tt[L]=m[1];else if(/optional/i.test(c[2].textContent))oo[L]=1;}});
+  document.querySelectorAll("section.step[data-title]").forEach(function(sec){if(sec.hasAttribute("data-pp"))return;var m=(sec.getAttribute("data-title")||"").match(/^([A-F]) \u00b7/);if(!m)return;sec.setAttribute("data-pp","1");var h2=sec.querySelector("h2");if(!h2)return;var ins=h2,t=tt[m[1]];
+    if(t){var p=document.createElement("p");p.className="ptime no-th";p.innerHTML='Suggested time: about '+t+' min<span class="thi"> \u00b7 \u0e40\u0e27\u0e25\u0e32\u0e17\u0e35\u0e48\u0e41\u0e19\u0e30\u0e19\u0e33 \u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 '+t+' \u0e19\u0e32\u0e17\u0e35</span>';h2.parentNode.insertBefore(p,h2.nextSibling);ins=p;}
+    else if(oo[m[1]]){var p2=document.createElement("p");p2.className="ptime no-th";p2.innerHTML='Optional: not part of the 90-minute core<span class="thi"> \u00b7 \u0e44\u0e21\u0e48\u0e1a\u0e31\u0e07\u0e04\u0e31\u0e1a \u0e44\u0e21\u0e48\u0e2d\u0e22\u0e39\u0e48\u0e43\u0e19\u0e40\u0e2a\u0e49\u0e19\u0e17\u0e32\u0e07\u0e2b\u0e25\u0e31\u0e01 90 \u0e19\u0e32\u0e17\u0e35</span>';h2.parentNode.insertBefore(p2,h2.nextSibling);ins=p2;}
+    var d=document.createElement("div");d.className="partdone no-th";d.hidden=true;d.innerHTML='\u2713 Part complete: every question is correct<span class="thi"> \u00b7 \u0e17\u0e33\u0e04\u0e23\u0e1a\u0e41\u0e25\u0e49\u0e27 \u0e15\u0e2d\u0e1a\u0e16\u0e39\u0e01\u0e17\u0e38\u0e01\u0e02\u0e49\u0e2d\u0e43\u0e19\u0e2a\u0e48\u0e27\u0e19\u0e19\u0e35\u0e49</span>';ins.parentNode.insertBefore(d,ins.nextSibling);});}
+function partSync(){document.querySelectorAll("section.step[data-pp]").forEach(function(sec){var b=sec.querySelector(".partdone");if(!b)return;var rows=[].filter.call(sec.querySelectorAll(".hintrow"),function(r){return !r.closest(".chal");});var done=rows.length>0;rows.forEach(function(r){if(!(r._fb&&r._fb.classList.contains("ok")))done=false;});b.hidden=!done;});}
+var progWired=false;
+function progressAll(){partSetup();partSync();progressSync();if(!progWired){progWired=true;["click","change","input"].forEach(function(ev){document.addEventListener(ev,function(){setTimeout(function(){partSync();progressSync();},40);});});}}
+var THRE=/\s*\u00b7\s*[^\u00b7]*[\u0E00-\u0E7F][^\u00b7]*$/;
+function wrapInline(){var root=document.querySelector("main");if(!root)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),list=[],n;
+  while((n=w.nextNode())){var v=n.nodeValue;if(v.indexOf("\u00b7")<0||!/[\u0E00-\u0E7F]/.test(v))continue;var p=n.parentNode;if(!p||!p.closest||p.closest("script,style,textarea,option,svg,.th2,.th,.thi,.no-th,.aln,.mrna,.seq,#steps"))continue;list.push(n);}
+  list.forEach(function(n){var v=n.nodeValue,m=v.match(THRE);if(!m)return;var sp=document.createElement("span");sp.className="thi";sp.textContent=m[0];n.nodeValue=v.slice(0,v.length-m[0].length);n.parentNode.insertBefore(sp,n.nextSibling);});}
+
 var RULES = [
-  [/^(\d+) min$/, "$1 นาที"], [/^Check Part ([A-F])$/, "ตรวจส่วน $1"], [/^Next: Part ([A-F])$/, "ถัดไป: ส่วน $1"], [/^Start Part ([A-F])$/, "เริ่มส่วน $1"],
+  [/^(\d+) min$/, "$1 นาที"], [/^(\d+) \/ (\d+) \(optional\)$/, "$1 / $2 (ไม่บังคับ)"], [/^(\d+) \/ (\d+) \(not graded\)$/, "$1 / $2 (ไม่คิดคะแนน)"], [/^Check Part ([A-F])$/, "ตรวจส่วน $1"], [/^Next: Part ([A-F])$/, "ถัดไป: ส่วน $1"], [/^Start Part ([A-F])$/, "เริ่มส่วน $1"],
   [/^Score: (.+)$/, "คะแนน: $1"], [/^Breed generation (\d+)$/, "ผสมพันธุ์รุ่นที่ $1"], [/^Flagged: (\d+) of (\d+)$/, "ทำเครื่องหมายแล้ว: $1 จาก $2"],
   [/^Load exactly (\d+) tubes\.$/, "ใส่ให้ครบ $1 หลอด"], [/^Mistakes found: (\d+) of (\d+)\..*$/, "พบที่ผิด $1 จาก $2 ตำแหน่ง เทียบแต่ละเบสกับเบสคู่บนแม่แบบ"],
   [/^(\d+) of (\d+) boxes correct \((\d+) of (\d+) chromosomes placed\)\..*$/, "ถูก $1 จาก $2 ช่อง (วางแล้ว $3 จาก $4 แท่ง) นับโครโมโซมใหม่ก่อนบันทึก 2n และเลือกเพศของสัตว์"],
   [/^(\d+) of (\d+) boxes correct\. Count the microchromosomes.*$/, "ถูก $1 จาก $2 ช่อง นับไมโครโครโมโซมใหม่ (ทำเครื่องหมายทีละจุด) 2n = โครโมโซมในคาริโอแกรมรวมไมโครโครโมโซม และเลือกเพศของนก"],
   [/^Microchromosomes marked: (\d+)$/, "ทำเครื่องหมายไมโครโครโมโซมแล้ว: $1"], [/^Gel (\d+)$/, "เจล $1"], [/^Run (\d+)$/, "ครั้งที่ $1"], [/^Copied$/, "คัดลอกแล้ว"], [/^Tap again to (.+)$/, "แตะอีกครั้งเพื่อยืนยัน"],
-  [/^Part ([A-F]) · (.+)$/, function(m){ var r = look(m[2]); return "ส่วน " + m[1] + (r ? " · " + r : ""); }]
+  [/^Part ([A-F]) · (.+)$/, function(m){ var r = look(m[2]); return "ส่วน " + m[1] + (r ? " · " + r : ""); }],
+  [/^Created (.+)$/, "สร้างเมื่อ $1"],
+  [/^Optional: (\d+) \/ (\d+)$/, "ไม่บังคับ: $1 / $2"],
+  [/^mRNA accession \(NM_…\): (.*); Length \(bp\): (.*); 1st other species: (.*); % identity: (.*); 2nd other species: (.*); % identity: (.*); 3rd other species: (.*); % identity: (.*); Pig % identity \(optional\): (.*)$/, "เลขทะเบียน mRNA (NM_…): $1; ความยาว (bp): $2; สปีชีส์อื่นที่ 1: $3; % ความเหมือน: $4; สปีชีส์อื่นที่ 2: $5; % ความเหมือน: $6; สปีชีส์อื่นที่ 3: $7; % ความเหมือน: $8; % ความเหมือนของสุกร (ไม่บังคับ): $9"],
+  /*PFX*/[/^[\s\S]{30,}$/, function(m){ var s = m[0], best = null; for (var k in TH){ if (k.length >= 30 && k.length < s.length && s.indexOf(k) === 0 && (!best || k.length > best.length)) best = k; } return best ? TH[best] : null; }]
 ];
 function norm(s){ return String(s).replace(/\s+/g, " ").trim(); }
 function look(s){ if (Object.prototype.hasOwnProperty.call(TH, s)) return TH[s]; return null; }
@@ -395,28 +578,48 @@ function fbThai(s){
   return pre + (rest ? " " + rest : "");
 }
 function baseText(el){ var t = ""; el.childNodes.forEach(function(n){ if (n.nodeType === 1 && n.classList && (n.classList.contains("th2") || n.classList.contains("badge") || n.classList.contains("ddh") || n.classList.contains("ddb"))) return; t += n.textContent; }); return norm(t); }
-var SEL = "h1, h3, p, li, label.field, th, td, .opts label span, .chk span, button, option, .key span, .legend span, .tag, .fb, .ddt, .mtn, .mtf";
+var SEL = "h1, h2, summary, .score, .who, h3, p, li, label.field, th, td, .opts label span, .chk span, button, option, .key span, .legend span, .tag, .fb, .ddt, .mtn, .mtf";
 var SKIP = "#steps, .no-th, .aln, .mrna, .seq, svg, .copybox";
 function apply(){
   document.querySelectorAll(SEL).forEach(function(el){
     if (el.closest(SKIP) || el.classList.contains("dditem")) return;
-    if (el.querySelector("p, li, div, table, h3, ul, ol, select, input, textarea")) return;
+    if (el.classList.contains("fb") && el.querySelector("p, div, table")){
+      var own = norm(Array.prototype.filter.call(el.childNodes, function(n){ return n.nodeType === 3; }).map(function(n){ return n.nodeValue; }).join(""));
+      if (!own || /[\u0E00-\u0E7F]/.test(own)) return;
+      var oldO = el.querySelector(":scope > .th2.own");
+      if (el.getAttribute("data-thk") === own && oldO) return;
+      el.setAttribute("data-thk", own);
+      if (oldO) oldO.remove();
+      var thO = fbThai(own); if (!thO) return;
+      var spO = document.createElement("span"); spO.className = "th2 own"; spO.textContent = thO;
+      el.insertBefore(spO, el.querySelector(":scope > p, :scope > div, :scope > table")); return;
+    }
+    if (el.querySelector("p, li, div, table, h3, ul, ol, select, textarea") || (el.tagName !== "LABEL" && el.querySelector("input"))) return;
     var key = baseText(el); if (!key) return;
-    if (el.getAttribute("data-thk") === key) return;
+    if (el.getAttribute("data-thk") === key && (el.tagName === "OPTION" || el.querySelector(":scope > .th2"))) return;
     el.setAttribute("data-thk", key);
     if (/[\u0E00-\u0E7F]/.test(key) && el.tagName !== "BUTTON") return;
     var th = el.classList.contains("fb") ? fbThai(key) : lookup(key);
     var old = el.querySelector(":scope > .th2"); if (old) old.remove();
     if (!th) return;
-    if (el.tagName === "OPTION"){ el.textContent = key + " · " + th; el.setAttribute("data-thk", el.textContent); return; }
-    var sp = document.createElement("span"); sp.className = "th2" + (el.tagName === "BUTTON" || el.classList.contains("mtn") || el.classList.contains("mtf") ? " inl" : ""); sp.textContent = th; el.appendChild(sp);
+    if (el.tagName === "OPTION"){ el.setAttribute("data-en", key); el.setAttribute("data-th", th); el.textContent = LANG === "en" ? key : key + " · " + th; el.setAttribute("data-thk", el.textContent); return; }
+    var sp = document.createElement("span"); sp.className = "th2" + (el.tagName === "BUTTON" || el.classList.contains("score") || el.classList.contains("who") || el.classList.contains("mtn") || el.classList.contains("mtf") ? " inl" : ""); sp.textContent = th; el.appendChild(sp);
   });
+  wrapInline();
+  wrapParen();
+  hintScan();
+  hintSync();
+  starterScan();
+  progressAll();
 }
 var pend = false;
 function schedule(){ if (pend) return; pend = true; (window.requestAnimationFrame || setTimeout)(function(){ pend = false; apply(); }); }
 if (window.MutationObserver) new MutationObserver(function(muts){ for (var i = 0; i < muts.length; i++){ var t = muts[i].target; if (t && t.classList && t.classList.contains("th2")) continue; schedule(); return; } }).observe(document.body, {childList:true, subtree:true, characterData:true});
+buildSwitch();
+setLang(LANG);
 apply();
 window.__thApply = apply;
+window.__setLang = setLang;
 })();
 </script><!--/BIL-JS-->
 </body>

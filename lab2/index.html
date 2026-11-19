@@ -129,10 +129,48 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
 .homebtn:hover{border-color:var(--brand)}
 .sitefoot{margin:40px auto 24px;max-width:880px;padding:18px 20px;border-top:1px solid var(--line);text-align:center;font-size:13px;line-height:1.6;color:var(--muted,#5E6E68)}
 .sitefoot p{margin:2px 0}.sitefoot b{color:var(--brand)}
-</style><!--/BIL-CSS--></head>
+
+html[data-lang="en"] .th2,html[data-lang="en"] .th,html[data-lang="en"] .thi{display:none!important}
+.langsw{margin-left:auto;display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.langsw button{font:inherit;font-size:13px;font-weight:700;border:0;background:transparent;color:var(--muted,#5E6E68);padding:6px 12px;cursor:pointer;white-space:nowrap}
+.langsw button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink,#fff)}
+.mission{border-left:6px solid var(--gold,#C99A2E);background:var(--brand-soft,#EEF3F0);border-radius:12px;padding:14px 18px;margin:16px 0}
+.mission .mtag{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--brand)}
+.mission .mtext{margin:0;font-weight:600;line-height:1.5}
+.mission .th2{margin-top:6px}
+.hintrow{margin:4px 0 0}
+.hintbtn{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--brand);border-radius:999px;padding:3px 12px;cursor:pointer}
+.hintbtn:hover{border-color:var(--brand)}
+.hintbox{margin-top:6px;padding:8px 12px;border-left:4px solid var(--gold,#C99A2E);background:var(--brand-soft,#EEF3F0);border-radius:8px;font-size:15px}
+.hintbox p{margin:0 0 6px}.hintbox p:last-child{margin-bottom:0}.hintbox .th2{margin-top:2px}
+.starters{flex-wrap:wrap;gap:6px;margin:6px 0 4px;align-items:center}
+.starters:not(.thi),html:not([data-lang="en"]) .starters.thi{display:flex}
+.starters .stl{font-size:13px;color:var(--muted,#5E6E68);margin-right:2px}
+.starters .chip{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--brand);border-radius:999px;padding:3px 10px;cursor:pointer}
+.starters .chip:hover{border-color:var(--brand)}
+.starters .chip.line{border-color:var(--gold,#C99A2E)}
+.prog{max-width:1080px;margin:0 auto;padding:0 20px 10px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted,#5E6E68)}
+.prog[hidden]{display:none}
+.prog .ptxt{white-space:nowrap;font-weight:600}
+.prog .pbar{display:flex;gap:4px;flex:1;max-width:320px}
+.prog .pbar i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.prog .pbar i.done{background:var(--ok,#1E6B4A)}.prog .pbar i.cur{background:var(--gold,#C99A2E)}
+.ptime{margin:0 0 10px;font-size:14px;color:var(--muted,#5E6E68)}
+.partdone{margin:10px 0;padding:8px 12px;border-radius:10px;background:var(--ok-soft,#DDEFE6);font-weight:600}
+.partdone[hidden]{display:none}
+.need{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 18px;margin:12px 0}
+.need .ntag{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--brand)}
+.need ul{margin:0;padding-left:0;list-style:none}
+.need li{padding:3px 0}
+.need li::before{content:"\2610\00a0";color:var(--brand)}
+input.auto{background:var(--brand-soft,#EEF3F0)}
+.crowd svg{width:100%;max-width:680px;height:auto;display:block;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+details.chal{border:1px dashed var(--gold);border-radius:14px;padding:10px 16px;margin:22px 0;background:var(--surface)}
+details.chal>summary{cursor:pointer;font-weight:700;font-size:18px}
+</style><script>try{if(localStorage.getItem("lab_lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script><!--/BIL-CSS--></head>
 <body>
 <header>
-  <div class="bar"><!--BIL-HOME--><a class="homebtn" href="../index.html">← Home · หน้าหลัก</a><!--/BIL-HOME-->
+  <div class="bar"><!--BIL-HOME--><a class="homebtn" href="../index.html">← Home<span class="thi"> · หน้าหลัก</span></a><!--/BIL-HOME-->
     <h1>Lab Worksheet 2 · Virtual beads and chi-square</h1>
     <span class="who" id="who">710 114 Animal Genetics</span>
   </div>
@@ -142,7 +180,10 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
 
 <section class="step" id="s-start" data-title="Start">
   <h2>Before you begin <span class="th">· ก่อนเริ่ม</span></h2>
-  <p class="lead">You will breed virtual cattle by drawing beads from parent bags, count the calves, and test the counts with a chi-square test. You do the chi-square by hand with a calculator; the worksheet checks each step. Answers save in this browser, so use the same device for the whole session.</p>
+  <p class="ptime no-th">Suggested time: about 5 min<span class="thi"> · เวลาที่แนะนำ ประมาณ 5 นาที</span></p>
+  <p class="lead">You will breed virtual cattle by drawing beads from parent bags, count the calves, and test the counts with a chi-square test. The core path takes about 90 minutes. You do the chi-square by hand with a calculator; the worksheet checks each step. Answers save in this browser, so use the same device for the whole session.</p>
+  <div class="mission no-th"><p class="mtag">MISSION <span class="th2 inl">· ภารกิจ</span></p><p class="mtext">Two black carrier cattle (Ee × Ee) will have 100 calves. Predict how many will be red, breed them with beads, then test whether luck alone could explain the gap. The core path takes about 90 minutes.</p><p class="th2">โคดำพาหะสองตัว (Ee × Ee) จะมีลูก 100 ตัว ทำนายว่ากี่ตัวจะเป็นสีแดง แล้วผสมพันธุ์ด้วยลูกปัด และทดสอบว่าความต่างที่เห็นเกิดจากความบังเอิญได้หรือไม่ เส้นทางหลักใช้เวลาประมาณ 90 นาที</p></div>
+  <div class="need no-th"><p class="ntag">WHAT YOU NEED <span class="th2 inl">· สิ่งที่ต้องเตรียม</span></p><ul><li>Laptop or tablet (recommended)<span class="thi"> · แล็ปท็อปหรือแท็บเล็ต (แนะนำ)</span></li><li>Calculator for the chi-square steps<span class="thi"> · เครื่องคิดเลขสำหรับขั้นตอนไคสแควร์</span></li><li>Class 2 slides for reference<span class="thi"> · สไลด์ครั้งที่ 2 ไว้เปิดดู</span></li></ul></div>
   <div class="card">
     <label class="field" for="f-name">Full name</label><input type="text" id="f-name" autocomplete="name">
     <label class="field" for="f-id">Student ID</label><input type="text" id="f-id" inputmode="numeric">
@@ -150,27 +191,61 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
   </div>
   <table class="tbl" aria-label="Parts of this worksheet">
     <tr><th>Part</th><th>What you do</th><th>Time</th></tr>
-    <tr><td>A</td><td>Probability warm-up · ความน่าจะเป็น</td><td>20 min</td></tr>
-    <tr><td>B</td><td>One gene: Ee × Ee, 100 calves, χ² · การผสมลักษณะเดียว</td><td>60 min</td></tr>
-    <tr><td>C</td><td>Two genes: EePp × EePp, 160 calves, χ² · การผสมสองลักษณะ</td><td>70 min</td></tr>
-    <tr><td>D</td><td>Explain your results · อธิบายผล</td><td>30 min</td></tr>
+    <tr><td>Start</td><td>Your details and the mission</td><td>5 min</td></tr>
+    <tr><td>A</td><td>Chi-square together, then probability · ไคสแควร์ร่วมกัน และความน่าจะเป็น</td><td>20 min</td></tr>
+    <tr><td>B</td><td>One gene: Ee × Ee, 100 calves, χ² · การผสมลักษณะเดียว</td><td>25 min</td></tr>
+    <tr><td>C</td><td>Two genes: EePp × EePp, 160 calves, guided χ² · การผสมสองลักษณะ</td><td>30 min</td></tr>
+    <tr><td>D</td><td>Explain your results · อธิบายผล</td><td>10 min</td></tr>
+    <tr><th>Total</th><th>Core path: Start, A, B, C and D (Punnett squares and some probability questions are optional)</th><th>90 min</th></tr>
   </table>
   <p class="note">E = black coat, e = red coat (MC1R gene). P = polled, p = horned (POLLED gene). Every draw is random, so your counts will differ from your classmates'.</p>
   <div class="row"><button class="btn" data-go="A">Start Part A</button></div>
 </section>
 
-<section class="step" id="s-A" data-title="A · Probability">
-  <h2>Part A · Probability warm-up <span class="th">· ความน่าจะเป็น</span></h2>
-  <p class="lead">Type each answer as a fraction (for example 3/16) or a decimal (0.1875). Then check your answers.</p>
+<section class="step" id="s-A" data-title="A · Warm-up">
+  <h2>Part A · Chi-square together, then probability <span class="th">· ไคสแควร์ร่วมกัน และความน่าจะเป็น</span></h2>
+  <div class="card" id="A-together">
+    <h3 style="margin-top:0">A1 · Chi-square together, on screen</h3>
+    <p class="note">Your lecturer works through this Class 2 example with you. It is a teaching example: 100 calves from Ee × Ee, with 66 black and 34 red.</p>
+    <table class="tbl"><tr><th>Group</th><th>O</th><th>E</th><th>O − E</th><th>(O − E)²</th><th>(O − E)² ÷ E</th></tr>
+      <tr><td>Black</td><td>66</td><td>75</td><td>−9</td><td>81</td><td>1.08</td></tr>
+      <tr><td>Red</td><td>34</td><td>25</td><td>9</td><td>81</td><td>3.24</td></tr>
+      <tr><th>Total</th><th>100</th><th>100</th><th></th><th></th><th>χ² = 4.32</th></tr></table>
+    <ol class="note">
+      <li>Expected black is 100 × ¾ = 75.</li>
+      <li>Expected red is 100 × ¼ = 25.</li>
+      <li>For each group, work out (O − E)² ÷ E.</li>
+      <li>Add the last column to get χ² = 4.32.</li>
+      <li>df = 2 groups − 1 = 1.</li>
+      <li>The critical value at the 5% level, for df 1, is 3.84.</li>
+      <li>Compare χ² with the critical value. Then decide.</li>
+    </ol>
+    <div id="A-t"></div>
+    <div class="row"><button class="btn ghost" id="A-tcheck" type="button">Check the decision</button></div>
+  </div>
+  <h3>A2 · Probability warm-up</h3>
+  <p class="lead">Type each answer as a fraction, such as 3/16, or a decimal. Then press Check Part A.</p>
   <div id="A-qs"></div>
+  <details class="chal" id="A-more">
+    <summary>More practice (optional)</summary>
+    <p class="note">Optional. Not in the 90-minute core.</p>
+    <div id="A-qs-opt"></div>
+    <div class="row"><span class="score" id="A-score-opt"></span></div>
+  </details>
   <div class="row"><button class="btn" id="A-check">Check Part A</button><span class="score" id="A-score"></span></div>
   <div class="row"><button class="btn ghost" data-go="B">Next: Part B</button></div>
 </section>
 
 <section class="step" id="s-B" data-title="B · One gene">
   <h2>Part B · One gene: Ee × Ee <span class="th">· การผสมลักษณะเดียว</span></h2>
-  <p class="lead">Each parent is a black carrier (Ee). Its bag holds equal numbers of E and e beads. Each calf gets one bead from the sire's bag and one from the dam's bag. Breed 100 calves.</p>
-  <div id="B-fill"></div>
+  <p class="lead">Each parent is a black carrier (Ee). Each bag holds equal numbers of E and e beads.</p>
+  <ol class="note">
+    <li>Press Breed 1 calf to draw one bead from each bag.</li>
+    <li>Press Breed 10 or Breed the rest to go faster.</li>
+    <li>Breed all 100 calves.</li>
+    <li>Fill in the chi-square table below.</li>
+  </ol>
+  <details class="chal" id="B-fillbox"><summary>Optional: predict first with a Punnett square</summary><div id="B-fill"></div></details>
   <div class="bags" id="B-bags"></div>
   <div class="draw">
     <button class="btn" id="B-d1">Breed 1 calf</button><button class="btn ghost" id="B-d10">Breed 10</button><button class="btn quiet" id="B-dall" disabled>Breed the rest</button>
@@ -182,25 +257,40 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
   </div>
   <div class="card" id="B-chiwrap">
     <h3 style="margin-top:0">Chi-square test: do your calves fit 3 black : 1 red?</h3>
-    <p class="note">H₀: the calves follow 3 : 1. Round each value to 2 decimal places. The critical value table is below.</p>
+    <p class="note">H₀: the calves follow 3 : 1. Rounding: keep full values while you work. Round only your final χ² to 3 significant figures.</p>
+    <ol class="note">
+      <li>Copy your counts into the O column.</li>
+      <li>E = 100 × the group's fraction (¾ or ¼).</li>
+      <li>Work out (O − E)² ÷ E for each group.</li>
+      <li>Add the last column to get χ².</li>
+      <li>df = number of groups − 1.</li>
+      <li>Read the critical value for your df in the table below.</li>
+      <li>Decide: is χ² below or above the critical value?</li>
+    </ol>
     <table class="chi" id="B-chi"></table>
     <div class="two" style="margin-top:10px">
       <div><label class="field" for="B-df">Degrees of freedom (df)</label><input type="number" id="B-df"></div>
-      <div><label class="field" for="B-cv">Critical value at p = 0.05</label><input type="text" id="B-cv" inputmode="decimal"></div>
+      <div><label class="field" for="B-cv">Critical value at the 5% level</label><input type="text" id="B-cv" inputmode="decimal"></div>
       <div><label class="field" for="B-dec">Decision</label><select id="B-dec"><option value="">Choose</option><option value="keep">Fail to reject H₀: the calves fit 3 : 1</option><option value="reject">Reject H₀: the calves do not fit 3 : 1</option></select></div>
     </div>
     <div class="row"><button class="btn" id="B-check">Check my chi-square</button><span class="score" id="B-score"></span></div>
     <div class="fb" id="B-fb"></div>
+    <div class="crowd no-th" id="B-crowd"></div>
   </div>
   <div class="card"><h3 style="margin-top:0">Critical values of χ² (ค่าวิกฤต)</h3>
-    <table class="crit"><tr><th>df</th><th>p = 0.05</th><th>p = 0.01</th></tr><tr><td>1</td><td>3.84</td><td>6.63</td></tr><tr><td>2</td><td>5.99</td><td>9.21</td></tr><tr><td>3</td><td>7.81</td><td>11.34</td></tr><tr><td>4</td><td>9.49</td><td>13.28</td></tr></table></div>
+    <table class="crit"><tr><th>df</th><th>5% level</th><th>1% level</th></tr><tr><td>1</td><td>3.84</td><td>6.63</td></tr><tr><td>2</td><td>5.99</td><td>9.21</td></tr><tr><td>3</td><td>7.81</td><td>11.34</td></tr><tr><td>4</td><td>9.49</td><td>13.28</td></tr></table></div>
   <div class="row"><button class="btn ghost" data-go="C">Next: Part C</button></div>
 </section>
 
 <section class="step" id="s-C" data-title="C · Two genes">
   <h2>Part C · Two genes: EePp × EePp <span class="th">· การผสมสองลักษณะ</span></h2>
-  <p class="lead">Both parents are black and polled, and carry e and p. Each parent now has two bags: one for coat colour, one for horns. Each calf gets one colour bead and one horn bead from each parent. Breed 160 calves.</p>
-  <div id="C-fill"></div>
+  <p class="lead">Both parents are black and polled, and carry e and p. Each parent has a colour bag and a horn bag.</p>
+  <ol class="note">
+    <li>Press Breed 1 calf, Breed 10 or Breed the rest.</li>
+    <li>Breed all 160 calves.</li>
+    <li>Work through the guided chi-square table below.</li>
+  </ol>
+  <details class="chal" id="C-fillbox"><summary>Optional: predict first with a 16-box Punnett square</summary><div id="C-fill"></div></details>
   <div class="bags" id="C-bags"></div>
   <div class="draw">
     <button class="btn" id="C-d1">Breed 1 calf</button><button class="btn ghost" id="C-d10">Breed 10</button><button class="btn quiet" id="C-dall" disabled>Breed the rest</button>
@@ -212,15 +302,23 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
   </div>
   <div class="card">
     <h3 style="margin-top:0">Chi-square test: do your calves fit 9 : 3 : 3 : 1?</h3>
-    <p class="note">H₀: the calves follow 9 : 3 : 3 : 1. Round each value to 2 decimal places.</p>
+    <p class="note">H₀: the calves follow 9 : 3 : 3 : 1. Rounding: keep full values while you work. Round only your final χ² to 3 significant figures.</p>
+    <ol class="note">
+      <li>The observed counts (O) are filled in for you.</li>
+      <li>Work out E: 160 × the group's fraction.</li>
+      <li>For each group, work out (O − E)² ÷ E.</li>
+      <li>Add the last column to get χ².</li>
+      <li>Find df and the critical value, then decide.</li>
+    </ol>
     <table class="chi" id="C-chi"></table>
     <div class="two" style="margin-top:10px">
       <div><label class="field" for="C-df">Degrees of freedom (df)</label><input type="number" id="C-df"></div>
-      <div><label class="field" for="C-cv">Critical value at p = 0.05</label><input type="text" id="C-cv" inputmode="decimal"></div>
+      <div><label class="field" for="C-cv">Critical value at the 5% level</label><input type="text" id="C-cv" inputmode="decimal"></div>
       <div><label class="field" for="C-dec">Decision</label><select id="C-dec"><option value="">Choose</option><option value="keep">Fail to reject H₀: the calves fit 9 : 3 : 3 : 1</option><option value="reject">Reject H₀: the calves do not fit 9 : 3 : 3 : 1</option></select></div>
     </div>
     <div class="row"><button class="btn" id="C-check">Check my chi-square</button><span class="score" id="C-score"></span></div>
     <div class="fb" id="C-fb"></div>
+    <div class="crowd no-th" id="C-crowd"></div>
   </div>
   <div class="row"><button class="btn ghost" data-go="D">Next: Part D</button></div>
 </section>
@@ -244,10 +342,10 @@ button .th2,.btn .th2{color:inherit;opacity:.85}
 
 </main>
 <!--BIL-FOOT--><footer class="sitefoot no-th">
-  <p><b>Asst. Prof. Pawat Seritrakul, PhD</b> · ผศ.ดร.ภวัต เสรีตระกูล</p>
-  <p>710 114 Animal Genetics · พันธุศาสตร์สัตว์</p>
-  <p>Animal Science Program · หลักสูตรสัตวศาสตร์</p>
-  <p>Faculty of Animal Sciences and Agricultural Technology, Silpakorn University · คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร</p>
+  <p><b>Asst. Prof. Pawat Seritrakul, PhD</b><span class="thi"> · ผศ.ดร.ภวัต เสรีตระกูล</span></p>
+  <p>710 114 Animal Genetics<span class="thi"> · พันธุศาสตร์สัตว์</span></p>
+  <p>Animal Science Program<span class="thi"> · หลักสูตรสัตวศาสตร์</span></p>
+  <p>Faculty of Animal Sciences and Agricultural Technology, Silpakorn University<span class="thi"> · คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร</span></p>
 </footer>
 <!--/BIL-FOOT-->
 
@@ -367,7 +465,7 @@ function feedbackWithSquare(part, q, ok, why, hint){
   var f = $("fb-" + part + "-" + q.k); if (!f) return;
   var showSq = ok || t[q.k] >= 2;
   f.className = "fb show " + (ok ? "ok" : "bad");
-  f.innerHTML = esc((ok ? "Correct. " + why : "Not yet. " + hint + (showSq ? " Worked square:" : " The worked square appears after your next try."))) + (showSq ? workedBlock(q) : "");
+  f.innerHTML = esc((ok ? "Correct. " + why : "Not yet. " + hint + (showSq ? " Worked square:" : " The worked square appears after your next try."))) + (showSq ? workedBlock(q) : ""); f.removeAttribute("data-thk");
 }
 
 /* fillable square, auto-checked */
@@ -382,7 +480,7 @@ function Fillable(cfg){
   var html = '<div class="card"><h3 style="margin-top:0">' + cfg.title + '</h3><p class="note">' + cfg.note + '</p>' +
     tttHTML(cfg.top.map(function(_, c){ return inp("t" + c, "gamete across " + (c + 1)); }), cfg.side.map(function(_, r){ return inp("s" + r, "gamete down " + (r + 1)); }),
       function(r, c){ return inp("c" + r + "_" + c, "box row " + (r + 1) + " column " + (c + 1)); }, cfg.cw, cfg.hw) + asks +
-    '<div class="row"><button class="btn ghost" id="' + id + '-check" type="button">Check my square</button><span class="score" id="' + id + '-score"></span></div><div class="fb" id="' + id + '-fb"></div></div>';
+    '<div class="row"><button class="btn ghost" id="' + id + '-check" type="button">Check my square</button>' + (m >= 3 ? '<button class="btn quiet" id="' + id + '-rest" type="button">Fill the rest for me</button>' : '') + '<span class="score" id="' + id + '-score"></span></div><div class="fb" id="' + id + '-fb"></div></div>';
   $(cfg.host).insertAdjacentHTML("beforeend", html);
   var keys = [];
   for (var c = 0; c < n; c++) keys.push("t" + c);
@@ -412,8 +510,20 @@ function Fillable(cfg){
   };
   var self = this;
   $(id + "-check").addEventListener("click", function(){ self.check(true); save(); });
+  if (m >= 3){ $(id + "-rest").addEventListener("click", function(){
+    var tIn = cfg.top.map(function(_, c){ return canon(v["t" + c]); });
+    var okT = tIn.slice().sort().join() === cfg.top.map(canon).sort().join();
+    var side = cfg.side.map(canon), s0 = canon(v.s0), fb = $(id + "-fb");
+    var okRow = okT && side.indexOf(s0) >= 0 && tIn.every(function(t, c){ return canon(v["c0_" + c]) === canon(s0 + t); });
+    if (!okRow){ fb.className = "fb show bad"; fb.textContent = "Not yet. First type the gametes across the top, one gamete down the side and the first row correctly. Then I fill the rest."; return; }
+    var rest = side.slice(); rest.splice(side.indexOf(s0), 1);
+    for (var r = 1; r < m; r++){ var g = rest[r - 1]; v["s" + r] = g; var es = $(id + "-s" + r); es.value = g; es.classList.add("auto"); es.classList.remove("ok", "bad");
+      for (var c = 0; c < n; c++){ var val = canon(g + tIn[c]); v["c" + r + "_" + c] = val; var ec = $(id + "-c" + r + "_" + c); ec.value = val; ec.classList.add("auto"); ec.classList.remove("ok", "bad"); } }
+    save(); fb.className = "fb show ok"; fb.textContent = "The page filled the rest from your first row. Check that each box is the gamete on its row plus the gamete above its column.";
+  }); }
   FILLS.push(this);
 }
+function fillTouched(){ var t = false; [state.B.fill, state.C.fill].forEach(function(f){ if (f) Object.keys(f).forEach(function(id){ Object.keys(f[id]).forEach(function(k){ if (f[id][k]) t = true; }); }); }); return t; }
 function fillLine(){
   var g = 0, t = 0; FILLS.forEach(function(f){ var r = f.check(false); g += r.good; t += r.total; });
   return g + " / " + t + " boxes and answers correct";
@@ -425,9 +535,9 @@ var AQ = [
  {k:"a2", q:"Ee × Ee: chance that a calf is <b>black</b>?", a:0.75},
  {k:"a3", q:"Ee × Ee: chance of <b>two red calves in a row</b>?", a:0.0625},
  {k:"a4", q:"EePp × EePp: chance of a <b>red, polled</b> calf?", a:0.1875},
- {k:"a5", q:"EePp × eepp: chance of a <b>red, horned</b> calf?", a:0.25},
- {k:"a6", q:"Pp × Pp: chance that <b>at least one</b> of 3 calves is horned?", a:37/64},
- {k:"a7", q:"Pp × pp: chance that a calf is <b>polled</b>?", a:0.5}
+ {k:"a5", opt:1, q:"EePp × eepp: chance of a <b>red, horned</b> calf?", a:0.25},
+ {k:"a6", opt:1, q:"Pp × Pp: chance that <b>at least one</b> of 3 calves is horned? (for the curious)", a:37/64},
+ {k:"a7", opt:1, q:"Pp × pp: chance that a calf is <b>polled</b>?", a:0.5}
 ];
 var colourLab = function(target){ return function(g){ var ph = g.indexOf("E") < 0 ? "red" : "black"; return [ph, ph === target]; }; };
 var hornLab = function(target){ return function(g){ var ph = g.indexOf("P") >= 0 ? "polled" : "horned"; return [ph, ph === target]; }; };
@@ -445,23 +555,37 @@ var WS2 = {
 AQ.forEach(function(q){ if (WS2[q.k]){ q.ws = WS2[q.k].ws; q.wsNote = WS2[q.k].note; } });
 var AWHY = {a1:"ee needs e from both parents: ½ × ½ = ¼.", a2:"EE or Ee: ¼ + ½ = ¾.", a3:"¼ × ¼ = 1/16 = 0.0625.", a4:"red ¼ × polled ¾ = 3/16 = 0.1875.",
   a5:"Ee × ee gives red ½; Pp × pp gives horned ½; ½ × ½ = ¼.", a6:"1 − (¾)³ = 37/64 ≈ 0.578.", a7:"Pp × pp gives Pp and pp, ½ each."};
+var TQ = {k:"t1", q:"Lecture example: χ² = 4.32 and the critical value is 3.84. What do you decide?", o:["Fail to reject H₀: the calves fit 3 : 1","Reject H₀: the calves do not fit 3 : 1"], a:1, why:"4.32 is above 3.84, so reject H₀ at the 5% level.", hint:"Compare 4.32 with 3.84. Above the critical value means reject H₀."};
+var ACORE = AQ.filter(function(q){ return !q.opt; }).length + 1, AOPT = 0;
 (function(){
-  var h = "";
+  var h = "", ho = "";
   AQ.forEach(function(q, i){
-    h += "<div class='q'><label class='field' for='A-"+q.k+"'>"+(i+1)+". "+q.q+"</label><input type='text' id='A-"+q.k+"' inputmode='decimal' style='max-width:200px'><div class='fb' id='fb-A-"+q.k+"'></div></div>";
+    var one = "<div class='q'><label class='field' for='A-"+q.k+"'>"+(i+1)+". "+q.q+"</label><input type='text' id='A-"+q.k+"' inputmode='decimal' style='max-width:200px'><div class='fb' id='fb-A-"+q.k+"'></div></div>";
+    if (q.opt) ho += one; else h += one;
   });
-  $("A-qs").innerHTML = h;
+  $("A-qs").innerHTML = h; $("A-qs-opt").innerHTML = ho;
+  var t = "<div class='q'><p>" + TQ.q + "</p><div class='opts'>";
+  TQ.o.forEach(function(o, j){ t += "<label><input type='radio' name='A-t1' value='"+j+"'"+(state.A.t1 === j ? " checked" : "")+"> <span>"+o+"</span></label>"; });
+  $("A-t").innerHTML = t + "</div><div class='fb' id='fb-A-t1'></div></div>";
+  $("A-t").querySelectorAll("input").forEach(function(inp){ inp.addEventListener("change", function(){ state.A.t1 = Number(inp.value); save(); }); });
   AQ.forEach(function(q){ var e = $("A-"+q.k); e.value = state.A[q.k] || ""; e.addEventListener("input", function(){ state.A[q.k] = e.value; save(); }); });
 })();
+function checkT(show){
+  var ok = state.A.t1 === TQ.a;
+  if (show){ var f = $("fb-A-t1"); f.className = "fb show " + (ok ? "ok" : "bad"); f.textContent = ok ? "Correct. " + TQ.why : "Not yet. " + TQ.hint; f.removeAttribute("data-thk"); }
+  return ok ? 1 : 0;
+}
 function checkA(show){
-  var n = 0;
+  var n = 0, m = 0;
   AQ.forEach(function(q){
-    var ok = close(parseNum(state.A[q.k]), q.a, 0.005); if (ok) n++;
+    var ok = close(parseNum(state.A[q.k]), q.a, 0.005); if (ok){ if (q.opt) m++; else n++; }
     if (show) feedbackWithSquare("A", q, ok, AWHY[q.k], "Hint: decide whether you need the product rule (and) or the sum rule (or).");
   });
-  return n;
+  AOPT = m;
+  return n + checkT(show);
 }
-$("A-check").addEventListener("click", function(){ var n = checkA(true); $("A-score").textContent = "Score: " + n + " / " + AQ.length; state.checked.A = true; save(); refreshNav(); });
+$("A-tcheck").addEventListener("click", function(){ checkT(true); state.checked.A = true; save(); refreshNav(); });
+$("A-check").addEventListener("click", function(){ var n = checkA(true); $("A-score").textContent = "Score: " + n + " / " + ACORE; var no = AQ.filter(function(q){ return q.opt; }).length; $("A-score-opt").textContent = "Optional: " + AOPT + " / " + no; state.checked.A = true; save(); refreshNav(); });
 
 /* ---------- simulation engine ---------- */
 function Sim(cfg){
@@ -494,21 +618,40 @@ Sim.prototype.render = function(anim){
   rows += "<tr><td>Total</td><td><b>"+d.length+"</b></td></tr>";
   $(p+"-tally").innerHTML = rows;
   var done = d.length >= n;
+  if (this.cfg.guide){ var stc = this.st.chi; this.cfg.cats.forEach(function(x){ var id = p+"-o-"+x.key, v = done ? String(c[x.key]) : ""; var e = $(id); if (e && e.value !== v) e.value = v; stc[id] = v; }); }
   $(p+"-check").disabled = !done;
   if (!done) $(p+"-score").textContent = "Breed all " + n + " calves first.";
   else if ($(p+"-score").textContent.indexOf("Breed all") === 0) $(p+"-score").textContent = "";
 };
 Sim.prototype.buildChi = function(){
-  var p = this.cfg.part, st = this.st, h = "<tr><th>Calves</th><th>Observed (O)</th><th>Expected (E)</th><th>(O − E)² / E</th></tr>";
+  var p = this.cfg.part, st = this.st, g = this.cfg.guide, nn = this.cfg.n, h = g ? "<tr><th>Calves</th><th>Fraction</th><th>Observed (O), filled for you</th><th>Expected (E) = " + nn + " × fraction</th><th>(O − E)² / E</th></tr>" : "<tr><th>Calves</th><th>Observed (O)</th><th>Expected (E)</th><th>(O − E)² / E</th></tr>";
   this.cfg.cats.forEach(function(x){
-    h += "<tr><td>"+x.label+"</td>" + ["o","e","t"].map(function(f){ return "<td><input type='text' inputmode='decimal' id='"+p+"-"+f+"-"+x.key+"' aria-label='"+x.label+" "+f+"'></td>"; }).join("") + "</tr>";
+    h += "<tr><td>"+x.label+"</td>" + (g ? "<td>" + x.fs + "</td>" : "") + ["o","e","t"].map(function(f){ return "<td><input type='text' inputmode='decimal' id='"+p+"-"+f+"-"+x.key+"' aria-label='"+x.label+" "+f+"'" + (g && f === "o" ? " readonly class='auto'" : "") + "></td>"; }).join("") + "</tr>";
   });
-  h += "<tr><td><b>χ² (total)</b></td><td></td><td></td><td><input type='text' inputmode='decimal' id='"+p+"-chi2' aria-label='chi-square total'></td></tr>";
+  h += "<tr><td><b>χ² (total)</b></td>" + (g ? "<td></td>" : "") + "<td></td><td></td><td><input type='text' inputmode='decimal' id='"+p+"-chi2' aria-label='chi-square total'></td></tr>";
   $(p+"-chi").innerHTML = h;
   var ids = []; this.cfg.cats.forEach(function(x){ ["o","e","t"].forEach(function(f){ ids.push(p+"-"+f+"-"+x.key); }); });
   ids.push(p+"-chi2", p+"-df", p+"-cv", p+"-dec");
   ids.forEach(function(id){ var e = $(id); e.value = st.chi[id] || ""; e.addEventListener(e.tagName === "SELECT" ? "change" : "input", function(){ st.chi[id] = e.value; e.classList.remove("ok","bad"); save(); }); });
-  var self = this; $(p+"-check").addEventListener("click", function(){ self.check(true); state.checked[p] = true; save(); refreshNav(); });
+  var self = this; $(p+"-check").addEventListener("click", function(){ self.check(true); state.checked[p] = true; save(); refreshNav(); self.crowd(); });
+};
+Sim.prototype.crowd = function(){
+  var self = this, cfg = this.cfg, p = cfg.part, n = cfg.n, cv = cfg.cv, K = 100, chis = [], i, j;
+  for (i = 0; i < K; i++){ var c = {}; cfg.cats.forEach(function(x){ c[x.key] = 0; }); for (j = 0; j < n; j++) c[cfg.cat(cfg.one())]++; var chi = 0; cfg.cats.forEach(function(x){ var E = n * x.frac; chi += (c[x.key] - E) * (c[x.key] - E) / E; }); chis.push(chi); }
+  var mine = this.check(false).chi, xmax = Math.max(12, Math.ceil(Math.max.apply(null, chis.concat([mine])) + 1)), W = 640, H = 250, ox = 30, oy = H - 40, pw = W - ox - 20, bw = 0.5, bins = {}, above = 0;
+  function sx(v){ return ox + pw * v / xmax; }
+  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Chi-square values of 100 simulated classes with the critical value and your result">';
+  svg += '<line x1="' + ox + '" y1="' + oy + '" x2="' + (W - 20) + '" y2="' + oy + '" stroke="#8C8F89"/>';
+  for (var t = 0; t <= xmax; t += 2) svg += '<text x="' + sx(t) + '" y="' + (oy + 16) + '" font-size="12" text-anchor="middle" fill="#5E6E68">' + t + '</text>';
+  svg += '<text x="' + (ox + pw / 2) + '" y="' + (H - 6) + '" font-size="12" text-anchor="middle" fill="#5E6E68">\u03c7\u00b2 of one simulated class</text>';
+  var maxRows = Math.floor((oy - 70) / 7);
+  chis.forEach(function(v){ var b = Math.floor(v / bw); bins[b] = (bins[b] || 0) + 1; var idx = bins[b] - 1, col = Math.floor(idx / maxRows), row = idx % maxRows, red = v >= cv; if (red) above++; svg += '<circle cx="' + (sx(b * bw) + 3 + col * 6).toFixed(1) + '" cy="' + (oy - 5 - row * 7) + '" r="2.8" fill="' + (red ? '#C0392B' : '#8FA8A0') + '"/>'; });
+  svg += '<line x1="' + sx(cv) + '" y1="30" x2="' + sx(cv) + '" y2="' + oy + '" stroke="#C99A2E" stroke-width="2" stroke-dasharray="5 4"/><text x="' + (sx(cv) + 5) + '" y="42" font-size="12" fill="#8A6514">critical value ' + cv + '</text>';
+  svg += '<line x1="' + sx(mine) + '" y1="52" x2="' + sx(mine) + '" y2="' + oy + '" stroke="#1E4D43" stroke-width="3"/><text x="' + Math.min(Math.max(sx(mine), 50), W - 50) + '" y="16" font-size="13" font-weight="700" text-anchor="middle" fill="#1E4D43">You: ' + Number(mine.toPrecision(3)) + '</text></svg>';
+  var msg = '<b>' + above + ' of ' + K + '</b> simulated classes (red dots) got \u03c7\u00b2 of ' + cv + ' or more, by chance alone. About 5 are expected. ' + (mine >= cv ? 'Your result is in that group.' : 'Your result is below the line.')
+    + '<span class="thi"><br>\u0e43\u0e19\u0e2b\u0e49\u0e2d\u0e07\u0e08\u0e33\u0e25\u0e2d\u0e07 ' + K + ' \u0e2b\u0e49\u0e2d\u0e07 \u0e21\u0e35 ' + above + ' \u0e2b\u0e49\u0e2d\u0e07 (\u0e08\u0e38\u0e14\u0e2a\u0e35\u0e41\u0e14\u0e07) \u0e17\u0e35\u0e48\u0e44\u0e14\u0e49 \u03c7\u00b2 \u0e40\u0e17\u0e48\u0e32\u0e01\u0e31\u0e1a ' + cv + ' \u0e2b\u0e23\u0e37\u0e2d\u0e21\u0e32\u0e01\u0e01\u0e27\u0e48\u0e32 \u0e08\u0e32\u0e01\u0e04\u0e27\u0e32\u0e21\u0e1a\u0e31\u0e07\u0e40\u0e2d\u0e34\u0e0d\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e40\u0e14\u0e35\u0e22\u0e27 \u0e04\u0e32\u0e14\u0e27\u0e48\u0e32\u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 5 \u0e2b\u0e49\u0e2d\u0e07 \u00b7 ' + (mine >= cv ? '\u0e1c\u0e25\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13\u0e2d\u0e22\u0e39\u0e48\u0e43\u0e19\u0e01\u0e25\u0e38\u0e48\u0e21\u0e19\u0e31\u0e49\u0e19' : '\u0e1c\u0e25\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13\u0e2d\u0e22\u0e39\u0e48\u0e15\u0e48\u0e33\u0e01\u0e27\u0e48\u0e32\u0e40\u0e2a\u0e49\u0e19') + '</span>';
+  $(p + "-crowd").innerHTML = '<h3 style="margin:14px 0 4px">Where do you sit among 100 classmates?<span class="thi"> \u00b7 \u0e1c\u0e25\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13\u0e2d\u0e22\u0e39\u0e48\u0e15\u0e23\u0e07\u0e44\u0e2b\u0e19\u0e43\u0e19\u0e2b\u0e49\u0e2d\u0e07 100 \u0e04\u0e19</span></h3><p class="note" style="margin:0 0 6px">The computer ran this same breeding ' + K + ' times, with bags that really give the expected ratio.<span class="thi"> \u00b7 \u0e04\u0e2d\u0e21\u0e1e\u0e34\u0e27\u0e40\u0e15\u0e2d\u0e23\u0e4c\u0e08\u0e33\u0e25\u0e2d\u0e07\u0e01\u0e32\u0e23\u0e1c\u0e2a\u0e21\u0e1e\u0e31\u0e19\u0e18\u0e38\u0e4c\u0e40\u0e14\u0e35\u0e22\u0e27\u0e01\u0e31\u0e19\u0e19\u0e35\u0e49 ' + K + ' \u0e04\u0e23\u0e31\u0e49\u0e07 \u0e42\u0e14\u0e22\u0e16\u0e38\u0e07\u0e43\u0e2b\u0e49\u0e2d\u0e31\u0e15\u0e23\u0e32\u0e2a\u0e48\u0e27\u0e19\u0e08\u0e23\u0e34\u0e07\u0e15\u0e32\u0e21\u0e17\u0e35\u0e48\u0e04\u0e32\u0e14</span></p>' + svg + '<p style="margin:6px 0">' + msg + '</p><button type="button" class="btn quiet" id="' + p + '-crowd-again">Simulate another 100 classes<span class="thi"> \u00b7 \u0e08\u0e33\u0e25\u0e2d\u0e07\u0e2d\u0e35\u0e01 100 \u0e2b\u0e49\u0e2d\u0e07</span></button>';
+  $(p + "-crowd-again").addEventListener("click", function(){ self.crowd(); });
 };
 Sim.prototype.check = function(show){
   var p = this.cfg.part, st = this.st, c = this.counts(), n = this.cfg.n, good = 0, total = 0, trueChi = 0, sumTerms = 0, msgs = [];
@@ -539,7 +682,8 @@ Sim.prototype.check = function(show){
   if (!okDec) msgs.push("Compare your χ² with the critical value: below it, fail to reject H₀.");
   if (show){
     var fb = $(p+"-fb"); fb.className = "fb show " + (good === total ? "ok" : "bad");
-    fb.textContent = good === total ? ("All correct. Your χ² = " + trueChi.toFixed(2) + " with df = " + this.cfg.df + ".") : msgs.filter(function(m, i){ return msgs.indexOf(m) === i; }).slice(0, 3).join(" ");
+    fb.textContent = good === total ? ("All correct. Your χ² = " + Number(trueChi.toPrecision(3)) + " with df = " + this.cfg.df + ".") : msgs.filter(function(m, i){ return msgs.indexOf(m) === i; }).slice(0, 3).join(" ");
+    fb.removeAttribute("data-thk");
     $(p+"-score").textContent = "Steps correct: " + good + " / " + total;
   }
   return {good:good, total:total, chi:trueChi, dec:rightDec};
@@ -561,7 +705,7 @@ var SB = new Sim({part:"B", n:100, df:1, cv:3.84,
 var SC = new Sim({part:"C", n:160, df:3, cv:7.81,
   bags:[["Sire: colour bag (Ee)","E","e"],["Sire: horn bag (Pp)","P","p"],["Dam: colour bag (Ee)","E","e"],["Dam: horn bag (Pp)","P","p"]],
   one:function(){ return (rnd() < 0.5 ? "E" : "e") + (rnd() < 0.5 ? "E" : "e") + (rnd() < 0.5 ? "P" : "p") + (rnd() < 0.5 ? "P" : "p"); },
-  cats:[{key:"bp", label:"black polled", frac:9/16},{key:"bh", label:"black horned", frac:3/16},{key:"rp", label:"red polled", frac:3/16},{key:"rh", label:"red horned", frac:1/16}],
+  guide:true, cats:[{key:"bp", label:"black polled", frac:9/16, fs:"9/16"},{key:"bh", label:"black horned", frac:3/16, fs:"3/16"},{key:"rp", label:"red polled", frac:3/16, fs:"3/16"},{key:"rh", label:"red horned", frac:1/16, fs:"1/16"}],
   cat:function(g){ var b = g.slice(0,2).indexOf("E") >= 0, pl = g.slice(2).indexOf("P") >= 0; return (b ? "b" : "r") + (pl ? "p" : "h"); },
   showLast:function(g){ var b = g.slice(0,2).indexOf("E") >= 0, pl = g.slice(2).indexOf("P") >= 0;
     var gt = g.slice(0,2).split("").sort().join("") + g.slice(2).split("").sort().join("");
@@ -570,14 +714,14 @@ var SC = new Sim({part:"C", n:160, df:3, cv:7.81,
 
 /* ---------- PART D ---------- */
 var DQ = {k:"d0", q:"Suppose a class of 100 students all run Part B correctly, and the bags really do give 3 : 1. About how many students will still get χ² ≥ 3.84 and reject H₀?",
-  o:["None of them","About 5","About 50"], a:1, why:"p = 0.05 means a true hypothesis is rejected by chance about 5 times in 100."};
+  o:["None of them","About 5","About 50"], a:1, why:"The 5% level means a true hypothesis is rejected by chance about 5 times in 100."};
 (function(){
   var h = "<div class='q'><p>1. " + DQ.q + "</p><div class='opts'>";
   DQ.o.forEach(function(o, j){ h += "<label><input type='radio' name='D-d0' value='"+j+"'"+(state.D.d0 === j ? " checked" : "")+"> <span>"+o+"</span></label>"; });
   $("D-mcq").innerHTML = h + "</div><div class='fb' id='fb-D'></div></div>";
   $("D-mcq").querySelectorAll("input").forEach(function(inp){ inp.addEventListener("change", function(){ state.D.d0 = Number(inp.value); save(); }); });
 })();
-function checkD(show){ var ok = state.D.d0 === DQ.a; if (show){ var f = $("fb-D"); f.className = "fb show " + (ok ? "ok" : "bad"); f.textContent = (ok ? "Correct. " : "Not yet. ") + DQ.why; } return ok ? 1 : 0; }
+function checkD(show){ var ok = state.D.d0 === DQ.a; if (show){ var f = $("fb-D"); f.className = "fb show " + (ok ? "ok" : "bad"); f.textContent = (ok ? "Correct. " : "Not yet. ") + DQ.why; f.removeAttribute("data-thk"); } return ok ? 1 : 0; }
 $("D-check").addEventListener("click", function(){ var n = checkD(true); $("D-score").textContent = "Score: " + n + " / 1"; save(); });
 var EQ = [
  {k:"d1", q:"Did you reject H₀ in Part B? A classmate used the same bags and got different counts and a different χ². Explain why, and what \"fail to reject H₀\" does and does not tell you."},
@@ -608,14 +752,15 @@ function simLine(sim){
   var c = sim.counts(), d = sim.st.draws.length;
   if (d < sim.cfg.n) return "not finished (" + d + " of " + sim.cfg.n + " calves)";
   var r = sim.check(false);
-  return sim.cfg.cats.map(function(x){ return x.label + " " + c[x.key]; }).join(", ") + "; true χ² = " + r.chi.toFixed(2) + "; steps correct " + r.good + " / " + r.total;
+  return sim.cfg.cats.map(function(x){ return x.label + " " + c[x.key]; }).join(", ") + "; true χ² = " + Number(r.chi.toPrecision(3)) + "; steps correct " + r.good + " / " + r.total;
 }
 function renderSummary(){
   var i = state.info;
   var rows = [["Name", esc(i.name || "(not entered)")], ["Student ID", esc(i.id || "(not entered)")], ["Lab group", esc(i.group || "(not entered)")],
-    ["Part A · probability", checkA(false) + " / " + AQ.length],
+    ["Part A · chi-square together and probability", checkA(false) + " / " + ACORE],
+    ["Part A · more practice (optional)", ["a5","a6","a7"].some(function(k){ return state.A[k]; }) ? AOPT + " / " + AQ.filter(function(q){ return q.opt; }).length + " (optional)" : "not attempted (optional)"],
     ["Part B · Ee × Ee", esc(simLine(SB))], ["Part C · EePp × EePp", esc(simLine(SC))],
-    ["Part D · question 1", checkD(false) + " / 1"], ["Punnett squares (fill-in)", fillLine()]];
+    ["Part D · question 1", checkD(false) + " / 1"], ["Punnett squares (fill-in, optional)", fillTouched() ? fillLine() + " (optional)" : "not attempted (optional)"]];
   var h = "<table class='tbl'>" + rows.map(function(r){ return "<tr><th style='width:30%'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("") + "</table><h3>Part D · written answers</h3>";
   EQ.forEach(function(q, n){ h += "<p><b>" + (n+2) + ".</b> " + esc(q.q) + "<br>" + esc(state.D[q.k] || "(no answer)").replace(/\n/g, "<br>") + "</p>"; });
   h += "<p class='note'>Created " + new Date().toLocaleString() + "</p>";
@@ -632,19 +777,109 @@ $("R-copy").addEventListener("click", function(){
 confirmTap($("R-reset"), "Tap again to erase everything", function(){ try{ localStorage.removeItem(KEY); }catch(e){} location.reload(); });
 
 go(order.indexOf(state.step) >= 0 ? state.step : "start");
+window.__HQ=function(){var o=[];[function(){return order},function(){return arr},function(){return loci},function(){return FILLS},function(){return keys},function(){return AQ},function(){return EE},function(){return WS2},function(){return AWHY},function(){return c},function(){return ids},function(){return DQ},function(){return TQ},function(){return EQ},function(){return rows}].forEach(function(f){try{o.push(f())}catch(e){}});return o;};
 })();
 </script>
 
-<!--BIL-JS--><script>window.__TH = {"Check": "ตรวจคำตอบ", "Choose": "เลือก", "Choose…": "เลือก…", "Copy summary as text": "คัดลอกสรุปเป็นข้อความ", "Count": "นับ", "Critical value at p = 0.05": "ค่าวิกฤตที่ p = 0.05", "Decision": "ผลการตัดสิน", "Degrees of freedom (df)": "องศาอิสระ (df)", "Expected (E)": "ค่าคาดหวัง (E)", "Full name": "ชื่อ-นามสกุล", "Lab group": "กลุ่มปฏิบัติการ", "Observed (O)": "ค่าที่สังเกตได้ (O)", "One": "หนึ่ง", "Part": "ส่วน", "Reset": "เริ่มใหม่", "Run": "รัน", "See my summary": "ดูสรุปของฉัน", "Start": "เริ่ม", "Start over on this device": "เริ่มใหม่ทั้งหมดบนเครื่องนี้", "Steps": "ขั้นตอน", "Student ID": "รหัสนักศึกษา", "Take a screenshot of this page, or copy the summary text, and submit it the way your instructor tells you.": "ถ่ายภาพหน้าจอหน้านี้ หรือคัดลอกข้อความสรุป แล้วส่งตามที่อาจารย์กำหนด", "Time": "เวลา", "Total": "รวม", "What you do": "สิ่งที่ทำ", "Write 2–4 sentences for each, in English or Thai, using your own results.": "เขียนข้อละ 2-4 ประโยค เป็นภาษาอังกฤษหรือไทย โดยใช้ผลของตัวเอง", "Write 2–4 sentences for each, in English or Thai.": "เขียนข้อละ 2-4 ประโยค เป็นภาษาอังกฤษหรือไทย", "χ² (total)": "χ² (รวม)", "Check my chi-square": "ตรวจค่าไคสแควร์ของฉัน", "Check my square": "ตรวจตารางของฉัน", "About 5": "ประมาณ 5", "Name": "ชื่อ", "Lab group number": "หมายเลขกลุ่ม", "Copy record as text": "คัดลอกบันทึกเป็นข้อความ", "Copy result as text": "คัดลอกผลเป็นข้อความ", "Before you begin": "ก่อนเริ่ม", "Yes": "ใช่", "No": "ไม่ใช่", "Clear": "ล้าง", "Back": "ย้อนกลับ", "Next": "ถัดไป", "New set": "ชุดใหม่", "See results": "ดูผล", "Full name(s) of your group": "ชื่อ-นามสกุลสมาชิกกลุ่ม", "Student ID(s)": "รหัสนักศึกษา", "Bench / group number": "โต๊ะ / หมายเลขกลุ่ม", "Round (time slot)": "รอบ (ช่วงเวลา)", "Name (optional)": "ชื่อ (ไม่บังคับ)", "Student ID (optional)": "รหัสนักศึกษา (ไม่บังคับ)", "Group (optional)": "กลุ่ม (ไม่บังคับ)", "Erase all on this device": "ลบทั้งหมดบนเครื่องนี้", "Drag the cards, or use ▲ ▼, so that step 1 is at the top.": "ลากการ์ด หรือกด ▲ ▼ ให้ขั้นที่ 1 อยู่บนสุด", "Drag the cards, or use ▲ ▼, so that the first event is at the top.": "ลากการ์ด หรือกด ▲ ▼ ให้เหตุการณ์แรกอยู่บนสุด", "Each parent's gametes carry one allele of each gene; list every kind once. Each box = the gamete on its row + the gamete above its column.": "เซลล์สืบพันธุ์ของพ่อแม่แต่ละตัวมีอัลลีลของแต่ละยีนหนึ่งตัว เขียนแต่ละแบบครั้งเดียว แต่ละช่อง = เซลล์สืบพันธุ์ของแถว + เซลล์สืบพันธุ์ของคอลัมน์", "Red boxes need another look. Tip: a cross with single-comb Hen D (rrpp) shows exactly which alleles the rooster carries.": "ช่องสีแดงต้องดูใหม่ เคล็ดลับ: ผสมกับไก่ตัวเมีย D หงอนจักร (rrpp) จะเห็นชัดว่าไก่ตัวผู้มีอัลลีลใด", "Your sequence should be 8–30 letters, using only A, C, G and T. Tick the box once your model is folded and shown.": "ลำดับควรยาว 8-30 ตัวอักษร ใช้เฉพาะ A, C, G และ T ทำเครื่องหมายในช่องเมื่อพับแบบจำลองและให้อาจารย์ดูแล้ว", "Finish Part A1 first.": "ทำส่วน A1 ให้เสร็จก่อน", "Lab Worksheet 2 · Virtual beads and chi-square": "ใบงานปฏิบัติการที่ 2 · ลูกปัดเสมือนและไคสแควร์", "You will breed virtual cattle by drawing beads from parent bags, count the calves, and test the counts with a chi-square test. You do the chi-square by hand with a calculator; the worksheet checks each step. Answers save in this browser, so use the same device for the whole session.": "นักศึกษาจะผสมพันธุ์โคเสมือนโดยหยิบลูกปัดจากถุงของพ่อแม่ นับลูกโค และทดสอบผลด้วยไคสแควร์ คำนวณไคสแควร์ด้วยเครื่องคิดเลขเอง ใบงานจะตรวจทีละขั้น คำตอบบันทึกในเบราว์เซอร์นี้ จึงควรใช้อุปกรณ์เดิมตลอดคาบ", "E = black coat, e = red coat (MC1R gene). P = polled, p = horned (POLLED gene). Every draw is random, so your counts will differ from your classmates'.": "E = ขนดำ, e = ขนแดง (ยีน MC1R) P = ไม่มีเขา, p = มีเขา (ยีน POLLED) การหยิบแต่ละครั้งเป็นการสุ่ม ผลของแต่ละคนจึงต่างกัน", "Type each answer as a fraction (for example 3/16) or a decimal (0.1875). Then check your answers.": "พิมพ์คำตอบเป็นเศษส่วน (เช่น 3/16) หรือทศนิยม (0.1875) แล้วตรวจคำตอบ", "1. Ee × Ee: chance that a calf is red?": "1. Ee × Ee: โอกาสที่ลูกโคมีขนแดง", "2. Ee × Ee: chance that a calf is black?": "2. Ee × Ee: โอกาสที่ลูกโคมีขนดำ", "3. Ee × Ee: chance of two red calves in a row?": "3. Ee × Ee: โอกาสที่ได้ลูกโคขนแดงสองตัวติดกัน", "4. EePp × EePp: chance of a red, polled calf?": "4. EePp × EePp: โอกาสที่ได้ลูกโคขนแดง ไม่มีเขา", "5. EePp × eepp: chance of a red, horned calf?": "5. EePp × eepp: โอกาสที่ได้ลูกโคขนแดง มีเขา", "6. Pp × Pp: chance that at least one of 3 calves is horned?": "6. Pp × Pp: โอกาสที่ลูก 3 ตัวมีอย่างน้อยหนึ่งตัวมีเขา", "7. Pp × pp: chance that a calf is polled?": "7. Pp × pp: โอกาสที่ลูกโคไม่มีเขา", "Each parent is a black carrier (Ee). Its bag holds equal numbers of E and e beads. Each calf gets one bead from the sire's bag and one from the dam's bag. Breed 100 calves.": "พ่อและแม่เป็นโคดำที่เป็นพาหะ (Ee) ถุงของแต่ละตัวมีลูกปัด E และ e เท่ากัน ลูกโคได้ลูกปัดหนึ่งเม็ดจากถุงพ่อและหนึ่งเม็ดจากถุงแม่ ผสมพันธุ์ 100 ตัว", "Predict first: fill the Punnett square for Ee × Ee": "ทำนายก่อน: เติมตารางพันเนตต์ของ Ee × Ee", "Type each parent's gametes in the header boxes (one allele each), then fill every box with the calf's genotype.": "พิมพ์เซลล์สืบพันธุ์ของพ่อแม่ในช่องหัวตาราง (ช่องละหนึ่งอัลลีล) แล้วเติมจีโนไทป์ของลูกโคทุกช่อง", "What fraction of the calves should be red?": "ลูกโคที่มีขนแดงควรเป็นสัดส่วนเท่าใด", "Breed 1 calf": "ผสม 1 ตัว", "Breed 10": "ผสม 10 ตัว", "Breed the rest": "ผสมที่เหลือทั้งหมด", "Last calf": "ลูกโคตัวล่าสุด", "Your herd so far": "ฝูงของฉันขณะนี้", "Calves": "ลูกโค", "black (E_)": "ดำ (E_)", "red (ee)": "แดง (ee)", "genotypes EE / Ee / ee": "จีโนไทป์ EE / Ee / ee", "Chi-square test: do your calves fit 3 black : 1 red?": "ทดสอบไคสแควร์: ลูกโคเข้ากับอัตราส่วน 3 ดำ : 1 แดง หรือไม่", "H₀: the calves follow 3 : 1. Round each value to 2 decimal places. The critical value table is below.": "H₀: ลูกโคเป็นไปตาม 3 : 1 ปัดแต่ละค่าเป็นทศนิยม 2 ตำแหน่ง ตารางค่าวิกฤตอยู่ด้านล่าง", "Fail to reject H₀: the calves fit 3 : 1": "ไม่ปฏิเสธ H₀: ลูกโคเข้ากับ 3 : 1", "Reject H₀: the calves do not fit 3 : 1": "ปฏิเสธ H₀: ลูกโคไม่เข้ากับ 3 : 1", "Both parents are black and polled, and carry e and p. Each parent now has two bags: one for coat colour, one for horns. Each calf gets one colour bead and one horn bead from each parent. Breed 160 calves.": "พ่อแม่เป็นโคดำ ไม่มีเขา และเป็นพาหะของ e และ p แต่ละตัวมีสองถุง ถุงหนึ่งสำหรับสีขน อีกถุงสำหรับเขา ลูกโคได้ลูกปัดสีหนึ่งเม็ดและลูกปัดเขาหนึ่งเม็ดจากพ่อแม่แต่ละตัว ผสมพันธุ์ 160 ตัว", "Predict first: fill the Punnett square for EePp × EePp": "ทำนายก่อน: เติมตารางพันเนตต์ของ EePp × EePp", "Each gamete carries one allele of each gene, for example EP. Fill all 16 boxes.": "เซลล์สืบพันธุ์แต่ละอันมีอัลลีลของแต่ละยีนหนึ่งตัว เช่น EP เติมให้ครบ 16 ช่อง", "How many of the 16 boxes are black and polled?": "16 ช่องมีลูกโคดำ ไม่มีเขากี่ช่อง", "How many are red and horned?": "มีลูกโคแดง มีเขากี่ช่อง", "black polled": "ดำ ไม่มีเขา", "black horned": "ดำ มีเขา", "red polled": "แดง ไม่มีเขา", "red horned": "แดง มีเขา", "Chi-square test: do your calves fit 9 : 3 : 3 : 1?": "ทดสอบไคสแควร์: ลูกโคเข้ากับ 9 : 3 : 3 : 1 หรือไม่", "H₀: the calves follow 9 : 3 : 3 : 1. Round each value to 2 decimal places.": "H₀: ลูกโคเป็นไปตาม 9 : 3 : 3 : 1 ปัดแต่ละค่าเป็นทศนิยม 2 ตำแหน่ง", "Fail to reject H₀: the calves fit 9 : 3 : 3 : 1": "ไม่ปฏิเสธ H₀: ลูกโคเข้ากับ 9 : 3 : 3 : 1", "Reject H₀: the calves do not fit 9 : 3 : 3 : 1": "ปฏิเสธ H₀: ลูกโคไม่เข้ากับ 9 : 3 : 3 : 1", "One quick question, then two short written answers. Write 2–4 sentences each, in English or Thai.": "คำถามสั้นหนึ่งข้อ แล้วตอบเขียนสั้นสองข้อ ข้อละ 2-4 ประโยค ภาษาอังกฤษหรือไทย", "1. Suppose a class of 100 students all run Part B correctly, and the bags really do give 3 : 1. About how many students will still get χ² ≥ 3.84 and reject H₀?": "1. ถ้านักศึกษา 100 คนทำส่วน B ถูกทั้งหมด และถุงให้ 3 : 1 จริง จะมีประมาณกี่คนที่ยังได้ χ² ≥ 3.84 และปฏิเสธ H₀", "None of them": "ไม่มีเลย", "About 50": "ประมาณ 50 คน", "Check the question": "ตรวจคำถาม", "2. Did you reject H₀ in Part B? A classmate used the same bags and got different counts and a different χ². Explain why, and what \"fail to reject H₀\" does and does not tell you.": "2. นักศึกษาปฏิเสธ H₀ ในส่วน B หรือไม่ เพื่อนใช้ถุงเดียวกันแต่ได้จำนวนและค่า χ² ต่างกัน อธิบายว่าทำไม และ \"ไม่ปฏิเสธ H₀\" บอกอะไรและไม่ได้บอกอะไร", "3. In Part C the colour bead and the horn bead were drawn from separate bags. Which of Mendel's laws does this represent, and when would it not be true for real genes?": "3. ในส่วน C ลูกปัดสีและลูกปัดเขาหยิบจากถุงแยกกัน แสดงกฎข้อใดของเมนเดล และเมื่อใดที่ไม่เป็นจริงสำหรับยีนจริง", "p = 0.05 means a true hypothesis is rejected by chance about 5 times in 100.": "p = 0.05 หมายความว่าสมมติฐานที่เป็นจริงจะถูกปฏิเสธโดยบังเอิญประมาณ 5 ครั้งใน 100 ครั้ง", "Count the ee boxes.": "นับช่อง ee", "Black polled boxes have at least one E and at least one P.": "ช่องดำไม่มีเขามี E อย่างน้อยหนึ่งตัวและ P อย่างน้อยหนึ่งตัว", "Red horned needs eepp.": "แดงมีเขาต้องเป็น eepp"};</script><script>(function(){
+<!--BIL-JS--><script>window.__TH = {"Check": "ตรวจคำตอบ", "Choose": "เลือก", "Choose…": "เลือก…", "Copy summary as text": "คัดลอกสรุปเป็นข้อความ", "Count": "นับ", "Decision": "ผลการตัดสิน", "Degrees of freedom (df)": "องศาอิสระ (df)", "Expected (E)": "ค่าคาดหวัง (E)", "Full name": "ชื่อ-นามสกุล", "Lab group": "กลุ่มปฏิบัติการ", "Observed (O)": "ค่าที่สังเกตได้ (O)", "One": "หนึ่ง", "Part": "ส่วน", "Reset": "เริ่มใหม่", "Run": "รัน", "See my summary": "ดูสรุปของฉัน", "Start": "เริ่ม", "Start over on this device": "เริ่มใหม่ทั้งหมดบนเครื่องนี้", "Steps": "ขั้นตอน", "Student ID": "รหัสนักศึกษา", "Take a screenshot of this page, or copy the summary text, and submit it the way your instructor tells you.": "ถ่ายภาพหน้าจอหน้านี้ หรือคัดลอกข้อความสรุป แล้วส่งตามที่อาจารย์กำหนด", "Time": "เวลา", "Total": "รวม", "What you do": "สิ่งที่ทำ", "Write 2–4 sentences for each, in English or Thai, using your own results.": "เขียนข้อละ 2-4 ประโยค เป็นภาษาอังกฤษหรือไทย โดยใช้ผลของตัวเอง", "Write 2–4 sentences for each, in English or Thai.": "เขียนข้อละ 2-4 ประโยค เป็นภาษาอังกฤษหรือไทย", "χ² (total)": "χ² (รวม)", "Check my chi-square": "ตรวจค่าไคสแควร์ของฉัน", "Check my square": "ตรวจตารางของฉัน", "About 5": "ประมาณ 5", "Name": "ชื่อ", "Lab group number": "หมายเลขกลุ่ม", "Copy record as text": "คัดลอกบันทึกเป็นข้อความ", "Copy result as text": "คัดลอกผลเป็นข้อความ", "Before you begin": "ก่อนเริ่ม", "Yes": "ใช่", "No": "ไม่ใช่", "Clear": "ล้าง", "Back": "ย้อนกลับ", "Next": "ถัดไป", "New set": "ชุดใหม่", "See results": "ดูผล", "Full name(s) of your group": "ชื่อ-นามสกุลสมาชิกกลุ่ม", "Student ID(s)": "รหัสนักศึกษา", "Bench / group number": "โต๊ะ / หมายเลขกลุ่ม", "Round (time slot)": "รอบ (ช่วงเวลา)", "Name (optional)": "ชื่อ (ไม่บังคับ)", "Student ID (optional)": "รหัสนักศึกษา (ไม่บังคับ)", "Group (optional)": "กลุ่ม (ไม่บังคับ)", "Erase all on this device": "ลบทั้งหมดบนเครื่องนี้", "Drag the cards, or use ▲ ▼, so that step 1 is at the top.": "ลากการ์ด หรือกด ▲ ▼ ให้ขั้นที่ 1 อยู่บนสุด", "Drag the cards, or use ▲ ▼, so that the first event is at the top.": "ลากการ์ด หรือกด ▲ ▼ ให้เหตุการณ์แรกอยู่บนสุด", "Each parent's gametes carry one allele of each gene; list every kind once. Each box = the gamete on its row + the gamete above its column.": "เซลล์สืบพันธุ์ของพ่อแม่แต่ละตัวมีอัลลีลของแต่ละยีนหนึ่งตัว เขียนแต่ละแบบครั้งเดียว แต่ละช่อง = เซลล์สืบพันธุ์ของแถว + เซลล์สืบพันธุ์ของคอลัมน์", "Red boxes need another look. Tip: a cross with single-comb Hen D (rrpp) shows exactly which alleles the rooster carries.": "ช่องสีแดงต้องดูใหม่ เคล็ดลับ: ผสมกับไก่ตัวเมีย D หงอนจักร (rrpp) จะเห็นชัดว่าไก่ตัวผู้มีอัลลีลใด", "Your sequence should be 8–30 letters, using only A, C, G and T. Tick the box once your model is folded and shown.": "ลำดับควรยาว 8-30 ตัวอักษร ใช้เฉพาะ A, C, G และ T ทำเครื่องหมายในช่องเมื่อพับแบบจำลองและให้อาจารย์ดูแล้ว", "Finish Part A1 first.": "ทำส่วน A1 ให้เสร็จก่อน", "Lab Worksheet 2 · Virtual beads and chi-square": "ใบงานปฏิบัติการที่ 2 · ลูกปัดเสมือนและไคสแควร์", "E = black coat, e = red coat (MC1R gene). P = polled, p = horned (POLLED gene). Every draw is random, so your counts will differ from your classmates'.": "E = ขนดำ, e = ขนแดง (ยีน MC1R) P = ไม่มีเขา, p = มีเขา (ยีน POLLED) การหยิบแต่ละครั้งเป็นการสุ่ม ผลของแต่ละคนจึงต่างกัน", "1. Ee × Ee: chance that a calf is red?": "1. Ee × Ee: โอกาสที่ลูกโคมีขนแดง", "2. Ee × Ee: chance that a calf is black?": "2. Ee × Ee: โอกาสที่ลูกโคมีขนดำ", "3. Ee × Ee: chance of two red calves in a row?": "3. Ee × Ee: โอกาสที่ได้ลูกโคขนแดงสองตัวติดกัน", "4. EePp × EePp: chance of a red, polled calf?": "4. EePp × EePp: โอกาสที่ได้ลูกโคขนแดง ไม่มีเขา", "5. EePp × eepp: chance of a red, horned calf?": "5. EePp × eepp: โอกาสที่ได้ลูกโคขนแดง มีเขา", "7. Pp × pp: chance that a calf is polled?": "7. Pp × pp: โอกาสที่ลูกโคไม่มีเขา", "Predict first: fill the Punnett square for Ee × Ee": "ทำนายก่อน: เติมตารางพันเนตต์ของ Ee × Ee", "Type each parent's gametes in the header boxes (one allele each), then fill every box with the calf's genotype.": "พิมพ์เซลล์สืบพันธุ์ของพ่อแม่ในช่องหัวตาราง (ช่องละหนึ่งอัลลีล) แล้วเติมจีโนไทป์ของลูกโคทุกช่อง", "What fraction of the calves should be red?": "ลูกโคที่มีขนแดงควรเป็นสัดส่วนเท่าใด", "Breed 1 calf": "ผสม 1 ตัว", "Breed 10": "ผสม 10 ตัว", "Breed the rest": "ผสมที่เหลือทั้งหมด", "Last calf": "ลูกโคตัวล่าสุด", "Your herd so far": "ฝูงของฉันขณะนี้", "Calves": "ลูกโค", "black (E_)": "ดำ (E_)", "red (ee)": "แดง (ee)", "genotypes EE / Ee / ee": "จีโนไทป์ EE / Ee / ee", "Chi-square test: do your calves fit 3 black : 1 red?": "ทดสอบไคสแควร์: ลูกโคเข้ากับอัตราส่วน 3 ดำ : 1 แดง หรือไม่", "Fail to reject H₀: the calves fit 3 : 1": "ไม่ปฏิเสธ H₀: ลูกโคเข้ากับ 3 : 1", "Reject H₀: the calves do not fit 3 : 1": "ปฏิเสธ H₀: ลูกโคไม่เข้ากับ 3 : 1", "Predict first: fill the Punnett square for EePp × EePp": "ทำนายก่อน: เติมตารางพันเนตต์ของ EePp × EePp", "Each gamete carries one allele of each gene, for example EP. Fill all 16 boxes.": "เซลล์สืบพันธุ์แต่ละอันมีอัลลีลของแต่ละยีนหนึ่งตัว เช่น EP เติมให้ครบ 16 ช่อง", "How many of the 16 boxes are black and polled?": "16 ช่องมีลูกโคดำ ไม่มีเขากี่ช่อง", "How many are red and horned?": "มีลูกโคแดง มีเขากี่ช่อง", "black polled": "ดำ ไม่มีเขา", "black horned": "ดำ มีเขา", "red polled": "แดง ไม่มีเขา", "red horned": "แดง มีเขา", "Chi-square test: do your calves fit 9 : 3 : 3 : 1?": "ทดสอบไคสแควร์: ลูกโคเข้ากับ 9 : 3 : 3 : 1 หรือไม่", "Fail to reject H₀: the calves fit 9 : 3 : 3 : 1": "ไม่ปฏิเสธ H₀: ลูกโคเข้ากับ 9 : 3 : 3 : 1", "Reject H₀: the calves do not fit 9 : 3 : 3 : 1": "ปฏิเสธ H₀: ลูกโคไม่เข้ากับ 9 : 3 : 3 : 1", "One quick question, then two short written answers. Write 2–4 sentences each, in English or Thai.": "คำถามสั้นหนึ่งข้อ แล้วตอบเขียนสั้นสองข้อ ข้อละ 2-4 ประโยค ภาษาอังกฤษหรือไทย", "1. Suppose a class of 100 students all run Part B correctly, and the bags really do give 3 : 1. About how many students will still get χ² ≥ 3.84 and reject H₀?": "1. ถ้านักศึกษา 100 คนทำส่วน B ถูกทั้งหมด และถุงให้ 3 : 1 จริง จะมีประมาณกี่คนที่ยังได้ χ² ≥ 3.84 และปฏิเสธ H₀", "None of them": "ไม่มีเลย", "About 50": "ประมาณ 50 คน", "Check the question": "ตรวจคำถาม", "2. Did you reject H₀ in Part B? A classmate used the same bags and got different counts and a different χ². Explain why, and what \"fail to reject H₀\" does and does not tell you.": "2. นักศึกษาปฏิเสธ H₀ ในส่วน B หรือไม่ เพื่อนใช้ถุงเดียวกันแต่ได้จำนวนและค่า χ² ต่างกัน อธิบายว่าทำไม และ \"ไม่ปฏิเสธ H₀\" บอกอะไรและไม่ได้บอกอะไร", "3. In Part C the colour bead and the horn bead were drawn from separate bags. Which of Mendel's laws does this represent, and when would it not be true for real genes?": "3. ในส่วน C ลูกปัดสีและลูกปัดเขาหยิบจากถุงแยกกัน แสดงกฎข้อใดของเมนเดล และเมื่อใดที่ไม่เป็นจริงสำหรับยีนจริง", "Count the ee boxes.": "นับช่อง ee", "Black polled boxes have at least one E and at least one P.": "ช่องดำไม่มีเขามี E อย่างน้อยหนึ่งตัวและ P อย่างน้อยหนึ่งตัว", "Red horned needs eepp.": "แดงมีเขาต้องเป็น eepp", "Fill the rest for me": "เติมส่วนที่เหลือให้", "Not yet. First type the gametes across the top, one gamete down the side and the first row correctly. Then I fill the rest.": "ยังไม่ถูก พิมพ์เซลล์สืบพันธุ์ด้านบน หนึ่งเซลล์สืบพันธุ์ด้านข้าง และแถวแรกให้ถูกก่อน แล้วระบบจะเติมส่วนที่เหลือให้", "The page filled the rest from your first row. Check that each box is the gamete on its row plus the gamete above its column.": "ระบบเติมส่วนที่เหลือจากแถวแรกของคุณแล้ว ตรวจดูว่าแต่ละช่องคือเซลล์สืบพันธุ์ของแถวบวกเซลล์สืบพันธุ์ของคอลัมน์", "You will breed virtual cattle by drawing beads from parent bags, count the calves, and test the counts with a chi-square test. The core path takes about 90 minutes. You do the chi-square by hand with a calculator; the worksheet checks each step. Answers save in this browser, so use the same device for the whole session.": "นักศึกษาจะผสมพันธุ์โคเสมือนโดยหยิบลูกปัดจากถุงของพ่อแม่ นับลูกโค และทดสอบผลด้วยไคสแควร์ เส้นทางหลักใช้เวลาประมาณ 90 นาที คำนวณไคสแควร์ด้วยมือและเครื่องคิดเลข ใบงานจะตรวจให้ทีละขั้น คำตอบบันทึกในเบราว์เซอร์นี้ จึงควรใช้อุปกรณ์เดิมตลอดคาบ", "Your details and the mission": "ข้อมูลของคุณและภารกิจ", "Chi-square together, then probability": "ไคสแควร์ร่วมกัน และความน่าจะเป็น", "Guided": "มีขั้นตอนนำ", "Two genes: EePp × EePp, 160 calves, guided χ²": "สองลักษณะ: EePp × EePp ลูกโค 160 ตัว χ² แบบมีขั้นตอนนำ", "Core path: Start, A, B, C and D (Punnett squares and some probability questions are optional)": "เส้นทางหลัก: เริ่ม, A, B, C และ D (ตารางพันเนตต์และข้อความน่าจะเป็นบางข้อไม่บังคับ)", "A1 · Chi-square together, on screen": "A1 · ไคสแควร์ร่วมกันบนหน้าจอ", "Your lecturer works through this Class 2 example with you. It is a teaching example: 100 calves from Ee × Ee, with 66 black and 34 red.": "อาจารย์ทำตัวอย่างจากคาบที่ 2 นี้ร่วมกับนักศึกษา เป็นตัวอย่างเพื่อการสอน: ลูกโค 100 ตัวจาก Ee × Ee เป็นสีดำ 66 ตัวและสีแดง 34 ตัว", "Group": "กลุ่ม", "Black": "ดำ", "Red": "แดง", "Expected black is 100 × ¾ = 75.": "ค่าคาดหวังของสีดำ = 100 × ¾ = 75", "Expected red is 100 × ¼ = 25.": "ค่าคาดหวังของสีแดง = 100 × ¼ = 25", "For each group, work out (O − E)² ÷ E.": "คำนวณ (O − E)² ÷ E ของแต่ละกลุ่ม", "Add the last column to get χ² = 4.32.": "บวกคอลัมน์สุดท้ายจะได้ χ² = 4.32", "df = 2 groups − 1 = 1.": "df = 2 กลุ่ม − 1 = 1", "The critical value at the 5% level, for df 1, is 3.84.": "ค่าวิกฤตที่ระดับ 5% เมื่อ df = 1 คือ 3.84", "Compare χ² with the critical value. Then decide.": "เทียบ χ² กับค่าวิกฤต แล้วตัดสินใจ", "Check the decision": "ตรวจการตัดสินใจ", "A2 · Probability warm-up": "A2 · วอร์มอัพความน่าจะเป็น", "Type each answer as a fraction, such as 3/16, or a decimal. Then press Check Part A.": "พิมพ์คำตอบเป็นเศษส่วน เช่น 3/16 หรือทศนิยม แล้วกดตรวจส่วน A", "More practice (optional)": "ฝึกเพิ่ม (ไม่บังคับ)", "Optional. Not in the 90-minute core.": "ไม่บังคับ ไม่อยู่ในเส้นทางหลัก 90 นาที", "Lecture example: χ² = 4.32 and the critical value is 3.84. What do you decide?": "ตัวอย่างในคาบเรียน: χ² = 4.32 และค่าวิกฤตคือ 3.84 นักศึกษาตัดสินใจอย่างไร", "4.32 is above 3.84, so reject H₀ at the 5% level.": "4.32 มากกว่า 3.84 จึงปฏิเสธ H₀ ที่ระดับ 5%", "Compare 4.32 with 3.84. Above the critical value means reject H₀.": "เทียบ 4.32 กับ 3.84 ถ้ามากกว่าค่าวิกฤตให้ปฏิเสธ H₀", "Optional: predict first with a Punnett square": "ไม่บังคับ: ทำนายก่อนด้วยตารางพันเนตต์", "Optional: predict first with a 16-box Punnett square": "ไม่บังคับ: ทำนายก่อนด้วยตารางพันเนตต์ 16 ช่อง", "Each parent is a black carrier (Ee). Each bag holds equal numbers of E and e beads.": "พ่อและแม่เป็นโคดำที่เป็นพาหะ (Ee) ถุงแต่ละใบมีลูกปัด E และ e เท่ากัน", "Press Breed 1 calf to draw one bead from each bag.": "กด Breed 1 calf เพื่อหยิบลูกปัดจากแต่ละถุงอย่างละหนึ่งเม็ด", "Press Breed 10 or Breed the rest to go faster.": "กด Breed 10 หรือ Breed the rest เพื่อให้เร็วขึ้น", "Breed all 100 calves.": "ผสมให้ครบลูกโค 100 ตัว", "Fill in the chi-square table below.": "กรอกตารางไคสแควร์ด้านล่าง", "H₀: the calves follow 3 : 1. Rounding: keep full values while you work. Round only your final χ² to 3 significant figures.": "H₀: ลูกโคเป็นไปตาม 3 : 1 การปัดเศษ: เก็บค่าเต็มระหว่างคำนวณ ปัดเฉพาะ χ² สุดท้ายเป็นเลขนัยสำคัญ 3 ตัว", "H₀: the calves follow 9 : 3 : 3 : 1. Rounding: keep full values while you work. Round only your final χ² to 3 significant figures.": "H₀: ลูกโคเป็นไปตาม 9 : 3 : 3 : 1 การปัดเศษ: เก็บค่าเต็มระหว่างคำนวณ ปัดเฉพาะ χ² สุดท้ายเป็นเลขนัยสำคัญ 3 ตัว", "Copy your counts into the O column.": "คัดลอกจำนวนที่นับได้ลงในคอลัมน์ O", "E = 100 × the group's fraction (¾ or ¼).": "E = 100 × สัดส่วนของกลุ่ม (¾ หรือ ¼)", "Work out (O − E)² ÷ E for each group.": "คำนวณ (O − E)² ÷ E ของแต่ละกลุ่ม", "Add the last column to get χ².": "บวกคอลัมน์สุดท้ายเพื่อให้ได้ χ²", "df = number of groups − 1.": "df = จำนวนกลุ่ม − 1", "Read the critical value for your df in the table below.": "อ่านค่าวิกฤตของ df ในตารางด้านล่าง", "Decide: is χ² below or above the critical value?": "ตัดสินใจ: χ² ต่ำกว่าหรือสูงกว่าค่าวิกฤต", "Critical value at the 5% level": "ค่าวิกฤตที่ระดับ 5%", "5% level": "ระดับ 5%", "1% level": "ระดับ 1%", "Both parents are black and polled, and carry e and p. Each parent has a colour bag and a horn bag.": "พ่อแม่เป็นโคดำ ไม่มีเขา และเป็นพาหะของ e และ p แต่ละตัวมีถุงสีขนหนึ่งถุงและถุงเขาหนึ่งถุง", "Press Breed 1 calf, Breed 10 or Breed the rest.": "กด Breed 1 calf, Breed 10 หรือ Breed the rest", "Breed all 160 calves.": "ผสมให้ครบลูกโค 160 ตัว", "Work through the guided chi-square table below.": "ทำตามตารางไคสแควร์แบบมีขั้นตอนนำด้านล่าง", "The observed counts (O) are filled in for you.": "ระบบกรอกจำนวนที่นับได้ (O) ให้แล้ว", "Work out E: 160 × the group's fraction.": "คำนวณ E: 160 × สัดส่วนของกลุ่ม", "Find df and the critical value, then decide.": "หา df และค่าวิกฤต แล้วตัดสินใจ", "Fraction": "สัดส่วน", "Observed (O), filled for you": "ค่าที่สังเกตได้ (O) กรอกให้แล้ว", "Expected (E) = 160 × fraction": "ค่าคาดหวัง (E) = 160 × สัดส่วน", "The 5% level means a true hypothesis is rejected by chance about 5 times in 100.": "ระดับ 5% หมายความว่าสมมติฐานที่เป็นจริงจะถูกปฏิเสธโดยบังเอิญประมาณ 5 ครั้งใน 100 ครั้ง", "Part A · chi-square together and probability": "ส่วน A · ไคสแควร์ร่วมกันและความน่าจะเป็น", "Part A · more practice (optional)": "ส่วน A · ฝึกเพิ่ม (ไม่บังคับ)", "Punnett squares (fill-in, optional)": "ตารางพันเนตต์ (เติมช่อง, ไม่บังคับ)", "not attempted (optional)": "ยังไม่ได้ทำ (ไม่บังคับ)", "optional": "ไม่บังคับ", "6. Pp × Pp: chance that at least one of 3 calves is horned? (for the curious)": "6. Pp × Pp: โอกาสที่ลูก 3 ตัวมีอย่างน้อยหนึ่งตัวมีเขา (สำหรับผู้อยากรู้)", "No calves yet.": "ยังไม่มีลูกโค", "Mean Fix. Time": "เวลาเฉลี่ยจนคงที่", "Name not entered": "ยังไม่ได้ใส่ชื่อ", "(not entered)": "(ยังไม่ได้ใส่)"};</script><script>(function(){
 var TH = window.__TH || {};
+var LKEY="lab_lang";
+function getLang(){try{return localStorage.getItem(LKEY)==="en"?"en":"both"}catch(e){return "both"}}
+var LANG=getLang();
+function optSync(){document.querySelectorAll("option[data-en]").forEach(function(o){var t=LANG==="en"?o.getAttribute("data-en"):o.getAttribute("data-en")+" \u00b7 "+o.getAttribute("data-th");if(o.textContent!==t)o.textContent=t;o.setAttribute("data-thk",o.textContent);});}
+function setLang(m){LANG=m==="en"?"en":"both";document.documentElement.setAttribute("data-lang",LANG);try{localStorage.setItem(LKEY,LANG)}catch(e){}
+  document.querySelectorAll(".langsw button").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-l")===LANG));});optSync();}
+function buildSwitch(){if(document.querySelector(".langsw"))return;var bar=document.querySelector(".bar");if(!bar)return;var d=document.createElement("div");d.className="langsw no-th";d.setAttribute("role","group");d.setAttribute("aria-label","Language");
+  d.innerHTML='<button type="button" data-l="both">EN + \u0e44\u0e17\u0e22</button><button type="button" data-l="en">EN</button>';d.addEventListener("click",function(e){var b=e.target.closest("button");if(b)setLang(b.getAttribute("data-l"));});bar.appendChild(d);}
+var PARE=/\s?\([^()]*[\u0E00-\u0E7F][^()]*\)/g;
+function wrapParen(){var root=document.querySelector("main");if(!root)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),list=[],n;
+  while((n=w.nextNode())){var v=n.nodeValue;if(v.indexOf("(")<0||!/[\u0E00-\u0E7F]/.test(v))continue;var p=n.parentNode;if(!p||!p.closest||p.closest("script,style,textarea,option,svg,.th2,.th,.thi,.no-th,.aln,.mrna,.seq,#steps"))continue;list.push(n);}
+  list.forEach(function(n){var v=n.nodeValue,last=0,frag=document.createDocumentFragment(),m,hit=false;PARE.lastIndex=0;
+    while((m=PARE.exec(v))){hit=true;if(m.index>last)frag.appendChild(document.createTextNode(v.slice(last,m.index)));var sp=document.createElement("span");sp.className="thi";sp.textContent=m[0];frag.appendChild(sp);last=m.index+m[0].length;}
+    if(!hit)return;if(last<v.length)frag.appendChild(document.createTextNode(v.slice(last)));n.parentNode.replaceChild(frag,n);});}
+var HINTIDX=null;
+function strip(h){return norm(String(h).replace(/<[^>]+>/g,""));}
+function buildHintIndex(){var idx={},seen=typeof WeakSet==="function"?new WeakSet():null;var src=[];try{src=window.__HQ?window.__HQ():[];}catch(e){}
+  function isQ(q){return q&&typeof q.k==="string"&&(typeof q.why==="string"||typeof q.hint==="string"||(typeof q.q==="string"&&("a" in q)));}
+  function walk(v,d){try{if(!v||typeof v!=="object"||v.nodeType||d>3)return;if(seen){if(seen.has(v))return;seen.add(v);}
+    if(Array.isArray(v)){v.forEach(function(x){walk(x,d+1);});return;}
+    if(isQ(v)&&!(v.k in idx))idx[v.k]=v;
+    Object.keys(v).forEach(function(key){var x;try{x=v[key];}catch(e){return;}if(x&&typeof x==="object")walk(x,d+1);});}catch(e){}}
+  src.forEach(function(v){walk(v,0);});
+  src.forEach(function(v){try{if(!v||typeof v!=="object"||Array.isArray(v)||isQ(v))return;var ks=Object.keys(v);if(ks.length<3)return;var hit=0;ks.forEach(function(k2){if(idx[k2]&&typeof v[k2]==="string")hit++;});if(hit===ks.length)ks.forEach(function(k2){if(!idx[k2].why)idx[k2].why=v[k2];});}catch(e){}});
+  return idx;}
+var NUDGE={mc:["Rule out the options you are sure are wrong, then reread the question.","\u0e15\u0e31\u0e14\u0e15\u0e31\u0e27\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e17\u0e35\u0e48\u0e41\u0e19\u0e48\u0e43\u0e08\u0e27\u0e48\u0e32\u0e1c\u0e34\u0e14\u0e2d\u0e2d\u0e01\u0e01\u0e48\u0e2d\u0e19 \u0e41\u0e25\u0e49\u0e27\u0e2d\u0e48\u0e32\u0e19\u0e42\u0e08\u0e17\u0e22\u0e4c\u0e2d\u0e35\u0e01\u0e04\u0e23\u0e31\u0e49\u0e07"],
+ num:["Write down what is given, choose the rule or formula from your notes, then calculate one step at a time. Check the units.","\u0e40\u0e02\u0e35\u0e22\u0e19\u0e2a\u0e34\u0e48\u0e07\u0e17\u0e35\u0e48\u0e42\u0e08\u0e17\u0e22\u0e4c\u0e43\u0e2b\u0e49\u0e21\u0e32 \u0e40\u0e25\u0e37\u0e2d\u0e01\u0e01\u0e0e\u0e2b\u0e23\u0e37\u0e2d\u0e2a\u0e39\u0e15\u0e23\u0e08\u0e32\u0e01\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01 \u0e41\u0e25\u0e49\u0e27\u0e04\u0e33\u0e19\u0e27\u0e13\u0e17\u0e35\u0e25\u0e30\u0e02\u0e31\u0e49\u0e19 \u0e41\u0e25\u0e30\u0e15\u0e23\u0e27\u0e08\u0e2b\u0e19\u0e48\u0e27\u0e22"],
+ txt:["Work it out on paper first, one base or letter at a time, then type your answer.","\u0e17\u0e33\u0e1a\u0e19\u0e01\u0e23\u0e30\u0e14\u0e32\u0e29\u0e01\u0e48\u0e2d\u0e19\u0e17\u0e35\u0e25\u0e30\u0e40\u0e1a\u0e2a\u0e2b\u0e23\u0e37\u0e2d\u0e17\u0e35\u0e25\u0e30\u0e15\u0e31\u0e27\u0e2d\u0e31\u0e01\u0e29\u0e23 \u0e41\u0e25\u0e49\u0e27\u0e08\u0e36\u0e07\u0e1e\u0e34\u0e21\u0e1e\u0e4c\u0e04\u0e33\u0e15\u0e2d\u0e1a"]};
+NUDGE.sel=NUDGE.mc;
+var TRYFIRST=["Try an answer and press Check first. Then the method opens.","\u0e25\u0e2d\u0e07\u0e15\u0e2d\u0e1a\u0e41\u0e25\u0e30\u0e01\u0e14\u0e15\u0e23\u0e27\u0e08\u0e01\u0e48\u0e2d\u0e19 \u0e41\u0e25\u0e49\u0e27\u0e27\u0e34\u0e18\u0e35\u0e04\u0e34\u0e14\u0e08\u0e30\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e2b\u0e49\u0e14\u0e39"];
+function hbox(label,labelTh,en,th){return '<p><b>'+label+'<span class="thi"> \u00b7 '+labelTh+'</span></b> '+en+(th?'<span class="th2">'+th+'</span>':'')+'</p>';}
+function hintScan(){var fbs=document.querySelectorAll('.fb[id^="fb-"]:not([data-hs])');if(!fbs.length)return;var rebuilt=false;if(!HINTIDX)HINTIDX=buildHintIndex();
+  fbs.forEach(function(fb){fb.setAttribute("data-hs","1");var segs=fb.id.slice(3).split("-");function find(){for(var i=1;i<segs.length;i++){var c=HINTIDX[segs.slice(i).join("-")];if(c)return c;}return null;}var q=find();if(!q&&!rebuilt){HINTIDX=buildHintIndex();rebuilt=true;q=find();}if(!q)return;
+    var row=document.createElement("div");row.className="hintrow no-th";row._fb=fb;row.innerHTML='<button type="button" class="hintbtn">Hint<span class="thi"> \u00b7 \u0e04\u0e33\u0e43\u0e1a\u0e49</span></button><div class="hintbox" hidden></div>';
+    fb.parentNode.insertBefore(row,fb.nextSibling);var btn=row.firstChild,box=row.lastChild,step=0;
+    btn.addEventListener("click",function(){
+      if(step===0){var ty=NUDGE[q.t]?q.t:(q.o?"mc":"num"),en=q.hint||NUDGE[ty][0],th=q.hint?lookup(strip(q.hint)):NUDGE[ty][1];box.innerHTML=hbox("Hint 1","\u0e04\u0e33\u0e43\u0e1a\u0e49 1",en,th);box.hidden=false;step=1;btn.innerHTML='Show the method<span class="thi"> \u00b7 \u0e27\u0e34\u0e18\u0e35\u0e04\u0e34\u0e14</span>';return;}
+      if(step===1){if(!fb.classList.contains("show")){box.innerHTML=box.innerHTML.split("<p class=\"tf\">")[0]+'<p class="tf">'+TRYFIRST[0]+'<span class="th2">'+TRYFIRST[1]+'</span></p>';return;}
+        var w=q.why||"Ask your instructor to go through this one with you.";box.innerHTML=hbox("Method","\u0e27\u0e34\u0e18\u0e35\u0e04\u0e34\u0e14",w,q.why?lookup(strip(q.why)):null);step=2;btn.hidden=true;}
+    });});}
+function hintSync(){document.querySelectorAll(".hintrow").forEach(function(r){r.hidden=!!(r._fb&&r._fb.classList.contains("ok"));});}
+var STARTS=[["My results show\u2026 because\u2026","\u0e1c\u0e25\u0e02\u0e2d\u0e07\u0e09\u0e31\u0e19\u0e41\u0e2a\u0e14\u0e07\u0e27\u0e48\u0e32\u2026 \u0e40\u0e1e\u0e23\u0e32\u0e30\u2026"],
+ ["This happened because\u2026","\u0e2a\u0e34\u0e48\u0e07\u0e19\u0e35\u0e49\u0e40\u0e01\u0e34\u0e14\u0e02\u0e36\u0e49\u0e19\u0e40\u0e1e\u0e23\u0e32\u0e30\u2026"],
+ ["Compared with \u2026, \u2026 is higher/lower because\u2026","\u0e40\u0e21\u0e37\u0e48\u0e2d\u0e40\u0e17\u0e35\u0e22\u0e1a\u0e01\u0e31\u0e1a \u2026 \u2026 \u0e2a\u0e39\u0e07\u0e01\u0e27\u0e48\u0e32/\u0e15\u0e48\u0e33\u0e01\u0e27\u0e48\u0e32 \u0e40\u0e1e\u0e23\u0e32\u0e30\u2026"],
+ ["On a farm, this means\u2026","\u0e43\u0e19\u0e1f\u0e32\u0e23\u0e4c\u0e21 \u0e2a\u0e34\u0e48\u0e07\u0e19\u0e35\u0e49\u0e2b\u0e21\u0e32\u0e22\u0e04\u0e27\u0e32\u0e21\u0e27\u0e48\u0e32\u2026"],
+ ["One thing I would test next is\u2026","\u0e2a\u0e34\u0e48\u0e07\u0e17\u0e35\u0e48\u0e2d\u0e22\u0e32\u0e01\u0e17\u0e14\u0e2a\u0e2d\u0e1a\u0e15\u0e48\u0e2d\u0e44\u0e1b\u0e04\u0e37\u0e2d\u2026"]];
+var LINEMSG=["Hello! In simple words: \u2026 So on your farm, I suggest \u2026","\u0e2a\u0e27\u0e31\u0e2a\u0e14\u0e35\u0e04\u0e23\u0e31\u0e1a/\u0e04\u0e48\u0e30 \u0e1e\u0e39\u0e14\u0e07\u0e48\u0e32\u0e22 \u0e46 \u0e04\u0e37\u0e2d \u2026 \u0e14\u0e31\u0e07\u0e19\u0e31\u0e49\u0e19\u0e43\u0e19\u0e1f\u0e32\u0e23\u0e4c\u0e21\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13 \u0e41\u0e19\u0e30\u0e19\u0e33\u0e43\u0e2b\u0e49 \u2026"];
+function insertAtCursor(ta,txt){var s=ta.selectionStart==null?ta.value.length:ta.selectionStart,e=ta.selectionEnd==null?s:ta.selectionEnd;var pre=ta.value.slice(0,s),post=ta.value.slice(e);var sep=pre&&!/\s$/.test(pre)?" ":"";ta.value=pre+sep+txt+post;var pos=(pre+sep+txt).length;try{ta.focus();ta.setSelectionRange(pos,pos);}catch(x){}ta.dispatchEvent(new Event("input",{bubbles:true}));}
+function chipRow(ta,idx,cls){var row=document.createElement("div");row.className="starters no-th "+cls;var lab=document.createElement("span");lab.className="stl";lab.textContent=idx===0?"Sentence starters:":"\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04\u0e40\u0e23\u0e34\u0e48\u0e21\u0e15\u0e49\u0e19:";row.appendChild(lab);
+  STARTS.forEach(function(p){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=p[idx];b.addEventListener("click",function(){insertAtCursor(ta,p[idx]);});row.appendChild(b);});
+  var l=document.createElement("button");l.type="button";l.className="chip line";l.textContent=idx===0?"Write it as a LINE message to a farmer":"\u0e40\u0e02\u0e35\u0e22\u0e19\u0e40\u0e1b\u0e47\u0e19\u0e02\u0e49\u0e2d\u0e04\u0e27\u0e32\u0e21 LINE \u0e16\u0e36\u0e07\u0e40\u0e01\u0e29\u0e15\u0e23\u0e01\u0e23";l.addEventListener("click",function(){insertAtCursor(ta,LINEMSG[idx]);});row.appendChild(l);return row;}
+function starterScan(){document.querySelectorAll("section.step").forEach(function(sec){var ti=sec.getAttribute("data-title")||"";if(!/Explain|Reflect/i.test(ti))return;
+  sec.querySelectorAll("textarea:not([data-st])").forEach(function(ta){ta.setAttribute("data-st","1");var r1=chipRow(ta,0,""),r2=chipRow(ta,1,"thi");ta.parentNode.insertBefore(r1,ta.nextSibling);ta.parentNode.insertBefore(r2,r1.nextSibling);});});}
+function progressSync(){var nav=document.getElementById("steps");if(!nav)return;var btns=[].slice.call(nav.querySelectorAll("button"));if(btns.length<4)return;var parts=btns.slice(1,-1);
+  function isOpt(b){var e=document.getElementById("s-"+b.dataset.step);return !!(e&&e.hasAttribute("data-opt"));}
+  var core=parts.filter(function(b){return !isOpt(b);});
+  var prog=document.getElementById("prog");if(!prog){prog=document.createElement("div");prog.id="prog";prog.className="prog no-th";prog.setAttribute("aria-live","polite");nav.parentNode.insertBefore(prog,nav.nextSibling);}
+  var curB=null;parts.forEach(function(b){if(b.getAttribute("aria-current")==="step")curB=b;});prog.hidden=!curB;if(!curB)return;
+  var ci=core.indexOf(curB);
+  var seg="";core.forEach(function(b,i){seg+='<i class="'+(i===ci?"cur":(b.classList.contains("done")?"done":""))+'"></i>';});
+  var h=(ci<0?'<span class="ptxt">Optional part, not counted in the progress bar<span class="thi"> \u00b7 \u0e2a\u0e48\u0e27\u0e19\u0e44\u0e21\u0e48\u0e1a\u0e31\u0e07\u0e04\u0e31\u0e1a \u0e44\u0e21\u0e48\u0e19\u0e31\u0e1a\u0e43\u0e19\u0e41\u0e16\u0e1a\u0e04\u0e27\u0e32\u0e21\u0e04\u0e37\u0e1a\u0e2b\u0e19\u0e49\u0e32</span></span>'
+    :'<span class="ptxt">Core part '+(ci+1)+' of '+core.length+'<span class="thi"> \u00b7 \u0e2a\u0e48\u0e27\u0e19\u0e2b\u0e25\u0e31\u0e01\u0e17\u0e35\u0e48 '+(ci+1)+' \u0e08\u0e32\u0e01 '+core.length+'</span></span>')+'<span class="pbar">'+seg+'</span>';
+  if(prog.getAttribute("data-s")!==h){prog.innerHTML=h;prog.setAttribute("data-s",h);}}
+function partSetup(){var tt={},oo={};document.querySelectorAll("#s-start table tr").forEach(function(tr){var c=tr.querySelectorAll("td");if(c.length<3)return;var L=c[0].textContent.trim();var m=c[2].textContent.match(/(\d+)\s*min/);if(/^[A-F]$/.test(L)){if(m)tt[L]=m[1];else if(/optional/i.test(c[2].textContent))oo[L]=1;}});
+  document.querySelectorAll("section.step[data-title]").forEach(function(sec){if(sec.hasAttribute("data-pp"))return;var m=(sec.getAttribute("data-title")||"").match(/^([A-F]) \u00b7/);if(!m)return;sec.setAttribute("data-pp","1");var h2=sec.querySelector("h2");if(!h2)return;var ins=h2,t=tt[m[1]];
+    if(t){var p=document.createElement("p");p.className="ptime no-th";p.innerHTML='Suggested time: about '+t+' min<span class="thi"> \u00b7 \u0e40\u0e27\u0e25\u0e32\u0e17\u0e35\u0e48\u0e41\u0e19\u0e30\u0e19\u0e33 \u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 '+t+' \u0e19\u0e32\u0e17\u0e35</span>';h2.parentNode.insertBefore(p,h2.nextSibling);ins=p;}
+    else if(oo[m[1]]){var p2=document.createElement("p");p2.className="ptime no-th";p2.innerHTML='Optional: not part of the 90-minute core<span class="thi"> \u00b7 \u0e44\u0e21\u0e48\u0e1a\u0e31\u0e07\u0e04\u0e31\u0e1a \u0e44\u0e21\u0e48\u0e2d\u0e22\u0e39\u0e48\u0e43\u0e19\u0e40\u0e2a\u0e49\u0e19\u0e17\u0e32\u0e07\u0e2b\u0e25\u0e31\u0e01 90 \u0e19\u0e32\u0e17\u0e35</span>';h2.parentNode.insertBefore(p2,h2.nextSibling);ins=p2;}
+    var d=document.createElement("div");d.className="partdone no-th";d.hidden=true;d.innerHTML='\u2713 Part complete: every question is correct<span class="thi"> \u00b7 \u0e17\u0e33\u0e04\u0e23\u0e1a\u0e41\u0e25\u0e49\u0e27 \u0e15\u0e2d\u0e1a\u0e16\u0e39\u0e01\u0e17\u0e38\u0e01\u0e02\u0e49\u0e2d\u0e43\u0e19\u0e2a\u0e48\u0e27\u0e19\u0e19\u0e35\u0e49</span>';ins.parentNode.insertBefore(d,ins.nextSibling);});}
+function partSync(){document.querySelectorAll("section.step[data-pp]").forEach(function(sec){var b=sec.querySelector(".partdone");if(!b)return;var rows=[].filter.call(sec.querySelectorAll(".hintrow"),function(r){return !r.closest(".chal");});var done=rows.length>0;rows.forEach(function(r){if(!(r._fb&&r._fb.classList.contains("ok")))done=false;});b.hidden=!done;});}
+var progWired=false;
+function progressAll(){partSetup();partSync();progressSync();if(!progWired){progWired=true;["click","change","input"].forEach(function(ev){document.addEventListener(ev,function(){setTimeout(function(){partSync();progressSync();},40);});});}}
+var THRE=/\s*\u00b7\s*[^\u00b7]*[\u0E00-\u0E7F][^\u00b7]*$/;
+function wrapInline(){var root=document.querySelector("main");if(!root)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),list=[],n;
+  while((n=w.nextNode())){var v=n.nodeValue;if(v.indexOf("\u00b7")<0||!/[\u0E00-\u0E7F]/.test(v))continue;var p=n.parentNode;if(!p||!p.closest||p.closest("script,style,textarea,option,svg,.th2,.th,.thi,.no-th,.aln,.mrna,.seq,#steps"))continue;list.push(n);}
+  list.forEach(function(n){var v=n.nodeValue,m=v.match(THRE);if(!m)return;var sp=document.createElement("span");sp.className="thi";sp.textContent=m[0];n.nodeValue=v.slice(0,v.length-m[0].length);n.parentNode.insertBefore(sp,n.nextSibling);});}
+
 var RULES = [
-  [/^(\d+) min$/, "$1 นาที"], [/^Check Part ([A-F])$/, "ตรวจส่วน $1"], [/^Next: Part ([A-F])$/, "ถัดไป: ส่วน $1"], [/^Start Part ([A-F])$/, "เริ่มส่วน $1"],
+  [/^(\d+) min$/, "$1 นาที"], [/^(\d+) \/ (\d+) \(optional\)$/, "$1 / $2 (ไม่บังคับ)"], [/^(\d+) \/ (\d+) \(not graded\)$/, "$1 / $2 (ไม่คิดคะแนน)"], [/^Check Part ([A-F])$/, "ตรวจส่วน $1"], [/^Next: Part ([A-F])$/, "ถัดไป: ส่วน $1"], [/^Start Part ([A-F])$/, "เริ่มส่วน $1"],
   [/^Score: (.+)$/, "คะแนน: $1"], [/^Breed generation (\d+)$/, "ผสมพันธุ์รุ่นที่ $1"], [/^Flagged: (\d+) of (\d+)$/, "ทำเครื่องหมายแล้ว: $1 จาก $2"],
   [/^Load exactly (\d+) tubes\.$/, "ใส่ให้ครบ $1 หลอด"], [/^Mistakes found: (\d+) of (\d+)\..*$/, "พบที่ผิด $1 จาก $2 ตำแหน่ง เทียบแต่ละเบสกับเบสคู่บนแม่แบบ"],
   [/^(\d+) of (\d+) boxes correct \((\d+) of (\d+) chromosomes placed\)\..*$/, "ถูก $1 จาก $2 ช่อง (วางแล้ว $3 จาก $4 แท่ง) นับโครโมโซมใหม่ก่อนบันทึก 2n และเลือกเพศของสัตว์"],
   [/^(\d+) of (\d+) boxes correct\. Count the microchromosomes.*$/, "ถูก $1 จาก $2 ช่อง นับไมโครโครโมโซมใหม่ (ทำเครื่องหมายทีละจุด) 2n = โครโมโซมในคาริโอแกรมรวมไมโครโครโมโซม และเลือกเพศของนก"],
   [/^Microchromosomes marked: (\d+)$/, "ทำเครื่องหมายไมโครโครโมโซมแล้ว: $1"], [/^Gel (\d+)$/, "เจล $1"], [/^Run (\d+)$/, "ครั้งที่ $1"], [/^Copied$/, "คัดลอกแล้ว"], [/^Tap again to (.+)$/, "แตะอีกครั้งเพื่อยืนยัน"],
-  [/^Part ([A-F]) · (.+)$/, function(m){ var r = look(m[2]); return "ส่วน " + m[1] + (r ? " · " + r : ""); }]
+  [/^Part ([A-F]) · (.+)$/, function(m){ var r = look(m[2]); return "ส่วน " + m[1] + (r ? " · " + r : ""); }],
+  [/^Created (.+)$/, "สร้างเมื่อ $1"],
+  [/^Optional: (\d+) \/ (\d+)$/, "ไม่บังคับ: $1 / $2"],
+  [/^(Sire|Dam)'s bag \((.+)\)$/, function(m){ return (m[1]==="Sire"?"ถุงของพ่อพันธุ์":"ถุงของแม่พันธุ์")+" ("+m[2]+")"; }],
+  [/^(Sire|Dam): (colour|horn) bag \((.+)\)$/, function(m){ return (m[1]==="Sire"?"พ่อพันธุ์":"แม่พันธุ์")+": ถุง"+(m[2]==="colour"?"สี":"เขา")+" ("+m[3]+")"; }],
+  [/^Breed all (\d+) calves first\.$/, "ผสมให้ครบ $1 ตัวก่อน"],
+  [/^not finished \((\d+) of (\d+) calves\)$/, "ยังไม่เสร็จ (ลูกโค $1 จาก $2 ตัว)"],
+  [/^(\d+) \/ (\d+) boxes and answers correct \(optional\)$/, "ถูก $1 / $2 ช่องและคำตอบ (ไม่บังคับ)"],
+  [/^colour: (.+)$/, "สี: $1"],
+  [/^horns: (.+)$/, "เขา: $1"],
+  [/^Correct: (\d+) \/ (\d+)$/, "ถูก: $1 / $2"],
+  [/^black \(E_\) (\d+), red \(ee\) (\d+); true χ² = (.+); steps correct (\d+) \/ (\d+)$/, "ดำ (E_) $1, แดง (ee) $2; χ² ที่ถูกต้อง = $3; ขั้นตอนที่ถูก $4 / $5"],
+  [/^black polled (\d+), black horned (\d+), red polled (\d+), red horned (\d+); true χ² = (.+); steps correct (\d+) \/ (\d+)$/, "ดำไม่มีเขา $1, ดำมีเขา $2, แดงไม่มีเขา $3, แดงมีเขา $4; χ² ที่ถูกต้อง = $5; ขั้นตอนที่ถูก $6 / $7"],
+  /*PFX*/[/^[\s\S]{30,}$/, function(m){ var s = m[0], best = null; for (var k in TH){ if (k.length >= 30 && k.length < s.length && s.indexOf(k) === 0 && (!best || k.length > best.length)) best = k; } return best ? TH[best] : null; }]
 ];
 function norm(s){ return String(s).replace(/\s+/g, " ").trim(); }
 function look(s){ if (Object.prototype.hasOwnProperty.call(TH, s)) return TH[s]; return null; }
@@ -657,28 +892,48 @@ function fbThai(s){
   return pre + (rest ? " " + rest : "");
 }
 function baseText(el){ var t = ""; el.childNodes.forEach(function(n){ if (n.nodeType === 1 && n.classList && (n.classList.contains("th2") || n.classList.contains("badge") || n.classList.contains("ddh") || n.classList.contains("ddb"))) return; t += n.textContent; }); return norm(t); }
-var SEL = "h1, h3, p, li, label.field, th, td, .opts label span, .chk span, button, option, .key span, .legend span, .tag, .fb, .ddt, .mtn, .mtf";
+var SEL = "span.note, label:not(.field):not(.chk), h4, h1, h2, summary, .score, .who, h3, p, li, label.field, th, td, .opts label span, .chk span, button, option, .key span, .legend span, .tag, .fb, .ddt, .mtn, .mtf";
 var SKIP = "#steps, .no-th, .aln, .mrna, .seq, svg, .copybox";
 function apply(){
   document.querySelectorAll(SEL).forEach(function(el){
     if (el.closest(SKIP) || el.classList.contains("dditem")) return;
-    if (el.querySelector("p, li, div, table, h3, ul, ol, select, input, textarea")) return;
+    if (el.classList.contains("fb") && el.querySelector("p, div, table")){
+      var own = norm(Array.prototype.filter.call(el.childNodes, function(n){ return n.nodeType === 3; }).map(function(n){ return n.nodeValue; }).join(""));
+      if (!own || /[\u0E00-\u0E7F]/.test(own)) return;
+      var oldO = el.querySelector(":scope > .th2.own");
+      if (el.getAttribute("data-thk") === own && oldO) return;
+      el.setAttribute("data-thk", own);
+      if (oldO) oldO.remove();
+      var thO = fbThai(own); if (!thO) return;
+      var spO = document.createElement("span"); spO.className = "th2 own"; spO.textContent = thO;
+      el.insertBefore(spO, el.querySelector(":scope > p, :scope > div, :scope > table")); return;
+    }
+    if (el.querySelector("p, li, div, table, h3, ul, ol, select, textarea") || (el.tagName !== "LABEL" && el.querySelector("input"))) return;
     var key = baseText(el); if (!key) return;
-    if (el.getAttribute("data-thk") === key) return;
+    if (el.getAttribute("data-thk") === key && (el.tagName === "OPTION" || el.querySelector(":scope > .th2"))) return;
     el.setAttribute("data-thk", key);
     if (/[\u0E00-\u0E7F]/.test(key) && el.tagName !== "BUTTON") return;
     var th = el.classList.contains("fb") ? fbThai(key) : lookup(key);
     var old = el.querySelector(":scope > .th2"); if (old) old.remove();
     if (!th) return;
-    if (el.tagName === "OPTION"){ el.textContent = key + " · " + th; el.setAttribute("data-thk", el.textContent); return; }
-    var sp = document.createElement("span"); sp.className = "th2" + (el.tagName === "BUTTON" || el.classList.contains("mtn") || el.classList.contains("mtf") ? " inl" : ""); sp.textContent = th; el.appendChild(sp);
+    if (el.tagName === "OPTION"){ el.setAttribute("data-en", key); el.setAttribute("data-th", th); el.textContent = LANG === "en" ? key : key + " · " + th; el.setAttribute("data-thk", el.textContent); return; }
+    var sp = document.createElement("span"); sp.className = "th2" + (el.tagName === "BUTTON" || el.classList.contains("score") || el.classList.contains("who") || el.classList.contains("mtn") || el.classList.contains("mtf") ? " inl" : ""); sp.textContent = th; el.appendChild(sp);
   });
+  wrapInline();
+  wrapParen();
+  hintScan();
+  hintSync();
+  starterScan();
+  progressAll();
 }
 var pend = false;
 function schedule(){ if (pend) return; pend = true; (window.requestAnimationFrame || setTimeout)(function(){ pend = false; apply(); }); }
 if (window.MutationObserver) new MutationObserver(function(muts){ for (var i = 0; i < muts.length; i++){ var t = muts[i].target; if (t && t.classList && t.classList.contains("th2")) continue; schedule(); return; } }).observe(document.body, {childList:true, subtree:true, characterData:true});
+buildSwitch();
+setLang(LANG);
 apply();
 window.__thApply = apply;
+window.__setLang = setLang;
 })();
 </script><!--/BIL-JS-->
 </body>
