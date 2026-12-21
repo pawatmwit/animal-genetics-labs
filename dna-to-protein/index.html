@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNA to protein 3D</title>
+<meta name="claude:search" content="Step-by-step 3D models of DNA replication, transcription with mRNA processing, and translation in an animal cell, all built from one typed gene. Play or step through each process, or move nucleotide by nucleotide and amino acid by amino acid with a fine slider. Translation is drawn to true scale with a ribosome sculpted from a real 70S structure (head, body, platform, central protuberance, stalks, exit tunnel) and tRNAs that switch between the cloverleaf and the folded L shape. Tap strands, enzymes and the ribosome to learn what they do, read a references tab with APA citations, data sources, an English-Thai glossary and further reading, and switch labels between English and Thai. A dark 3D stage with colored nucleotides and translucent subunits, like an animated molecular biology textbook figure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f5f6f3;--ink:#111a1f;--mut:#4c5a62;--line:#d3dadd;--panel:#ffffff;--f:"IBM Plex Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;--m:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1417;--ink:#e7edf0;--mut:#9aabb5;--line:#26333b;--panel:#162027}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1417;--ink:#e7edf0;--mut:#9aabb5;--line:#26333b;--panel:#162027}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip}
+[hidden]{display:none!important}
+.band{padding-block:clamp(18px,3vw,36px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.1}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #3f7fd9;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{padding-bottom:14px}
+.hd h1{font-size:clamp(32px,5vw,48px);font-weight:700;line-height:1.05}
+.lede{margin:8px 0 14px;color:var(--mut);max-width:62ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.seg button,.chip{min-height:44px;padding:0 14px;border:0;background:transparent;font-weight:600;font-size:15px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.chip{border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs{display:flex;gap:0;margin-top:10px;overflow-x:auto}
+.tabs button{flex:1 1 0;min-height:48px;padding:4px 8px;border:1px solid var(--line);background:var(--panel);font-weight:700;font-size:15px;line-height:1.2}
+.tabs button:first-child{border-radius:10px 0 0 10px}.tabs button:last-child{border-radius:0 10px 10px 0}
+.tabs button+button{border-left:0}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<header class="band hd"><div class="wrap">
+  <h1 data-th="จาก DNA สู่โปรตีน">From DNA to protein</h1>
+  <p class="lede" data-th="การจำลอง DNA การถอดรหัส และการแปลรหัสในเซลล์สัตว์ สร้างจากยีนของคุณ กดเล่นหรือดูทีละขั้น ลากเพื่อหมุน ถ่างนิ้วเพื่อซูม แตะส่วนใดก็ได้เพื่อดูข้อมูล">Replication, transcription and translation in an animal cell, built from your gene. Play or step through, drag to turn, pinch to zoom, tap any part.</p>
+  <div class="bar">
+    <div class="seg"><button id="lang-en" aria-pressed="true">EN</button><button id="lang-th" aria-pressed="false">ไทย</button></div>
+    <button class="chip" id="t-labels" aria-pressed="true" data-th="ป้ายชื่อ">Labels</button>
+    <button class="chip" id="t-reset" data-th="มุมเริ่มต้น">Reset view</button>
+  </div>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-rep" aria-selected="true" data-th="การจำลอง DNA">Replication</button>
+    <button role="tab" id="tab-trn" aria-selected="false" data-th="การถอดรหัส">Transcription</button>
+    <button role="tab" id="tab-trl" aria-selected="false" data-th="การแปลรหัส">Translation</button>
+    <button role="tab" id="tab-ref" aria-selected="false" data-th="อ้างอิง">References</button>
+  </div>
+</div></header>
+
+<style>
+.stage{position:relative;height:min(62vh,700px);min-height:400px;background:radial-gradient(110% 80% at 50% 45%,#1d2d38 0%,#0f1a21 55%,#081014 100%);color:#e9f0f4;overflow:hidden;user-select:none;-webkit-user-select:none}
+.stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;outline:none}
+#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#labs{position:absolute;inset:0;pointer-events:none}
+.lab{position:absolute;left:0;top:0;padding:4px 9px;border-radius:7px;background:rgba(8,14,18,.84);border:1px solid rgba(255,255,255,.16);font-size:13px;font-weight:600;line-height:1.3;white-space:nowrap;color:#eef4f7}
+.lab.end{background:#eef4f7;color:#0b1216;border-color:transparent}
+.lab.prot{border-color:rgba(255,214,102,.55)}
+.card{position:absolute;left:12px;bottom:12px;width:min(440px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:var(--panel);color:var(--ink);border-radius:14px;padding:14px 16px 16px;box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.card .ct{display:flex;align-items:center;gap:10px;padding-right:40px}
+#csw{width:14px;height:14px;border-radius:4px;flex:none}
+.card h3{font-size:19px;font-weight:700}
+.csub{margin:6px 0 8px;color:var(--mut);font-size:14px}
+#cbody{margin:0;font-size:15px}
+#close{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:transparent;font-size:26px;line-height:1;color:var(--mut)}
+.msg{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#cfd9df}
+.ctl{background:#0f1a21;color:#e9f0f4;padding:12px max(5vw,16px) 18px;border-top:1px solid #23323c}
+.ctl .wrap{display:grid;gap:10px}
+.prow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pb{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #33454f;background:#162630;color:#e9f0f4;font-weight:600}
+.pb.main{background:#eef4f7;color:#0b1216;border-color:#eef4f7;min-width:96px}
+#stepn{color:#a9bac4;font-size:14px;margin-left:4px}
+#scrub,#fine{flex:1 1 200px;accent-color:#2ec4b6;height:32px}
+#fine{accent-color:#ffd166}
+.pb.sm{min-width:52px;padding:0 10px;font-size:17px}
+#finen{color:#e9f0f4;font-size:15px;font-weight:600;flex:1 1 100%}
+.flab{color:#a9bac4;font-size:14px;font-weight:600}
+.dseg{display:inline-flex;border:1px solid #33454f;border-radius:10px;overflow:hidden}
+.dseg button{min-height:44px;padding:0 14px;border:0;background:#162630;color:#e9f0f4;font-weight:600;font-size:15px}
+.dseg button+button{border-left:1px solid #33454f}
+.dseg button[aria-pressed=true],.pb[aria-pressed=true]{background:#eef4f7;color:#0b1216}
+@media(min-width:700px){#finen{flex:0 1 auto}}
+.cap h3{font-size:20px;font-weight:700}
+.cap p{margin:6px 0 0;color:#cfdbe2;max-width:80ch}
+</style>
+<section class="stage" id="stage">
+  <div class="msg" id="msg" data-th="กำลังโหลดแบบจำลอง 3 มิติ…">Loading the 3D model…</div>
+  <svg id="lines" aria-hidden="true"></svg>
+  <div id="labs" aria-hidden="true"></div>
+  <div class="card" id="card" hidden aria-live="polite">
+    <button id="close" aria-label="Close">×</button>
+    <div class="ct"><span id="csw"></span><h3 id="ctitle"></h3></div>
+    <p class="csub" id="csub"></p>
+    <p id="cbody"></p>
+  </div>
+</section>
+<section class="ctl" id="ctl"><div class="wrap">
+  <div class="prow">
+    <button class="pb" id="prev" data-th="◀ ย้อน">◀ Back</button>
+    <button class="pb main" id="play" data-th="เล่น">Play</button>
+    <button class="pb" id="next" data-th="ถัดไป ▶">Next ▶</button>
+    <span id="stepn"></span>
+    <input type="range" id="scrub" min="0" max="7" step="0.01" value="0" aria-label="Progress">
+  </div>
+  <div class="prow" id="frow">
+    <button class="pb sm" id="m1" aria-label="One less">−1</button>
+    <input type="range" id="fine" min="0" max="10" step="1" value="0" aria-label="Nucleotides">
+    <button class="pb sm" id="p1" aria-label="One more">+1</button>
+    <span id="finen"></span>
+  </div>
+  <div class="prow" id="trow" hidden>
+    <span class="flab">tRNA</span>
+    <div class="dseg"><button id="f-clv" aria-pressed="true" data-th="ใบโคลเวอร์">Cloverleaf</button><button id="f-L" aria-pressed="false" data-th="รูปตัว L">L shape</button></div>
+    <button class="pb" id="t-solid" aria-pressed="false" data-th="ไรโบโซมทึบ">Solid ribosome</button>
+  </div>
+  <div class="cap"><h3 id="stitle"></h3><p id="sbody"></p></div>
+</div></section>
+
+<style>
+.gene .wrap{display:grid;gap:12px}
+.gene h2,.notes h2{font-size:26px;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#gene{flex:1 1 300px;min-height:48px;padding:0 14px;font:600 17px/1 var(--m);letter-spacing:.04em;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+.btn{min-height:48px;padding:0 18px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600}
+.btn.alt{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.hint{margin:0;color:var(--mut);font-size:15px}
+.warn{margin:0;color:#c2410c;font-weight:600;font-size:15px}
+.flow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:baseline;margin-top:6px}
+.flow dt{font-weight:600;font-size:14px;color:var(--mut)}
+.flow dd{margin:0;font:500 15px/1.6 var(--m);overflow-x:auto;white-space:nowrap;padding-bottom:4px}
+.flow .i{color:var(--mut);opacity:.75}.flow .u{color:var(--mut)}.flow .c{font-weight:600}.flow .s{color:#d6452f;font-weight:600}.flow .x{color:#2a9d5c;font-weight:600}
+.flow .cod{margin-right:.5ch}
+@media(max-width:600px){.flow{grid-template-columns:minmax(0,1fr)}.flow dt{margin-top:6px}}
+</style>
+<section class="band gene" id="geneband"><div class="wrap">
+  <h2 data-th="ยีนของคุณ">Your gene</h2>
+  <label for="gene" class="hint" data-th="สายรหัส อ่านจาก 5′ ไป 3′ เอกซอนใช้ตัวพิมพ์ใหญ่ อินทรอนหนึ่งช่วงใช้ตัวพิมพ์เล็ก (ขึ้นต้นด้วย gt ลงท้ายด้วย ag) ใช้ A, T, G, C จำนวน 12 ถึง 60 ตัว">Coding strand, read 5′ to 3′. Exons in CAPITALS, one intron in lowercase (starting gt, ending ag). 12 to 60 letters of A, T, G, C.</label>
+  <div class="row">
+    <input id="gene" maxlength="80" autocomplete="off" spellcheck="false">
+    <button class="btn" id="build" data-th="สร้างใหม่">Build</button>
+    <button class="btn alt" id="sample" data-th="ยีนตัวอย่าง">Sample gene</button>
+  </div>
+  <p class="hint" id="samplemsg" data-th="เริ่มด้วยยีนตัวอย่าง: ลำดับ Kozak, เอกซอน 1, อินทรอน, เอกซอน 2 และสัญญาณ AATAAA">Starts with a sample gene: Kozak sequence, exon 1, intron, exon 2 and an AATAAA signal.</p>
+  <div id="warns"></div>
+  <dl class="flow" id="flow"></dl>
+</div></section>
+
+<section class="band notes" id="notesband"><div class="wrap">
+  <h2 data-th="ข้อควรรู้เกี่ยวกับแบบจำลอง">About these models</h2>
+  <p class="hint" style="margin-top:10px;max-width:88ch" data-th="นิวคลีโอไทด์ใช้รูปทรงอะตอมของ B-DNA ชุดเดียวกับแบบจำลองเกลียวคู่ที่ตรวจสอบแล้ว แสดงแบบง่าย ส่วน DNA สายเดี่ยว RNA–DNA hybrid และ mRNA ที่อยู่อิสระ วางรูปทรงนั้นตามเส้นโค้งเรียบ จึงเป็นรูปร่างโดยประมาณ ในแท็บการแปลรหัส ไรโบโซม tRNA และ mRNA ใช้สเกลเดียวกัน (1 หน่วย = 1 Å) รูปร่าง tRNA มาจาก tRNA-Phe ของยีสต์ (PDB 1EHZ) แสดงแบบแบนเป็นรูปใบโคลเวอร์ หรือพับเป็นรูปตัว L ตามจริง ตำแหน่งของ tRNA แต่ละตัว ศูนย์เพปทิดิลทรานสเฟอเรส และอุโมงค์ทางออก มาจากไรโบโซม 70S ที่มี tRNA ในตำแหน่ง A, P และ E (PDB 4V5D) ส่วนหน่วยย่อยทั้งสองเป็นรูปทรงเรียบที่ปั้นให้เข้ากับ RNA และโปรตีนของไรโบโซมนั้น กว้างประมาณ 25 nm ไรโบโซมนั้นเป็นของแบคทีเรีย ไรโบโซม 80S ของสัตว์มีแกนกลางแบบเดียวกันแต่มี RNA และโปรตีนเพิ่มที่ผิวด้านนอก จึงใหญ่กว่า ระยะระหว่างนิวคลีโอไทด์ของ mRNA ในแท็บนี้คือ 0.52 nm เพื่อให้โคดอนในตำแหน่ง A และ P ห่างกันเท่าในโครงสร้างจริง mRNA วาดเป็นเส้นตรง แต่ในไรโบโซมจริงจะหักงอระหว่างตำแหน่ง A และ P โปรตีนอื่นเป็นรูปทรงอย่างง่ายที่ติดป้ายชื่อ ไม่ได้ตามสเกลจริง ชิ้นโอคาซากิ ไพรเมอร์ อินทรอน และหาง poly(A) ในแบบจำลองสั้นกว่าในเซลล์มาก แอนติโคดอนแสดงการจับคู่แบบวัตสัน-คริก แม้ว่า tRNA จริงมักจับตำแหน่งที่สามแบบ wobble ไม่แสดงอะตอมไฮโดรเจน แหล่งข้อมูลทั้งหมดอยู่ในแท็บอ้างอิง">Nucleotides use the same verified B-DNA atom geometry as the double helix model, shown in the simple view. Single-stranded DNA, the RNA–DNA hybrid and free mRNA lay that geometry along smooth paths, so their shapes are approximate. In the Translation tab the ribosome, tRNAs and mRNA share one scale (1 unit = 1 Å). The tRNA shape is yeast tRNA-Phe (PDB 1EHZ), shown flat as its cloverleaf or folded as its real L. Where each tRNA sits, the peptidyl transferase centre and the exit tunnel come from a 70S ribosome with tRNAs in the A, P and E sites (PDB 4V5D); the two subunits are smooth shapes fitted to that ribosome's RNA and protein, about 25 nm across. That ribosome is bacterial: an animal 80S ribosome has the same core but extra RNA and protein on its surface, so it is larger. The mRNA nucleotides here are 0.52 nm apart, so that the A- and P-site codons are as far apart as in the real structure. The mRNA is drawn straight; inside a real ribosome it kinks between the A and P sites. Other proteins are labelled shapes, not to scale. Okazaki fragments, primers, the intron and the poly(A) tail are much shorter here than in cells. Anticodons are shown with Watson-Crick pairing, although real tRNAs often pair at the third position by wobble. Hydrogen atoms are not drawn. Every source is listed in the References tab.</p>
+</div></section>
+
+<style>
+.refs h2{font-size:26px;font-weight:700}
+.refs h3{font-size:20px;font-weight:700;margin:30px 0 10px}
+.refs .lead{margin:10px 0 0;color:var(--mut);max-width:80ch}
+.cites{margin:0;padding-left:1.4em;display:grid;gap:9px;font-size:15px;max-width:96ch}
+.cites li{padding-left:4px;overflow-wrap:anywhere}
+.cites a,.ds a,.fr a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:2px}
+.ds{margin:0;padding-left:1.2em;display:grid;gap:10px;font-size:15px;max-width:96ch}
+.gl{border-collapse:collapse;font-size:15px;min-width:min(100%,520px)}
+.gl th,.gl td{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.gl thead th{font-size:14px;color:var(--mut)}
+.fr{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:15px}
+.fr span{display:block;color:var(--mut);font-size:14px}
+</style>
+<section class="band refs" id="refs" hidden><div class="wrap">
+  <h2 data-th="เอกสารอ้างอิง">References</h2>
+  <p class="lead" data-th="แหล่งที่มาของข้อเท็จจริง ตัวเลข และพิกัดโครงสร้างที่ใช้ในแบบจำลองทั้งสามแท็บ ตรวจสอบรายการบทความกับฐานข้อมูล PubMed แล้ว">Sources for the facts, numbers and structure coordinates used in the three tabs. Journal articles were checked against PubMed.</p>
+
+  <h3 data-th="แหล่งที่อ้างถึง (APA 7)">Cited sources (APA 7th)</h3>
+  <ol class="cites">
+    <li>Alberts, B., Heald, R., Johnson, A., Morgan, D., Raff, M., Roberts, K., &amp; Walter, P. (2022). <i>Molecular biology of the cell</i> (7th ed.). W. W. Norton &amp; Company.</li>
+    <li>Ban, N., Nissen, P., Hansen, J., Moore, P. B., &amp; Steitz, T. A. (2000). The complete atomic structure of the large ribosomal subunit at 2.4 Å resolution. <i>Science, 289</i>(5481), 905–920. <a href="https://doi.org/10.1126/science.289.5481.905" target="_blank" rel="noopener">https://doi.org/10.1126/science.289.5481.905</a></li>
+    <li>Burgers, P. M. J., &amp; Kunkel, T. A. (2017). Eukaryotic DNA replication fork. <i>Annual Review of Biochemistry, 86</i>, 417–438. <a href="https://doi.org/10.1146/annurev-biochem-061516-044709" target="_blank" rel="noopener">https://doi.org/10.1146/annurev-biochem-061516-044709</a></li>
+    <li>Cramer, P. (2019). Organization and regulation of gene transcription. <i>Nature, 573</i>(7772), 45–54. <a href="https://doi.org/10.1038/s41586-019-1517-4" target="_blank" rel="noopener">https://doi.org/10.1038/s41586-019-1517-4</a></li>
+    <li>Crick, F. H. C., Barnett, L., Brenner, S., &amp; Watts-Tobin, R. J. (1961). General nature of the genetic code for proteins. <i>Nature, 192</i>, 1227–1232. <a href="https://doi.org/10.1038/1921227a0" target="_blank" rel="noopener">https://doi.org/10.1038/1921227a0</a></li>
+    <li>Holley, R. W., Apgar, J., Everett, G. A., Madison, J. T., Marquisee, M., Merrill, S. H., Penswick, J. R., &amp; Zamir, A. (1965). Structure of a ribonucleic acid. <i>Science, 147</i>(3664), 1462–1465. <a href="https://doi.org/10.1126/science.147.3664.1462" target="_blank" rel="noopener">https://doi.org/10.1126/science.147.3664.1462</a></li>
+    <li>Jackson, R. J., Hellen, C. U., &amp; Pestova, T. V. (2010). The mechanism of eukaryotic translation initiation and principles of its regulation. <i>Nature Reviews Molecular Cell Biology, 11</i>(2), 113–127. <a href="https://doi.org/10.1038/nrm2838" target="_blank" rel="noopener">https://doi.org/10.1038/nrm2838</a></li>
+    <li>Khatter, H., Myasnikov, A. G., Natchiar, S. K., &amp; Klaholz, B. P. (2015). Structure of the human 80S ribosome. <i>Nature, 520</i>(7549), 640–645. <a href="https://doi.org/10.1038/nature14427" target="_blank" rel="noopener">https://doi.org/10.1038/nature14427</a></li>
+    <li>Kim, S. H., Suddath, F. L., Quigley, G. J., McPherson, A., Sussman, J. L., Wang, A. H., Seeman, N. C., &amp; Rich, A. (1974). Three-dimensional tertiary structure of yeast phenylalanine transfer RNA. <i>Science, 185</i>(4149), 435–440. <a href="https://doi.org/10.1126/science.185.4149.435" target="_blank" rel="noopener">https://doi.org/10.1126/science.185.4149.435</a></li>
+    <li>Kozak, M. (1987). An analysis of 5′-noncoding sequences from 699 vertebrate messenger RNAs. <i>Nucleic Acids Research, 15</i>(20), 8125–8148. <a href="https://doi.org/10.1093/nar/15.20.8125" target="_blank" rel="noopener">https://doi.org/10.1093/nar/15.20.8125</a></li>
+    <li>Lu, X.-J., &amp; Olson, W. K. (2003). 3DNA: A software package for the analysis, rebuilding and visualization of three-dimensional nucleic acid structures. <i>Nucleic Acids Research, 31</i>(17), 5108–5121. <a href="https://doi.org/10.1093/nar/gkg680" target="_blank" rel="noopener">https://doi.org/10.1093/nar/gkg680</a></li>
+    <li>Meselson, M., &amp; Stahl, F. W. (1958). The replication of DNA in <i>Escherichia coli</i>. <i>Proceedings of the National Academy of Sciences of the United States of America, 44</i>(7), 671–682. <a href="https://doi.org/10.1073/pnas.44.7.671" target="_blank" rel="noopener">https://doi.org/10.1073/pnas.44.7.671</a></li>
+    <li>Nirenberg, M. W., &amp; Matthaei, J. H. (1961). The dependence of cell-free protein synthesis in <i>E. coli</i> upon naturally occurring or synthetic polyribonucleotides. <i>Proceedings of the National Academy of Sciences of the United States of America, 47</i>(10), 1588–1602. <a href="https://doi.org/10.1073/pnas.47.10.1588" target="_blank" rel="noopener">https://doi.org/10.1073/pnas.47.10.1588</a></li>
+    <li>Nissen, P., Hansen, J., Ban, N., Moore, P. B., &amp; Steitz, T. A. (2000). The structural basis of ribosome activity in peptide bond synthesis. <i>Science, 289</i>(5481), 920–930. <a href="https://doi.org/10.1126/science.289.5481.920" target="_blank" rel="noopener">https://doi.org/10.1126/science.289.5481.920</a></li>
+    <li>Okazaki, R., Okazaki, T., Sakabe, K., Sugimoto, K., &amp; Sugino, A. (1968). Mechanism of DNA chain growth. I. Possible discontinuity and unusual secondary structure of newly synthesized chains. <i>Proceedings of the National Academy of Sciences of the United States of America, 59</i>(2), 598–605. <a href="https://doi.org/10.1073/pnas.59.2.598" target="_blank" rel="noopener">https://doi.org/10.1073/pnas.59.2.598</a></li>
+    <li>Proudfoot, N. J. (2011). Ending the message: Poly(A) signals then and now. <i>Genes &amp; Development, 25</i>(17), 1770–1782. <a href="https://doi.org/10.1101/gad.17268411" target="_blank" rel="noopener">https://doi.org/10.1101/gad.17268411</a></li>
+    <li>Rich, A., &amp; RajBhandary, U. L. (1976). Transfer RNA: Molecular structure, sequence, and properties. <i>Annual Review of Biochemistry, 45</i>, 805–860. <a href="https://doi.org/10.1146/annurev.bi.45.070176.004105" target="_blank" rel="noopener">https://doi.org/10.1146/annurev.bi.45.070176.004105</a></li>
+    <li>Shi, H., &amp; Moore, P. B. (2000). The crystal structure of yeast phenylalanine tRNA at 1.93 Å resolution: A classic structure revisited. <i>RNA, 6</i>(8), 1091–1105. <a href="https://doi.org/10.1017/s1355838200000364" target="_blank" rel="noopener">https://doi.org/10.1017/s1355838200000364</a></li>
+    <li>Spahn, C. M., Beckmann, R., Eswar, N., Penczek, P. A., Sali, A., Blobel, G., &amp; Frank, J. (2001). Structure of the 80S ribosome from <i>Saccharomyces cerevisiae</i>: tRNA-ribosome and subunit-subunit interactions. <i>Cell, 107</i>(3), 373–386. <a href="https://doi.org/10.1016/s0092-8674(01)00539-6" target="_blank" rel="noopener">https://doi.org/10.1016/s0092-8674(01)00539-6</a></li>
+    <li>Voorhees, R. M., Weixlbaumer, A., Loakes, D., Kelley, A. C., &amp; Ramakrishnan, V. (2009). Insights into substrate stabilization from snapshots of the peptidyl transferase center of the intact 70S ribosome. <i>Nature Structural &amp; Molecular Biology, 16</i>(5), 528–533. <a href="https://doi.org/10.1038/nsmb.1577" target="_blank" rel="noopener">https://doi.org/10.1038/nsmb.1577</a></li>
+    <li>Voss, N. R., Gerstein, M., Steitz, T. A., &amp; Moore, P. B. (2006). The geometry of the ribosomal polypeptide exit tunnel. <i>Journal of Molecular Biology, 360</i>(4), 893–906. <a href="https://doi.org/10.1016/j.jmb.2006.05.023" target="_blank" rel="noopener">https://doi.org/10.1016/j.jmb.2006.05.023</a></li>
+    <li>Wahl, M. C., Will, C. L., &amp; Lührmann, R. (2009). The spliceosome: Design principles of a dynamic RNP machine. <i>Cell, 136</i>(4), 701–718. <a href="https://doi.org/10.1016/j.cell.2009.02.009" target="_blank" rel="noopener">https://doi.org/10.1016/j.cell.2009.02.009</a></li>
+    <li>Watson, J. D., &amp; Crick, F. H. C. (1953). Molecular structure of nucleic acids: A structure for deoxyribose nucleic acid. <i>Nature, 171</i>(4356), 737–738. <a href="https://doi.org/10.1038/171737a0" target="_blank" rel="noopener">https://doi.org/10.1038/171737a0</a></li>
+    <li>Wilson, D. N., &amp; Doudna Cate, J. H. (2012). The structure and function of the eukaryotic ribosome. <i>Cold Spring Harbor Perspectives in Biology, 4</i>(5), Article a011536. <a href="https://doi.org/10.1101/cshperspect.a011536" target="_blank" rel="noopener">https://doi.org/10.1101/cshperspect.a011536</a></li>
+  </ol>
+
+  <h3 data-th="แหล่งข้อมูลพิกัดและข้อมูลอื่น">Coordinate and data sources</h3>
+  <ul class="ds">
+    <li><span data-th="รูปทรงอะตอมของนิวคลีโอไทด์: ชิ้นส่วน B-DNA และ RNA ของ 3DNA (Lu &amp; Olson, 2003) ต่อกันด้วยคำสั่ง fnab ของ PyMOL (open-source 3.1, Schrödinger) แล้วตรวจความยาวพันธะ (1.22–1.60 Å) มุมการบิดของน้ำตาล และระยะพันธะไฮโดรเจนก่อนใช้">Nucleotide atoms: 3DNA B-DNA and RNA fragments (Lu &amp; Olson, 2003), joined with PyMOL's fnab command (open-source 3.1, Schrödinger) and checked before use for bond lengths (1.22–1.60 Å), sugar pucker and hydrogen-bond distances.</span></li>
+    <li><span data-th="tRNA: PDB 1EHZ, tRNA-Phe ของยีสต์ จากผลึกเอกซ์เรย์ที่ความละเอียด 1.93 Å (Shi &amp; Moore, 2000) ใช้ตำแหน่ง P, C1′ และ N1/N3 ของเบสทั้ง 76 นิวคลีโอไทด์ รูปใบโคลเวอร์วาดจากคู่เบสชุดเดียวกัน ได้แก่ ก้านรับกรดอะมิโน 1–7:66–72 แขน D 10–13:22–25 แขนแอนติโคดอน 27–31:39–43 และแขน TΨC 49–53:61–65 (ระยะ C1′–C1′ ของทุกคู่ 10.2–10.9 Å)">tRNA: PDB 1EHZ, yeast tRNA-Phe, X-ray, 1.93 Å (Shi &amp; Moore, 2000). The P, C1′ and base N1/N3 positions of all 76 nucleotides are used. The cloverleaf is drawn from the same base pairs: acceptor stem 1–7:66–72, D arm 10–13:22–25, anticodon arm 27–31:39–43, TΨC arm 49–53:61–65 (every pair has a C1′–C1′ distance of 10.2–10.9 Å).</span> <a href="https://www.rcsb.org/structure/1EHZ" target="_blank" rel="noopener">1EHZ</a></li>
+    <li><span data-th="ไรโบโซม: PDB 4V5D, ไรโบโซม 70S ของ Thermus thermophilus ที่มี mRNA และ tRNA ในตำแหน่ง A, P, E จากผลึกเอกซ์เรย์ความละเอียด 3.5 Å (Voorhees et al., 2009) ใช้ (1) ตำแหน่งของ tRNA ทั้งสาม โดยวาง tRNA ของยีสต์ทับลงไป (RMSD 1.8–2.1 Å ที่ฟอสเฟตของก้าน) (2) ระยะระหว่างโคดอนในตำแหน่ง A และ P (15.7 Å) (3) ตำแหน่งศูนย์เพปทิดิลทรานสเฟอเรส (4) เส้นทางของอุโมงค์ทางออก ซึ่งลากผ่านช่องว่างในหน่วยย่อยใหญ่ ยาวประมาณ 102 Å และ (5) รูปร่างของหน่วยย่อย ซึ่งปั้นจากทรงรีเรียบ 24 และ 30 ชิ้นที่วางให้เข้ากับอะตอม P ของ rRNA และ Cα ของโปรตีน ทับซ้อนกับปริมาตรของอะตอมได้ 77–78% (intersection over union)">Ribosome: PDB 4V5D, <i>Thermus thermophilus</i> 70S ribosome with mRNA and A-, P- and E-site tRNAs, X-ray, 3.5 Å (Voorhees et al., 2009). Used for (1) the three tRNA positions, with the yeast tRNA superposed on each (RMSD 1.8–2.1 Å over stem phosphates); (2) the 15.7 Å spacing between the A- and P-site codons; (3) the peptidyl transferase centre; (4) the exit tunnel path, traced through empty space in the large subunit, about 102 Å long; and (5) the subunit shapes, sculpted from 24 and 30 smooth ellipsoids fitted to rRNA phosphorus and protein Cα atoms, which overlap the atoms' volume by 77–78% (intersection over union).</span> <a href="https://www.rcsb.org/structure/4V5D" target="_blank" rel="noopener">4V5D</a></li>
+    <li><span data-th="รหัสพันธุกรรม: ตารางรหัสมาตรฐาน (translation table 1) ของ NCBI">Genetic code: NCBI standard code, translation table 1 (The Genetic Codes, compiled by A. Elzanowski and J. Ostell).</span> <a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi" target="_blank" rel="noopener">The Genetic Codes</a></li>
+    <li><span data-th="การวาดภาพ 3 มิติ: three.js r128">3D drawing: three.js r128.</span></li>
+  </ul>
+
+  <h3 data-th="คำศัพท์อังกฤษ–ไทย">English–Thai glossary</h3>
+  <div style="overflow-x:auto"><table class="gl">
+    <thead><tr><th>English</th><th>ไทย</th></tr></thead>
+    <tbody>
+      <tr><td>DNA replication</td><td>การจำลองแบบของ DNA</td></tr>
+      <tr><td>Replication fork</td><td>ส้อมจำลอง</td></tr>
+      <tr><td>Leading strand · lagging strand</td><td>สายนำ · สายตาม</td></tr>
+      <tr><td>Okazaki fragment</td><td>ชิ้นโอคาซากิ</td></tr>
+      <tr><td>RNA primer</td><td>ไพรเมอร์ RNA</td></tr>
+      <tr><td>Helicase · primase · ligase</td><td>เฮลิเคส · ไพรเมส · ไลเกส</td></tr>
+      <tr><td>DNA polymerase</td><td>DNA พอลิเมอเรส</td></tr>
+      <tr><td>Semi-conservative replication</td><td>การจำลองแบบกึ่งอนุรักษ์</td></tr>
+      <tr><td>Transcription</td><td>การถอดรหัส</td></tr>
+      <tr><td>Template strand · coding strand</td><td>สายแม่แบบ · สายรหัส</td></tr>
+      <tr><td>Promoter · TATA box</td><td>โปรโมเตอร์ · กล่อง TATA</td></tr>
+      <tr><td>RNA polymerase II</td><td>RNA พอลิเมอเรส II</td></tr>
+      <tr><td>Exon · intron</td><td>เอกซอน · อินทรอน</td></tr>
+      <tr><td>Splicing · spliceosome</td><td>การตัดต่อ RNA · สไปลซิโอโซม</td></tr>
+      <tr><td>5′ cap · poly(A) tail</td><td>หมวก 5′ · หาง poly(A)</td></tr>
+      <tr><td>Translation</td><td>การแปลรหัส</td></tr>
+      <tr><td>Codon · anticodon</td><td>โคดอน · แอนติโคดอน</td></tr>
+      <tr><td>Transfer RNA (tRNA)</td><td>ทรานสเฟอร์อาร์เอ็นเอ (tRNA)</td></tr>
+      <tr><td>Cloverleaf (tRNA)</td><td>โครงสร้างรูปใบโคลเวอร์</td></tr>
+      <tr><td>Acceptor stem · anticodon arm</td><td>ก้านรับกรดอะมิโน · แขนแอนติโคดอน</td></tr>
+      <tr><td>Ribosome · small subunit · large subunit</td><td>ไรโบโซม · หน่วยย่อยเล็ก · หน่วยย่อยใหญ่</td></tr>
+      <tr><td>A, P and E sites</td><td>ตำแหน่ง A, P และ E</td></tr>
+      <tr><td>Peptide bond</td><td>พันธะเพปไทด์</td></tr>
+      <tr><td>Peptidyl transferase centre</td><td>ศูนย์เพปทิดิลทรานสเฟอเรส</td></tr>
+      <tr><td>Exit tunnel</td><td>อุโมงค์ทางออก</td></tr>
+      <tr><td>Release factor</td><td>ปัจจัยปลดปล่อย</td></tr>
+      <tr><td>Polysome</td><td>พอลิโซม</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 data-th="อ่านเพิ่มเติม">Further reading</h3>
+  <ul class="fr">
+    <li><a href="https://pdb101.rcsb.org/motm/3" target="_blank" rel="noopener">PDB-101 Molecule of the Month: DNA Polymerase</a><span data-th="บทความสั้นพร้อมภาพจากฐานข้อมูลโครงสร้างโปรตีน (ภาษาอังกฤษ)">Short illustrated article from the Protein Data Bank (English).</span></li>
+    <li><a href="https://pdb101.rcsb.org/motm/40" target="_blank" rel="noopener">PDB-101 Molecule of the Month: RNA Polymerase</a><span data-th="บทความสั้นพร้อมภาพ (ภาษาอังกฤษ)">Short illustrated article (English).</span></li>
+    <li><a href="https://pdb101.rcsb.org/motm/15" target="_blank" rel="noopener">PDB-101 Molecule of the Month: Transfer RNA</a><span data-th="รูปตัว L ของ tRNA และ tRNA ในไรโบโซม (ภาษาอังกฤษ)">The L shape of tRNA and tRNA in the ribosome (English).</span></li>
+    <li><a href="https://pdb101.rcsb.org/motm/10" target="_blank" rel="noopener">PDB-101 Molecule of the Month: Ribosomal Subunits</a><span data-th="หน่วยย่อยของไรโบโซม (ภาษาอังกฤษ)">The two ribosomal subunits (English).</span></li>
+    <li><a href="https://openstax.org/books/biology-2e/pages/14-introduction" target="_blank" rel="noopener">OpenStax Biology 2e, Chapter 14: DNA Structure and Function</a><span data-th="ตำราเปิดฟรี (Clark, Douglas &amp; Choi, 2018) บทเรื่องการจำลอง DNA">Free open textbook (Clark, Douglas &amp; Choi, 2018); DNA replication.</span></li>
+    <li><a href="https://openstax.org/books/biology-2e/pages/15-introduction" target="_blank" rel="noopener">OpenStax Biology 2e, Chapter 15: Genes and Proteins</a><span data-th="การถอดรหัส การดัดแปลง RNA และการแปลรหัส">Transcription, RNA processing and translation.</span></li>
+    <li><a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi" target="_blank" rel="noopener">NCBI: The Genetic Codes</a><span data-th="ตารางรหัสพันธุกรรมมาตรฐานและแบบอื่น ๆ">Standard and alternative genetic code tables.</span></li>
+    <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK21054/" target="_blank" rel="noopener">Molecular Biology of the Cell, 4th edition (NCBI Bookshelf)</a><span data-th="ตำราฉบับปี 2002 ค้นหาเนื้อหาได้ผ่านช่องค้นหาของ NCBI Bookshelf">2002 edition; searchable through the NCBI Bookshelf search box.</span></li>
+  </ul>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const TPL = {"G":{"a":[[1,"P",-0.356,1.83,-9.218],[1,"OP1",-0.311,2.587,-10.489],[1,"OP2",-1.334,0.722,-9.156],[1,"C5'",2.021,2.128,-8.156],[1,"O5'",1.105,1.277,-8.869],[1,"C4'",2.726,1.337,-7.072],[1,"O4'",1.986,1.334,-5.817],[1,"C3'",2.952,-0.145,-7.37],[1,"O3'",4.21,-0.536,-6.832],[1,"C2'",1.848,-0.868,-6.598],[1,"C1'",1.913,-0.002,-5.344],[1,"N1",0.233,0.007,-0.533],[1,"C2",1.516,0.154,-1.023],[1,"N2",2.476,0.326,-0.111],[1,"N3",1.811,0.131,-2.321],[1,"C4",0.709,-0.053,-3.095],[1,"C5",-0.599,-0.208,-2.7],[1,"C6",-0.914,-0.183,-1.317],[1,"O6",-2.01,-0.302,-0.775],[1,"N7",-1.43,-0.372,-3.807],[1,"C8",-0.606,-0.312,-4.826],[1,"N9",0.711,-0.119,-4.472],[2,"P",-0.356,-1.866,9.218],[2,"OP1",-0.311,-2.623,10.489],[2,"OP2",-1.334,-0.758,9.156],[2,"C5'",2.021,-2.164,8.156],[2,"O5'",1.105,-1.313,8.869],[2,"C4'",2.726,-1.373,7.072],[2,"O4'",1.986,-1.37,5.817],[2,"C3'",2.952,0.109,7.37],[2,"O3'",4.21,0.5,6.832],[2,"C2'",1.848,0.832,6.598],[2,"C1'",1.913,-0.034,5.344],[2,"N1",0.711,0.083,4.472],[2,"C2",0.897,-0.008,3.095],[2,"O2",2.04,-0.181,2.657],[2,"N3",-0.186,0.097,2.282],[2,"C4",-1.409,0.284,2.796],[2,"N4",-2.433,0.38,1.963],[2,"C5",-1.621,0.381,4.21],[2,"C6",-0.526,0.274,5.004]],"b":[[0,1],[0,2],[0,4],[3,4],[3,5],[5,6],[5,7],[6,10],[7,8],[7,9],[9,10],[10,21],[11,12],[11,17],[12,13],[12,14],[14,15],[15,16],[15,21],[16,17],[16,19],[17,18],[19,20],[20,21],[22,23],[22,24],[22,26],[25,26],[25,27],[27,28],[27,29],[28,32],[29,30],[29,31],[31,32],[32,33],[33,34],[33,40],[34,35],[34,36],[36,37],[37,38],[37,39],[39,40]]},"A":{"a":[[1,"P",-0.356,1.83,-9.218],[1,"OP1",-0.311,2.587,-10.488],[1,"OP2",-1.334,0.722,-9.156],[1,"C5'",2.021,2.128,-8.156],[1,"O5'",1.105,1.277,-8.869],[1,"C4'",2.726,1.337,-7.072],[1,"O4'",1.986,1.334,-5.817],[1,"C3'",2.952,-0.145,-7.37],[1,"O3'",4.21,-0.536,-6.832],[1,"C2'",1.848,-0.868,-6.598],[1,"C1'",1.913,-0.002,-5.344],[1,"N1",0.158,-0.002,-0.514],[1,"C2",1.38,0.136,-1.027],[1,"N3",1.758,0.125,-2.286],[1,"C4",0.7,-0.055,-3.102],[1,"C5",-0.604,-0.21,-2.728],[1,"C6",-0.881,-0.18,-1.35],[1,"N6",-2.113,-0.319,-0.841],[1,"N7",-1.415,-0.372,-3.843],[1,"C8",-0.589,-0.31,-4.841],[1,"N9",0.711,-0.119,-4.472],[2,"P",-0.356,-1.866,9.218],[2,"OP1",-0.311,-2.623,10.489],[2,"OP2",-1.334,-0.758,9.156],[2,"C5'",2.021,-2.164,8.156],[2,"O5'",1.105,-1.313,8.869],[2,"C4'",2.726,-1.373,7.072],[2,"O4'",1.986,-1.37,5.818],[2,"C3'",2.952,0.109,7.37],[2,"O3'",4.21,0.5,6.832],[2,"C2'",1.849,0.832,6.598],[2,"C1'",1.913,-0.034,5.344],[2,"N1",0.71,0.083,4.472],[2,"C2",0.911,-0.009,3.116],[2,"O2",2.01,-0.179,2.617],[2,"N3",-0.226,0.105,2.339],[2,"C4",-1.513,0.298,2.797],[2,"O4",-2.454,0.385,2.004],[2,"C5",-1.622,0.382,4.234],[2,"C7",-2.989,0.592,4.816],[2,"C6",-0.533,0.275,5.013]],"b":[[0,1],[0,2],[0,4],[3,4],[3,5],[5,6],[5,7],[6,10],[7,8],[7,9],[9,10],[10,20],[11,12],[11,16],[12,13],[13,14],[14,15],[14,20],[15,16],[15,18],[16,17],[18,19],[19,20],[21,22],[21,23],[21,25],[24,25],[24,26],[26,27],[26,28],[27,31],[28,29],[28,30],[30,31],[31,32],[32,33],[32,40],[33,34],[33,35],[35,36],[36,37],[36,38],[38,39],[38,40]]},"T":{"a":[[1,"P",-0.356,1.83,-9.218],[1,"OP1",-0.311,2.587,-10.489],[1,"OP2",-1.334,0.722,-9.156],[1,"C5'",2.021,2.128,-8.156],[1,"O5'",1.105,1.277,-8.869],[1,"C4'",2.726,1.337,-7.072],[1,"O4'",1.986,1.334,-5.817],[1,"C3'",2.952,-0.145,-7.369],[1,"O3'",4.21,-0.536,-6.832],[1,"C2'",1.848,-0.868,-6.598],[1,"C1'",1.913,-0.002,-5.344],[1,"N1",0.711,-0.119,-4.472],[1,"C2",0.911,-0.027,-3.116],[1,"O2",2.01,0.143,-2.617],[1,"N3",-0.226,-0.141,-2.338],[1,"C4",-1.513,-0.334,-2.797],[1,"O4",-2.454,-0.421,-2.004],[1,"C5",-1.622,-0.418,-4.234],[1,"C7",-2.989,-0.628,-4.815],[1,"C6",-0.533,-0.311,-5.013],[2,"P",-0.356,-1.866,9.218],[2,"OP1",-0.311,-2.623,10.489],[2,"OP2",-1.334,-0.758,9.156],[2,"C5'",2.021,-2.164,8.156],[2,"O5'",1.105,-1.313,8.869],[2,"C4'",2.726,-1.373,7.072],[2,"O4'",1.986,-1.37,5.817],[2,"C3'",2.952,0.109,7.37],[2,"O3'",4.21,0.5,6.832],[2,"C2'",1.848,0.832,6.598],[2,"C1'",1.913,-0.034,5.344],[2,"N1",0.159,-0.034,0.514],[2,"C2",1.38,-0.172,1.027],[2,"N3",1.758,-0.161,2.286],[2,"C4",0.7,0.019,3.103],[2,"C5",-0.604,0.174,2.728],[2,"C6",-0.881,0.144,1.351],[2,"N6",-2.113,0.283,0.841],[2,"N7",-1.415,0.336,3.843],[2,"C8",-0.589,0.274,4.841],[2,"N9",0.711,0.083,4.473]],"b":[[0,1],[0,2],[0,4],[3,4],[3,5],[5,6],[5,7],[6,10],[7,8],[7,9],[9,10],[10,11],[11,12],[11,19],[12,13],[12,14],[14,15],[15,16],[15,17],[17,18],[17,19],[20,21],[20,22],[20,24],[23,24],[23,25],[25,26],[25,27],[26,30],[27,28],[27,29],[29,30],[30,40],[31,32],[31,36],[32,33],[33,34],[34,35],[34,40],[35,36],[35,38],[36,37],[38,39],[39,40]]},"C":{"a":[[1,"P",-0.356,1.83,-9.218],[1,"OP1",-0.311,2.587,-10.489],[1,"OP2",-1.334,0.722,-9.156],[1,"C5'",2.021,2.128,-8.156],[1,"O5'",1.105,1.277,-8.869],[1,"C4'",2.726,1.337,-7.072],[1,"O4'",1.986,1.334,-5.817],[1,"C3'",2.952,-0.145,-7.37],[1,"O3'",4.21,-0.536,-6.832],[1,"C2'",1.848,-0.868,-6.598],[1,"C1'",1.913,-0.002,-5.344],[1,"N1",0.711,-0.119,-4.472],[1,"C2",0.897,-0.028,-3.095],[1,"O2",2.04,0.145,-2.657],[1,"N3",-0.186,-0.133,-2.282],[1,"C4",-1.409,-0.32,-2.796],[1,"N4",-2.433,-0.416,-1.963],[1,"C5",-1.621,-0.417,-4.21],[1,"C6",-0.526,-0.31,-5.004],[2,"P",-0.356,-1.866,9.218],[2,"OP1",-0.311,-2.623,10.489],[2,"OP2",-1.334,-0.758,9.156],[2,"C5'",2.021,-2.164,8.156],[2,"O5'",1.105,-1.313,8.869],[2,"C4'",2.726,-1.373,7.072],[2,"O4'",1.986,-1.37,5.817],[2,"C3'",2.952,0.109,7.37],[2,"O3'",4.21,0.5,6.832],[2,"C2'",1.848,0.832,6.598],[2,"C1'",1.913,-0.034,5.344],[2,"N1",0.233,-0.043,0.533],[2,"C2",1.516,-0.19,1.023],[2,"N2",2.476,-0.362,0.111],[2,"N3",1.811,-0.167,2.321],[2,"C4",0.709,0.017,3.095],[2,"C5",-0.599,0.172,2.7],[2,"C6",-0.914,0.147,1.317],[2,"O6",-2.01,0.266,0.775],[2,"N7",-1.43,0.336,3.807],[2,"C8",-0.606,0.276,4.826],[2,"N9",0.711,0.083,4.472]],"b":[[0,1],[0,2],[0,4],[3,4],[3,5],[5,6],[5,7],[6,10],[7,8],[7,9],[9,10],[10,11],[11,12],[11,18],[12,13],[12,14],[14,15],[15,16],[15,17],[17,18],[19,20],[19,21],[19,23],[22,23],[22,24],[24,25],[24,26],[25,29],[26,27],[26,28],[28,29],[29,40],[30,31],[30,36],[31,32],[31,33],[33,34],[34,35],[34,40],[35,36],[35,38],[36,37],[38,39],[39,40]]}};
+const $ = id => document.getElementById(id);
+const stage = $('stage');
+const DEG = Math.PI / 180, TW = -36 * DEG, RISE = 3.375;
+const COMP = {A:'T', T:'A', G:'C', C:'G'};
+const BCOL = {A:'#e4572e', T:'#f2b134', G:'#2a9d5c', C:'#3f7fd9', U:'#c2459b'};
+const SUGC = '#b8a5ec', GLYC = '#eef1f4', PCOL = '#ff9a3c', OCOL = '#ff4d42', HBC = '#a8ecff';
+const KCOL = {par:'#cfd8e0', new:'#2ec4b6', pri:'#ff4d8d', rna:'#f59bc5', intr:'#8d7f8c', trna:'#8fd16a'};
+const RNAK = new Set(['pri', 'rna', 'intr', 'trna']);
+const PUR = {A:true, G:true};
+const PERIM = {pur:['N1','C2','N3','C4','N9','C8','N7','C5','C6'], pyr:['N1','C2','N3','C4','C5','C6']};
+const EXO = {A:[['C6','N6']], G:[['C6','O6'],['C2','N2']], C:[['C2','O2'],['C4','N4']], T:[['C2','O2'],['C4','O4'],['C5','C7']], U:[['C2','O2'],['C4','O4']]};
+const HBP = {
+  G:[[1,'O6',2,'N4'],[1,'N1',2,'N3'],[1,'N2',2,'O2']],
+  C:[[2,'O6',1,'N4'],[2,'N1',1,'N3'],[2,'N2',1,'O2']],
+  A:[[1,'N6',2,'O4'],[1,'N1',2,'N3']],
+  T:[[2,'N6',1,'O4'],[2,'N1',1,'N3']]
+};
+const SAMPLE = 'GCCACCATGGCTTGCAAGgtaagtactaacttgcagTGGGAATTCTAAAATAAA';
+const PROM = 'GCTATAAAAGGC', DOWN = 'CTGTCA';
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ease = q => q <= 0 ? 0 : q >= 1 ? 1 : q < .5 ? 2 * q * q : 1 - ((-2 * q + 2) ** 2) / 2;
+const c01 = x => Math.max(0, Math.min(1, x));
+
+/* genetic code (standard table) */
+const CODE = {};
+{ const B = 'UCAG', A = 'FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG'; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) CODE[B[i] + B[j] + B[k]] = A[16 * i + 4 * j + k]; }
+const AAI = {A:['Ala','Alanine','อะลานีน','np'], R:['Arg','Arginine','อาร์จินีน','bas'], N:['Asn','Asparagine','แอสพาราจีน','pol'], D:['Asp','Aspartic acid','กรดแอสพาร์ติก','acid'], C:['Cys','Cysteine','ซิสเทอีน','pol'], Q:['Gln','Glutamine','กลูตามีน','pol'], E:['Glu','Glutamic acid','กรดกลูตามิก','acid'], G:['Gly','Glycine','ไกลซีน','np'], H:['His','Histidine','ฮิสทิดีน','bas'], I:['Ile','Isoleucine','ไอโซลิวซีน','np'], L:['Leu','Leucine','ลิวซีน','np'], K:['Lys','Lysine','ไลซีน','bas'], M:['Met','Methionine','เมไทโอนีน','np'], F:['Phe','Phenylalanine','ฟีนิลอะลานีน','np'], P:['Pro','Proline','โพรลีน','np'], S:['Ser','Serine','เซรีน','pol'], T:['Thr','Threonine','ทรีโอนีน','pol'], W:['Trp','Tryptophan','ทริปโตเฟน','np'], Y:['Tyr','Tyrosine','ไทโรซีน','pol'], V:['Val','Valine','วาลีน','np']};
+const ACOL = {np:'#f4a261', pol:'#90be6d', acid:'#ef476f', bas:'#4cc9f0'};
+const ACLS = {en:{np:'nonpolar', pol:'polar', acid:'acidic (negative)', bas:'basic (positive)'}, th:{np:'ไม่มีขั้ว', pol:'มีขั้ว', acid:'เป็นกรด (ประจุลบ)', bas:'เป็นเบส (ประจุบวก)'}};
+
+/* ---------- words ---------- */
+const NAME = {en:{A:'Adenine', T:'Thymine', G:'Guanine', C:'Cytosine', U:'Uracil'}, th:{A:'อะดีนีน', T:'ไทมีน', G:'กัวนีน', C:'ไซโทซีน', U:'ยูราซิล'}};
+const T2 = (en, th) => ({en, th});
+const LAB = {
+  parent:T2('Parental DNA', 'DNA ต้นแบบ'), hel:T2('Helicase (CMG)', 'เฮลิเคส (CMG)'), topo:T2('Topoisomerase', 'โทโพไอโซเมอเรส'), rpa:T2('RPA', 'RPA'),
+  prim:T2('Primase (Pol α)', 'ไพรเมส (Pol α)'), pole:T2('DNA pol ε', 'DNA พอลิเมอเรส ε'), pold:T2('DNA pol δ', 'DNA พอลิเมอเรส δ'), pcna:T2('PCNA clamp', 'วงแหวน PCNA'),
+  fen1:T2('FEN1 + RNase H2', 'FEN1 + RNase H2'), lig:T2('DNA ligase I', 'DNA ไลเกส I'), lead:T2('Leading strand', 'สายนำ'), lag:T2('Lagging strand', 'สายตาม'),
+  okaz:T2('Okazaki fragment', 'ชิ้นโอคาซากิ'), primer:T2('RNA primer', 'ไพรเมอร์ RNA'), nick:T2('Nick', 'รอยแยก (nick)'), dau:T2('Old strand + new strand', 'สายเดิม + สายใหม่'),
+  tata:T2('Promoter: TATA box', 'โปรโมเตอร์: กล่อง TATA'), tss:T2('+1 start', 'จุดเริ่ม +1'), coding:T2('Coding strand', 'สายรหัส'), template:T2('Template strand', 'สายแม่แบบ'),
+  tfiid:T2('TFIID (TBP)', 'TFIID (TBP)'), pol2:T2('RNA polymerase II', 'RNA พอลิเมอเรส II'), hybrid:T2('RNA–DNA hybrid', 'RNA–DNA hybrid'), pre:T2('pre-mRNA', 'pre-mRNA'),
+  cap:T2('5′ cap (m⁷G)', 'หมวก 5′ (m⁷G)'), capase:T2('Capping enzymes', 'เอนไซม์เติมหมวก'), signal:T2('AAUAAA signal', 'สัญญาณ AAUAAA'), cpsf:T2('Cleavage factors', 'ปัจจัยตัดสาย'),
+  pap:T2('Poly(A) polymerase', 'พอลิ(A) พอลิเมอเรส'), polyA:T2('Poly(A) tail', 'หาง poly(A)'), exon1:T2('Exon 1', 'เอกซอน 1'), exon2:T2('Exon 2', 'เอกซอน 2'), intron:T2('Intron', 'อินทรอน'),
+  gu:T2('5′ splice site GU', 'ตำแหน่งตัดต่อ 5′ (GU)'), branch:T2('Branch point A', 'จุดแยกสาขา A'), ag:T2('3′ splice site AG', 'ตำแหน่งตัดต่อ 3′ (AG)'), splice:T2('Spliceosome', 'สไปลซิโอโซม'), lariat:T2('Lariat', 'บ่วง (lariat)'),
+  mature:T2('Mature mRNA', 'mRNA ที่สมบูรณ์'), start:T2('Start codon', 'โคดอนเริ่มต้น'), stop:T2('Stop codon', 'โคดอนหยุด'), small:T2('40S subunit', 'หน่วยย่อย 40S'), large:T2('60S subunit', 'หน่วยย่อย 60S'),
+  eifs:T2('eIFs', 'eIF'), eef1a:T2('eEF1A', 'eEF1A'), eef2:T2('eEF2', 'eEF2'), erf:T2('eRF1', 'eRF1'), trna:T2('tRNA', 'tRNA'), anti:T2('Anticodon', 'แอนติโคดอน'), chain:T2('Polypeptide', 'พอลิเพปไทด์'),
+  mrna:T2('mRNA', 'mRNA'), utr5:T2('5′ UTR', "5′ UTR"), utr3:T2('3′ UTR', '3′ UTR'),
+  head:T2('40S head', 'ส่วนหัวของ 40S'), body:T2('40S body', 'ส่วนลำตัวของ 40S'), plat:T2('Platform', 'แท่น (platform)'), beak:T2('Beak', 'จะงอย (beak)'), shoul:T2('Shoulder', 'ไหล่ (shoulder)'),
+  cp:T2('Central protuberance', 'ส่วนนูนกลาง'), l1:T2('L1 stalk', 'ก้าน L1'), pst:T2('P stalk', 'ก้าน P'), exit:T2('Exit tunnel', 'ทางออกของอุโมงค์'), ptc:T2('Peptidyl transferase centre', 'ศูนย์เพปทิดิลทรานสเฟอเรส'),
+  armAcc:T2('Acceptor stem + CCA', 'ก้านรับกรดอะมิโน + CCA'), armD:T2('D arm', 'แขน D'), armAc:T2('Anticodon arm', 'แขนแอนติโคดอน'), armVar:T2('Variable loop', 'ห่วงแปรผัน'), armT:T2('TΨC arm', 'แขน TΨC')
+};
+const END = {en:e => e + ' end', th:e => 'ปลาย ' + e};
+
+const INFO = {
+  hel:[T2('CMG helicase', 'เฮลิเคส CMG'), T2('Cdc45–MCM–GINS. Its ring of six MCM proteins encircles the leading-strand template and moves along it 3′→5′, using ATP to split the base pairs and open the replication fork.', 'ประกอบด้วย Cdc45, MCM และ GINS วงแหวนโปรตีน MCM 6 หน่วยคล้องรอบสายแม่แบบของสายนำ และเคลื่อนไปตามสายในทิศ 3′ ไป 5′ โดยใช้ ATP แยกคู่เบสออกเพื่อเปิดส้อมจำลอง (replication fork)'), '#ffb703'],
+  topo:[T2('Topoisomerase', 'โทโพไอโซเมอเรส'), T2('Unwinding at the fork over-twists the DNA ahead of it. Topoisomerase cuts the backbone, lets the twist relax, then reseals it.', 'การคลายเกลียวที่ส้อมทำให้ DNA ด้านหน้าบิดแน่นขึ้น โทโพไอโซเมอเรสตัดสายแกนชั่วคราว ปล่อยให้แรงบิดคลายออก แล้วเชื่อมกลับ'), '#8ecae6'],
+  rpa:[T2('RPA (single-strand binding protein)', 'RPA (โปรตีนจับ DNA สายเดี่ยว)'), T2('Coats exposed single-stranded DNA so it cannot pair back or fold on itself, and protects it until it is copied.', 'เกาะบน DNA สายเดี่ยวที่เปิดออก ป้องกันไม่ให้กลับมาจับคู่หรือพับตัว และปกป้องสายไว้จนกว่าจะถูกจำลอง'), '#cdb4db'],
+  prim:[T2('DNA polymerase α–primase', 'DNA พอลิเมอเรสแอลฟา-ไพรเมส'), T2('Primase makes a short RNA primer (about 10 nucleotides) and polymerase α adds a little DNA to it. The leading strand needs one primer; every Okazaki fragment needs its own.', 'ไพรเมสสร้างไพรเมอร์ RNA สั้น ๆ (ประมาณ 10 นิวคลีโอไทด์) แล้วพอลิเมอเรสแอลฟาต่อ DNA อีกเล็กน้อย สายนำต้องการไพรเมอร์เพียงตัวเดียว ส่วนชิ้นโอคาซากิทุกชิ้นต้องมีไพรเมอร์ของตัวเอง'), '#ff8fab'],
+  pole:[T2('DNA polymerase ε', 'DNA พอลิเมอเรสเอปไซลอน (ε)'), T2('Copies the leading strand continuously, 5′→3′, toward the fork. Its 3′→5′ exonuclease proofreads and removes most wrong bases.', 'สร้างสายนำอย่างต่อเนื่องในทิศ 5′ ไป 3′ เข้าหาส้อม มีฤทธิ์เอกโซนิวคลีเอสทิศ 3′ ไป 5′ ใช้ตรวจแก้และตัดเบสที่ใส่ผิดออก'), '#4cc9f0'],
+  pold:[T2('DNA polymerase δ', 'DNA พอลิเมอเรสเดลตา (δ)'), T2('Copies the lagging strand in Okazaki fragments, 5′→3′, away from the fork. It also proofreads, and it pushes the primer of the next fragment aside so it can be cut off.', 'สร้างสายตามเป็นชิ้นโอคาซากิในทิศ 5′ ไป 3′ ออกห่างจากส้อม มีการตรวจแก้เช่นกัน และดันไพรเมอร์ของชิ้นถัดไปให้ยกขึ้นเพื่อให้ถูกตัดออก'), '#4895ef'],
+  pcna:[T2('PCNA sliding clamp', 'วงแหวน PCNA (sliding clamp)'), T2('A ring of three identical proteins that encircles the DNA and slides along it, holding the polymerase on so it can copy long stretches without falling off.', 'วงแหวนโปรตีน 3 หน่วยที่คล้องรอบ DNA และเลื่อนไปตามสาย ยึดพอลิเมอเรสไว้ให้สร้างสายได้ยาวโดยไม่หลุดออก'), '#f4a261'],
+  fen1:[T2('FEN1 and RNase H2', 'FEN1 และ RNase H2'), T2('RNase H2 breaks down RNA paired with DNA, and FEN1 cuts off the primer flap that polymerase δ has pushed up. The gap is then filled with DNA.', 'RNase H2 ย่อย RNA ที่จับคู่อยู่กับ DNA ส่วน FEN1 ตัดแฉกไพรเมอร์ที่พอลิเมอเรสเดลตาดันขึ้นมา จากนั้นช่องว่างถูกเติมด้วย DNA'), '#e76f51'],
+  lig:[T2('DNA ligase I', 'DNA ไลเกส I'), T2('Seals the nick between neighbouring fragments by making the missing phosphodiester bond, using energy from ATP.', 'เชื่อมรอยแยก (nick) ระหว่างชิ้นที่อยู่ติดกันโดยสร้างพันธะฟอสโฟไดเอสเทอร์ที่ขาดไป ใช้พลังงานจาก ATP'), '#90be6d'],
+  tfiid:[T2('TFIID (with TBP)', 'TFIID (มี TBP)'), T2('A general transcription factor. Its TATA-binding protein grips the TATA box in the minor groove and bends the DNA sharply (bend not shown), marking where RNA polymerase II will start.', 'ปัจจัยการถอดรหัสทั่วไป โปรตีน TBP ในนั้นจับกล่อง TATA ทางร่องเล็กและทำให้ DNA โค้งงอมาก (ไม่ได้แสดงการโค้ง) เป็นการบอกตำแหน่งที่ RNA พอลิเมอเรส II จะเริ่มทำงาน'), '#ffd166'],
+  pol2:[T2('RNA polymerase II', 'RNA พอลิเมอเรส II'), T2('Transcribes protein-coding genes in eukaryotes. It holds about 12–14 bp of DNA open, reads the template strand 3′→5′ and builds RNA 5′→3′. Unlike DNA polymerase, it needs no primer.', 'ถอดรหัสยีนที่สร้างโปรตีนในยูแคริโอต เปิดสาย DNA ไว้ประมาณ 12–14 คู่เบส อ่านสายแม่แบบในทิศ 3′ ไป 5′ และสร้าง RNA ในทิศ 5′ ไป 3′ ต่างจาก DNA พอลิเมอเรสตรงที่ไม่ต้องใช้ไพรเมอร์'), '#4cc9f0'],
+  capase:[T2('Capping enzymes', 'เอนไซม์เติมหมวก'), T2('Add 7-methylguanosine to the RNA 5′ end through a 5′–5′ triphosphate bridge, soon after the 5′ end leaves the polymerase.', 'เติม 7-เมทิลกัวโนซีนที่ปลาย 5′ ของ RNA ผ่านสะพานไตรฟอสเฟตแบบ 5′–5′ ไม่นานหลังจากปลาย 5′ ออกจากพอลิเมอเรส'), '#f4a261'],
+  cap:[T2('5′ cap (m⁷G)', 'หมวก 5′ (m⁷G)'), T2('A 7-methylguanosine joined backwards, 5′ to 5′, through three phosphates. It protects the mRNA from being broken down from the 5′ end, helps export from the nucleus, and is where the ribosome first binds.', '7-เมทิลกัวโนซีนที่ต่อกลับด้านแบบ 5′ กับ 5′ ผ่านหมู่ฟอสเฟต 3 หมู่ ช่วยป้องกัน mRNA ไม่ให้ถูกย่อยจากปลาย 5′ ช่วยการส่งออกจากนิวเคลียส และเป็นจุดที่ไรโบโซมเข้าจับครั้งแรก'), '#2a9d5c'],
+  cpsf:[T2('Cleavage factors (CPSF, CstF)', 'ปัจจัยตัดสาย (CPSF, CstF)'), T2('CPSF recognises the AAUAAA signal in the RNA, and the RNA is cut 10–30 nucleotides further downstream (here at the end of the gene region).', 'CPSF จดจำสัญญาณ AAUAAA บน RNA แล้ว RNA ถูกตัดที่ตำแหน่งถัดลงไป 10–30 นิวคลีโอไทด์ (ในแบบจำลองนี้ตัดที่ปลายส่วนยีน)'), '#e76f51'],
+  pap:[T2('Poly(A) polymerase', 'พอลิ(A) พอลิเมอเรส'), T2('Adds adenines to the new 3′ end without using a template: about 200 in mammals.', 'เติมอะดีนีนที่ปลาย 3′ ใหม่โดยไม่ใช้แม่แบบ ในสัตว์เลี้ยงลูกด้วยนมประมาณ 200 ตัว'), '#90be6d'],
+  splice:[T2('Spliceosome', 'สไปลซิโอโซม (spliceosome)'), T2('Five snRNPs (U1, U2, U4, U5, U6) and many proteins. U1 pairs with the 5′ splice site and U2 with the branch point; RNA within the spliceosome carries out the cutting and joining.', 'ประกอบด้วย snRNP 5 ชนิด (U1, U2, U4, U5, U6) และโปรตีนอีกมาก U1 จับคู่กับตำแหน่งตัดต่อด้าน 5′ U2 จับกับจุดแยกสาขา และ RNA ในสไปลซิโอโซมเป็นตัวตัดและเชื่อมสาย'), '#cdb4db'],
+  small:[T2('Small subunit (40S)', 'หน่วยย่อยเล็ก (40S)'), T2('Holds the mRNA in a channel through its neck, between the head and the body, and checks that each codon pairs correctly with the tRNA anticodon. Its parts are named like a figure: head, beak, body, shoulder and platform. Made of 18S rRNA and about 33 proteins.', 'ยึด mRNA ไว้ในช่องที่คอระหว่างส่วนหัวกับส่วนลำตัว และตรวจว่าโคดอนจับคู่กับแอนติโคดอนของ tRNA ถูกต้อง ส่วนต่าง ๆ ตั้งชื่อตามรูปร่าง ได้แก่ ส่วนหัว จะงอย ส่วนลำตัว ไหล่ และแท่น ประกอบด้วย rRNA 18S และโปรตีนประมาณ 33 ชนิด'), '#ffcf5c'],
+  large:[T2('Large subunit (60S)', 'หน่วยย่อยใหญ่ (60S)'), T2('Contains the peptidyl transferase centre where peptide bonds form. The catalyst is 28S rRNA, so the ribosome is a ribozyme. The new chain leaves through a tunnel about 10 nm long that runs through this subunit. Other landmarks: the central protuberance, the L1 stalk beside the E site and the P stalk that recruits elongation factors. Sites: A takes the incoming tRNA, P holds the tRNA with the chain, E holds the empty tRNA before it leaves.', 'มีศูนย์เพปทิดิลทรานสเฟอเรสซึ่งเป็นที่เกิดพันธะเพปไทด์ ตัวเร่งคือ rRNA 28S ไรโบโซมจึงเป็นไรโบไซม์ สายพอลิเพปไทด์ใหม่ออกทางอุโมงค์ยาวประมาณ 10 nm ที่ผ่านหน่วยย่อยนี้ จุดสังเกตอื่น ได้แก่ ส่วนนูนกลาง ก้าน L1 ข้างตำแหน่ง E และก้าน P ที่ดึงปัจจัยการต่อสายเข้ามา ตำแหน่ง A รับ tRNA ที่เข้ามา ตำแหน่ง P ยึด tRNA ที่มีสายพอลิเพปไทด์ ตำแหน่ง E ยึด tRNA ว่างก่อนออกไป'), '#7fb2ff'],
+  eifs:[T2('Initiation factors (eIFs)', 'ปัจจัยเริ่มต้น (eIF)'), T2('Help the small subunit bind the 5′ cap, bring the initiator Met-tRNA, and scan to the start codon.', 'ช่วยให้หน่วยย่อยเล็กเข้าจับหมวก 5′ นำ tRNA เริ่มต้นที่มีเมไทโอนีนเข้ามา และเลื่อนหาโคดอนเริ่มต้น'), '#ffd6a5'],
+  eef1a:[T2('eEF1A', 'eEF1A'), T2('Brings each aminoacyl-tRNA to the A site with GTP. GTP is split only when the codon and anticodon match, which helps accuracy.', 'นำ tRNA ที่มีกรดอะมิโนเข้าสู่ตำแหน่ง A พร้อม GTP  GTP จะถูกสลายเมื่อโคดอนกับแอนติโคดอนจับคู่ถูกต้องเท่านั้น ช่วยให้แปลรหัสได้แม่นยำ'), '#ffd166'],
+  eef2:[T2('eEF2', 'eEF2'), T2('Uses GTP to move the ribosome one codon along the mRNA (translocation).', 'ใช้ GTP เลื่อนไรโบโซมไปตาม mRNA หนึ่งโคดอน (translocation)'), '#ffadad'],
+  erf:[T2('eRF1 (release factor)', 'eRF1 (ปัจจัยปลดปล่อย)'), T2('Shaped like a tRNA. It recognises all three stop codons in the A site and, with eRF3, makes the ribosome cut the finished chain from the last tRNA.', 'มีรูปร่างคล้าย tRNA จดจำโคดอนหยุดได้ทั้งสามแบบในตำแหน่ง A และทำงานร่วมกับ eRF3 ให้ไรโบโซมตัดสายพอลิเพปไทด์ออกจาก tRNA ตัวสุดท้าย'), '#ef476f']
+};
+
+const UI = {
+  en:{play:'Play', pause:'Pause', step:(i, n) => `Step ${i} of ${n}`},
+  th:{play:'เล่น', pause:'หยุด', step:(i, n) => `ขั้นที่ ${i} จาก ${n}`}
+};
+const WARN = {
+  len:T2('Use 12 to 60 letters of A, T, G, C.', 'ใช้ตัวอักษร A, T, G, C จำนวน 12 ถึง 60 ตัว'),
+  gtag:T2('The intron should start with gt and end with ag.', 'อินทรอนควรขึ้นต้นด้วย gt และลงท้ายด้วย ag'),
+  more:T2('Only the first lowercase stretch is treated as an intron.', 'ใช้เฉพาะตัวพิมพ์เล็กช่วงแรกเป็นอินทรอน'),
+  noAUG:T2('There is no AUG start codon in the mature mRNA, so the Translation tab has nothing to translate.', 'mRNA ที่สมบูรณ์ไม่มีโคดอนเริ่มต้น AUG แท็บการแปลรหัสจึงไม่มีอะไรให้แปล'),
+  noStop:T2('No in-frame stop codon: translation stops at the end of the mRNA without release.', 'ไม่มีโคดอนหยุดในกรอบการอ่าน การแปลรหัสจึงหยุดที่ปลาย mRNA โดยไม่มีการปลดปล่อย'),
+  long:T2('Only the first 12 codons are animated.', 'แสดงการแปลรหัสเฉพาะ 12 โคดอนแรก')
+};
+
+/* ---------- gene ---------- */
+function parseGene(raw) {
+  const s = raw.replace(/[^ACGTacgt]/g, '');
+  const g = {raw:s, dna:s.toUpperCase(), n:s.length, intron:null, branch:-1, warn:[], err:null};
+  if (s.length < 12 || s.length > 60) { g.err = 'len'; return g; }
+  const m = /[acgt]+/.exec(s);
+  if (m) {
+    g.intron = [m.index, m.index + m[0].length - 1];
+    if (/[acgt]/.test(s.slice(g.intron[1] + 1))) g.warn.push('more');
+    const it = m[0];
+    if (!(it.startsWith('gt') && it.endsWith('ag'))) g.warn.push('gtag');
+    for (let i = it.length - 5; i >= 3; i--) if (it[i] === 'a') { g.branch = i; break; }
+    if (g.branch < 0) g.branch = Math.max(1, it.length - 4);
+  }
+  const inI = k => g.intron && k >= g.intron[0] && k <= g.intron[1];
+  g.mmap = []; let mat = '';
+  for (let k = 0; k < s.length; k++) if (!inI(k)) { g.mmap.push(k); mat += s[k].toUpperCase(); }
+  g.mature = mat.replace(/T/g, 'U');
+  g.cds0 = g.mature.indexOf('AUG'); g.codons = []; g.aas = []; g.stop = false;
+  if (g.cds0 < 0) g.warn.push('noAUG');
+  else {
+    for (let i = g.cds0; i + 3 <= g.mature.length; i += 3) {
+      const cd = g.mature.substr(i, 3), aa = CODE[cd];
+      if (g.codons.length >= 12) { g.warn.push('long'); break; }
+      g.codons.push(cd);
+      if (aa === '*') { g.stop = true; break; }
+      g.aas.push(aa);
+    }
+    if (!g.stop && !g.warn.includes('long')) g.warn.push('noStop');
+  }
+  g.sig = g.dna.indexOf('AATAAA');
+  return g;
+}
+
+/* ---------- three.js helpers ---------- */
+let V, UPV, RY, mtx, qt, sv, dv, mv, Q0, col, BX, BXr;
+function stickM(a, b, r) { dv.subVectors(b, a); const len = dv.length() || 1e-6; qt.setFromUnitVectors(UPV, dv.multiplyScalar(1 / len)); mv.addVectors(a, b).multiplyScalar(.5); sv.set(r, len, r); return mtx.compose(mv, qt, sv); }
+function ballM(p, r) { sv.set(r, r, r); return mtx.compose(p, Q0, sv); }
+function strF(x, y, k, twist, out) { out.copy(BX).setPosition(x, y, 0); if (twist) out.multiply(RY.makeRotationY(TW * k)); return out; }
+const _pa = [], _qa = [];
+function lerpM(A, B, q, out) {
+  if (q <= 0) return out.copy(A); if (q >= 1) return out.copy(B);
+  const [pa, pb, sa] = _pa, [qa, qb] = _qa;
+  A.decompose(pa, qa, sa); B.decompose(pb, qb, sa);
+  pa.lerp(pb, q); qa.slerp(qb, q);
+  return out.compose(pa, qa, sa.set(1, 1, 1));
+}
+class Rail {
+  constructor(pts, n0) {
+    const cv = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+    const M = Math.max(4, Math.ceil(cv.getLength() / .6));
+    const P = cv.getSpacedPoints(M), T = [], N = [], S = [0];
+    for (let i = 0; i <= M; i++) {
+      const a = P[Math.max(0, i - 1)], b = P[Math.min(M, i + 1)];
+      T.push(new THREE.Vector3().subVectors(b, a).normalize());
+      if (i) S.push(S[i - 1] + P[i].distanceTo(P[i - 1]));
+    }
+    const n = n0.clone().addScaledVector(T[0], -n0.dot(T[0])).normalize(), q = new THREE.Quaternion();
+    N.push(n.clone());
+    for (let i = 1; i <= M; i++) { q.setFromUnitVectors(T[i - 1], T[i]); n.applyQuaternion(q); n.addScaledVector(T[i], -n.dot(T[i])).normalize(); N.push(n.clone()); }
+    this.P = P; this.T = T; this.N = N; this.S = S; this.M = M; this.L = S[M];
+  }
+  at(s) {
+    const {P, T, N, S, M} = this;
+    if (s <= 0) return {p:P[0].clone().addScaledVector(T[0], s), t:T[0].clone(), n:N[0].clone()};
+    if (s >= this.L) return {p:P[M].clone().addScaledVector(T[M], s - this.L), t:T[M].clone(), n:N[M].clone()};
+    let lo = 0, hi = M;
+    while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (S[mid] <= s) lo = mid; else hi = mid; }
+    const f = (s - S[lo]) / ((S[hi] - S[lo]) || 1);
+    const t = T[lo].clone().lerp(T[hi], f).normalize(), n = N[lo].clone().lerp(N[hi], f);
+    n.addScaledVector(t, -n.dot(t)).normalize();
+    return {p:P[lo].clone().lerp(P[hi], f), t, n};
+  }
+  frame(s, k, rev, twist, out) {
+    const a = this.at(s);
+    if (rev) a.t.negate();
+    const b = new THREE.Vector3().crossVectors(a.t, a.n);
+    out.makeBasis(a.n, a.t.clone().negate(), b).setPosition(a.p);
+    if (twist) out.multiply(RY.makeRotationY(TW * k));
+    return out;
+  }
+}
+const qz = (t, out) => out.setFromUnitVectors(new THREE.Vector3(0, 0, 1), t.clone().normalize());
+
+function slab(pts, th) {
+  const k = pts.length, c = new THREE.Vector3();
+  pts.forEach(p => c.add(p)); c.multiplyScalar(1 / k);
+  const nr = new THREE.Vector3();
+  for (let i = 0; i < k; i++) { const a = pts[i], b = pts[(i + 1) % k]; nr.x += (a.y - b.y) * (a.z + b.z); nr.y += (a.z - b.z) * (a.x + b.x); nr.z += (a.x - b.x) * (a.y + b.y); }
+  nr.normalize();
+  const u = new THREE.Vector3().subVectors(pts[0], c); u.addScaledVector(nr, -u.dot(nr)).normalize();
+  const v = new THREE.Vector3().crossVectors(nr, u);
+  const p2 = pts.map(p => { const d = p.clone().sub(c); return new THREE.Vector2(d.dot(u), d.dot(v)); });
+  const tris = THREE.ShapeUtils.triangulateShape(p2, []);
+  const h = th / 2, top = pts.map(p => p.clone().addScaledVector(nr, h)), bot = pts.map(p => p.clone().addScaledVector(nr, -h));
+  const pos = [], push = (...vs) => vs.forEach(q => pos.push(q.x, q.y, q.z));
+  tris.forEach(([a, b, d]) => { push(top[a], top[b], top[d]); push(bot[a], bot[d], bot[b]); });
+  for (let i = 0; i < k; i++) { const j = (i + 1) % k; push(top[i], bot[i], bot[j], top[i], bot[j], top[j]); }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.computeVertexNormals();
+  if (nr.y < 0) nr.negate();
+  return {g, c, nr};
+}
+function mergeParts(parts) {
+  const pos = [], nor = [], cl = [], c = new THREE.Color();
+  for (const [g0, hex] of parts) {
+    const g = g0.index ? g0.toNonIndexed() : g0;
+    if (!g.attributes.normal) g.computeVertexNormals();
+    const p = g.attributes.position.array, nn = g.attributes.normal.array;
+    c.set(hex);
+    for (let i = 0; i < p.length; i++) { pos.push(p[i]); nor.push(nn[i]); }
+    for (let i = 0; i < p.length / 3; i++) cl.push(c.r, c.g, c.b);
+  }
+  const out = new THREE.BufferGeometry();
+  out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  out.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  out.setAttribute('color', new THREE.Float32BufferAttribute(cl, 3));
+  out.computeBoundingSphere();
+  return out;
+}
+const SIDE = {};
+function atomsOf(bp, side) {
+  const key = bp + side;
+  if (!SIDE[key]) { const m = new Map(); for (const [sn, nm, x, y, z] of TPL[bp].a) if (sn === side) m.set(nm, new THREE.Vector3(x, y, z)); SIDE[key] = m; }
+  return SIDE[key];
+}
+function o2pos(A) {
+  const c1 = A.get("C1'"), c2 = A.get("C2'"), c3 = A.get("C3'"), o3 = A.get("O3'");
+  const bis = new THREE.Vector3().subVectors(c2, c1).normalize().add(new THREE.Vector3().subVectors(c2, c3).normalize()).normalize();
+  const nrm = new THREE.Vector3().subVectors(c1, c2).cross(new THREE.Vector3().subVectors(c3, c2)).normalize();
+  if (new THREE.Vector3().subVectors(o3, c3).dot(nrm) < 0) nrm.negate();
+  return c2.clone().addScaledVector(bis, 1.42 * Math.cos(54.75 * DEG)).addScaledVector(nrm, 1.42 * Math.sin(54.75 * DEG));
+}
+const NG = new Map();
+function nucGeo(bp, side, kind) {
+  const key = bp + side + kind;
+  if (NG.has(key)) return NG.get(key);
+  const A = atomsOf(bp, side), rna = RNAK.has(kind), P = nm => A.get(nm);
+  let b = side === 1 ? bp : COMP[bp]; if (rna && b === 'T') b = 'U';
+  const parts = [];
+  const cyl = (a, c, r, hex) => parts.push([G.cyl.clone().applyMatrix4(stickM(a, c, r)), hex]);
+  const ball = (p, r, hex) => parts.push([G.sph.clone().applyMatrix4(ballM(p, r)), hex]);
+  const sg = slab(["C1'", "C2'", "C3'", "C4'", "O4'"].map(P), .4); parts.push([sg.g, SUGC]);
+  const bs = slab(PERIM[PUR[b] ? 'pur' : 'pyr'].map(P), .7); parts.push([bs.g, BCOL[b]]);
+  EXO[b].forEach(([r, x]) => { cyl(P(r), P(x), .3, BCOL[b]); ball(P(x), .3, BCOL[b]); });
+  cyl(P("C1'"), P(PUR[b] ? 'N9' : 'N1'), .3, GLYC);
+  const kc = KCOL[kind];
+  cyl(P("C4'"), P("C5'"), .26, kc); cyl(P("C5'"), P("O5'"), .26, kc); cyl(P("O5'"), P('P'), .26, kc); cyl(P("C3'"), P("O3'"), .26, kc);
+  ball(P("C5'"), .26, kc); ball(P("O5'"), .26, kc); ball(P("O3'"), .26, kc);
+  ball(P('P'), 1.0, PCOL);
+  if (rna) { const o = o2pos(A); cyl(P("C2'"), o, .28, OCOL); ball(o, .5, OCOL); }
+  const res = {g:mergeParts(parts), P:P('P').clone(), O3:P("O3'").clone(), bc:bs.c.clone(), nr:bs.nr.clone(), b};
+  NG.set(key, res);
+  return res;
+}
+let HBL = null;
+function hbLocal() {
+  HBL = {};
+  for (const bp of 'ATGC') HBL[bp] = HBP[bp].map(([s1, a1, s2, a2]) => [atomsOf(bp, s1).get(a1), atomsOf(bp, s2).get(a2)]);
+}
+function letterMat(ch) {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 128;
+  const x = cv.getContext('2d');
+  x.font = '700 92px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.lineWidth = 16; x.lineJoin = 'round'; x.strokeStyle = 'rgba(6,10,14,.92)'; x.strokeText(ch, 64, 70);
+  x.fillStyle = '#ffffff'; x.fillText(ch, 64, 70);
+  return new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv), transparent:true, depthWrite:false});
+}
+function textSprite(lines, size, colors, junk) {
+  const fs = 48, pad = 10, cv = document.createElement('canvas'), x = cv.getContext('2d');
+  x.font = `700 ${fs}px Arial, Helvetica, sans-serif`;
+  const w = Math.ceil(Math.max(...lines.map(l => x.measureText(l).width)) + pad * 2), lh = fs * 1.12, h = Math.ceil(lines.length * lh + pad * 2);
+  cv.width = w; cv.height = h;
+  x.font = `700 ${fs}px Arial, Helvetica, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
+  lines.forEach((l, i) => { const y = pad + lh * (i + .5); x.lineWidth = 9; x.strokeStyle = 'rgba(6,10,14,.92)'; x.strokeText(l, w / 2, y); x.fillStyle = (colors && colors[i]) || '#ffffff'; x.fillText(l, w / 2, y); });
+  const tex = new THREE.CanvasTexture(cv), mat = new THREE.SpriteMaterial({map:tex, transparent:true, depthWrite:false});
+  if (junk) junk.push(tex, mat);
+  const sp = new THREE.Sprite(mat), k = size / lh;
+  sp.scale.set(w * k, h * k, 1);
+  return sp;
+}
+const PM = {};
+function pmat(hex, op) { const key = hex + op; if (!PM[key]) PM[key] = new THREE.MeshStandardMaterial({color:hex, transparent:true, opacity:op, roughness:.6, depthWrite:false}); return PM[key]; }
+
+/* ---------- scene records ---------- */
+function newScene(id) { const sc = {id, group:new THREE.Group(), nucs:[], prot:{}, pools:{}, junk:[], labels:[]}; sc.group.visible = false; root.add(sc.group); return sc; }
+function mkNuc(sc, bp, side, kind, role, extra) {
+  const ng = nucGeo(bp, side, kind);
+  const mesh = new THREE.Mesh(ng.g, M.nuc); mesh.matrixAutoUpdate = false; mesh.visible = false;
+  const sp = new THREE.Sprite(M.letter[ng.b]); sp.position.copy(ng.bc).addScaledVector(ng.nr, 1.05); sp.scale.set(1.3, 1.3, 1); mesh.add(sp);
+  const rec = Object.assign({mesh, bp, side, kind, role, ng, F:new THREE.Matrix4(), vis:false}, extra || {});
+  mesh.userData.pick = () => ({t:'nuc', rec});
+  sc.group.add(mesh); sc.nucs.push(rec);
+  return rec;
+}
+function setKind(rec, kind) {
+  if (rec.kind === kind) return;
+  rec.kind = kind; rec.ng = nucGeo(rec.bp, rec.side, kind); rec.mesh.geometry = rec.ng.g;
+  const sp = rec.mesh.children[0]; sp.material = M.letter[rec.ng.b]; sp.position.copy(rec.ng.bc).addScaledVector(rec.ng.nr, 1.05);
+}
+function place(rec, F) { rec.F.copy(F); rec.mesh.matrix.copy(F); rec.mesh.matrixWorldNeedsUpdate = true; rec.vis = true; rec.mesh.visible = true; }
+const wP = (rec, out) => out.copy(rec.ng.P).applyMatrix4(rec.F);
+const wB = (rec, out) => out.copy(rec.ng.bc).applyMatrix4(rec.F);
+function blob(sc, id, hex, op, geo, big) {
+  const m = new THREE.Mesh(geo || G.blob, pmat(hex, op)); m.visible = false; m.renderOrder = 3;
+  m.userData.pick = () => ({t:'prot', id}); m.userData.big = !!big;
+  sc.group.add(m); sc.prot[id] = m; return m;
+}
+function show(m, p, r, q) { m.position.copy(p); if (typeof r === 'number') m.scale.setScalar(Math.max(r, 1e-3)); else m.scale.copy(r); if (q) m.quaternion.copy(q); else m.quaternion.identity(); m.visible = true; }
+function pool(sc, id, n, hex, op) { const a = []; for (let i = 0; i < n; i++) { const m = blob(sc, id, hex, op); delete sc.prot[id]; a.push(m); } sc.pools[id] = a; return a; }
+function hideAll(sc) {
+  sc.nucs.forEach(r => { r.vis = false; r.mesh.visible = false; });
+  Object.values(sc.prot).forEach(m => { m.visible = false; });
+  Object.values(sc.pools).forEach(a => a.forEach(m => { m.visible = false; }));
+}
+function mkCap(sc) {
+  const ng = nucGeo('G', 1, 'rna');
+  const grp = new THREE.Group(); grp.matrixAutoUpdate = false; grp.visible = false;
+  const m = new THREE.Mesh(ng.g, M.nuc); grp.add(m);
+  const sp = new THREE.Sprite(M.letter.G); sp.position.copy(ng.bc).addScaledVector(ng.nr, 1.05); sp.scale.set(1.3, 1.3, 1); m.add(sp);
+  const ph = [0, 1].map(() => { const s = new THREE.Mesh(G.sph, M.phos); s.scale.setScalar(1.0); grp.add(s); return s; });
+  m.userData.pick = () => ({t:'prot', id:'cap'}); ph.forEach(s => { s.userData.pick = m.userData.pick; });
+  sc.group.add(grp);
+  return {grp, m, ph, ng};
+}
+const CAPL = new THREE.Matrix4();
+function placeCap(cap, rec) {
+  const F = rec.F, P0 = rec.ng.P;
+  const a = new THREE.Vector3(P0.x, P0.y + 2.3, P0.z), b = new THREE.Vector3(P0.x, P0.y + 4.6, P0.z);
+  CAPL.makeRotationX(Math.PI).setPosition(P0.x - cap.ng.P.x * 1, P0.y + 6.9 + cap.ng.P.y, P0.z + cap.ng.P.z);
+  cap.m.matrixAutoUpdate = false; cap.m.matrix.copy(CAPL); cap.m.matrixWorldNeedsUpdate = true;
+  cap.ph[0].position.copy(a); cap.ph[1].position.copy(b);
+  cap.grp.matrix.copy(F); cap.grp.matrixWorldNeedsUpdate = true; cap.grp.visible = true;
+}
+
+/* ---------- REPLICATION ---------- */
+function buildRep(g) {
+  const sc = newScene('rep');
+  const W = g.dna, N = W.length, X0 = -(N - 1) * RISE / 2, Lf = 12, J = Math.ceil(N / Lf);
+  const e = j => Math.min(N - 1, (j + 1) * Lf - 1), s0 = j => j * Lf, frag = k => Math.floor(k / Lf);
+  const Wr = [], Cr = [], Ld = [], Lg = [];
+  for (let k = 0; k < N; k++) {
+    Wr.push(mkNuc(sc, W[k], 1, 'par', 'W', {k}));
+    Cr.push(mkNuc(sc, W[k], 2, 'par', 'C', {k}));
+    Ld.push(mkNuc(sc, W[k], 1, k < 4 ? 'pri' : 'new', 'lead', {k, pri:k < 4}));
+    const j = frag(k), pri = e(j) - k < 4;
+    Lg.push(mkNuc(sc, W[k], 2, pri ? 'pri' : 'new', 'lag', {k, j, pri}));
+  }
+  const P = sc.prot;
+  blob(sc, 'hel', INFO.hel[2], .6, G.tor); blob(sc, 'topo', INFO.topo[2], .45);
+  blob(sc, 'prim', INFO.prim[2], .6); blob(sc, 'prim2', INFO.prim[2], .6); P.prim2.userData.pick = () => ({t:'prot', id:'prim'});
+  blob(sc, 'pole', INFO.pole[2], .38); blob(sc, 'pold', INFO.pold[2], .38);
+  blob(sc, 'pcna', INFO.pcna[2], .75, G.tor); blob(sc, 'pcna2', INFO.pcna[2], .75, G.tor); P.pcna2.userData.pick = () => ({t:'prot', id:'pcna'});
+  blob(sc, 'fen1', INFO.fen1[2], .7); blob(sc, 'lig', INFO.lig[2], .7);
+  const rpa = pool(sc, 'rpa', 18, INFO.rpa[2], .7);
+  const F2 = Math.min(12, N), ext = .5, e0 = e(0);
+  const vp = j => Math.max(F2, Math.min(e(j) + 2, N));
+  let vEnd = N + 2.5;
+  for (let j = 1; j < J; j++) vEnd = Math.max(vEnd, vp(j) + 1 + Math.max(0, e(j) - 4 - s0(j)) * ext + .8);
+  const tOfV = v => 3 + c01((v - F2) / (vEnd - F2));
+  const fAt = t => t <= 0 ? 0 : t <= 1 ? F2 * ease(t) : t <= 3 ? F2 : t <= 4 ? Math.min(N, F2 + (vEnd - F2) * (t - 3)) : N + 16 * ease(c01(t - 4));
+  const tL = [], tG = [], tConv = [], tSeal = [];
+  for (let k = 0; k < N; k++) {
+    if (k < 4) tL[k] = 1 + (k + 1) / 5;
+    else if (k <= F2 - 3) tL[k] = 2 + (k - 3) / Math.max(1, F2 - 5);
+    else tL[k] = tOfV(k + 3);
+    const j = frag(k), ej = e(j);
+    if (j === 0) tG[k] = ej - k < 4 ? 1 + (ej - k + 1) / 5 : 2 + (ej - 4 - k + 1) / Math.max(2, ej - 2);
+    else tG[k] = ej - k < 4 ? tOfV(vp(j) + (ej - k) * .25) : tOfV(vp(j) + 1 + (ej - 4 - k) * ext);
+    tConv[k] = Infinity;
+  }
+  for (let j = 0; j < J - 1; j++) {
+    for (let k = Math.max(s0(j), e(j) - 3); k <= e(j); k++) tConv[k] = 4 + (j + (e(j) - k + 1) / 5) / (J - 1);
+    tSeal[j] = 5 + (j + .7) / (J - 1);
+  }
+  const F = new THREE.Matrix4(), F2m = new THREE.Matrix4(), tv = new THREE.Vector3(), tv2 = new THREE.Vector3(), q4 = new THREE.Quaternion();
+  sc.bounds = {x0:X0 - 14, x1:X0 + (N - 1) * RISE + 14, y0:-38, y1:38};
+  // per-nucleotide slider: every new nucleotide (primer RNA included) appears at its own time
+  { const ev = []; for (let k = 0; k < N; k++) ev.push([tL[k], 0, k], [tG[k], 1, k]);
+    ev.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    let last = -1; for (const e of ev) { if (e[0] < last + .004) e[0] = last + .004; last = e[0]; (e[1] ? tG : tL)[e[2]] = e[0]; } }
+  sc.counts = [...tL, ...tG].sort((a, b) => a - b);
+  sc.zero = Math.max(0, sc.counts[0] - .02);
+  sc.cntText = (n, t) => { const l = tL.filter(x => x <= t + 1e-9).length, gg = tG.filter(x => x <= t + 1e-9).length; return T2(`New nucleotides: ${n} of ${2 * N} (leading ${l}, lagging ${gg})`, `นิวคลีโอไทด์ใหม่: ${n} จาก ${2 * N} (สายนำ ${l} สายตาม ${gg})`); };
+  sc.cntName = T2('New nucleotides', 'นิวคลีโอไทด์ใหม่');
+  sc.steps = [
+    T2s('Parental DNA', 'A stretch of your gene as double-stranded DNA. The two strands are antiparallel. Replication uses each strand as a template for a new one. Animal chromosomes start replicating from thousands of origins; this view follows one fork moving right.', 'DNA ต้นแบบ', 'ส่วนหนึ่งของยีนของคุณในรูป DNA สายคู่ สองสายวางตัวสวนทางกัน การจำลอง DNA ใช้แต่ละสายเป็นแม่แบบในการสร้างสายใหม่ โครโมโซมของสัตว์เริ่มจำลองจากจุดเริ่มต้นหลายพันจุด ภาพนี้ติดตามส้อมจำลองหนึ่งส้อมที่เคลื่อนไปทางขวา'),
+    T2s('Helicase unwinds the DNA', 'The CMG helicase rings the leading-strand template and moves along it 3′→5′, unzipping the base pairs into a replication fork. Topoisomerase works ahead of the fork to relieve the twisting strain. RPA proteins coat the exposed single strands so they stay apart.', 'เฮลิเคสคลายเกลียว DNA', 'เฮลิเคส CMG คล้องรอบสายแม่แบบของสายนำและเคลื่อนไปตามสายในทิศ 3′ ไป 5′ แยกคู่เบสออกจนเกิดส้อมจำลอง (replication fork) โทโพไอโซเมอเรสทำงานอยู่ด้านหน้าส้อมเพื่อคลายแรงบิด โปรตีน RPA เกาะบนสายเดี่ยวที่เปิดออกเพื่อไม่ให้กลับมาจับกัน'),
+    T2s('Primase lays RNA primers', 'DNA polymerases cannot start a strand on their own; they only add to an existing 3′ end. Primase (with DNA polymerase α) makes short RNA primers, shown in pink: one to start the leading strand and one for each lagging-strand fragment. Note the U in RNA opposite A.', 'ไพรเมสสร้างไพรเมอร์ RNA', 'DNA พอลิเมอเรสเริ่มสายใหม่เองไม่ได้ ทำได้เพียงต่อนิวคลีโอไทด์ที่ปลาย 3′ ที่มีอยู่แล้ว ไพรเมส (ร่วมกับ DNA พอลิเมอเรสแอลฟา) จึงสร้างไพรเมอร์ RNA สั้น ๆ (สีชมพู) หนึ่งตัวเพื่อเริ่มสายนำ และหนึ่งตัวสำหรับแต่ละชิ้นของสายตาม สังเกตว่า RNA ใช้ U ตรงข้าม A'),
+    T2s('Polymerases start copying', 'DNA polymerase ε, held on by the PCNA clamp, extends the leading strand 5′→3′ toward the fork. On the other template, DNA polymerase δ extends its primer 5′→3′ away from the fork, making the first Okazaki fragment. New DNA is teal.', 'พอลิเมอเรสเริ่มสร้างสายใหม่', 'DNA พอลิเมอเรสเอปไซลอน (ε) ซึ่งมีวงแหวน PCNA ยึดไว้ ต่อสายนำในทิศ 5′ ไป 3′ เข้าหาส้อม บนแม่แบบอีกสาย DNA พอลิเมอเรสเดลตา (δ) ต่อไพรเมอร์ในทิศ 5′ ไป 3′ ออกห่างจากส้อม ได้เป็นชิ้นโอคาซากิชิ้นแรก DNA ที่สร้างใหม่แสดงเป็นสีเขียวน้ำทะเล'),
+    T2s('Leading and lagging strands', 'The leading strand grows continuously. The lagging strand is made in pieces: each time the fork exposes enough template, primase lays a new primer and polymerase δ makes another Okazaki fragment. In animal cells these fragments are about 100–200 nucleotides long; here they are 12.', 'สายนำและสายตาม', 'สายนำยาวขึ้นอย่างต่อเนื่อง ส่วนสายตามสร้างเป็นชิ้น ๆ ทุกครั้งที่ส้อมเปิดแม่แบบได้มากพอ ไพรเมสจะสร้างไพรเมอร์ใหม่ และพอลิเมอเรสเดลตาสร้างชิ้นโอคาซากิอีกชิ้น ในเซลล์สัตว์ชิ้นโอคาซากิยาวประมาณ 100–200 นิวคลีโอไทด์ ในแบบจำลองนี้ยาว 12'),
+    T2s('Primers replaced with DNA', 'When polymerase δ reaches the previous fragment, it pushes that fragment\'s RNA primer up as a flap. FEN1 cuts the flap off (RNase H2 also removes RNA), and the gap is filled with DNA. The primer at the start of the leading strand and the newest lagging primer stay pink: they are replaced later, by the machinery of the neighbouring fork and the next fragment.', 'แทนที่ไพรเมอร์ด้วย DNA', 'เมื่อพอลิเมอเรสเดลตาเคลื่อนมาถึงชิ้นก่อนหน้า จะดันไพรเมอร์ RNA ของชิ้นนั้นให้ยกขึ้นเป็นแฉก FEN1 ตัดแฉกนั้นออก (RNase H2 ช่วยกำจัด RNA ด้วย) แล้วช่องว่างถูกเติมด้วย DNA ไพรเมอร์ที่จุดเริ่มของสายนำและไพรเมอร์ล่าสุดของสายตามยังเป็นสีชมพู เพราะจะถูกแทนที่ภายหลังโดยกลไกของส้อมข้างเคียงและชิ้นถัดไป'),
+    T2s('Ligase seals the nicks', 'Between fragments there is a nick: a missing phosphodiester bond. DNA ligase I seals each one using ATP, so the lagging strand becomes one continuous strand.', 'ไลเกสเชื่อมรอยแยก', 'ระหว่างชิ้นมีรอยแยก (nick) คือพันธะฟอสโฟไดเอสเทอร์ที่ขาดไป DNA ไลเกส I เชื่อมแต่ละรอยโดยใช้ ATP สายตามจึงกลายเป็นสายต่อเนื่องสายเดียว'),
+    T2s('Two daughter DNA molecules', 'Each new double helix has one parental strand (grey) and one new strand (teal). This semi-conservative replication was shown by Meselson and Stahl in 1958.', 'ได้ DNA ลูกสองโมเลกุล', 'เกลียวคู่ใหม่แต่ละโมเลกุลมีสายเดิม 1 สาย (สีเทา) และสายใหม่ 1 สาย (สีเขียวน้ำทะเล) เรียกว่าการจำลองแบบกึ่งอนุรักษ์ (semi-conservative) ซึ่ง Meselson และ Stahl แสดงให้เห็นในปี 1958')
+  ];
+  sc.update = t => {
+    hideAll(sc);
+    const f = fAt(t), XF = X0 + f * RISE, len = Math.max(80, XF - X0 + 30);
+    const mkR = sg => new Rail([V(XF, 0, 0), V(XF - 6, 3.5 * sg, 0), V(XF - 16, 11 * sg, 0), V(XF - 32, 20 * sg, 0), V(XF - 50, 22 * sg, 0), V(XF - len, 22 * sg, 0)], UPV);
+    const LR = f > 0 ? mkR(1) : null, GR = f > 0 ? mkR(-1) : null;
+    let leadEnd = -1;
+    for (let k = 0; k < N; k++) {
+      if (k >= f) { strF(X0 + k * RISE, 0, k, true, F); place(Wr[k], F); place(Cr[k], F); continue; }
+      const s = (f - k) * RISE;
+      LR.frame(s, k, true, true, F); place(Cr[k], F);
+      if (t >= tL[k]) { place(Ld[k], F); leadEnd = Math.max(leadEnd, k); }
+      GR.frame(s, k, true, true, F2m); place(Wr[k], F2m);
+      if (t >= tG[k]) { setKind(Lg[k], Lg[k].pri && t < tConv[k] ? 'pri' : 'new'); place(Lg[k], F2m); }
+    }
+    const lag = [];
+    for (let k = N - 1; k >= 0; k--) { lag.push(Lg[k]); const j = frag(k); if (k === s0(j) && j > 0 && !(t >= tSeal[j - 1])) lag.push(null); }
+    const pairs = [];
+    for (let k = 0; k < N; k++) { if (k >= f) pairs.push([Wr[k], Cr[k]]); else { pairs.push([Ld[k], Cr[k]], [Wr[k], Lg[k]]); } }
+    const labels = [];
+    const at = (R, k) => R.at((f - k) * RISE);
+    if (t > .1 && t < 4.02 && f > .5) { const a = at(LR, f - 1.3); show(P.hel, a.p, 12, qz(a.t, q4)); labels.push(['hel', a.p.clone(), [1, 1], 'prot']); }
+    if (t > .3 && t < 4.02 && f + 7 < N - .5) { tv.set(X0 + (f + 7) * RISE, 0, 0); show(P.topo, tv, V(8, 13, 11)); labels.push(['topo', tv.clone().add(V(0, 12, 0)), [1, 1], 'prot']); }
+    let ri = 0;
+    for (let k = Math.min(N - 1, Math.floor(f) - 2); k >= 0 && ri < rpa.length && f < N; k--) {
+      if (Lg[k].vis || (k % 3)) continue;
+      wP(Wr[k], tv); show(rpa[ri++], tv, V(3.4, 3.4, 3.4));
+      if (ri === 1) labels.push(['rpa', tv.clone(), [0, -1], 'prot']);
+    }
+    if (t > 1 && t <= 2.02) {
+      const a = at(LR, 1.5); show(P.prim, a.p.clone().add(V(0, 7, 4)), V(6, 5, 5)); labels.push(['prim', a.p.clone().add(V(0, 10, 4)), [-1, 1], 'prot']);
+      const b = at(GR, e0 - 1.5); show(P.prim2, b.p.clone().add(V(0, -7, 4)), V(6, 5, 5));
+    } else if (t > 3 && t < 4) {
+      for (let j = 1; j < J; j++) {
+        const ta = tG[e(j)], tb = tG[Math.max(s0(j), e(j) - 3)];
+        if (t >= ta - .004 && t <= tb + .01) { const b = at(GR, e(j) - 1.5); show(P.prim2, b.p.clone().add(V(0, -7, 4)), V(6, 5, 5)); labels.push(['prim', b.p.clone().add(V(0, -10, 4)), [0, -1], 'prot']); }
+      }
+    }
+    if (t > 2 && t <= 4.05 && leadEnd >= 4) {
+      const a = at(LR, leadEnd + 1.6); show(P.pole, a.p.clone().add(V(0, 3, 0)), V(9, 11, 9)); labels.push(['pole', a.p.clone().add(V(0, 14, 0)), [0, 1], 'prot']);
+      const b = at(LR, leadEnd - 1.2); show(P.pcna, b.p, 13, qz(b.t, q4)); labels.push(['pcna', b.p.clone().add(V(0, 13, 0)), [-1, 1], 'prot']);
+    }
+    let jAct = -1;
+    for (let j = 0; j < J; j++) if (t >= tG[e(j)] && t < tG[s0(j)]) jAct = j;
+    if (t > 2 && t <= 4.05 && jAct >= 0) {
+      let kmin = e(jAct) - 4;
+      for (let k = s0(jAct); k <= e(jAct) - 4; k++) if (Lg[k].vis) { kmin = k; break; }
+      const a = at(GR, kmin - 1.5); show(P.pold, a.p.clone().add(V(0, -3, 0)), V(9, 11, 9)); labels.push(['pold', a.p.clone().add(V(0, -14, 0)), [0, -1], 'prot']);
+      const b = at(GR, kmin + 1.4); show(P.pcna2, b.p, 13, qz(b.t, q4));
+      if (Lg[kmin].vis) labels.push(['end3', wP(Lg[kmin], tv).clone(), [-1, -.4], 'end', '3′']);
+    }
+    if (t > 4 && t <= 5.02 && J > 1) {
+      const jc = Math.min(J - 2, Math.floor((t - 4) * (J - 1)));
+      const a = at(GR, e(jc) - 1.5); show(P.fen1, a.p.clone().add(V(0, -6, 6)), V(5, 4, 4)); labels.push(['fen1', a.p.clone().add(V(0, -9, 6)), [0, -1], 'prot']);
+      const b = at(GR, e(jc) + 2.5); show(P.pold, b.p.clone().add(V(0, -3, 0)), V(9, 11, 9)); labels.push(['pold', b.p.clone().add(V(0, -14, 0)), [1, -1], 'prot']);
+    }
+    if (t > 5 && t <= 6.02 && J > 1) {
+      const jl = Math.min(J - 2, Math.floor((t - 5) * (J - 1)));
+      const a = at(GR, e(jl) + .5); show(P.lig, a.p.clone().add(V(0, -6, 6)), V(5, 5, 5)); labels.push(['lig', a.p.clone().add(V(0, -9, 6)), [0, -1], 'prot']);
+    }
+    if (f < N - 6) labels.push(['parent', V(X0 + ((f + N) / 2) * RISE, 12, 0), [0, 1]]);
+    if (leadEnd >= 8) { labels.push(['lead', wP(Ld[Math.floor(leadEnd * .45)], tv).clone(), [0, 1]]); if (t < 4.05) labels.push(['end3', wP(Ld[leadEnd], tv).clone(), [1, .3], 'end', '3′']); }
+    const firstLag = Lg.find(r => r.vis && !r.pri);
+    if (firstLag && t < 6.5) labels.push(['lag', wP(firstLag, tv).clone(), [0, -1]]);
+    if (J > 1 && Lg[Math.min(N - 1, s0(1) + 4)].vis && t < 5.9) labels.push(['okaz', wP(Lg[Math.min(N - 1, s0(1) + 4)], tv).clone(), [0, -1]]);
+    const pri = Lg.find(r => r.vis && r.kind === 'pri') || Ld.find(r => r.vis && r.kind === 'pri');
+    if (pri && t < 6.5) labels.push(['primer', wB(pri, tv).clone(), [-.3, pri.role === 'lead' ? 1 : -1]]);
+    if (t > 4 && t < 5.95 && J > 1) { const jn = Math.min(J - 2, Math.max(0, Math.floor((t - 5) * (J - 1)) + (t > 5 ? 1 : 0))); if (Lg[e(jn)].vis) labels.push(['nick', wP(Lg[e(jn)], tv).clone(), [.4, -1]]); }
+    if (t > 6.2) { labels.push(['dau', wP(Ld[Math.floor(N * .4)], tv).clone(), [0, 1]]); labels.push(['dau', wP(Lg[Math.floor(N * .4)], tv2).clone(), [0, -1]]); }
+    if (f < N - 2) { labels.push(['end3', wP(Wr[N - 1], tv).clone(), [1, .5], 'end', '3′']); labels.push(['end5', wP(Cr[N - 1], tv).clone(), [1, -.5], 'end', '5′']); }
+    sc.labels = labels;
+    return {chains:[Wr, [...Cr].reverse(), Ld, lag], pairs};
+  };
+  return sc;
+}
+function T2s(et, eb, tt, tb) { return {t:T2(et, tt), b:T2(eb, tb)}; }
+
+/* ---------- TRANSCRIPTION ---------- */
+function buildTrn(g) {
+  const sc = newScene('trn');
+  const D = PROM + g.dna + DOWN, Ld = D.length, k0 = PROM.length, Ng = g.n, kEnd = k0 + Ng - 1, X0 = -(Ld - 1) * RISE / 2;
+  const cod = [], tmp = [], rna = [], pa = [];
+  for (let k = 0; k < Ld; k++) { cod.push(mkNuc(sc, D[k], 1, 'par', 'coding', {k})); tmp.push(mkNuc(sc, D[k], 2, 'par', 'template', {k})); }
+  const I0 = g.intron ? g.intron[0] : -1, I1 = g.intron ? g.intron[1] : -2, Lint = g.intron ? I1 - I0 + 1 : 0, bi = g.branch;
+  for (let k = k0; k < Ld; k++) { const r = k - k0, intr = r >= I0 && r <= I1; rna.push(mkNuc(sc, D[k], 1, intr ? 'intr' : 'rna', k > kEnd ? 'down' : intr ? 'intron' : 'exon', {k, r})); }
+  for (let j = 0; j < 12; j++) pa.push(mkNuc(sc, 'A', 1, 'rna', 'polyA', {j}));
+  const cap = mkCap(sc);
+  const P = sc.prot;
+  blob(sc, 'tfiid', INFO.tfiid[2], .6); blob(sc, 'pol2', INFO.pol2[2], .26, null, true); blob(sc, 'capase', INFO.capase[2], .65);
+  blob(sc, 'cpsf', INFO.cpsf[2], .65); blob(sc, 'pap', INFO.pap[2], .65); blob(sc, 'splice', INFO.splice[2], .3, null, true);
+  const p2 = Math.min(Ld - 1, k0 + 17), p3 = Math.min(Ld - 1, k0 + 30);
+  const pAt = t => t <= 1 ? k0 - 1 : t <= 2 ? k0 - 1 + (p2 - k0 + 1) * ease(t - 1) : t <= 3 ? p2 + (p3 - p2) * ease(t - 2) : t <= 4 ? p3 + (Ld - 1 - p3) * c01((t - 3) / .6) : Ld - 1;
+  const ampAt = t => t <= .5 ? 0 : t <= 1 ? 7 * ease((t - .5) / .5) : t <= 3.75 ? 7 : t <= 3.95 ? 7 * (1 - ease((t - 3.75) / .2)) : 0;
+  const bump = x => { const a = Math.abs(x); return a <= 5 ? 1 : a >= 7.5 ? 0 : 1 - ease((a - 5) / 2.5); };
+  const XR0 = -(Ng - Lint + 12) * RISE / 2;
+  const F = new THREE.Matrix4(), Fa = new THREE.Matrix4(), Fb = new THREE.Matrix4(), Fc = new THREE.Matrix4(), tv = new THREE.Vector3();
+  sc.bounds = {x0:X0 - 10, x1:X0 + (Ld - 1) * RISE + 10, y0:-26, y1:52};
+  const noIntron = !g.intron;
+  // per-nucleotide slider: RNA polymerase adds nucleotide k once its position p(t) reaches k; poly(A) adds 12 more
+  {
+    const thr = [];
+    for (const rec of rna) {
+      const kk = rec.k; if (pAt(4) < kk) continue;
+      let lo = 1, hi = 4; for (let it = 0; it < 40; it++) { const mid = (lo + hi) / 2; if (pAt(mid) >= kk) hi = mid; else lo = mid; }
+      thr.push(hi + 1e-4);
+    }
+    const ntx = thr.length;
+    for (let j = 0; j < 12; j++) thr.push(4.55 + (j + 1) * .4 / 12 + 1e-4);
+    sc.counts = thr.sort((a, b) => a - b); sc.zero = Math.max(0, sc.counts[0] - .02);
+    sc.cntText = n => n <= ntx ? T2(`RNA nucleotides joined: ${n} of ${ntx}`, `นิวคลีโอไทด์ที่ต่อเป็น RNA: ${n} จาก ${ntx}`) : T2(`RNA: ${ntx} nucleotides · poly(A) tail: ${n - ntx} of 12 A`, `RNA: ${ntx} นิวคลีโอไทด์ · หาง poly(A): ${n - ntx} จาก 12 ตัว`);
+    sc.cntName = T2('RNA nucleotides', 'นิวคลีโอไทด์ของ RNA');
+  }
+  sc.steps = [
+    T2s('A gene', 'A promoter with a TATA box, then your gene. RNA polymerase reads the template strand (lower, read 3′→5′). The coding strand (upper) has the same sequence as the RNA, with T in place of U. In real genes the TATA box lies about 25–30 bp upstream of the start site; here it is closer.', 'ยีน', 'โปรโมเตอร์ที่มีกล่อง TATA ตามด้วยยีนของคุณ RNA พอลิเมอเรสอ่านสายแม่แบบ (สายล่าง อ่านจาก 3′ ไป 5′) สายรหัส (สายบน) มีลำดับเบสเหมือน RNA แต่ใช้ T แทน U ในยีนจริงกล่อง TATA อยู่ห่างจากจุดเริ่มต้นประมาณ 25–30 คู่เบส ในแบบจำลองนี้วางไว้ใกล้กว่า'),
+    T2s('Initiation', 'TFIID binds the TATA box through its TATA-binding protein (TBP). Other general transcription factors bring in RNA polymerase II, and about 12 base pairs of DNA open into a bubble at the start site (+1).', 'การเริ่มต้น', 'TFIID เข้าจับกล่อง TATA ผ่านโปรตีน TBP ปัจจัยการถอดรหัสทั่วไปอื่น ๆ นำ RNA พอลิเมอเรส II เข้ามา และ DNA ประมาณ 12 คู่เบสแยกออกเป็นฟองที่จุดเริ่มต้น (+1)'),
+    T2s('Elongation', 'RNA polymerase II reads the template 3′→5′ and joins ribonucleotides into RNA 5′→3′, putting U opposite A. About 8 bases of new RNA stay paired with the template (an RNA–DNA hybrid); behind the polymerase the DNA zips back up.', 'การต่อสาย RNA', 'RNA พอลิเมอเรส II อ่านสายแม่แบบในทิศ 3′ ไป 5′ และต่อไรโบนิวคลีโอไทด์เป็น RNA ในทิศ 5′ ไป 3′ โดยใส่ U ตรงข้าม A  RNA ที่สร้างใหม่ประมาณ 8 เบสยังจับคู่อยู่กับสายแม่แบบ (RNA–DNA hybrid) ด้านหลังพอลิเมอเรส DNA กลับมาเข้าคู่กันเหมือนเดิม'),
+    T2s('5′ cap added', 'When the RNA is about 20–30 nucleotides long, capping enzymes attach 7-methylguanosine (m⁷G) to its 5′ end through a 5′–5′ triphosphate bridge, while transcription continues.', 'เติมหมวก 5′', 'เมื่อ RNA ยาวประมาณ 20–30 นิวคลีโอไทด์ เอนไซม์เติมหมวกจะต่อ 7-เมทิลกัวโนซีน (m⁷G) ที่ปลาย 5′ ผ่านสะพานไตรฟอสเฟตแบบ 5′–5′ ขณะที่การถอดรหัสยังดำเนินต่อไป'),
+    T2s('Cleavage and termination', 'After the polymerase copies the AAUAAA signal, cleavage factors cut the RNA a short way downstream and the piece beyond the cut is destroyed. The polymerase runs on a little, then lets go of the DNA, which closes up.', 'ตัดสายและสิ้นสุดการถอดรหัส', 'หลังพอลิเมอเรสถอดรหัสสัญญาณ AAUAAA ปัจจัยตัดสายจะตัด RNA ที่ตำแหน่งถัดลงไปเล็กน้อย และส่วนที่อยู่หลังรอยตัดถูกย่อยสลาย พอลิเมอเรสเคลื่อนต่อไปอีกเล็กน้อยแล้วหลุดออกจาก DNA และ DNA กลับมาเป็นสายคู่'),
+    T2s('Poly(A) tail', 'Poly(A) polymerase adds adenines to the new 3′ end without a template: about 200 in mammals (12 shown). The tail and its binding proteins protect the mRNA and help translation.', 'เติมหาง poly(A)', 'พอลิ(A) พอลิเมอเรสเติมอะดีนีนที่ปลาย 3′ ใหม่โดยไม่ใช้แม่แบบ ในสัตว์เลี้ยงลูกด้วยนมประมาณ 200 ตัว (แสดง 12 ตัว) หางนี้และโปรตีนที่จับอยู่ช่วยปกป้อง mRNA และช่วยการแปลรหัส'),
+    noIntron ? T2s('Splicing', 'Your gene has no intron (lowercase letters), so there is nothing to splice.', 'การตัดต่อ (splicing)', 'ยีนของคุณไม่มีอินทรอน (ตัวพิมพ์เล็ก) จึงไม่มีอะไรให้ตัดต่อ')
+      : T2s('Splicing', 'The spliceosome recognises GU at the intron\'s 5′ end, the branch-point A and AG at its 3′ end. The branch A attacks the 5′ splice site, looping the intron into a lariat; then exon 1 joins exon 2 and the lariat is released and broken down. Real introns are usually hundreds to thousands of nucleotides long, and splicing often starts while transcription is still going.', 'การตัดต่อ (splicing)', 'สไปลซิโอโซมจดจำ GU ที่ปลาย 5′ ของอินทรอน เบส A ที่จุดแยกสาขา และ AG ที่ปลาย 3′  A ที่จุดแยกสาขาเข้าทำปฏิกิริยากับตำแหน่งตัดต่อด้าน 5′ ทำให้อินทรอนม้วนเป็นบ่วง (lariat) จากนั้นเอกซอน 1 ต่อกับเอกซอน 2 และบ่วงถูกปล่อยออกแล้วย่อยสลาย อินทรอนจริงมักยาวหลายร้อยถึงหลายพันนิวคลีโอไทด์ และการตัดต่อมักเริ่มขณะที่การถอดรหัสยังไม่เสร็จ'),
+    T2s('Mature mRNA', '5′ cap, exons and poly(A) tail. The mature mRNA is exported through a nuclear pore to the cytoplasm, where ribosomes translate it (next tab).', 'mRNA ที่สมบูรณ์', 'หมวก 5′ เอกซอน และหาง poly(A)  mRNA ที่สมบูรณ์ถูกส่งออกทางรูที่เยื่อหุ้มนิวเคลียสไปยังไซโทพลาซึม เพื่อให้ไรโบโซมแปลรหัส (แท็บถัดไป)')
+  ];
+  sc.update = t => {
+    hideAll(sc); cap.grp.visible = false;
+    const p = pAt(t), amp = ampAt(t), dOf = k => amp * bump(k - (p - 4));
+    const exitRail = kA => { const x = X0 + kA * RISE, y = -dOf(kA); return new Rail([V(x, y, 0), V(x - RISE, y, 0), V(x - 8, y + 4, 10), V(x - 14, 14, 20), V(x - 24, 34, 22), V(x - 420, 34, 22)], UPV); };
+    const ER = exitRail(p - 7), ER2 = exitRail(p + 1);
+    const rb = t <= 3.75 ? 0 : ease(c01((t - 3.75) / .17)), fb = t <= 4 ? 0 : ease(c01((t - 4) / .55));
+    const loopQ = noIntron ? 0 : ease(c01((t - 5.25) / .35)), joinQ = noIntron ? 0 : ease(c01((t - 5.6) / .3)), introGone = !noIntron && t >= 5.93;
+    const dnaVis = t < 4.35;
+    if (dnaVis) for (let k = 0; k < Ld; k++) {
+      const d = dOf(k);
+      strF(X0 + k * RISE, d, k, true, F); place(cod[k], F);
+      strF(X0 + k * RISE, -d, k, true, F); place(tmp[k], F);
+    }
+    const xFree = i => XR0 + i * RISE;
+    const freeF = (i, out) => out.copy(BXr).setPosition(xFree(i), 0, 0);
+    let LR = null, TR = null, nb = Math.max(2, bi + 1), rho = 7, cx = 0, cy = 0;
+    if (!noIntron && loopQ > 0) {
+      rho = Math.max(7, nb * RISE / (2 * Math.PI));
+      cx = xFree(I0) + rho * .3; cy = rho + 7 + 16 * joinQ;
+      const pts = []; for (let i = 0; i <= 28; i++) { const a = -Math.PI / 2 + 2 * Math.PI * i / 28; pts.push(V(cx + rho * Math.cos(a), cy + rho * Math.sin(a), 0)); }
+      LR = new Rail(pts, V(0, 0, -1));
+      const xe2 = xFree(I1 + 1 - Lint * joinQ);
+      TR = new Rail([V(cx, cy - rho, 0), V(xe2 - RISE, (cy - rho) * .4, 0), V(xe2 - RISE + .1, 0, 0)], V(0, 0, -1));
+    }
+    for (const rec of rna) {
+      const {k, r} = rec;
+      if (t <= 1 || k > p) continue;
+      if (rec.role === 'down' && t >= 3.7) continue;
+      if (rec.role === 'intron' && introGone) continue;
+      if (fb < 1) {
+        if (k >= p - 7) strF(X0 + k * RISE, -dOf(k), k, true, Fa); else ER.frame((p - 7 - k) * RISE, k, true, true, Fa);
+        if (rb > 0) { ER2.frame((p + 1 - k) * RISE, k, true, true, Fb); lerpM(Fa, Fb, rb, Fa); }
+      }
+      if (fb > 0) {
+        let i = r;
+        if (r > I1) i = r - Lint * joinQ;
+        freeF(i, Fc);
+        if (rec.role === 'intron' && loopQ > 0) {
+          const m = r - I0;
+          if (m <= bi) LR.frame((m + .5) * (2 * Math.PI * rho) / nb, 0, false, false, Fb); else TR.frame((m - bi) * RISE, 0, false, false, Fb);
+          lerpM(Fc, Fb, loopQ, Fc);
+        }
+        lerpM(Fa, Fc, fb, F);
+      } else F.copy(Fa);
+      place(rec, F);
+    }
+    for (const rec of pa) { if (t < 4.55 + (rec.j + 1) * .4 / 12) continue; freeF(Ng + rec.j - Lint * joinQ, F); place(rec, F); }
+    if (t >= 2.45 && rna[0].vis) placeCap(cap, rna[0]);
+    const labels = [];
+    const sigR = g.sig;
+    if (t > .05 && t < 2.2) { const s = t < 1 ? ease(c01(t / .4)) : t > 2 ? 1 - ease(c01((t - 2) / .2)) : 1; tv.set(X0 + 5 * RISE, 12, 0); show(P.tfiid, tv, V(11, 6, 9).multiplyScalar(s)); labels.push(['tfiid', tv.clone().add(V(0, 6, 0)), [-1, 1], 'prot']); }
+    if (t > .4 && t < 3.93) { const s = t < 1 ? ease(c01((t - .4) / .4)) : t > 3.8 ? 1 - ease(c01((t - 3.8) / .12)) : 1; tv.set(X0 + (p - 3) * RISE, -2, 4); show(P.pol2, tv, V(20, 18, 17).multiplyScalar(s)); labels.push(['pol2', tv.clone().add(V(4, -16, 0)), [1, -1], 'prot']); }
+    if (t > 2.2 && t < 2.75 && rna[0].vis) { wP(rna[0], tv).add(V(-3, 5, 6)); show(P.capase, tv, V(5, 5, 5)); labels.push(['capase', tv.clone(), [-1, 1], 'prot']); }
+    if (t > 3.45 && t < 3.75) { const rr = rna[Math.min(rna.length - 1, Math.max(0, (sigR >= 0 ? sigR + 3 : Ng - 1)))]; if (rr.vis) { wP(rr, tv).add(V(0, 6, 5)); show(P.cpsf, tv, V(6, 5, 5)); labels.push(['cpsf', tv.clone(), [1, 1], 'prot']); } }
+    if (t > 4.5 && t < 5.02) { freeF(Ng + 12 - Lint * joinQ, F); tv.setFromMatrixPosition(F).add(V(2, 4, 4)); show(P.pap, tv, V(6, 5, 5)); labels.push(['pap', tv.clone(), [1, 1], 'prot']); }
+    if (!noIntron && t > 5.02 && t < 5.96) {
+      const s = ease(c01((t - 5) / .2)) * (t > 5.85 ? 1 - ease(c01((t - 5.85) / .1)) : 1);
+      tv.set(xFree((I0 + I1) / 2), 6 + 8 * loopQ, 4); show(P.splice, tv, V(Lint * RISE / 2 + 8, 14 + 6 * loopQ, 13).multiplyScalar(Math.max(s, .01))); labels.push(['splice', tv.clone().add(V(0, 14, 0)), [1, 1], 'prot']);
+    }
+    if (t < 1.3) {
+      labels.push(['tata', V(X0 + 5 * RISE, -11, 0), [0, -1]]);
+      labels.push(['tss', V(X0 + k0 * RISE, 12, 0), [.3, 1]]);
+    }
+    if (dnaVis) {
+      const kk = Math.min(Ld - 2, Math.max(Math.round(p) + 6, k0 + 6));
+      labels.push(['coding', wP(cod[kk], tv).clone().add(V(0, 3, 0)), [.4, 1]]);
+      labels.push(['template', wP(tmp[kk], tv).clone().add(V(0, -3, 0)), [.4, -1]]);
+      labels.push(['end5', wP(cod[0], tv).clone(), [-1, .4], 'end', '5′'], ['end3', wP(tmp[0], tv).clone(), [-1, -.4], 'end', '3′']);
+    }
+    const vis = rna.filter(r => r.vis);
+    if (t > 1.3 && t < 3.75 && vis.length > 4) { const h = rna[Math.max(0, Math.min(vis.length - 1, Math.round(p) - k0 - 3))]; if (h.vis) labels.push(['hybrid', wB(h, tv).clone(), [-.3, -1]]); }
+    if (t > 1.6 && t < 4.6 && vis.length > 12) labels.push(['pre', wP(vis[Math.floor(vis.length * .3)], tv).clone(), [0, 1]]);
+    if (cap.grp.visible && t > 2.7) { tv.setFromMatrixPosition(cap.grp.matrix); labels.push(['cap', tv.clone(), [-1, 1]]); }
+    if (t > 3.2 && t < 4.6 && sigR >= 0 && rna[sigR].vis) labels.push(['signal', wB(rna[sigR], tv).clone(), [.3, 1]]);
+    if (t > 5 && pa[11].vis) labels.push(['polyA', wB(pa[6], tv).clone(), [0, -1]]);
+    if (!noIntron && t > 4.6 && t < 6.2) {
+      const mid = (a, b) => rna[Math.max(0, Math.min(rna.length - 1, Math.round((a + b) / 2)))];
+      if (I0 > 1) { const r1 = mid(0, I0 - 1); if (r1.vis) labels.push(['exon1', wP(r1, tv).clone(), [0, -1]]); }
+      const r2 = mid(I1 + 1, Ng - 1); if (r2.vis && I1 + 1 < Ng) labels.push(['exon2', wP(r2, tv).clone(), [0, -1]]);
+      if (loopQ < .5) { const ri = mid(I0, I1); if (ri.vis) labels.push(['intron', wB(ri, tv).clone(), [0, 1]]); }
+      if (t > 5 && t < 5.9) {
+        if (rna[I0].vis) labels.push(['gu', wB(rna[I0], tv).clone(), [-.6, 1]]);
+        if (rna[I0 + bi] && rna[I0 + bi].vis) labels.push(['branch', wB(rna[I0 + bi], tv).clone(), [.2, 1]]);
+        if (rna[I1].vis) labels.push(['ag', wB(rna[I1], tv).clone(), [.6, 1]]);
+      }
+      if (loopQ > .5 && !introGone) labels.push(['lariat', V(cx, cy + rho, 0), [0, 1]]);
+    }
+    if (t > 6.2) { const m = rna[Math.floor(Math.min(Ng - 1, Ng * .5))]; labels.push(['mature', wB(m, tv).clone().add(V(0, 4, 0)), [0, 1]]); }
+    if (fb > .5) {
+      const last = pa[11].vis ? pa[11] : vis[vis.length - 1];
+      if (last) labels.push(['end3', wP(last, tv).clone(), [1, .3], 'end', '3′']);
+    }
+    sc.labels = labels;
+    const chainR = [];
+    const tail = t < 3.7 ? rna.filter(r => r.role === 'down') : pa;
+    const geneR = rna.filter(r => r.role !== 'down');
+    const exon1 = geneR.filter(r => r.r < I0), intron = geneR.filter(r => r.r >= I0 && r.r <= I1), after = geneR.filter(r => r.r > I1);
+    if (noIntron) chainR.push([...geneR, ...tail]);
+    else if (loopQ < .5) chainR.push([...exon1, ...intron, ...after, ...tail]);
+    else {
+      chainR.push(intron, [intron[bi], intron[0]]);
+      if (joinQ > .98) chainR.push([...exon1, ...after, ...tail]); else chainR.push(exon1, [...after, ...tail]);
+    }
+    const pairs = [];
+    if (dnaVis) for (let k = 0; k < Ld; k++) if (dOf(k) < .3) pairs.push([cod[k], tmp[k]]);
+    if (t < 3.75) for (const rec of rna) if (rec.vis && rec.k >= p - 7 && rec.k <= p) pairs.push([rec, tmp[rec.k]]);
+    return {chains:[cod, [...tmp].reverse(), ...chainR], pairs};
+  };
+  return sc;
+}
+
+/* ---------- TRANSLATION ---------- */
+// Shapes for this tab come from real structures (see the References tab):
+// tRNA = yeast tRNA-Phe (PDB 1EHZ) as an L, or laid flat as a cloverleaf; tRNA sites, PTC and exit tunnel = 70S ribosome with A, P and E tRNAs (PDB 4V5D);
+// subunits = smooth blobs fitted to that ribosome's RNA and protein, so sizes are true to scale (Å).
+const TRL = {"trise":5.2333,"trna":{"L":{"P":[[4.0,61.7,11.5],[0.7,63.1,15.2],[-4.0,61.7,18.1],[-7.6,57.1,19.5],[-9.6,51.1,18.9],[-8.7,45.9,17.7],[-4.5,41.6,16.9],[1.0,38.4,15.2],[2.8,33.9,15.9],[7.1,30.5,13.2],[4.4,33.4,8.8],[-0.6,35.4,7.0],[-6.0,36.7,9.2],[-9.1,36.7,15.3],[-11.1,35.8,20.6],[-10.3,36.5,26.1],[-10.2,33.6,31.3],[-8.3,39.3,34.3],[-4.7,34.0,34.8],[0.3,29.8,33.8],[2.7,27.0,31.0],[0.1,24.6,25.4],[-3.0,22.8,20.0],[-6.2,20.9,15.6],[-6.3,20.2,10.2],[-2.6,20.1,5.5],[2.6,19.6,3.8],[7.2,16.4,5.1],[8.6,11.3,7.3],[6.5,6.1,9.8],[2.8,1.9,11.9],[-1.8,-0.7,10.3],[-4.5,-2.1,5.4],[-3.7,-3.7,0.2],[1.3,-0.9,0.2],[2.4,4.6,-0.3],[-0.8,9.7,0.5],[-4.9,13.5,1.9],[-8.6,14.5,5.3],[-10.3,13.5,10.5],[-7.9,12.3,15.9],[-3.8,12.6,19.5],[1.7,14.5,21.4],[6.6,17.6,21.3],[10.5,22.0,19.6],[10.3,27.3,18.6],[10.4,33.2,18.6],[7.8,36.1,23.3],[2.4,40.4,20.8],[7.7,41.2,21.9],[11.7,43.4,25.1],[13.3,46.1,29.8],[11.6,48.0,35.1],[7.5,49.0,39.6],[3.9,47.2,43.0],[2.9,42.4,45.3],[6.0,40.0,41.6],[5.4,38.6,36.0],[2.9,36.5,30.1],[0.8,41.6,28.8],[-5.3,44.5,28.7],[-4.7,49.7,30.1],[-2.2,54.6,29.6],[1.8,57.8,26.7],[4.9,58.0,22.2],[7.3,55.9,17.1],[7.6,53.0,12.2],[4.7,50.1,7.9],[0.0,48.8,5.0],[-5.3,50.7,3.6],[-9.9,54.4,3.0],[-11.8,60.0,3.7],[-10.4,65.8,4.4],[-6.6,70.0,4.0],[-2.4,72.1,1.1],[-0.7,72.0,-3.8]],"C1":[[0.2,65.1,10.9],[-4.5,63.4,13.6],[-8.0,59.4,15.3],[-9.7,54.3,15.4],[-8.6,49.1,14.1],[-4.7,45.5,14.2],[0.2,43.0,15.8],[0.1,35.3,19.6],[3.7,29.1,15.8],[6.0,28.8,8.8],[0.3,30.7,7.1],[-4.5,32.2,8.8],[-6.4,33.1,13.6],[-8.8,31.9,18.8],[-7.5,33.3,23.7],[-6.9,35.5,28.1],[-11.0,35.9,36.1],[-3.8,38.2,35.9],[-1.5,31.8,37.4],[-2.1,26.0,31.3],[0.7,29.4,26.0],[-3.7,27.1,22.0],[-6.6,25.4,17.2],[-6.8,24.7,12.0],[-3.7,24.2,7.8],[1.5,23.2,6.9],[5.8,20.0,8.1],[7.9,15.0,10.2],[6.2,10.2,12.1],[2.4,6.5,13.2],[-2.0,4.1,11.2],[-4.1,2.6,6.7],[-3.3,1.0,1.1],[-0.9,-2.8,-3.8],[0.1,2.4,-4.0],[-2.3,6.5,-2.7],[-5.6,10.2,-1.6],[-9.3,10.9,2.2],[-10.1,9.9,7.3],[-7.7,9.1,12.3],[-3.4,9.2,16.1],[1.1,11.6,17.7],[5.5,14.9,17.6],[8.3,19.0,16.6],[7.4,24.3,16.0],[6.8,30.7,20.1],[11.1,37.7,20.8],[2.5,36.5,22.7],[5.6,43.6,18.2],[9.7,46.2,21.6],[11.0,48.5,26.3],[10.1,50.2,31.1],[6.7,50.0,35.1],[2.4,47.9,38.3],[1.9,42.8,40.6],[3.4,37.2,44.8],[2.7,36.4,39.4],[1.8,39.7,32.9],[-0.3,37.7,26.0],[-3.9,40.4,29.4],[-3.2,46.4,33.3],[-0.2,51.4,32.7],[3.1,54.5,30.0],[6.6,55.4,26.0],[7.9,53.7,21.3],[7.4,50.6,16.4],[4.9,48.5,12.5],[0.4,47.3,9.4],[-4.2,49.2,8.0],[-8.8,52.4,7.2],[-10.9,57.2,7.4],[-9.6,62.6,7.8],[-5.9,66.4,7.2],[-1.6,68.1,3.7],[-1.1,67.6,-1.6],[3.9,74.6,-5.1]],"T":[[-3.7,62.9,8.6],[-4.7,60.6,11.1],[-6.6,56.3,11.5],[-6.7,52.4,11.8],[-3.8,50.0,12.9],[-2.4,48.1,15.2],[0.8,46.4,17.1],[-3.3,34.3,18.6],[1.4,25.9,19.1],[1.7,26.2,9.9],[-0.4,28.9,10.3],[-3.3,30.7,12.0],[-3.5,32.1,15.8],[-5.5,30.3,22.3],[-2.7,35.0,23.1],[-5.6,38.2,25.9],[-11.2,33.6,38.7],[0.1,40.8,37.8],[-0.9,34.3,41.7],[-4.1,28.4,27.4],[1.9,32.4,22.0],[-3.2,30.2,18.0],[-4.2,28.9,14.1],[-2.6,27.3,11.2],[-0.9,24.9,10.1],[3.2,22.3,11.5],[3.8,18.5,10.8],[4.3,14.7,11.1],[1.2,11.0,12.4],[-1.8,8.3,11.0],[-2.0,7.3,7.2],[-1.2,4.4,5.3],[0.1,2.1,2.1],[-3.3,0.5,-6.9],[-4.8,3.5,-5.1],[-7.4,5.8,-3.0],[-8.9,6.8,0.4],[-7.7,6.7,4.8],[-6.6,8.4,7.5],[-4.5,9.5,10.4],[-1.5,10.8,13.5],[2.7,13.9,13.6],[4.2,17.5,13.6],[4.6,21.0,13.6],[2.4,23.7,16.9],[2.0,29.4,20.6],[13.6,39.9,19.4],[0.4,34.2,24.8],[4.2,46.7,19.8],[6.9,48.0,23.1],[6.3,49.9,27.6],[6.8,48.6,30.6],[2.9,46.9,33.7],[2.8,44.8,36.4],[4.9,41.8,38.5],[0.1,36.5,43.4],[-2.2,37.5,39.1],[-2.3,42.3,34.5],[-3.5,35.9,26.9],[-4.1,36.9,30.5],[0.5,45.6,32.9],[4.1,49.1,31.0],[4.0,51.2,28.6],[6.4,50.5,24.3],[5.3,49.4,20.5],[2.9,48.1,17.1],[0.2,48.7,14.6],[-1.2,49.7,11.6],[-3.3,52.2,10.0],[-6.5,54.6,9.2],[-6.8,59.0,9.7],[-6.0,61.5,7.5],[-1.9,63.6,5.4],[-2.3,64.9,1.9],[-4.4,65.9,-1.6],[3.0,79.1,-7.6]]},"C":{"P":[[0.0,69.3,-7.2],[0.0,66.0,-7.2],[0.0,62.6,-7.2],[0.0,59.2,-7.2],[0.0,55.9,-7.2],[0.0,52.5,-7.2],[0.0,49.2,-7.2],[0.0,45.6,-8.8],[0.0,42.4,-10.8],[0.0,43.6,-13.6],[0.0,43.6,-17.0],[0.0,43.6,-20.3],[0.0,43.6,-23.7],[0.0,43.3,-27.7],[0.0,44.3,-32.3],[0.0,42.6,-36.7],[0.0,38.7,-39.3],[0.0,34.0,-39.3],[0.0,30.1,-36.7],[0.0,28.4,-32.3],[0.0,29.4,-27.7],[0.0,29.2,-23.7],[0.0,29.2,-20.3],[0.0,29.2,-17.0],[0.0,29.2,-13.6],[0.0,28.4,-10.0],[0.0,26.6,-7.2],[0.0,23.2,-7.2],[0.0,19.9,-7.2],[0.0,16.5,-7.2],[0.0,13.2,-7.2],[0.0,4.8,-7.5],[0.0,2.1,-5.8],[0.0,0.2,-3.2],[0.0,-0.4,-0.0],[0.0,0.2,3.2],[0.0,2.1,5.8],[0.0,4.8,7.5],[0.0,13.2,7.2],[0.0,16.5,7.2],[0.0,19.9,7.2],[0.0,23.2,7.2],[0.0,26.6,7.2],[0.0,23.6,10.4],[0.0,22.4,14.4],[0.0,23.6,18.0],[0.0,26.4,19.2],[0.0,28.4,17.2],[0.0,29.2,13.6],[0.0,29.2,17.0],[0.0,29.2,20.3],[0.0,29.2,23.7],[0.0,29.2,27.0],[0.0,29.4,31.0],[0.0,28.5,36.4],[0.0,31.2,41.2],[0.0,36.4,43.0],[0.0,41.5,41.2],[0.0,44.2,36.4],[0.0,43.3,31.0],[0.0,43.6,27.0],[0.0,43.6,23.7],[0.0,43.6,20.3],[0.0,43.6,17.0],[0.0,43.6,13.6],[0.0,49.2,7.2],[0.0,52.5,7.2],[0.0,55.9,7.2],[0.0,59.2,7.2],[0.0,62.6,7.2],[0.0,66.0,7.2],[0.0,69.3,7.2],[0.0,73.2,7.6],[0.0,77.6,8.1],[0.0,82.0,8.6],[0.0,86.4,9.0]],"C1":[[0.0,69.3,-4.4],[0.0,66.0,-4.4],[0.0,62.6,-4.4],[0.0,59.2,-4.4],[0.0,55.9,-4.4],[0.0,52.5,-4.4],[0.0,49.2,-4.4],[0.0,48.0,-10.4],[0.0,39.2,-9.6],[0.0,40.8,-13.6],[0.0,40.8,-17.0],[0.0,40.8,-20.3],[0.0,40.8,-23.7],[0.0,41.6,-28.7],[0.0,42.3,-32.1],[0.0,41.1,-35.4],[0.0,38.1,-37.4],[0.0,34.6,-37.4],[0.0,31.7,-35.4],[0.0,30.4,-32.1],[0.0,31.2,-28.7],[0.0,32.0,-23.7],[0.0,32.0,-20.3],[0.0,32.0,-17.0],[0.0,32.0,-13.6],[0.0,26.0,-12.4],[0.0,26.6,-4.4],[0.0,23.2,-4.4],[0.0,19.9,-4.4],[0.0,16.5,-4.4],[0.0,13.2,-4.4],[0.0,5.5,-5.6],[0.0,3.4,-4.4],[0.0,2.1,-2.4],[0.0,1.6,0.0],[0.0,2.1,2.4],[0.0,3.4,4.4],[0.0,5.5,5.6],[0.0,13.2,4.4],[0.0,16.5,4.4],[0.0,19.9,4.4],[0.0,23.2,4.4],[0.0,26.6,4.4],[0.0,26.0,9.2],[0.0,24.8,13.2],[0.0,26.0,16.8],[0.0,28.8,18.0],[0.0,30.8,16.0],[0.0,32.0,13.6],[0.0,32.0,17.0],[0.0,32.0,20.3],[0.0,32.0,23.7],[0.0,32.0,27.0],[0.0,31.2,32.0],[0.0,30.5,36.1],[0.0,32.5,39.6],[0.0,36.4,41.0],[0.0,40.2,39.6],[0.0,42.3,36.1],[0.0,41.6,32.0],[0.0,40.8,27.0],[0.0,40.8,23.7],[0.0,40.8,20.3],[0.0,40.8,17.0],[0.0,40.8,13.6],[0.0,49.2,4.4],[0.0,52.5,4.4],[0.0,55.9,4.4],[0.0,59.2,4.4],[0.0,62.6,4.4],[0.0,66.0,4.4],[0.0,69.3,4.4],[0.0,74.0,10.3],[0.0,78.4,10.8],[0.0,82.8,11.3],[0.0,87.2,11.8]],"T":[[0.0,69.3,-1.1],[0.0,66.0,-1.1],[0.0,62.6,-1.1],[0.0,59.2,-1.1],[0.0,55.9,-1.1],[0.0,52.5,-1.1],[0.0,49.2,-1.1],[0.0,50.0,-12.0],[0.0,37.2,-8.4],[0.0,37.5,-13.6],[0.0,37.5,-17.0],[0.0,37.5,-20.3],[0.0,37.5,-23.7],[0.0,39.5,-29.9],[0.0,40.0,-31.9],[0.0,39.2,-33.9],[0.0,37.4,-35.1],[0.0,35.3,-35.1],[0.0,33.5,-33.9],[0.0,32.8,-31.9],[0.0,33.2,-29.9],[0.0,35.2,-23.7],[0.0,35.2,-20.3],[0.0,35.2,-17.0],[0.0,35.2,-13.6],[0.0,24.4,-14.4],[0.0,26.6,-1.1],[0.0,23.2,-1.1],[0.0,19.9,-1.1],[0.0,16.5,-1.1],[0.0,13.2,-1.1],[0.0,6.3,-3.4],[0.0,5.1,-2.6],[0.0,-2.4,-4.3],[0.0,-3.2,-0.0],[0.0,-2.4,4.3],[0.0,5.1,2.6],[0.0,6.3,3.4],[0.0,13.2,1.1],[0.0,16.5,1.1],[0.0,19.9,1.1],[0.0,23.2,1.1],[0.0,26.6,1.1],[0.0,28.0,8.4],[0.0,26.8,12.4],[0.0,28.0,16.0],[0.0,30.8,17.2],[0.0,32.8,15.2],[0.0,35.2,13.6],[0.0,35.2,17.0],[0.0,35.2,20.3],[0.0,35.2,23.7],[0.0,35.2,27.0],[0.0,33.2,33.2],[0.0,32.8,35.7],[0.0,34.0,37.8],[0.0,36.4,38.6],[0.0,38.7,37.8],[0.0,39.9,35.7],[0.0,39.5,33.2],[0.0,37.5,27.0],[0.0,37.5,23.7],[0.0,37.5,20.3],[0.0,37.5,17.0],[0.0,37.5,13.6],[0.0,49.2,1.1],[0.0,52.5,1.1],[0.0,55.9,1.1],[0.0,59.2,1.1],[0.0,62.6,1.1],[0.0,66.0,1.1],[0.0,69.3,1.1],[0.0,74.4,12.6],[0.0,78.8,13.0],[0.0,83.2,13.5],[0.0,87.6,14.0]]},"arm":["acc","acc","acc","acc","acc","acc","acc","j","j","d","d","d","d","d","d","d","d","d","d","d","d","d","d","d","d","j","ac","ac","ac","ac","ac","ac","ac","ac","ac","ac","ac","ac","ac","ac","ac","ac","ac","var","var","var","var","var","t","t","t","t","t","t","t","t","t","t","t","t","t","t","t","t","t","acc","acc","acc","acc","acc","acc","acc","cca","cca","cca","cca"],"cca":[-0.7,72.0,-3.8],"ccaC":[0.0,86.4,9.0]},"sites":{"A":{"R":[0.97201,-0.23465,-0.0118,0.23399,0.96235,0.13829,-0.02109,-0.13718,0.99032],"t":[13.7,-2.5,10.5]},"P":{"R":[0.85369,0.01056,-0.52067,0.04622,0.99431,0.09594,0.51872,-0.10597,0.84835],"t":[1.0,-7.0,15.3]},"E":{"R":[0.38637,-0.45756,-0.80085,0.09505,0.88341,-0.45887,0.91743,0.10117,0.38481],"t":[-0.8,-9.3,19.1]}},"ribo":{"b30":[[30.5,14.1,-16.1,-0.1527,0.9538,0.2587,-0.9196,-0.0412,-0.3907,-0.362,-0.2976,0.8834,19.8,24.1,24.9],[-37.1,-28.6,32.5,0.6446,-0.7357,-0.2079,0.7086,0.677,-0.1988,0.287,-0.0192,0.9577,15.6,18.8,24.8],[11.7,18.2,-72.5,0.7296,-0.654,-0.2002,0.6061,0.7538,-0.2537,0.3168,0.0637,0.9463,21.6,24.0,27.0],[15.2,-57.7,40.4,0.777,-0.6293,0.0137,0.1202,0.1269,-0.9846,0.6179,0.7667,0.1742,17.7,21.8,28.1],[23.8,-24.6,-32.2,0.7805,-0.1624,-0.6037,0.0636,0.9813,-0.1818,0.6219,0.1035,0.7762,17.5,21.2,27.7],[34.9,50.0,-90.3,0.6528,-0.745,-0.1372,0.5573,0.3497,0.7531,-0.5131,-0.5681,0.6435,18.8,23.2,27.5],[-24.1,0.6,-66.5,0.9875,0.1376,-0.0774,-0.0904,0.8948,0.4373,0.1294,-0.4248,0.896,19.6,23.7,26.0],[-6.1,-54.3,-40.2,-0.5513,0.5721,-0.6073,0.0609,0.7535,0.6546,0.8321,0.3239,-0.4503,16.5,21.6,26.8],[1.7,-17.4,26.1,0.9882,-0.081,0.1301,0.0808,-0.4457,-0.8915,0.1303,0.8915,-0.4339,23.8,25.4,27.6],[-12.8,7.9,-23.3,0.8477,-0.5237,0.0846,0.3905,0.508,-0.7678,0.3591,0.6839,0.6351,26.3,28.7,31.0],[62.3,16.0,-67.5,0.4016,0.8603,-0.3142,-0.9124,0.3462,-0.2184,-0.0791,0.3744,0.9239,19.7,25.7,26.4],[-52.3,-5.0,-4.1,0.2899,-0.0758,-0.954,-0.5069,-0.8577,-0.0859,-0.8118,0.5085,-0.2871,16.9,22.8,27.6],[-20.8,-56.9,41.5,0.7821,0.5315,0.3253,-0.5468,0.8357,-0.0508,-0.2989,-0.1382,0.9442,17.4,21.0,23.6],[27.4,-40.9,12.0,-0.3993,0.8062,-0.4366,0.4122,0.5832,0.7,0.8189,0.0995,-0.5652,19.9,20.8,26.5],[54.9,-16.1,-13.2,0.3047,0.6409,-0.7045,-0.5383,0.7261,0.4278,0.7857,0.2489,0.5663,20.3,22.1,24.5],[35.7,41.3,-47.2,-0.0564,0.3158,-0.9472,0.1565,0.9397,0.304,0.9861,-0.1311,-0.1024,22.3,28.1,34.9],[45.5,-26.4,40.8,-0.4343,0.4363,-0.788,-0.123,0.8379,0.5318,0.8923,0.3279,-0.3102,21.5,22.4,36.8],[9.3,-20.0,-63.1,0.4086,-0.5912,-0.6954,-0.1698,0.6994,-0.6943,0.8968,0.4017,0.1854,20.1,22.1,25.9],[-14.8,-17.0,65.5,-0.8954,0.1369,-0.4237,-0.4146,-0.6035,0.6811,-0.1625,0.7855,0.5971,17.9,20.0,29.1],[-5.3,-49.4,-3.0,0.6594,-0.6309,0.409,0.1965,-0.3804,-0.9037,0.7257,0.6762,-0.1269,20.1,25.7,30.5],[-54.5,-6.4,-43.7,-0.7604,0.1905,-0.6209,-0.4489,0.5368,0.7144,0.4694,0.8219,-0.3227,20.1,20.4,30.3],[67.2,55.4,-73.1,0.2968,0.5839,-0.7557,-0.6688,0.6919,0.272,0.6817,0.4246,0.5958,21.6,27.3,32.3],[18.6,-4.9,58.5,0.5361,-0.1334,-0.8336,-0.1966,-0.98,0.0303,-0.821,0.1476,-0.5516,19.0,21.5,24.8],[66.5,-13.3,-38.2,-0.2901,0.3907,0.8736,-0.0738,-0.9193,0.3866,0.9541,0.0477,0.2955,15.6,24.6,27.4]],"b50":[[-71.2,55.6,8.1,-0.5634,-0.562,0.6055,0.3192,0.5279,0.787,-0.762,0.6367,-0.118,24.1,29.2,32.6],[26.4,68.6,-23.5,-0.2459,0.7225,-0.6462,0.8491,-0.161,-0.5031,-0.4675,-0.6724,-0.5738,20.4,26.1,27.5],[-104.8,87.1,-4.6,-0.3886,-0.6723,-0.6301,0.723,0.2014,-0.6608,0.5712,-0.7124,0.4078,22.1,27.5,39.3],[12.8,121.2,15.2,0.8637,-0.4945,-0.0974,-0.1056,-0.3664,0.9244,-0.4928,-0.7881,-0.3687,22.2,24.6,30.1],[-26.0,46.7,-10.7,-0.0696,0.6748,-0.7347,0.4828,0.6673,0.5671,0.873,-0.3152,-0.3722,21.4,29.6,36.4],[12.1,70.0,64.4,0.9613,-0.0747,0.265,0.1785,-0.564,-0.8063,0.2097,0.8224,-0.5289,21.2,28.0,36.2],[-43.7,111.1,7.3,0.499,0.6279,-0.5973,-0.3789,-0.4618,-0.802,-0.7794,0.6265,0.0075,22.2,27.3,31.8],[-55.9,84.1,-28.4,0.3646,-0.3184,-0.875,0.7194,0.693,0.0477,0.5912,-0.6469,0.4817,24.8,25.8,30.5],[-13.2,140.8,33.7,0.3022,0.4016,-0.8645,0.8397,-0.5414,0.042,-0.4512,-0.7386,-0.5008,18.9,23.9,30.3],[-99.5,48.0,-18.5,0.2479,0.9654,0.0816,0.4972,-0.1991,0.8445,0.8315,-0.1687,-0.5293,20.2,27.1,30.1],[-4.4,106.5,-64.1,0.4101,-0.832,-0.3737,-0.7889,-0.1179,-0.6031,0.4577,0.5422,-0.7047,22.6,26.4,33.8],[-39.3,56.4,91.5,0.0293,-0.1252,-0.9917,0.7011,0.7097,-0.0688,0.7124,-0.6933,0.1086,19.8,25.1,29.2],[-58.7,69.9,-75.6,0.2531,-0.5453,-0.7991,-0.0726,0.813,-0.5777,0.9647,0.2042,0.1662,23.5,28.9,40.0],[-11.5,73.0,30.6,-0.1601,0.5017,-0.8501,0.8017,0.5685,0.1845,0.5758,-0.652,-0.4932,21.0,27.0,32.3],[30.8,84.8,-54.5,-0.4022,0.762,-0.5074,0.9146,0.3593,-0.1854,0.041,-0.5387,-0.8415,18.0,25.6,28.2],[-59.1,37.7,-42.4,0.7535,0.6378,-0.1597,-0.6443,0.6678,-0.3728,-0.1311,0.3837,0.9141,20.9,27.3,28.5],[-74.4,140.5,-23.1,0.2455,-0.0033,-0.9694,-0.8653,0.4501,-0.2207,0.437,0.893,0.1076,22.4,27.6,33.6],[-142.8,17.4,-30.9,-0.1533,-0.8505,-0.5032,-0.5802,0.4897,-0.6508,0.7999,0.1922,-0.5685,10.3,12.4,26.8],[-22.8,21.1,79.2,0.578,0.8157,0.0246,-0.7995,0.5721,-0.1833,-0.1636,0.0863,0.9827,21.4,25.3,29.9],[-17.8,58.0,-57.9,0.9693,0.0633,-0.2378,-0.2201,0.6553,-0.7226,0.1101,0.7527,0.6491,26.8,31.0,36.2],[-80.0,84.6,37.4,0.2445,0.439,-0.8646,-0.6849,0.7094,0.1665,0.6864,0.5514,0.4741,21.7,23.5,35.0],[47.1,92.5,25.0,0.6073,0.7712,0.1908,-0.6229,0.3132,0.7169,0.4931,-0.5542,0.6706,21.8,32.1,36.1],[28.1,117.0,-27.5,0.7853,-0.6077,-0.1181,0.1856,0.049,0.9814,-0.5906,-0.7927,0.1513,19.8,23.8,27.9],[-95.4,9.8,38.8,0.9386,-0.345,-0.008,0.333,0.8993,0.2835,-0.0906,-0.2688,0.9589,22.8,28.5,38.4],[-9.4,94.2,-15.7,0.2284,-0.5164,0.8253,0.8806,0.4712,0.0511,-0.4152,0.715,0.5624,24.4,27.7,29.6],[-84.2,129.1,19.9,-0.6803,-0.1715,-0.7126,-0.7183,0.3497,0.6015,0.146,0.921,-0.3611,19.1,22.5,29.3],[-26.1,107.6,50.2,0.1602,0.291,-0.9432,0.8769,0.3968,0.2713,0.4532,-0.8706,-0.1916,21.8,25.1,28.7],[-73.9,107.8,-57.0,0.1616,0.2797,-0.9464,-0.7042,0.7045,0.088,0.6914,0.6522,0.3108,21.7,25.2,34.0],[-49.9,62.1,54.0,0.6606,-0.4601,-0.5931,-0.6889,-0.0576,-0.7226,0.2983,0.886,-0.3551,23.1,25.0,34.2],[-18.6,133.8,-30.8,-0.5259,-0.2128,0.8235,0.8144,0.1534,0.5597,-0.2454,0.965,0.0926,23.6,27.7,30.5]],"k":8.0,"off":4.0,"carve":[[17.0,0.8,9.7,12.3,39.1,44.6,12.0],[12.3,39.1,44.6,0.2,63.9,2.4,12.0],[8.6,31.9,35.5,12.8,41.5,40.5,11.0],[-9.7,-2.8,12.7,-27.1,34.1,45.0,12.0],[-27.1,34.1,45.0,-11.1,62.5,6.5,12.0],[-26.3,28.2,34.4,-24.1,36.6,42.1,11.0],[-27.5,-5.6,16.1,-73.3,5.6,38.2,12.0],[-73.3,5.6,38.2,-59.5,51.4,22.1,12.0],[-65.1,5.5,29.2,-71.1,9.9,38.1,11.0],[-260.0,0.0,6.0,260.0,0.0,6.0,10.0],[-15.3,75.1,1.4,-19.3,83.1,-6.6,7.5],[-19.3,83.1,-6.6,-27.3,83.1,-14.6,7.5],[-27.3,83.1,-14.6,-31.3,91.1,-18.6,7.5],[-31.3,91.1,-18.6,-39.3,95.1,-18.6,7.5],[-39.3,95.1,-18.6,-47.3,103.1,-22.6,7.5],[-47.3,103.1,-22.6,-47.3,111.1,-22.6,7.5],[-47.3,111.1,-22.6,-47.3,119.1,-30.6,7.5],[-47.3,119.1,-30.6,-47.3,123.1,-38.6,7.5],[-47.3,123.1,-38.6,-47.3,127.1,-46.6,7.5],[-47.3,127.1,-46.6,-43.3,135.1,-54.6,7.5],[-47.3,127.1,-46.6,-37.3,147.1,-66.6,8.0]],"tunnel":[[-15.3,75.1,1.4],[-15.3,79.1,-2.6],[-19.3,83.1,-6.6],[-23.3,83.1,-10.6],[-27.3,83.1,-14.6],[-27.3,87.1,-18.6],[-31.3,91.1,-18.6],[-35.3,91.1,-18.6],[-39.3,95.1,-18.6],[-43.3,99.1,-18.6],[-47.3,103.1,-22.6],[-47.3,107.1,-22.6],[-47.3,111.1,-22.6],[-47.3,115.1,-26.6],[-47.3,119.1,-30.6],[-47.3,123.1,-34.6],[-47.3,123.1,-38.6],[-47.3,127.1,-42.6],[-47.3,127.1,-46.6],[-47.3,131.1,-50.6],[-43.3,135.1,-54.6]],"feat":{"body":[68.9,53.5,-83.9],"platform":[-26.7,2.2,-47.1],"head":[12.0,-42.0,60.3],"beak":[64.7,-34.0,57.8],"shoulder":[82.8,20.4,-78.4],"cp":[-31.0,42.7,105.6],"l1":[-102.8,-14.6,21.4],"pstalk":[57.5,87.3,57.0],"exit":[-43.3,135.1,-54.6],"ptc":[-15.2,73.9,-0.0]}}};
+const TRISE = TRL.trise, TRZ = 9.218, PX0 = 1.83;
+const ARMC = {acc:'#ffd166', cca:'#ffb703', d:'#06d6a0', ac:'#ef476f', var:'#c9d1d9', t:'#4cc9f0', j:'#8d99ae'};
+const TRF = {f:-1, u:0, want:0, pts:null, geo:null, users:[]};
+const SM = {};
+const v3 = a => new THREE.Vector3(a[0], a[1], a[2]);
+function siteM(s) {
+  if (!SM[s]) { const r = TRL.sites[s].R, t = TRL.sites[s].t; SM[s] = new THREE.Matrix4().set(r[0], r[1], r[2], t[0], r[3], r[4], r[5], t[1], r[6], r[7], r[8], t[2], 0, 0, 0, 1); }
+  return SM[s];
+}
+function trPts(f) {
+  const o = {};
+  for (const k of ['P', 'C1', 'T']) { const A = TRL.trna.C[k], B = TRL.trna.L[k]; o[k] = A.map((a, i) => new THREE.Vector3(a[0] + (B[i][0] - a[0]) * f, a[1] + (B[i][1] - a[1]) * f, a[2] + (B[i][2] - a[2]) * f)); }
+  return o;
+}
+function colored(g, fn) {
+  const n = g.attributes.position.count, a = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { const c = fn(i); a[3 * i] = c.r; a[3 * i + 1] = c.g; a[3 * i + 2] = c.b; }
+  g.setAttribute('color', new THREE.BufferAttribute(a, 3));
+  if (!g.index) return g;
+  const out = g.toNonIndexed(); g.dispose(); return out;
+}
+function mergeColored(list) {
+  let n = 0; list.forEach(g => { n += g.attributes.position.count; });
+  const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), cl = new Float32Array(n * 3);
+  let o = 0;
+  for (const g of list) { pos.set(g.attributes.position.array, o); nor.set(g.attributes.normal.array, o); cl.set(g.attributes.color.array, o); o += g.attributes.position.count * 3; g.dispose(); }
+  const out = new THREE.BufferGeometry();
+  out.setAttribute('position', new THREE.BufferAttribute(pos, 3)); out.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); out.setAttribute('color', new THREE.BufferAttribute(cl, 3));
+  out.computeBoundingSphere(); return out;
+}
+const ARMCOL = {}, ARMLIT = {};
+function trBodyGeo(f) {
+  if (!ARMCOL.acc) for (const k in ARMC) { ARMCOL[k] = new THREE.Color(ARMC[k]); ARMLIT[k] = new THREE.Color(ARMC[k]).lerp(new THREE.Color('#ffffff'), .38); }
+  const L = trPts(f), arm = TRL.trna.arm, parts = [];
+  const tube = (i0, i1) => {
+    const segs = (i1 - i0) * 4, rad = 8;
+    const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(L.P.slice(i0, i1 + 1), false, 'centripetal'), segs, 1.15, rad, false);
+    parts.push(colored(g, v => ARMCOL[arm[i0 + Math.round(Math.floor(v / (rad + 1)) / 4)]]));
+  };
+  tube(0, 32); tube(36, 75);
+  for (let i = 0; i < 76; i++) {
+    if (i >= 33 && i <= 35) continue;   // the anticodon itself is drawn as real nucleotides
+    const a = arm[i];
+    parts.push(colored(G.cyl.clone().applyMatrix4(stickM(L.C1[i], L.T[i], 1.25)), () => ARMLIT[a]));
+    parts.push(colored(G.cyl.clone().applyMatrix4(stickM(L.P[i], L.C1[i], .6)), () => ARMCOL[a]));
+    parts.push(colored(G.sph.clone().applyMatrix4(ballM(L.P[i], 1.6)), () => ARMCOL[a]));
+  }
+  return {g:mergeColored(parts), L};
+}
+function setFoldGeo(f) {
+  const r = trBodyGeo(f);
+  if (TRF.geo) TRF.geo.dispose();
+  TRF.geo = r.g; TRF.pts = r.L; TRF.f = f;
+  TRF.users.forEach(m => { m.geometry = r.g; });
+}
+function trAnchor(nts, out) { out.set(0, 0, 0); nts.forEach(n => out.add(TRF.pts.P[n - 1])); return out.multiplyScalar(1 / nts.length); }
+const ARMNT = {armAcc:[1, 2, 3, 4, 5, 6, 7, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76], armD:[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25], armAc:[27, 28, 29, 30, 31, 32, 38, 39, 40, 41, 42, 43], armVar:[44, 45, 46, 47, 48], armT:[49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65]};
+
+/* sculpted subunits: signed distance field of fitted ellipsoids, minus tRNA sites, mRNA channel and tunnel, meshed by surface nets */
+let RIBO = null;
+function riboField(bl, carves, k, off, lo, n, h) {
+  const [nx, ny, nz] = n, Fd = new Float32Array(nx * ny * nz);
+  const B = bl.map(b => ({cx:b[0], cy:b[1], cz:b[2], R:b.slice(3, 12), rx:b[12], ry:b[13], rz:b[14], rm:Math.max(b[12], b[13], b[14])}));
+  const C = carves.map(c => { const ax = c[3] - c[0], ay = c[4] - c[1], az = c[5] - c[2]; return {x:c[0], y:c[1], z:c[2], ax, ay, az, l2:ax * ax + ay * ay + az * az || 1, r:c[6]}; });
+  let idx = 0;
+  for (let kk = 0; kk < nz; kk++) {
+    const z = lo[2] + kk * h;
+    for (let j = 0; j < ny; j++) {
+      const y = lo[1] + j * h;
+      for (let i = 0; i < nx; i++, idx++) {
+        const x = lo[0] + i * h;
+        let d = 1e9;
+        for (const b of B) {
+          const px = x - b.cx, py = y - b.cy, pz = z - b.cz;
+          if (Math.sqrt(px * px + py * py + pz * pz) - b.rm > d + k) continue;
+          const R = b.R;
+          const ax = (px * R[0] + py * R[3] + pz * R[6]) / b.rx, ay = (px * R[1] + py * R[4] + pz * R[7]) / b.ry, az = (px * R[2] + py * R[5] + pz * R[8]) / b.rz;
+          const k0 = Math.sqrt(ax * ax + ay * ay + az * az), bx = ax / b.rx, by = ay / b.ry, bz = az / b.rz, k1 = Math.sqrt(bx * bx + by * by + bz * bz) || 1e-9;
+          const e = k0 * (k0 - 1) / k1, hh = Math.max(0, Math.min(1, .5 + .5 * (e - d) / k));
+          d = e * (1 - hh) + d * hh - k * hh * (1 - hh);
+        }
+        d -= off;
+        for (const c of C) {
+          const px = x - c.x, py = y - c.y, pz = z - c.z, t = Math.max(0, Math.min(1, (px * c.ax + py * c.ay + pz * c.az) / c.l2));
+          const qx = px - t * c.ax, qy = py - t * c.ay, qz = pz - t * c.az, dc = Math.sqrt(qx * qx + qy * qy + qz * qz) - c.r;
+          if (-dc > d) d = -dc;
+        }
+        Fd[idx] = d;
+      }
+    }
+  }
+  return Fd;
+}
+function surfaceNets(Fd, n, lo, h) {
+  const [nx, ny, nz] = n, sy = nx, sz = nx * ny;
+  const vid = new Int32Array(nx * ny * nz).fill(-1), pos = [], v = new Float32Array(8);
+  const cor = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0], [0, 0, 1], [1, 0, 1], [0, 1, 1], [1, 1, 1]];
+  const off = cor.map(o => o[0] + o[1] * sy + o[2] * sz);
+  const edges = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];
+  for (let k = 0; k < nz - 1; k++) for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
+    const base = i + j * sy + k * sz; let neg = 0;
+    for (let c = 0; c < 8; c++) { v[c] = Fd[base + off[c]]; if (v[c] < 0) neg++; }
+    if (neg === 0 || neg === 8) continue;
+    let ax = 0, ay = 0, az = 0, cnt = 0;
+    for (const [a, b] of edges) {
+      if ((v[a] < 0) === (v[b] < 0)) continue;
+      const t = v[a] / (v[a] - v[b]), A = cor[a], Bc = cor[b];
+      ax += A[0] + (Bc[0] - A[0]) * t; ay += A[1] + (Bc[1] - A[1]) * t; az += A[2] + (Bc[2] - A[2]) * t; cnt++;
+    }
+    vid[base] = pos.length / 3;
+    pos.push(lo[0] + (i + ax / cnt) * h, lo[1] + (j + ay / cnt) * h, lo[2] + (k + az / cnt) * h);
+  }
+  const ix = [];
+  const quad = (a, b, c, d, flip) => { if (a < 0 || b < 0 || c < 0 || d < 0) return; if (flip) ix.push(a, d, c, a, c, b); else ix.push(a, b, c, a, c, d); };
+  for (let k = 1; k < nz - 1; k++) for (let j = 1; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
+    const p = i + j * sy + k * sz, f0 = Fd[p] < 0; if (f0 === (Fd[p + 1] < 0)) continue;
+    quad(vid[p - sy - sz], vid[p - sz], vid[p], vid[p - sy], !f0);
+  }
+  for (let k = 1; k < nz - 1; k++) for (let j = 0; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) {
+    const p = i + j * sy + k * sz, f0 = Fd[p] < 0; if (f0 === (Fd[p + sy] < 0)) continue;
+    quad(vid[p - 1 - sz], vid[p - 1], vid[p], vid[p - sz], !f0);
+  }
+  for (let k = 0; k < nz - 1; k++) for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) {
+    const p = i + j * sy + k * sz, f0 = Fd[p] < 0; if (f0 === (Fd[p + sz] < 0)) continue;
+    quad(vid[p - 1 - sy], vid[p - sy], vid[p], vid[p - 1], !f0);
+  }
+  // two passes of gentle smoothing
+  const nv = pos.length / 3, P = new Float32Array(pos), S = new Float32Array(nv * 3), Cn = new Float32Array(nv);
+  for (let it = 0; it < 2; it++) {
+    S.fill(0); Cn.fill(0);
+    for (let t = 0; t < ix.length; t += 3) for (let e = 0; e < 3; e++) {
+      const a = ix[t + e], b = ix[t + (e + 1) % 3];
+      S[3 * a] += P[3 * b]; S[3 * a + 1] += P[3 * b + 1]; S[3 * a + 2] += P[3 * b + 2]; Cn[a]++;
+    }
+    for (let i = 0; i < nv; i++) if (Cn[i]) for (let c = 0; c < 3; c++) P[3 * i + c] += .5 * (S[3 * i + c] / Cn[i] - P[3 * i + c]);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(P, 3));
+  g.setIndex(nv > 65535 ? new THREE.Uint32BufferAttribute(ix, 1) : new THREE.Uint16BufferAttribute(ix, 1));
+  g.computeVertexNormals(); g.computeBoundingSphere();
+  return g;
+}
+function riboGeos() {
+  if (RIBO) return RIBO;
+  const R = TRL.ribo, h = 4.5;
+  const mk = bl => {
+    const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+    for (const b of bl) { const m = Math.max(b[12], b[13], b[14]) + R.off + 10; for (let a = 0; a < 3; a++) { lo[a] = Math.min(lo[a], b[a] - m); hi[a] = Math.max(hi[a], b[a] + m); } }
+    const n = [0, 1, 2].map(a => Math.ceil((hi[a] - lo[a]) / h) + 1);
+    return surfaceNets(riboField(bl, R.carve, R.k, R.off, lo, n, h), n, lo, h);
+  };
+  RIBO = {g40:mk(R.b30), g60:mk(R.b50)};
+  return RIBO;
+}
+
+function buildTrl(g) {
+  const sc = newScene('trl');
+  const mm = g.mature + 'A'.repeat(12), Mt = mm.length, X0 = -(Mt - 1) * TRISE / 2;
+  const mr = [...mm].map((b, m) => mkNuc(sc, b === 'U' ? 'T' : b, 1, 'rna', 'mrna', {m}));
+  const cap = mkCap(sc);
+  const ok = g.cds0 >= 0, cds0 = g.cds0, nC = g.aas.length, hasStop = g.stop;
+  const xnt = m => X0 + m * TRISE, xcod = c => xnt(cds0 + 3 * c + 1), xs = c => xcod(c) - PX0;
+  const F = new THREE.Matrix4(), F2 = new THREE.Matrix4(), Wa = new THREE.Matrix4(), Wb = new THREE.Matrix4(), Wr = new THREE.Matrix4(), Wt = new THREE.Matrix4(), MT = new THREE.Matrix4();
+  const tv = new THREE.Vector3(), tv2 = new THREE.Vector3(), q4 = new THREE.Quaternion(), s3 = new THREE.Vector3();
+  const codF = (m, out) => out.copy(BX).setPosition(xnt(m), 0, TRZ);
+  const P = sc.prot;
+  const RG = riboGeos();
+  const rmat = hex => { const m = new THREE.MeshStandardMaterial({color:hex, emissive:hex, emissiveIntensity:.18, roughness:.7, metalness:0, transparent:true, opacity:.3, depthWrite:false}); sc.junk.push(m); return m; };
+  const m40 = rmat(INFO.small[2]), m60 = rmat(INFO.large[2]);
+  const r40 = new THREE.Mesh(RG.g40, m40), r60 = new THREE.Mesh(RG.g60, m60);
+  [r40, r60].forEach((m, k) => { m.visible = false; m.renderOrder = 4; m.userData.big = true; m.userData.pick = () => ({t:'prot', id:k ? 'large' : 'small'}); sc.group.add(m); });
+  blob(sc, 'eifs', INFO.eifs[2], .6); blob(sc, 'eef1a', INFO.eef1a[2], .65); blob(sc, 'eef2', INFO.eef2[2], .6);
+  TRF.users = [];
+  if (TRF.f < 0) { TRF.u = TRF.want = st.fold ? 1 : 0; setFoldGeo(TRF.want); }
+  const eGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(TRL.trna.L.P.map(v3), false, 'centripetal'), 300, 3.6, 10, false); sc.junk.push(eGeo);
+  const eMat = new THREE.MeshStandardMaterial({color:INFO.erf[2], roughness:.5}); sc.junk.push(eMat);
+  const trs = [];
+  for (let c = 0; c < nC; c++) {
+    const body = new THREE.Mesh(TRF.geo, M.nuc); body.matrixAutoUpdate = false; body.visible = false;
+    body.userData.pick = () => ({t:'trna', c});
+    sc.group.add(body); TRF.users.push(body);
+    const ac = [0, 1, 2].map(j => { const m = cds0 + 3 * c + j, b = mm[m]; return mkNuc(sc, b === 'U' ? 'T' : b, 2, 'trna', 'anti', {c, j, m}); });
+    const aa = g.aas[c], info = AAI[aa];
+    const bead = new THREE.Mesh(G.sphHi, new THREE.MeshStandardMaterial({color:ACOL[info[3]], roughness:.45})); sc.junk.push(bead.material);
+    bead.scale.setScalar(2.6); bead.visible = false;
+    const lab = textSprite([info[0]], 2.6, null, sc.junk); lab.position.set(0, 0, 1.2); lab.scale.multiplyScalar(1 / 2.6); bead.add(lab);
+    bead.userData.pick = () => ({t:'aa', c});
+    sc.group.add(bead);
+    trs.push({body, ac, bead, W:new THREE.Matrix4()});
+  }
+  const erf = new THREE.Mesh(eGeo, eMat); erf.matrixAutoUpdate = false; erf.visible = false; erf.userData.pick = () => ({t:'prot', id:'erf'}); sc.group.add(erf);
+  const sites = ['E', 'P', 'A'].map(s => { const sp = textSprite([s], 9, ['#ffd166'], sc.junk); sp.visible = false; sc.group.add(sp); return sp; });
+  if (ok) g.codons.forEach((cd, c) => {
+    const aa = CODE[cd], lines = [cd, aa === '*' ? 'Stop' : AAI[aa][0]];
+    const sp = textSprite(lines, 4.4, ['#ffffff', aa === '*' ? '#ff6b6b' : ACOL[AAI[aa][3]]], sc.junk);
+    sp.position.set(xcod(c), -15, 4); sc.group.add(sp);
+  });
+  const pep = [];
+  { const xa = ok ? xcod(0) : 0, xb = ok ? xcod(Math.max(nC, 1)) : 0; sc.bounds = {x0:xa - 150, x1:Math.min(X0 + (Mt - 1) * TRISE + 20, xb + 100), y0:-120, y1:200}; }
+  sc.view = {az:-28, el:12, zoom:.72, zoomP:.95};
+  const xP0 = xnt(1);
+  const ST = [], CAP = [];
+  const S0 = {px:xP0, sub:0, lg:0, eif:0, tr:Array(nC).fill('none'), hold:-1, chain:0, e1:-1, e2:0, erf:0, rel:0};
+  if (nC) S0.tr[0] = 'ride';
+  const push = (s, cp_) => { ST.push(s); CAP.push(cp_); };
+  const cp = s => ({...s, tr:[...s.tr]});
+  const fullName = (aa, lang) => lang === 'en' ? AAI[aa][1] : AAI[aa][2];
+  const ac5 = cd => [...cd].reverse().map(b => ({A:'U', U:'A', G:'C', C:'G'})[b]).join('');
+  push(S0, T2s('mRNA in the cytoplasm', ok ? `The mature mRNA: 5′ cap, 5′ untranslated region, the coding sequence from the start codon AUG${hasStop ? ' to the stop codon ' + g.codons[nC] : ''}, the 3′ untranslated region and the poly(A) tail. It is read in codons of three nucleotides.` : 'The mature mRNA has no AUG start codon, so a ribosome would find nothing to translate.', 'mRNA ในไซโทพลาซึม', ok ? `mRNA ที่สมบูรณ์ประกอบด้วยหมวก 5′ บริเวณ 5′ ที่ไม่ถูกแปลรหัส ส่วนรหัสโปรตีนตั้งแต่โคดอนเริ่มต้น AUG${hasStop ? ' ถึงโคดอนหยุด ' + g.codons[nC] : ''} บริเวณ 3′ ที่ไม่ถูกแปลรหัส และหาง poly(A) ไรโบโซมอ่าน mRNA ทีละโคดอน (3 นิวคลีโอไทด์)` : 'mRNA ที่สมบูรณ์ไม่มีโคดอนเริ่มต้น AUG ไรโบโซมจึงไม่มีอะไรให้แปลรหัส'));
+  if (ok && nC) {
+    let s = cp(S0); s.px = xcod(0); s.sub = 1; s.eif = 1; s.tr[0] = 'P';
+    push(s, T2s('Scanning for AUG', 'The small subunit (40S), carrying the initiator tRNA with methionine and the initiation factors (eIFs), binds the 5′ cap and scans 5′→3′ to the first AUG in a good context (the Kozak sequence, GCCACCAUGG). The mRNA runs through the neck between the head and the body.', 'เลื่อนหา AUG', 'หน่วยย่อยเล็ก (40S) ซึ่งนำ tRNA เริ่มต้นที่มีเมไทโอนีนและปัจจัยเริ่มต้น (eIF) มาด้วย เข้าจับที่หมวก 5′ แล้วเลื่อนไปทางปลาย 3′ จนพบ AUG ตัวแรกที่อยู่ในลำดับที่เหมาะสม (ลำดับ Kozak คือ GCCACCAUGG) mRNA ผ่านช่องคอระหว่างส่วนหัวกับส่วนลำตัวของหน่วยย่อยเล็ก'));
+    s = cp(s); s.lg = 1; s.eif = 0; s.hold = 0; s.chain = 1;
+    push(s, T2s('Large subunit joins', 'The initiation factors leave and the large subunit (60S) joins, making the 80S ribosome. The initiator tRNA sits in the P site with its anticodon CAU paired to AUG. Its CCA end reaches the peptidyl transferase centre, at the start of the exit tunnel. The A site waits over the next codon.', 'หน่วยย่อยใหญ่เข้าร่วม', 'ปัจจัยเริ่มต้นออกไป และหน่วยย่อยใหญ่ (60S) เข้ามารวมเป็นไรโบโซม 80S  tRNA เริ่มต้นอยู่ในตำแหน่ง P โดยแอนติโคดอน CAU จับคู่กับ AUG ปลาย CCA ยื่นถึงศูนย์เพปทิดิลทรานสเฟอเรสซึ่งอยู่ที่ปากอุโมงค์ทางออก ตำแหน่ง A รออยู่เหนือโคดอนถัดไป'));
+    for (let c = 1; c < nC; c++) {
+      const cd = g.codons[c], aa = g.aas[c], a3 = AAI[aa][0], ac = ac5(cd);
+      s = cp(s); s.tr[c] = 'A'; if (c >= 2) s.tr[c - 2] = 'gone'; s.e1 = c; s.e2 = 0;
+      push(s, {t:T2(`Codon ${c + 1}: ${cd} → ${a3}`, `โคดอนที่ ${c + 1}: ${cd} → ${a3}`), b:T2(`eEF1A brings the tRNA whose anticodon ${ac} (5′→3′) pairs with codon ${cd} in the A site. It carries ${fullName(aa, 'en').toLowerCase()} (${a3}) on its CCA end.`, `eEF1A นำ tRNA ที่มีแอนติโคดอน ${ac} (5′→3′) ซึ่งจับคู่กับโคดอน ${cd} เข้าสู่ตำแหน่ง A  tRNA นี้นำ${fullName(aa, 'th')} (${a3}) มาที่ปลาย CCA`)});
+      s = cp(s); s.hold = c; s.chain = c + 1; s.e1 = -1;
+      push(s, {t:T2(`Peptide bond: ${c + 1} amino acids`, `พันธะเพปไทด์: กรดอะมิโน ${c + 1} ตัว`), b:T2(`In the large subunit, the peptidyl transferase centre (made of rRNA) joins the chain on the P-site tRNA to ${a3} on the A-site tRNA. The chain, now ${c + 1} amino acids long, hangs from the A-site tRNA and threads into the exit tunnel.`, `ในหน่วยย่อยใหญ่ ศูนย์เพปทิดิลทรานสเฟอเรส (ซึ่งเป็น rRNA) ย้ายสายจาก tRNA ในตำแหน่ง P มาต่อกับ ${a3} บน tRNA ในตำแหน่ง A ตอนนี้สายยาว ${c + 1} กรดอะมิโน ห้อยอยู่กับ tRNA ในตำแหน่ง A และสอดเข้าไปในอุโมงค์ทางออก`)});
+      s = cp(s); s.px = xcod(c); s.tr[c] = 'P'; s.tr[c - 1] = 'E'; s.e2 = 1;
+      push(s, T2s('Translocation', 'eEF2 uses GTP to move the ribosome one codon toward the 3′ end. The tRNAs shift from A to P and from P to E; the empty tRNA in the E site will leave.', 'การเลื่อนตำแหน่ง (translocation)', 'eEF2 ใช้ GTP เลื่อนไรโบโซมไปทางปลาย 3′ หนึ่งโคดอน tRNA เลื่อนจากตำแหน่ง A ไป P และจาก P ไป E  tRNA ว่างในตำแหน่ง E จะออกไป'));
+    }
+    const seq3 = g.aas.map(a => AAI[a][0]).join('-');
+    if (hasStop) {
+      const sc0 = g.codons[nC];
+      s = cp(s); if (nC >= 2) s.tr[nC - 2] = 'gone'; s.erf = 1; s.e2 = 0;
+      push(s, T2s(`Stop codon ${sc0}`, `No tRNA pairs with ${sc0}. Release factor eRF1, a protein shaped like a tRNA, enters the A site, and the chain is cut free from the last tRNA by adding water.`, `โคดอนหยุด ${sc0}`, `ไม่มี tRNA ที่จับคู่กับ ${sc0} ได้ ปัจจัยปลดปล่อย eRF1 ซึ่งเป็นโปรตีนที่มีรูปร่างคล้าย tRNA เข้าสู่ตำแหน่ง A แล้วสายพอลิเพปไทด์ถูกตัดออกจาก tRNA ตัวสุดท้ายด้วยการเติมน้ำ`));
+      s = cp(s); s.rel = 1; s.sub = 0; s.lg = 0; s.erf = 0; s.tr[nC - 1] = 'gone';
+      push(s, T2s('Polypeptide released', `The new chain (${seq3}) leaves through the exit tunnel, N-terminus first, and folds into shape; the first Met is often trimmed off later. The subunits separate and can start again. Several ribosomes usually read one mRNA at the same time (a polysome).`, 'ปล่อยพอลิเพปไทด์', `สายพอลิเพปไทด์ใหม่ (${seq3}) ออกทางอุโมงค์ทางออกโดยปลาย N ออกก่อน แล้วพับตัวเป็นรูปร่าง เมไทโอนีนตัวแรกมักถูกตัดออกภายหลัง หน่วยย่อยของไรโบโซมแยกจากกันและเริ่มใหม่ได้ ไรโบโซมหลายตัวมักแปลรหัส mRNA เส้นเดียวพร้อมกัน (พอลิโซม)`));
+    } else {
+      s = cp(s); s.e2 = 0;
+      push(s, T2s('No stop codon', `The reading frame runs to the end of the mRNA without a stop codon, so this chain (${seq3}) is not released normally. Cells detect such stalled ribosomes and destroy the faulty mRNA (non-stop decay).`, 'ไม่มีโคดอนหยุด', `กรอบการอ่านยาวไปจนสุด mRNA โดยไม่มีโคดอนหยุด สายนี้ (${seq3}) จึงไม่ถูกปล่อยตามปกติ เซลล์ตรวจพบไรโบโซมที่ค้างอยู่แบบนี้และทำลาย mRNA ที่ผิดปกติ (non-stop decay)`));
+    }
+  }
+  sc.steps = CAP;
+  // per-amino-acid slider: the chain grows at the end of each peptide-bond step
+  sc.counts = [];
+  for (let k = 1; k < ST.length; k++) for (let d = ST[k - 1].chain; d < ST[k].chain; d++) sc.counts.push(k);
+  sc.zero = sc.counts.length ? sc.counts[0] - 1 : 0;
+  sc.cntText = n => T2(`Amino acids in the chain: ${n} of ${sc.counts.length}`, `กรดอะมิโนในสาย: ${n} จาก ${sc.counts.length}`);
+  sc.cntName = T2('Amino acids', 'กรดอะมิโน');
+
+  const isSite = s => s === 'A' || s === 'P' || s === 'E';
+  const FAR_IN = new THREE.Vector3(80, 120, 190), FAR_OUT = new THREE.Vector3(-150, 80, 170);
+  const poseOf = (S_, c, out) => {
+    const s = S_.tr[c];
+    if (s === 'ride') return out.makeTranslation(S_.px - PX0, -.36, 0).multiply(siteM('P'));
+    if (isSite(s)) return out.makeTranslation(xs(c), -.36, 0).multiply(siteM(s));
+    if (s === 'gone') return out.makeTranslation(xs(c) + FAR_OUT.x, FAR_OUT.y, FAR_OUT.z).multiply(siteM('E'));
+    return out.makeTranslation(xs(c) + FAR_IN.x, FAR_IN.y, FAR_IN.z).multiply(siteM('A'));
+  };
+  const refPose = (Sa, Sb, c, out) => {
+    const sa = Sa.tr[c], sb = Sb.tr[c];
+    const s = isSite(sb) ? sb : isSite(sa) ? sa : sb === 'gone' || sa === 'gone' ? 'E' : sb === 'ride' || sa === 'ride' ? 'P' : 'A';
+    return out.makeTranslation(xs(c), -.36, 0).multiply(siteM(s));
+  };
+  const aaLocal = out => { const p = TRF.pts.P; return out.copy(p[75]).addScaledVector(tv2.subVectors(p[75], p[73]).normalize(), 3.4); };
+  const TUN = TRL.ribo.tunnel.map(v3), PTC = v3(TRL.ribo.feat.ptc), FEAT = {};
+  for (const k in TRL.ribo.feat) FEAT[k] = v3(TRL.ribo.feat[k]);
+  const exitDir = TUN[TUN.length - 1].clone().sub(TUN[TUN.length - 3]).normalize();
+  const rxOf = S_ => S_.px - PX0 + 1.5 * TRISE;
+  const chainRail = S_ => {
+    const h = S_.hold; if (h < 0) return null;
+    const off = new THREE.Vector3(rxOf(S_), -.36, 0), pts = [];
+    if (!S_.rel) { poseOf(S_, h, Wt); pts.push(aaLocal(new THREE.Vector3()).applyMatrix4(Wt)); }
+    pts.push(PTC.clone().add(off)); TUN.slice(2).forEach(p => pts.push(p.clone().add(off)));
+    const last = pts[pts.length - 1];
+    pts.push(last.clone().addScaledVector(exitDir, 80), last.clone().addScaledVector(exitDir, 520));
+    return new Rail(pts, UPV);
+  };
+  const tunLen = (() => { let L = 0; for (let i = 1; i < TUN.length; i++) L += TUN[i].distanceTo(TUN[i - 1]); return L; })();
+  const beadPos = (S_, c, R, out) => {
+    if (c < S_.chain && R) { const a = R.at((S_.chain - 1 - c) * 3.8 + (S_.rel ? tunLen + 60 : 0)); return {p:out.copy(a.p), vis:true}; }
+    const s = S_.tr[c]; poseOf(S_, c, Wt); aaLocal(out).applyMatrix4(Wt);
+    return {p:out, vis:isSite(s) || s === 'ride'};
+  };
+  const setSub = (m, mat, pos, a) => {
+    m.visible = a > .01; if (!m.visible) return;
+    m.position.copy(pos); m.updateMatrix();
+    const solid = st.solid && a > .99, want = solid ? 1 : st.solid ? a : .3 * Math.min(1, a);
+    if (mat.transparent === solid) { mat.transparent = !solid; mat.depthWrite = solid; mat.needsUpdate = true; }
+    mat.opacity = want; m.renderOrder = solid ? 0 : 4;
+  };
+  sc.update = t => {
+    hideAll(sc); cap.grp.visible = false; r40.visible = r60.visible = false; erf.visible = false;
+    trs.forEach(tr => { tr.body.visible = false; tr.bead.visible = false; tr.paired = false; });
+    sites.forEach(sp => { sp.visible = false; });
+    for (let m = 0; m < Mt; m++) { codF(m, F); place(mr[m], F); }
+    placeCap(cap, mr[0]);
+    const labels = [], extra = [];
+    labels.push(['cap', tv.setFromMatrixPosition(cap.grp.matrix).clone(), [-1, 1]]);
+    labels.push(['polyA', wB(mr[Mt - 6], tv).clone(), [0, -1]]);
+    sc.extra = extra; sc.pep = pep; pep.length = 0;
+    if (!ST.length || !ok) { labels.push(['mrna', wB(mr[Math.floor(Mt / 2)], tv).clone(), [0, 1]]); sc.labels = labels; return {chains:[mr], pairs:[]}; }
+    const n = ST.length - 1, i = Math.min(n, Math.ceil(t - 1e-9)), q = i === 0 ? 1 : ease(c01(t - (i - 1)));
+    const A = ST[Math.max(0, i - 1)], B = ST[i];
+    const lerpN = (a, b) => a + (b - a) * q;
+    const px = lerpN(A.px, B.px), rx = px - PX0 + 1.5 * TRISE;
+    const relq = B.rel ? q : A.rel ? 1 : 0;
+    const a40 = lerpN(A.sub ? 1 : 0, B.sub ? 1 : 0), a60 = lerpN(A.lg ? 1 : 0, B.lg ? 1 : 0);
+    const y40 = -80 * (1 - Math.max(a40, relq ? 1 : 0)) - 70 * relq, y60 = 110 * (1 - Math.max(a60, relq ? 1 : 0)) + 90 * relq;
+    setSub(r40, m40, tv.set(rx, -.36 + y40, 0), relq ? 1 - relq : a40);
+    setSub(r60, m60, tv.set(rx, -.36 + y60, 0), relq ? 1 - relq : a60);
+    const featL = (key, y) => FEAT[key].clone().add(new THREE.Vector3(rx, -.36 + y, 0));
+    const steady = q > .98;
+    if (r40.visible && steady && i === 1) [['head', 'head'], ['body', 'body'], ['plat', 'platform'], ['beak', 'beak'], ['shoul', 'shoulder']].forEach(([k, f]) => labels.push([k, featL(f, y40), [FEAT[f].x > 0 ? 1 : -1, FEAT[f].y > 0 ? 1 : -1], 'prot']));
+    else if (r40.visible) labels.push(['small', featL('body', y40), [1, -1], 'prot']);
+    if (r60.visible && steady && i === 2) [['cp', 'cp'], ['l1', 'l1'], ['pst', 'pstalk'], ['exit', 'exit'], ['ptc', 'ptc']].forEach(([k, f]) => labels.push([k, featL(f, y60), [FEAT[f].x > 0 ? 1 : -1, 1], k === 'ptc' ? '' : 'prot']));
+    else if (r60.visible) labels.push(['large', featL('cp', y60), [-1, 1], 'prot']);
+    if ((A.eif || B.eif) && q < .999 || (B.eif && q >= .999)) { show(P.eifs, tv.set(px - 60, -30, 85), V(24, 20, 22)); labels.push(['eifs', tv.clone(), [-1, -1], 'prot']); }
+    const aaL = aaLocal(new THREE.Vector3());
+    trs.forEach((tr, c) => {
+      const sa = A.tr[c], sb = B.tr[c];
+      const vis = q < .999 ? (isSite(sa) || isSite(sb) || sa === 'ride') : isSite(sb);
+      if (!vis || i === 0) return;
+      poseOf(A, c, Wa); poseOf(B, c, Wb); lerpM(Wa, Wb, q, tr.W);
+      tr.body.matrix.copy(tr.W); tr.body.matrixWorldNeedsUpdate = true; tr.body.visible = true;
+      const pA = isSite(sa), pB = isSite(sb), paired = (pA && pB) || (q >= .999 && pB);
+      if (paired) tr.ac.forEach(r => { codF(r.m, F); place(r, F); });
+      else { refPose(A, B, c, Wr); F2.copy(Wr).invert().premultiply(tr.W); tr.ac.forEach(r => { codF(r.m, F); F.premultiply(F2); place(r, F); }); }
+      tr.paired = paired;
+      extra.push([TRF.pts.P[32].clone().applyMatrix4(tr.W), wP(tr.ac[2], new THREE.Vector3()), ARMC.ac]);
+      extra.push([tv2.copy(tr.ac[0].ng.O3).applyMatrix4(tr.ac[0].F).clone(), TRF.pts.P[36].clone().applyMatrix4(tr.W), ARMC.ac]);
+    });
+    const RA = chainRail(A), RB = chainRail(B);
+    trs.forEach((tr, c) => {
+      const a = beadPos(A, c, RA, new THREE.Vector3()), b = beadPos(B, c, RB, new THREE.Vector3());
+      const vis = (q < .999 ? (a.vis || b.vis) : b.vis) && i > 0;
+      if (!vis) return;
+      tr.bead.visible = true; tr.bead.position.copy(a.p).lerp(b.p, q);
+    });
+    if (A.e1 >= 0 || B.e1 >= 0) {
+      const c = B.e1 >= 0 ? B.e1 : A.e1;
+      if ((B.e1 >= 0 || q < .5) && trs[c].body.visible) {
+        trAnchor([57, 58, 59, 60, 61, 62, 63, 64, 65], tv).add(V(22, 0, 0)).applyMatrix4(trs[c].W);
+        show(P.eef1a, tv, V(15, 20, 15)); labels.push(['eef1a', tv.clone(), [1, 1], 'prot']);
+      }
+    }
+    if (B.e2 && q < .999) {
+      MT.makeTranslation(rxOf(B) + 1.5 * TRISE - 1.5 * TRISE + 1.5 * TRISE, -.36, 0).multiply(siteM('A'));
+      MT.decompose(tv2, q4, s3); trAnchor([28, 29, 30, 40, 41, 42, 10, 11, 24, 25], tv).applyMatrix4(MT);
+      show(P.eef2, tv, V(13, 34, 13), q4); labels.push(['eef2', tv.clone(), [1, 1], 'prot']);
+    }
+    if ((A.erf || B.erf) && !(q >= .999 && !B.erf)) {
+      MT.makeTranslation(xs(nC), -.36, 0).multiply(siteM('A'));
+      Wa.makeTranslation(FAR_IN.x, FAR_IN.y, FAR_IN.z).multiply(MT); Wb.makeTranslation(FAR_OUT.x * .2, FAR_OUT.y, FAR_OUT.z).multiply(MT);
+      lerpM(A.erf ? MT : Wa, B.erf ? MT : Wb, q, F);
+      erf.matrix.copy(F); erf.matrixWorldNeedsUpdate = true; erf.visible = true;
+      labels.push(['erf', v3(TRL.trna.L.P[17]).applyMatrix4(F), [1, 1], 'prot']);
+    }
+    if (a60 > .6 && relq < .5) ['E', 'P', 'A'].forEach((s, j) => {
+      MT.makeTranslation(rx - 1.5 * TRISE + (j - 1) * 3 * TRISE, -.36, 0).multiply(siteM(s));
+      sites[j].position.copy(tv.set(0, 24, -14).applyMatrix4(MT)); sites[j].visible = true;
+    });
+    const shown = trs.filter(tr => tr.body.visible);
+    if (shown.length) {
+      const tr = shown[shown.length - 1];
+      labels.push(['trna', trAnchor([18, 19, 55, 56], tv).applyMatrix4(tr.W).clone(), [-1, 1]]);
+      if (tr.paired) labels.push(['anti', wB(tr.ac[1], tv).clone(), [-.5, -1]]);
+    }
+    const armTr = i === 3 && steady && trs[1] && trs[1].body.visible ? trs[1] : null;
+    if (armTr) { for (let j = labels.length - 1; j >= 0; j--) if (['small', 'large', 'cap', 'polyA'].includes(labels[j][0])) labels.splice(j, 1); Object.keys(ARMNT).forEach(k => labels.push([k, trAnchor(ARMNT[k], tv).applyMatrix4(armTr.W).clone(), [k === 'armT' || k === 'armVar' ? 1 : -1, k === 'armAc' ? -1 : 1]])); }
+    const chainNow = q < .5 ? A.chain : B.chain;
+    if (chainNow >= 2) { const b = trs[Math.max(0, Math.floor(chainNow / 2) - 1)].bead; if (b.visible) labels.push(['chain', b.position.clone(), [-1, .3]]); }
+    if (t < 2.5) labels.push(['start', V(xcod(0), -24, 6), [0, -1]]);
+    if (hasStop && t > 2.5 && !armTr) labels.push(['stop', V(xcod(nC), -24, 6), [0, -1]]);
+    if (t < 1.5) labels.push(['utr5', wB(mr[Math.max(0, Math.floor(cds0 / 2))], tv).clone(), [-.4, 1]]);
+    sc.labels = labels;
+    const pairs = [];
+    trs.forEach(tr => { if (tr.body.visible && tr.paired) tr.ac.forEach(r => pairs.push([mr[r.m], r])); });
+    const order = trs.map(tr => tr.bead).filter((b, c) => b.visible && c < Math.max(A.chain, B.chain));
+    for (let c = 0; c + 1 < order.length; c++) pep.push([order[c].position, order[c + 1].position]);
+    return {chains:[mr, ...trs.filter(tr => tr.body.visible).map(tr => [...tr.ac].reverse())], pairs};
+  };
+  return sc;
+}
+
+/* ---------- app ---------- */
+const st = {gene:SAMPLE, lang:'en', tab:'rep', labels:true, tau:{rep:0, trn:0, trl:0}, fold:0, solid:false};
+function save() { try { localStorage.setItem('dna2prot', JSON.stringify(st)); } catch (e) {} }
+window.claude?.hot?.snapshot?.(() => JSON.parse(JSON.stringify(st)));
+let renderer, scene3, camera, controls, outer, root, G = {}, M = {}, links, dashes, peps, cur = null, gene = null, land = null, dirty = true;
+const scenes = {};
+let tau = 0, playing = false, target = null, hold = 0;
+
+function T(o) { return o[st.lang]; }
+function labelText(key, extra) {
+  if (key === 'end3' || key === 'end5') return END[st.lang](extra);
+  return LAB[key] ? T(LAB[key]) : key;
+}
+function getScene(id) {
+  if (!scenes[id]) scenes[id] = id === 'rep' ? buildRep(gene) : id === 'trn' ? buildTrn(gene) : buildTrl(gene);
+  return scenes[id];
+}
+function disposeScenes() {
+  for (const id of Object.keys(scenes)) { const sc = scenes[id]; root.remove(sc.group); sc.junk.forEach(o => o.dispose && o.dispose()); delete scenes[id]; }
+}
+function setTab(id) {
+  st.tab = id; ['rep', 'trn', 'trl', 'ref'].forEach(k => $('tab-' + k).setAttribute('aria-selected', String(k === id)));
+  const isRef = id === 'ref';
+  ['stage', 'ctl', 'geneband', 'notesband'].forEach(k => { $(k).hidden = isRef; });
+  $('refs').hidden = !isRef; $('t-labels').hidden = $('t-reset').hidden = isRef;
+  $('trow').hidden = id !== 'trl';
+  Object.values(scenes).forEach(s => { s.group.visible = false; });
+  if (isRef) { playing = false; target = null; save(); return; }
+  if (!renderer) { save(); return; }
+  cur = getScene(id); cur.group.visible = true;
+  tau = Math.min(st.tau[id] || 0, cur.steps.length - 1); playing = false; target = null;
+  $('scrub').max = String(Math.max(1, cur.steps.length - 1));
+  select(null); fit(); apply(); save();
+}
+function apply() {
+  if (!cur) return;
+  st.tau[st.tab] = tau;
+  const res = cur.update(tau);
+  drawLinks(res.chains, cur.extra); drawPairs(res.pairs); drawPep(cur.pep || []);
+  renderCaption(); dirty = true;
+}
+function renderCaption() {
+  if (!cur) return;
+  const n = cur.steps.length, i = Math.min(n - 1, Math.ceil(tau - 1e-6));
+  const s = cur.steps[Math.max(0, i)];
+  $('stitle').textContent = T(s.t); $('sbody').textContent = T(s.b);
+  $('stepn').textContent = UI[st.lang].step(Math.max(0, i) + 1, n);
+  $('scrub').value = String(tau);
+  $('play').textContent = playing ? UI[st.lang].pause : UI[st.lang].play;
+  const nc = cur.counts ? cur.counts.length : 0;
+  $('frow').hidden = !nc;
+  if (nc) {
+    const k = cntAt(tau); $('fine').max = String(nc); $('fine').value = String(k);
+    $('finen').textContent = T(cur.cntText(k, tau)); $('fine').setAttribute('aria-label', T(cur.cntName));
+    $('m1').disabled = k <= 0; $('p1').disabled = k >= nc;
+  }
+}
+function cntAt(t) { const c = cur.counts; let lo = 0, hi = c.length; while (lo < hi) { const m = (lo + hi) >> 1; if (c[m] <= t + 1e-9) lo = m + 1; else hi = m; } return lo; }
+function tauFor(n) { const c = cur.counts; return n <= 0 ? cur.zero : c[Math.min(n, c.length) - 1]; }
+const tmpA = [], tmpB = [];
+function drawLinks(chains, extra) {
+  let n = 0;
+  const a = tmpA[0] || (tmpA[0] = new THREE.Vector3()), b = tmpA[1] || (tmpA[1] = new THREE.Vector3()), o = tmpA[2] || (tmpA[2] = new THREE.Vector3());
+  for (const ch of chains) for (let i = 0; i + 1 < ch.length; i++) {
+    const x = ch[i], y = ch[i + 1];
+    if (!x || !y || !x.vis || !y.vis || n + 2 > links.capacity) continue;
+    a.copy(x.ng.P).applyMatrix4(x.F); b.copy(y.ng.P).applyMatrix4(y.F); o.copy(x.ng.O3).applyMatrix4(x.F);
+    if (a.distanceTo(b) > 12) continue;
+    links.setMatrixAt(n, stickM(a, b, .5)); links.setColorAt(n, col.set(KCOL[y.kind])); n++;
+    links.setMatrixAt(n, stickM(o, b, .26)); links.setColorAt(n, col.set(KCOL[y.kind])); n++;
+  }
+  if (extra) for (const [p, q, hex] of extra) { if (n + 1 > links.capacity) break; links.setMatrixAt(n, stickM(p, q, .55)); links.setColorAt(n, col.set(hex)); n++; }
+  links.count = n; links.instanceMatrix.needsUpdate = true; if (links.instanceColor) links.instanceColor.needsUpdate = true;
+}
+function drawPairs(pairs) {
+  let n = 0;
+  const a = tmpB[0] || (tmpB[0] = new THREE.Vector3()), b = tmpB[1] || (tmpB[1] = new THREE.Vector3()), u = tmpB[2] || (tmpB[2] = new THREE.Vector3()), w = tmpB[3] || (tmpB[3] = new THREE.Vector3());
+  for (const [r1, r2] of pairs) {
+    if (!r1 || !r2 || !r1.vis || !r2.vis) continue;
+    for (const [p, q] of HBL[r1.bp]) {
+      a.copy(p).applyMatrix4(r1.F); b.copy(q).applyMatrix4(r1.F);
+      for (let d = 0; d < 4 && n < dashes.capacity; d++) { u.lerpVectors(a, b, (2 * d) / 7); w.lerpVectors(a, b, (2 * d + 1) / 7); dashes.setMatrixAt(n++, stickM(u, w, .12)); }
+    }
+  }
+  dashes.count = n; dashes.instanceMatrix.needsUpdate = true;
+}
+function drawPep(list) {
+  let n = 0;
+  for (const [a, b] of list) if (n < peps.capacity) peps.setMatrixAt(n++, stickM(a, b, .55));
+  peps.count = n; peps.instanceMatrix.needsUpdate = true;
+}
+
+/* ---------- labels ---------- */
+const labs = [];
+let rects = [];
+function labEl(k) { if (!labs[k]) { const d = document.createElement('div'); d.className = 'lab'; $('labs').appendChild(d); labs[k] = {el:d, key:''}; } return labs[k]; }
+function showLab(k, key, text, cls) {
+  const o = labEl(k); o.el.style.display = '';
+  if (o.key !== key) { o.el.className = 'lab' + (cls ? ' ' + cls : ''); o.el.textContent = text; o.key = key; o.w = o.el.offsetWidth; o.h = o.el.offsetHeight; }
+  return o;
+}
+function placeBox(o, cx, cy, W, H, nx, ny) {
+  const x0 = cx - o.w / 2, y0 = cy - o.h / 2;
+  for (let it = 0; it < 15; it++) {
+    const step = Math.ceil(it / 2) * (it % 2 ? 1 : -1) * (o.h + 6);
+    const x = Math.min(W - o.w - 6, Math.max(6, x0 + nx * step)), y = Math.min(H - o.h - 6, Math.max(6, y0 + ny * step));
+    if (!rects.some(r => x < r[0] + r[2] + 4 && x + o.w + 4 > r[0] && y < r[1] + r[3] + 4 && y + o.h + 4 > r[1])) {
+      rects.push([x, y, o.w, o.h]); o.el.style.transform = `translate(${x}px,${y}px)`; return [x, y];
+    }
+  }
+  o.el.style.display = 'none'; return null;
+}
+const SW1 = [], SW2 = [];
+function toScr(p, W, H) {
+  const w1 = SW1[0] || (SW1[0] = new THREE.Vector3()), w2 = SW1[1] || (SW1[1] = new THREE.Vector3());
+  w1.copy(p).applyMatrix4(cur.group.matrixWorld);
+  w2.copy(w1).applyMatrix4(camera.matrixWorldInverse);
+  if (w2.z > -camera.near) return null;
+  w1.project(camera);
+  return [(w1.x + 1) / 2 * W, (1 - w1.y) / 2 * H];
+}
+function updateLabels() {
+  const W = stage.clientWidth, H = stage.clientHeight;
+  let used = 0, path = '', dots = '';
+  rects = [];
+  const cd = $('card'); if (!cd.hidden) rects.push([cd.offsetLeft, cd.offsetTop, cd.offsetWidth, cd.offsetHeight]);
+  if (st.labels && cur && cur.labels) {
+    const ordered = [...cur.labels].sort((a, b) => (a[3] === 'end') - (b[3] === 'end'));
+    for (const [key, pos, dir, cls, extra] of ordered) {
+      const s = toScr(pos, W, H); if (!s || s[0] < 0 || s[0] > W || s[1] < 0 || s[1] > H) continue;
+      const pp = SW2[0] || (SW2[0] = new THREE.Vector3()); pp.copy(pos).add(new THREE.Vector3(dir[0] * 8, dir[1] * 8, 0));
+      const s2 = toScr(pp, W, H); if (!s2) continue;
+      let dx = s2[0] - s[0], dy = s2[1] - s[1]; const len = Math.hypot(dx, dy) || 1; dx /= len; dy /= len;
+      const o = showLab(used++, key + (extra || '') + st.lang, labelText(key, extra), cls);
+      const ext = Math.abs(dx) * o.w / 2 + Math.abs(dy) * o.h / 2, gap = (cls === 'end' ? 14 : 30) + ext;
+      const xy = placeBox(o, s[0] + dx * gap, s[1] + dy * gap, W, H, -dy, dx);
+      if (!xy) continue;
+      const ex = Math.min(xy[0] + o.w, Math.max(xy[0], s[0])), ey = Math.min(xy[1] + o.h, Math.max(xy[1], s[1]));
+      path += `M${s[0].toFixed(1)} ${s[1].toFixed(1)}L${ex.toFixed(1)} ${ey.toFixed(1)}`;
+      dots += `M${(s[0] - 2.6).toFixed(1)} ${s[1].toFixed(1)}a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0`;
+    }
+  }
+  for (let k = used; k < labs.length; k++) labs[k].el.style.display = 'none';
+  $('lines').innerHTML = path ? `<path d="${path}" stroke="rgba(235,243,247,.6)" stroke-width="1.2" fill="none"/><path d="${dots}" fill="#eef4f7"/>` : '';
+}
+
+/* ---------- cards ---------- */
+let sel = null;
+function nucCard(rec) {
+  const lang = st.lang, en = lang === 'en', b = rec.ng.b, nm = NAME[lang][b];
+  const pos = n => en ? `Position ${n}` : `ตำแหน่งที่ ${n}`;
+  let title = '', sub = '', body = '';
+  const R = {
+    W:[T2('Parental strand', 'สาย DNA เดิม'), T2('One of the two original strands. It serves as a template, and at the end it stays paired with a new strand.', 'หนึ่งในสองสายเดิม ทำหน้าที่เป็นแม่แบบ และสุดท้ายจับคู่อยู่กับสายใหม่')],
+    lead:[T2('Leading strand (new DNA)', 'สายนำ (DNA ใหม่)'), T2('Made continuously 5′→3′ toward the fork by DNA polymerase ε, base-paired to its template.', 'สร้างอย่างต่อเนื่องในทิศ 5′ ไป 3′ เข้าหาส้อมโดย DNA พอลิเมอเรสเอปไซลอน และจับคู่เบสกับสายแม่แบบ')],
+    lag:[T2('Lagging strand (new DNA)', 'สายตาม (DNA ใหม่)'), T2('Made in Okazaki fragments, 5′→3′ away from the fork, by DNA polymerase δ. Ligase later joins the fragments.', 'สร้างเป็นชิ้นโอคาซากิในทิศ 5′ ไป 3′ ออกห่างจากส้อมโดย DNA พอลิเมอเรสเดลตา แล้วไลเกสเชื่อมชิ้นเข้าด้วยกัน')],
+    pri:[T2('RNA primer', 'ไพรเมอร์ RNA'), T2('Made by primase so DNA polymerase has a 3′ end to extend. It is RNA (ribose, with U opposite A) and is later removed and replaced with DNA.', 'สร้างโดยไพรเมสเพื่อให้ DNA พอลิเมอเรสมีปลาย 3′ ให้ต่อ เป็น RNA (น้ำตาลไรโบส ใช้ U ตรงข้าม A) และภายหลังถูกกำจัดและแทนที่ด้วย DNA')],
+    coding:[T2('Coding strand (DNA)', 'สายรหัส (DNA)'), T2('Not read by the polymerase, but it has the same sequence as the RNA, with T in place of U. Also called the sense strand.', 'พอลิเมอเรสไม่ได้อ่านสายนี้ แต่มีลำดับเบสเหมือน RNA โดยมี T แทน U เรียกอีกชื่อว่าสาย sense')],
+    template:[T2('Template strand (DNA)', 'สายแม่แบบ (DNA)'), T2('Read 3′→5′ by RNA polymerase II; the RNA is complementary to it. Also called the antisense strand.', 'RNA พอลิเมอเรส II อ่านสายนี้ในทิศ 3′ ไป 5′  RNA ที่ได้เป็นเบสคู่สมกับสายนี้ เรียกอีกชื่อว่าสาย antisense')],
+    exon:[T2('pre-mRNA, exon', 'pre-mRNA ส่วนเอกซอน'), T2('Exons stay in the mature mRNA. They include the coding sequence and the untranslated regions at each end.', 'เอกซอนยังคงอยู่ใน mRNA ที่สมบูรณ์ ประกอบด้วยส่วนรหัสโปรตีนและบริเวณที่ไม่ถูกแปลรหัสที่ปลายทั้งสองข้าง')],
+    intron:[T2('pre-mRNA, intron', 'pre-mRNA ส่วนอินทรอน'), T2('Transcribed, then cut out by the spliceosome. It begins with GU and ends with AG.', 'ถูกถอดรหัสแล้วถูกตัดออกโดยสไปลซิโอโซม ขึ้นต้นด้วย GU และลงท้ายด้วย AG')],
+    down:[T2('RNA past the cleavage site', 'RNA หลังรอยตัด'), T2('Copied as the polymerase runs on, then cut off and destroyed.', 'ถูกถอดรหัสขณะพอลิเมอเรสเคลื่อนต่อไป แล้วถูกตัดออกและย่อยสลาย')],
+    polyA:[T2('Poly(A) tail', 'หาง poly(A)'), T2('Added by poly(A) polymerase without a template; about 200 adenines in mammals.', 'เติมโดยพอลิ(A) พอลิเมอเรสโดยไม่ใช้แม่แบบ ในสัตว์เลี้ยงลูกด้วยนมประมาณ 200 ตัว')],
+    anti:[T2('tRNA anticodon', 'แอนติโคดอนของ tRNA'), T2('Pairs antiparallel with the codon in the mRNA.', 'จับคู่กับโคดอนบน mRNA แบบสวนทางกัน')]
+  };
+  let role = rec.role;
+  if (role === 'C') role = 'W';
+  if ((role === 'lead' || role === 'lag') && rec.kind === 'pri') role = 'pri';
+  if (role === 'mrna') {
+    const g = gene, m = rec.m, mat = g.mature.length;
+    let r;
+    if (m >= mat) r = [T2('Poly(A) tail', 'หาง poly(A)'), R.polyA[1]];
+    else if (g.cds0 >= 0 && m >= g.cds0 && m < g.cds0 + 3 * g.codons.length) {
+      const c = Math.floor((m - g.cds0) / 3), cd = g.codons[c], aa = CODE[cd];
+      const an = aa === '*' ? T2('stop', 'โคดอนหยุด') : T2(`${AAI[aa][0]} (${AAI[aa][1].toLowerCase()})`, `${AAI[aa][0]} (${AAI[aa][2]})`);
+      r = [T2(`mRNA codon ${c + 1}: ${cd}`, `mRNA โคดอนที่ ${c + 1}: ${cd}`), T2(`${cd} codes for ${an.en}.${c === 0 ? ' AUG is the start codon and sets the reading frame.' : ''}`, `${cd} เป็นรหัสของ ${an.th}${c === 0 ? '  AUG เป็นโคดอนเริ่มต้นและกำหนดกรอบการอ่าน' : ''}`)];
+    } else if (g.cds0 >= 0 && m < g.cds0) r = [T2('5′ untranslated region', 'บริเวณ 5′ ที่ไม่ถูกแปลรหัส'), T2('Part of the mRNA before the start codon. The small subunit scans across it.', 'ส่วนของ mRNA ก่อนโคดอนเริ่มต้น หน่วยย่อยเล็กเลื่อนผ่านบริเวณนี้')];
+    else r = [T2('3′ untranslated region', 'บริเวณ 3′ ที่ไม่ถูกแปลรหัส'), T2('Part of the mRNA after the stop codon; it holds signals such as AAUAAA and controls the mRNA\'s stability.', 'ส่วนของ mRNA หลังโคดอนหยุด มีสัญญาณเช่น AAUAAA และควบคุมความเสถียรของ mRNA')];
+    return {sw:BCOL[b], title:`${nm} (${b}) · ${T(r[0])}`, sub:pos(m + 1), body:T(r[1])};
+  }
+  const R0 = R[role] || R.W;
+  title = `${nm} (${b}) · ${T(R0[0])}`;
+  sub = role === 'anti' ? (en ? `Anticodon of the tRNA for codon ${rec.c + 1}` : `แอนติโคดอนของ tRNA สำหรับโคดอนที่ ${rec.c + 1}`) : pos((rec.r != null ? rec.r : rec.j != null && role === 'polyA' ? rec.j : rec.k) + 1);
+  if (role === 'lag' && rec.j != null) sub += en ? ` · Okazaki fragment ${rec.j + 1}` : ` · ชิ้นโอคาซากิที่ ${rec.j + 1}`;
+  body = T(R0[1]);
+  return {sw:KCOL[rec.kind], title, sub, body};
+}
+function cardData(x) {
+  if (!x) return null;
+  const en = st.lang === 'en';
+  if (x.t === 'nuc') return nucCard(x.rec);
+  if (x.t === 'prot') { const I = INFO[x.id]; return {sw:I[2], title:T(I[0]), sub:'', body:T(I[1])}; }
+  if (x.t === 'trna' || x.t === 'aa') {
+    const c = x.c, cd = gene.codons[c], aa = gene.aas[c], I = AAI[aa], ac = [...cd].reverse().map(b => ({A:'U', U:'A', G:'C', C:'G'})[b]).join('');
+    if (x.t === 'aa') return {sw:ACOL[I[3]], title:`${en ? I[1] : I[2]} (${I[0]})`, sub:`${en ? 'Amino acid' : 'กรดอะมิโนตัวที่'} ${c + 1} · ${ACLS[st.lang][I[3]]}`, body:en ? `Coded by ${cd}. Joined to the chain by a peptide bond; the chain grows from the N-terminus (Met) toward the C-terminus.` : `มีรหัสคือ ${cd} ต่อเข้ากับสายด้วยพันธะเพปไทด์ สายยาวขึ้นจากปลาย N (เมไทโอนีน) ไปทางปลาย C`};
+    return {sw:KCOL.trna, title:en ? `tRNA carrying ${I[0]}` : `tRNA ที่นำ ${I[0]}`, sub:en ? `Anticodon ${ac} (5′→3′) · codon ${cd}` : `แอนติโคดอน ${ac} (5′→3′) · โคดอน ${cd}`, body:en ? `About 76 nucleotides. Drawn flat, its base-paired stems make a cloverleaf: acceptor stem with the CCA end (gold), D arm (green), anticodon arm (pink), variable loop (grey) and TΨC arm (blue). In 3D the acceptor stem stacks on the TΨC arm and the D arm on the anticodon arm, giving an L about 7 nm long. An aminoacyl-tRNA synthetase attached ${I[1].toLowerCase()} to the A at its 3′ end. Use the tRNA buttons below the 3D view to switch shapes.` : `ยาวประมาณ 76 นิวคลีโอไทด์ เมื่อวาดแบบแบน ก้านที่เบสจับคู่กันจะเป็นรูปใบโคลเวอร์ ได้แก่ ก้านรับกรดอะมิโนที่มีปลาย CCA (สีทอง) แขน D (สีเขียว) แขนแอนติโคดอน (สีชมพู) ห่วงแปรผัน (สีเทา) และแขน TΨC (สีฟ้า) ในสามมิติ ก้านรับกรดอะมิโนซ้อนต่อกับแขน TΨC และแขน D ซ้อนต่อกับแขนแอนติโคดอน ได้รูปตัว L ยาวประมาณ 7 nm เอนไซม์ aminoacyl-tRNA synthetase ต่อ${I[2]}เข้ากับเบส A ที่ปลาย 3′ ใช้ปุ่ม tRNA ใต้ภาพ 3 มิติเพื่อสลับรูปร่าง`};
+  }
+  return null;
+}
+function renderCard() {
+  const cd = $('card'), c = cardData(sel);
+  if (!c) { cd.hidden = true; return; }
+  cd.hidden = false; $('csw').style.background = c.sw || 'transparent'; $('ctitle').textContent = c.title;
+  $('csub').textContent = c.sub || ''; $('csub').hidden = !c.sub; $('cbody').textContent = c.body || '';
+}
+function select(x) { sel = x; renderCard(); dirty = true; }
+
+/* ---------- camera ---------- */
+function fit() {
+  if (!cur || !camera) return;
+  const W = stage.clientWidth || 1, H = stage.clientHeight || 1, asp = W / H;
+  land = asp > 1.05;
+  outer.rotation.z = land ? 0 : -Math.PI / 2; outer.updateMatrixWorld(true);
+  const b = cur.bounds, w = b.x1 - b.x0, h = b.y1 - b.y0;
+  const sw = land ? w : h, sh = land ? h : w, tn = Math.tan(camera.fov * DEG / 2);
+  const d = (Math.max((sh / 2) / tn, (sw / 2) / (tn * asp)) * 1.06 + 14) * (cur.view ? (land ? cur.view.zoom : cur.view.zoomP || 1) : 1);
+  const c = new THREE.Vector3((b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2, 0).applyMatrix4(outer.matrixWorld);
+  controls.target.copy(c);
+  const vw = cur.view || {az:0, el:4.6}, az = vw.az * DEG, el = vw.el * DEG;
+  camera.position.set(c.x + d * Math.sin(az) * Math.cos(el), c.y + d * Math.sin(el), d * Math.cos(az) * Math.cos(el));
+  camera.near = .5; camera.far = d * 8; camera.updateProjectionMatrix();
+  controls.minDistance = 8; controls.maxDistance = d * 3; controls.update(); dirty = true;
+}
+
+/* ---------- UI ---------- */
+function press(id, on) { $(id).setAttribute('aria-pressed', String(!!on)); }
+function setLang(l) {
+  st.lang = l; document.documentElement.lang = l;
+  document.querySelectorAll('[data-th]').forEach(e => { if (e.dataset.en == null) e.dataset.en = e.textContent; e.textContent = l === 'th' ? e.dataset.th : e.dataset.en; });
+  $('close').setAttribute('aria-label', l === 'th' ? 'ปิด' : 'Close');
+  press('lang-en', l === 'en'); press('lang-th', l === 'th');
+  renderCard(); renderCaption(); renderFlow(); dirty = true; save();
+}
+function renderFlow() {
+  const g = gene, en = st.lang === 'en', w = $('warns');
+  w.innerHTML = '';
+  if (!g) return;
+  (g.err ? [g.err] : g.warn).forEach(k => { const p = document.createElement('p'); p.className = 'warn'; p.textContent = T(WARN[k]); w.appendChild(p); });
+  if (g.err) { $('flow').innerHTML = ''; return; }
+  const cdsG = new Set();
+  if (g.cds0 >= 0) for (let i = g.cds0; i < g.cds0 + 3 * g.codons.length && i < g.mmap.length; i++) cdsG.add(g.mmap[i]);
+  const span = (txt, cls) => `<span class="${cls}">${txt}</span>`;
+  const dnaRow = [...g.raw].map((ch, k) => span(ch, ch === ch.toLowerCase() ? 'i' : cdsG.has(k) ? 'c' : 'u')).join('');
+  const preRow = [...g.raw].map((ch, k) => span(ch === 'T' ? 'U' : ch === 't' ? 'u' : ch, ch === ch.toLowerCase() ? 'i' : cdsG.has(k) ? 'c' : 'u')).join('');
+  let mat = span('m⁷G–', 'x');
+  if (g.cds0 < 0) mat += span(g.mature, 'u');
+  else {
+    mat += span(g.mature.slice(0, g.cds0), 'u') + ' ';
+    g.codons.forEach(cd => { mat += span(cd, CODE[cd] === '*' ? 's cod' : 'c cod'); });
+    mat += span(g.mature.slice(g.cds0 + 3 * g.codons.length), 'u');
+  }
+  mat += span('–AAAAAAAAAAAA', 'x');
+  const prot = g.aas.length ? g.aas.map(a => AAI[a][0]).join('–') + (g.stop ? (en ? '  (stop)' : '  (หยุด)') : '') : '–';
+  const rows = [[en ? 'DNA (coding strand)' : 'DNA (สายรหัส)', dnaRow], ['pre-mRNA', preRow], [en ? 'Mature mRNA' : 'mRNA ที่สมบูรณ์', mat], [en ? 'Protein' : 'โปรตีน', span(prot, 'c')]];
+  $('flow').innerHTML = rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+}
+function setGene(raw, rebuild) {
+  const g = parseGene(raw);
+  if (g.err) { gene = gene && !gene.err ? gene : null; const w = $('warns'); w.innerHTML = ''; const p = document.createElement('p'); p.className = 'warn'; p.textContent = T(WARN.len); w.appendChild(p); return false; }
+  gene = g; st.gene = g.raw; $('samplemsg').hidden = g.raw !== SAMPLE;
+  renderFlow();
+  if (rebuild && renderer) { disposeScenes(); st.tau = {rep:0, trn:0, trl:0}; setTab(st.tab); }
+  save(); return true;
+}
+function stepTo(target0) { if (!cur) return; target = Math.max(0, Math.min(cur.steps.length - 1, target0)); playing = false; }
+function init() {
+  $('gene').value = st.gene;
+  setGene(st.gene, false);
+  setLang(st.lang); press('t-labels', st.labels);
+  $('lang-en').onclick = () => setLang('en'); $('lang-th').onclick = () => setLang('th');
+  $('t-labels').onclick = () => { st.labels = !st.labels; press('t-labels', st.labels); dirty = true; save(); };
+  $('t-reset').onclick = () => fit();
+  ['rep', 'trn', 'trl', 'ref'].forEach(k => { $('tab-' + k).onclick = () => setTab(k); });
+  $('fine').addEventListener('input', e => { if (!cur) return; playing = false; target = null; tau = tauFor(+e.target.value); apply(); });
+  $('m1').onclick = () => { if (!cur) return; playing = false; target = tauFor(cntAt(tau) - 1); };
+  $('p1').onclick = () => { if (!cur) return; playing = false; target = tauFor(cntAt(tau) + 1); };
+  const setFold = v => { st.fold = v; TRF.want = v; press('f-clv', !v); press('f-L', !!v); save(); };
+  $('f-clv').onclick = () => setFold(0); $('f-L').onclick = () => setFold(1);
+  press('f-clv', !st.fold); press('f-L', !!st.fold); press('t-solid', st.solid);
+  $('t-solid').onclick = () => { st.solid = !st.solid; press('t-solid', st.solid); if (cur) apply(); save(); };
+  $('close').onclick = () => select(null);
+  $('build').onclick = () => setGene($('gene').value, true);
+  $('gene').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); setGene($('gene').value, true); } });
+  $('sample').onclick = () => { $('gene').value = SAMPLE; setGene(SAMPLE, true); };
+  $('next').onclick = () => stepTo(Math.floor(tau + 1e-6) + 1);
+  $('prev').onclick = () => { if (!cur) return; target = null; playing = false; tau = Math.max(0, Math.ceil(tau - 1e-6) - 1); apply(); };
+  $('play').onclick = () => { if (!cur) return; if (playing) { playing = false; renderCaption(); return; } if (tau >= cur.steps.length - 1 - 1e-6) tau = 0; playing = true; target = null; hold = .3; renderCaption(); };
+  $('scrub').addEventListener('input', e => { playing = false; target = null; tau = +e.target.value; apply(); });
+
+  if (typeof THREE === 'undefined' || !THREE.OrbitControls) { $('msg').textContent = st.lang === 'th' ? 'โหลดไลบรารี 3 มิติไม่สำเร็จ ลองโหลดหน้านี้ใหม่' : 'The 3D library did not load. Try reloading the page.'; return; }
+  try { renderer = new THREE.WebGLRenderer({antialias:true, alpha:true}); }
+  catch (err) { $('msg').textContent = st.lang === 'th' ? 'อุปกรณ์นี้ไม่รองรับ WebGL จึงแสดงภาพ 3 มิติไม่ได้' : 'This device does not support WebGL, so the 3D view cannot be shown.'; return; }
+  $('msg').hidden = true;
+  V = (x, y, z) => new THREE.Vector3(x, y, z); UPV = V(0, 1, 0); RY = new THREE.Matrix4(); mtx = new THREE.Matrix4(); qt = new THREE.Quaternion();
+  sv = V(); dv = V(); mv = V(); Q0 = new THREE.Quaternion(); col = new THREE.Color();
+  _pa.push(V(), V(), V()); _qa.push(new THREE.Quaternion(), new THREE.Quaternion());
+  BX = new THREE.Matrix4().makeBasis(V(0, 1, 0), V(-1, 0, 0), V(0, 0, 1));
+  BXr = new THREE.Matrix4().makeBasis(V(0, 0, -1), V(-1, 0, 0), V(0, 1, 0));
+  G.sph = new THREE.SphereGeometry(1, 10, 8); G.cyl = new THREE.CylinderGeometry(1, 1, 1, 8, 1, true);
+  G.sphHi = new THREE.SphereGeometry(1, 24, 18); G.blob = G.sphHi; G.tor = new THREE.TorusGeometry(1, .2, 12, 40);
+  M.nuc = new THREE.MeshStandardMaterial({vertexColors:true, roughness:.5, metalness:.03, side:THREE.DoubleSide});
+  M.phos = new THREE.MeshStandardMaterial({color:PCOL, roughness:.4});
+  M.inst = new THREE.MeshStandardMaterial({color:'#ffffff', roughness:.5});
+  M.hb = new THREE.MeshBasicMaterial({color:HBC});
+  M.pep = new THREE.MeshStandardMaterial({color:'#e9eef2', roughness:.5});
+  M.letter = {}; for (const b of 'ATGCU') M.letter[b] = letterMat(b);
+  hbLocal();
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const cv = renderer.domElement; stage.prepend(cv);
+  scene3 = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(38, 1, .5, 4000); scene3.add(camera);
+  scene3.add(new THREE.AmbientLight('#ffffff', .55));
+  const key = new THREE.DirectionalLight('#ffffff', .85); key.position.set(4, 6, 10); camera.add(key); key.target.position.set(0, 0, -1); camera.add(key.target);
+  const rim = new THREE.DirectionalLight('#bcd6ff', .35); rim.position.set(-6, -4, -6); camera.add(rim); rim.target.position.set(0, 0, -1); camera.add(rim.target);
+  outer = new THREE.Group(); root = new THREE.Group(); scene3.add(outer); outer.add(root);
+  links = new THREE.InstancedMesh(G.cyl, M.inst, 1600); links.frustumCulled = false; links.setColorAt(0, col.set('#ffffff')); links.capacity = 1600; links.count = 0; root.add(links);
+  dashes = new THREE.InstancedMesh(G.cyl, M.hb, 2400); dashes.frustumCulled = false; dashes.capacity = 2400; dashes.count = 0; root.add(dashes);
+  peps = new THREE.InstancedMesh(G.cyl, M.pep, 40); peps.frustumCulled = false; peps.capacity = 40; peps.count = 0; root.add(peps);
+  controls = new THREE.OrbitControls(camera, cv);
+  controls.enableDamping = true; controls.dampingFactor = .09; controls.rotateSpeed = .8; controls.screenSpacePanning = true;
+  controls.addEventListener('change', () => { dirty = true; });
+
+  const ro = new ResizeObserver(() => {
+    const W = stage.clientWidth, H = stage.clientHeight; if (!W || !H) return;
+    renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix();
+    const l = W / H > 1.05; if (l !== land) fit();
+    dirty = true;
+  });
+  ro.observe(stage);
+
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), ptrs = new Map();
+  let down = null;
+  const shown = o => { while (o) { if (!o.visible) return false; o = o.parent; } return true; };
+  const pickOf = o => { while (o) { if (o.userData && o.userData.pick) return o; o = o.parent; } return null; };
+  cv.addEventListener('pointerdown', e => { ptrs.set(e.pointerId, 1); down = ptrs.size === 1 ? {x:e.clientX, y:e.clientY, t:performance.now()} : null; });
+  const up = e => {
+    ptrs.delete(e.pointerId);
+    if (!down || e.type !== 'pointerup') { if (!ptrs.size) down = null; return; }
+    const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t; down = null;
+    if (moved > 8 || dt > 600 || !cur) return;
+    const r = cv.getBoundingClientRect();
+    let best = null;
+    for (const [ox, oy] of [[0, 0], [7, 0], [-7, 0], [0, 7], [0, -7], [13, 0], [-13, 0], [0, 13], [0, -13]]) {
+      ndc.set(((e.clientX + ox - r.left) / r.width) * 2 - 1, -((e.clientY + oy - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(ndc, camera);
+      const hits = ray.intersectObjects(cur.group.children, true).filter(h => !h.object.isSprite && shown(h.object));
+      let big = null;
+      for (const h of hits) { const o = pickOf(h.object); if (!o) continue; if (o.userData.big) { big = big || o; continue; } best = o; break; }
+      if (!best && big) best = big;
+      if (best) break;
+    }
+    select(best ? best.userData.pick() : null);
+  };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  document.fonts?.ready?.then(() => { labs.forEach(o => { if (o) o.key = ''; }); dirty = true; });
+
+  if (gene) setTab(st.tab);
+  let last = performance.now();
+  const frame = now => {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (cur) {
+      const nMax = cur.steps.length - 1;
+      if (playing) {
+        if (hold > 0) hold -= dt;
+        else {
+          const before = Math.floor(tau + 1e-6);
+          tau = Math.min(nMax, tau + dt * (reduced ? 2 : .42));
+          if (Math.floor(tau + 1e-6) > before) { tau = Math.floor(tau + 1e-6); hold = 1.6; }
+          if (tau >= nMax) { tau = nMax; playing = false; }
+          apply();
+        }
+      } else if (target != null) {
+        const dir = Math.sign(target - tau);
+        tau += dir * dt * (reduced ? 4 : Math.max(.9, Math.abs(target - tau) * .9));
+        if ((dir > 0 && tau >= target) || (dir < 0 && tau <= target) || dir === 0) { tau = target; target = null; }
+        apply();
+      }
+    }
+    if (TRF.f >= 0 && TRF.u !== TRF.want) {
+      TRF.u = TRF.want > TRF.u ? Math.min(TRF.want, TRF.u + dt / (reduced ? .05 : .9)) : Math.max(TRF.want, TRF.u - dt / (reduced ? .05 : .9));
+      setFoldGeo(ease(TRF.u));
+      if (cur && cur.id === 'trl') apply();
+    }
+    if (controls.update()) dirty = true;
+    if (dirty && cur && st.tab !== 'ref') { dirty = false; renderer.render(scene3, camera); updateLabels(); }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+function start(d) {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem('dna2prot') || '{}') || {}; } catch (e) {}
+  Object.assign(st, saved, d || {});
+  if (typeof st.gene !== 'string' || parseGene(st.gene).err) st.gene = SAMPLE;
+  if (!['en', 'th'].includes(st.lang)) st.lang = 'en';
+  if (!['rep', 'trn', 'trl', 'ref'].includes(st.tab)) st.tab = 'rep';
+  st.fold = st.fold ? 1 : 0; st.solid = !!st.solid;
+  if (!st.tau || typeof st.tau !== 'object') st.tau = {rep:0, trn:0, trl:0};
+  init();
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>

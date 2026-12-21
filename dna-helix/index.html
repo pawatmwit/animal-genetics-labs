@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNA double helix 3D</title>
+<meta name="claude:search" content="An interactive 3D model of the DNA double helix (B-DNA) with its single-stranded mRNA copy, plus a DNA organization tab that zooms out step by step from the double helix to a real nucleosome (histone octamer from PDB 1KX5), the 10 nm beads-on-a-string fibre, the textbook 30 nm fibre with a note on newer findings, chromatin loops and a mitotic chromosome with sister chromatids, centromere and kinetochores, all at true scale with a live scale bar. Rotate, zoom and tap parts for info cards, switch between simple and atom views, build any base sequence, read a references tab with APA citations, data sources and an English-Thai glossary, and show labels in English or Thai. A dark 3D stage like a molecular viewer for teaching genetics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f5f6f3;--ink:#111a1f;--mut:#4c5a62;--line:#d3dadd;--panel:#ffffff;--f:"IBM Plex Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1417;--ink:#e7edf0;--mut:#9aabb5;--line:#26333b;--panel:#162027}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1417;--ink:#e7edf0;--mut:#9aabb5;--line:#26333b;--panel:#162027}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip}
+[hidden]{display:none!important}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.1}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #3f7fd9;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{padding-bottom:16px}
+.hd .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between}
+.hd h1{font-size:clamp(32px,5vw,48px);font-weight:700;line-height:1.05}
+.lede{margin:8px 0 0;color:var(--mut);max-width:60ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.seg button,.chip{min-height:44px;padding:0 14px;border:0;background:transparent;font-weight:600;font-size:15px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip{border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs{display:flex;gap:0;flex:1 1 100%;overflow-x:auto}
+.tabs button{flex:1 1 0;min-height:48px;padding:4px 8px;border:1px solid var(--line);background:var(--panel);font-weight:700;font-size:15px;line-height:1.2}
+.tabs button:first-child{border-radius:10px 0 0 10px}.tabs button:last-child{border-radius:0 10px 10px 0}
+.tabs button+button{border-left:0}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<header class="band hd"><div class="wrap">
+  <div>
+    <h1 data-th="เกลียวคู่ DNA">DNA double helix</h1>
+    <p class="lede" data-th="แบบจำลอง B-DNA และ mRNA ที่ถอดรหัสจาก DNA สร้างจากตำแหน่งอะตอมจริง และการขดตัวของ DNA ตั้งแต่เกลียวคู่จนเป็นโครโมโซม ลากเพื่อหมุน ถ่างนิ้วหรือเลื่อนล้อเมาส์เพื่อซูม แตะส่วนใดก็ได้เพื่อดูว่าคืออะไร">A B-DNA model and its mRNA copy, built from real atom positions, and how DNA packs from the double helix up to a chromosome. Drag to turn, pinch or scroll to zoom, tap any part to see what it is.</p>
+  </div>
+  <div class="bar" role="toolbar" aria-label="Model controls">
+    <div class="seg"><button id="lang-en" aria-pressed="true">EN</button><button id="lang-th" aria-pressed="false">ไทย</button></div>
+    <div class="seg hx"><button id="v-simple" aria-pressed="true" data-th="แบบง่าย">Simple</button><button id="v-atoms" aria-pressed="false" data-th="อะตอม">Atoms</button></div>
+    <button class="chip" id="t-labels" aria-pressed="true" data-th="ป้ายชื่อ">Labels</button>
+    <button class="chip hx" id="t-rna" aria-pressed="true">mRNA</button>
+    <button class="chip hx" id="t-spin" aria-pressed="false" data-th="หมุนเอง">Spin</button>
+    <button class="chip" id="t-reset" data-th="มุมเริ่มต้น">Reset view</button>
+  </div>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-helix" aria-selected="true" data-th="เกลียวคู่">Double helix</button>
+    <button role="tab" id="tab-org" aria-selected="false" data-th="การขดตัวของ DNA">DNA organization</button>
+    <button role="tab" id="tab-ref" aria-selected="false" data-th="อ้างอิง">References</button>
+  </div>
+</div></header>
+
+<style>
+.stage{position:relative;height:min(68vh,780px);min-height:440px;background:radial-gradient(110% 80% at 50% 45%,#1d2d38 0%,#0f1a21 55%,#081014 100%);color:#e9f0f4;overflow:hidden;user-select:none;-webkit-user-select:none}
+.stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;outline:none}
+#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#labs{position:absolute;inset:0;pointer-events:none}
+.lab{position:absolute;left:0;top:0;padding:4px 9px;border-radius:7px;background:rgba(8,14,18,.84);border:1px solid rgba(255,255,255,.16);font-size:13px;font-weight:600;line-height:1.3;white-space:nowrap;color:#eef4f7}
+.lab.end{background:#eef4f7;color:#0b1216;border-color:transparent}
+.lab .d{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+.tag{position:absolute;left:0;top:0;font-size:13px;font-weight:700;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 0 2px #000;white-space:nowrap}
+.key{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:4px 12px;padding:6px 10px;border-radius:8px;background:rgba(8,14,18,.74);font-size:13px;max-width:calc(100% - 24px);pointer-events:none}
+.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.card{position:absolute;left:12px;bottom:12px;width:min(440px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:var(--panel);color:var(--ink);border-radius:14px;padding:14px 16px 16px;box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.card .ct{display:flex;align-items:center;gap:10px;padding-right:40px}
+#csw{width:14px;height:14px;border-radius:4px;flex:none}
+.card h3{font-size:19px;font-weight:700}
+.csub{margin:6px 0 8px;color:var(--mut);font-size:14px}
+#cbody{margin:0;font-size:15px}
+#cmeas{margin:8px 0 0;font-size:14px;font-weight:600}
+#close{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:transparent;font-size:26px;line-height:1;color:var(--mut)}
+.msg{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#cfd9df}
+</style>
+<section class="stage" id="stage">
+  <div class="msg" id="msg" data-th="กำลังโหลดแบบจำลอง 3 มิติ…">Loading the 3D model…</div>
+  <svg id="lines" aria-hidden="true"></svg>
+  <div id="labs" aria-hidden="true"></div>
+  <div class="key" id="key" hidden>
+    <span><i style="background:#a7b0b8"></i>C <span data-th="คาร์บอน">carbon</span></span>
+    <span><i style="background:#5b78ff"></i>N <span data-th="ไนโตรเจน">nitrogen</span></span>
+    <span><i style="background:#ff4d42"></i>O <span data-th="ออกซิเจน">oxygen</span></span>
+    <span><i style="background:#ff9a3c"></i>P <span data-th="ฟอสฟอรัส">phosphorus</span></span>
+  </div>
+  <div class="card" id="card" hidden aria-live="polite">
+    <button id="close" aria-label="Close">×</button>
+    <div class="ct"><span id="csw"></span><h3 id="ctitle"></h3></div>
+    <p class="csub" id="csub"></p>
+    <p id="cbody"></p>
+    <p id="cmeas"></p>
+  </div>
+</section>
+
+<style>
+.seqb .wrap{display:grid;gap:12px}
+.seqb h2,.facts h2{font-size:26px;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#seq{flex:1 1 260px;min-height:48px;padding:0 14px;font:600 18px/1 var(--f);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+.btn{min-height:48px;padding:0 18px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600}
+.btn.alt{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.hint{margin:0;color:var(--mut);font-size:15px}
+.err{color:#d6452f;font-weight:600}
+.stats{margin:4px 0 0;font-weight:600;font-size:17px}
+.dup{display:flex;gap:3px;overflow-x:auto;padding:2px 2px 8px}
+.dup .end{flex:none;display:grid;grid-template-rows:36px 20px 36px;align-items:center;justify-items:center;width:28px;font-weight:700;color:var(--mut)}
+.bp{flex:none;display:grid;grid-template-rows:36px 20px 36px;width:36px;padding:0;border:2px solid transparent;border-radius:9px;background:transparent}
+.bp b{display:grid;place-items:center;border-radius:6px;font-size:17px;background:rgba(127,127,127,.14);background:color-mix(in srgb,var(--c) 24%,transparent);box-shadow:inset 0 -3px 0 var(--c)}
+.bp i{font-style:normal;color:var(--mut);font-size:12px;letter-spacing:1px;display:grid;place-items:center;line-height:1}
+.bp[aria-pressed=true]{border-color:var(--ink)}
+.dup .sp,.dup .m{display:none}
+.dup.r .bp,.dup.r .end{grid-template-rows:36px 20px 36px 12px 36px}
+.dup.r .sp,.dup.r .m{display:grid;place-items:center}
+.bp .m{box-shadow:inset 0 -3px 0 var(--c),inset 0 0 0 1.5px var(--c)}
+</style>
+<section class="band seqb" id="seqband"><div class="wrap">
+  <h2 data-th="ลำดับเบส">Your sequence</h2>
+  <label for="seq" class="hint" data-th="สาย 1 อ่านจาก 5′ ไป 3′ ใช้ตัวอักษร A, T, G, C จำนวน 4 ถึง 40 ตัว">Strand 1, read 5′ to 3′. Use 4 to 40 of the letters A, T, G, C.</label>
+  <div class="row">
+    <input id="seq" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <button class="btn" id="build" data-th="สร้างแบบจำลอง">Build model</button>
+    <button class="btn alt" id="rand" data-th="สุ่ม">Random</button>
+  </div>
+  <p class="hint" id="seqmsg" data-th="เริ่มด้วยลำดับเบสตัวอย่าง พิมพ์ลำดับของคุณเองได้">Starts with a sample sequence. Type your own.</p>
+  <p class="hint err" id="seqerr" hidden data-th="ใช้ได้เฉพาะ A, T, G, C จำนวน 4 ถึง 40 ตัว">Use only A, T, G, C, from 4 to 40 letters.</p>
+  <p class="stats" id="stats"></p>
+  <div class="dup" id="dup"></div>
+  <p class="hint" data-th="แถวบน: DNA สาย 1 (5′→3′) แถวกลาง: DNA สาย 2 ซึ่งเป็นสายแม่แบบ (3′→5′) เส้นระหว่างสองแถวคือจำนวนพันธะไฮโดรเจน แถวล่าง: mRNA ที่ถอดรหัสจากสายแม่แบบ (5′→3′) ลำดับเหมือนสาย 1 แต่ใช้ U แทน T แตะคู่เบสเพื่อซูมไปที่คู่นั้น">Top row: DNA strand 1 (5′→3′). Middle row: DNA strand 2, the template (3′→5′); the bars show hydrogen bonds. Bottom row: mRNA copied from the template (5′→3′), the same as strand 1 with U for T. Tap a pair to zoom to it.</p>
+</div></section>
+
+<style>
+.facts{border-top:1px solid var(--line)}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:22px 28px;margin-top:18px}
+.fg strong{display:block;font-size:30px;line-height:1.1;font-weight:700}
+.fg span{display:block;color:var(--mut);font-size:15px;margin-top:6px}
+.note{margin:26px 0 0;color:var(--mut);font-size:14px;max-width:88ch}
+.facts h3{font-size:20px;font-weight:700;margin-top:32px}
+.scroll{overflow-x:auto}
+.cmp{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+.cmp th,.cmp td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{font-size:14px;color:var(--mut)}
+.cmp tbody th{font-weight:600;width:28%}
+</style>
+<section class="band facts" id="factsband"><div class="wrap">
+  <h2 data-th="สิ่งที่แบบจำลองนี้แสดง">What the model shows</h2>
+  <div class="fg">
+    <div><strong data-th="เวียนขวา">Right-handed</strong><span data-th="บิดไปทางเดียวกับเกลียวสกรูทั่วไป">Turns the same way as an ordinary screw thread.</span></div>
+    <div><strong>0.34 nm</strong><span data-th="ระยะจากคู่เบสหนึ่งถึงคู่ถัดไปตามแนวแกน">Rise from one base pair to the next along the axis.</span></div>
+    <div><strong>36°</strong><span data-th="บิดต่อคู่เบส หนึ่งรอบจึงมี 10 คู่เบส (3.4 nm) DNA ในสารละลายเฉลี่ยประมาณ 10.5 คู่เบสต่อรอบ">Twist per base pair, so one turn is 10 base pairs (3.4 nm). DNA in solution averages about 10.5.</span></div>
+    <div><strong>≈ 2 nm</strong><span data-th="ความกว้างของเกลียวคู่">Width of the double helix.</span></div>
+    <div><strong data-th="สวนทางกัน">Antiparallel</strong><span data-th="สาย 1 เรียงจาก 5′ ไป 3′ ส่วนสาย 2 เรียงในทิศตรงข้าม">Strand 1 runs 5′→3′ and strand 2 runs the opposite way.</span></div>
+    <div><strong>2 · 3</strong><span data-th="จำนวนพันธะไฮโดรเจนในคู่ A·T และในคู่ G·C">Hydrogen bonds in an A·T pair and in a G·C pair.</span></div>
+  </div>
+  <h3 data-th="DNA กับ mRNA ในแบบจำลองนี้">DNA and mRNA in this model</h3>
+  <div class="scroll"><table class="cmp">
+    <thead><tr><th></th><th>DNA</th><th>mRNA</th></tr></thead>
+    <tbody>
+      <tr><th data-th="น้ำตาล">Sugar</th><td data-th="ดีออกซีไรโบส ไม่มี 2′-OH">Deoxyribose, no 2′-OH</td><td data-th="ไรโบส มี 2′-OH">Ribose, with 2′-OH</td></tr>
+      <tr><th data-th="เบส">Bases</th><td>A, T, G, C</td><td>A, U, G, C</td></tr>
+      <tr><th data-th="จำนวนสาย">Strands</th><td data-th="2 สาย วางสวนทางกัน">Two, antiparallel</td><td data-th="สายเดียว">One</td></tr>
+      <tr><th data-th="รูปเกลียว">Helix</th><td data-th="แบบ B: 10 คู่เบสต่อรอบ สูง 0.34 nm ต่อคู่">B-form: 10 base pairs per turn, 0.34 nm rise each</td><td data-th="แบบ A: 11 นิวคลีโอไทด์ต่อรอบ สูง 0.25 nm ต่อตัว">A-form: 11 nucleotides per turn, 0.25 nm rise each</td></tr>
+      <tr><th data-th="การบิดของวงน้ำตาล">Sugar pucker</th><td>C2′-endo</td><td>C3′-endo</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" data-th="ตำแหน่งอะตอมมาจากชิ้นส่วนนิวคลีโอไทด์ B-DNA ของโปรแกรม 3DNA (Lu &amp; Olson 2003, Nucleic Acids Research 31: 5108) นำมาต่อกันด้วยตัวสร้างกรดนิวคลีอิกของ PyMOL และตรวจสอบก่อนใช้งานแล้ว ได้แก่ พันธะโคเวเลนต์ยาว 1.22 ถึง 1.60 Å พันธะ O3′–P ทุกพันธะยาว 1.60 Å พันธะไฮโดรเจนแบบวัตสัน-คริกยาว 2.85 ถึง 2.95 Å (วัดจากอะตอมให้ถึงอะตอมรับ) น้ำตาลบิดแบบ C2′-endo เบสวางตัวแบบ anti และเกลียวเวียนขวา แบบจำลองไม่แสดงอะตอมไฮโดรเจน นี่คือ B-DNA ในอุดมคติที่เป็นแท่งตรง DNA จริงโค้งงอได้ และองศาการบิดเปลี่ยนไปตามลำดับเบส ส่วน mRNA ใช้ชิ้นส่วน RNA จากตัวสร้างเดียวกันและผ่านการตรวจสอบแบบเดียวกัน ได้แก่ พันธะโคเวเลนต์ยาว 1.22 ถึง 1.60 Å พันธะ O3′–P ยาว 1.60 Å เป็นเกลียวแบบ A บิด 32.7° และสูง 0.25 nm ต่อนิวคลีโอไทด์ น้ำตาลไรโบสบิดแบบ C3′-endo เบสวางตัวแบบ anti mRNA จริงยืดหยุ่นและพับตัวได้ ในที่นี้วาดเป็นสายเดี่ยวที่เบสซ้อนกันเพื่อใช้เปรียบเทียบ">Atom positions come from the B-DNA nucleotide fragments of 3DNA (Lu &amp; Olson 2003, Nucleic Acids Research 31: 5108), joined with PyMOL's nucleic acid builder and checked before use: covalent bonds 1.22 to 1.60 Å, every O3′–P link 1.60 Å, Watson-Crick hydrogen bonds 2.85 to 2.95 Å from donor to acceptor, sugars C2′-endo, bases anti, helix right-handed. Hydrogen atoms are not drawn. This is an ideal straight B-DNA; real DNA bends, and its twist varies with sequence. The mRNA uses the same builder's RNA fragments and passed the same checks: covalent bonds 1.22 to 1.60 Å, O3′–P 1.60 Å, A-form with 32.7° twist and 0.25 nm rise per nucleotide, ribose C3′-endo, bases anti. A real mRNA is flexible and folds on itself; it is drawn here as one stacked strand for comparison.</p>
+</div></section>
+
+<style>
+#ostage{height:min(66vh,760px)}
+#olines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#olabs{position:absolute;inset:0;pointer-events:none}
+.onote{position:absolute;left:12px;top:12px;max-width:min(380px,calc(100% - 24px));padding:7px 11px;border-radius:9px;background:#ffd166;color:#1a1206;font-size:14px;font-weight:600;line-height:1.35;pointer-events:none}
+.oscale{position:absolute;right:14px;bottom:14px;display:flex;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:none;font-size:13px;font-weight:600;color:#eef4f7;text-shadow:0 0 3px #000}
+#obar{height:6px;border:2px solid #eef4f7;border-top:0;min-width:10px}
+.ctl{background:#0f1a21;color:#e9f0f4;padding:12px max(5vw,16px) 18px;border-top:1px solid #23323c}
+.ctl .wrap{display:grid;gap:10px}
+.prow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pb{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #33454f;background:#162630;color:#e9f0f4;font-weight:600}
+.pb.main{background:#eef4f7;color:#0b1216;border-color:#eef4f7;min-width:96px}
+#ostepn{color:#a9bac4;font-size:14px;margin-left:4px}
+#oscrub{flex:1 1 200px;accent-color:#b8a5ec;height:32px}
+.cap h3{font-size:20px;font-weight:700}
+.cap p{margin:6px 0 0;color:#cfdbe2;max-width:84ch}
+.pk{width:100%;min-width:640px;border-collapse:collapse;margin-top:12px;font-size:15px}
+.pk th,.pk td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.pk thead th{font-size:14px;color:var(--mut)}
+.pk tbody th{font-weight:600;white-space:nowrap}
+.refs h2{font-size:26px;font-weight:700}
+.refs h3{font-size:20px;font-weight:700;margin:30px 0 10px}
+.refs .lead{margin:10px 0 0;color:var(--mut);max-width:80ch}
+.cites{margin:0;padding-left:1.4em;display:grid;gap:9px;font-size:15px;max-width:96ch}
+.cites li{padding-left:4px;overflow-wrap:anywhere}
+.cites a,.ds a,.fr a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:2px}
+.ds{margin:0;padding-left:1.2em;display:grid;gap:10px;font-size:15px;max-width:96ch}
+.gl{border-collapse:collapse;font-size:15px;min-width:min(100%,520px)}
+.gl th,.gl td{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.gl thead th{font-size:14px;color:var(--mut)}
+.fr{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:15px}
+.fr span{display:block;color:var(--mut);font-size:14px}
+</style>
+<section class="stage" id="ostage" hidden>
+  <div class="msg" id="omsg" data-th="กำลังสร้างแบบจำลอง 3 มิติ…">Building the 3D model…</div>
+  <svg id="olines" aria-hidden="true"></svg>
+  <div id="olabs" aria-hidden="true"></div>
+  <div class="onote" id="onote" hidden data-th="แบบจำลองในตำรา: พบได้น้อยในเซลล์ที่มีชีวิต">Textbook model: rarely seen in living cells</div>
+  <div class="oscale" id="oscale" aria-hidden="true"><span id="obart"></span><div id="obar"></div></div>
+  <div class="card" id="ocard" hidden aria-live="polite">
+    <button id="oclose" aria-label="Close" style="position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:transparent;font-size:26px;line-height:1;color:var(--mut)">×</button>
+    <div class="ct"><span id="ocsw" style="width:14px;height:14px;border-radius:4px;flex:none"></span><h3 id="octitle"></h3></div>
+    <p id="ocbody" style="margin:8px 0 0;font-size:15px"></p>
+  </div>
+</section>
+<section class="ctl" id="octl" hidden><div class="wrap">
+  <div class="prow">
+    <button class="pb" id="oprev" data-th="◀ ย้อน">◀ Back</button>
+    <button class="pb main" id="oplay" data-th="เล่น">Play</button>
+    <button class="pb" id="onext" data-th="ถัดไป ▶">Next ▶</button>
+    <span id="ostepn"></span>
+    <input type="range" id="oscrub" min="0" max="5" step="0.01" value="0" aria-label="Level">
+  </div>
+  <div class="cap"><h3 id="ostitle"></h3><p id="osbody"></p></div>
+</div></section>
+<section class="band facts" id="ofacts" hidden><div class="wrap">
+  <h2 data-th="ระดับการอัดตัวของ DNA">Levels of DNA packing</h2>
+  <div class="scroll"><table class="pk">
+    <thead><tr><th data-th="ระดับ">Level</th><th data-th="ความกว้าง">Width</th><th data-th="สิ่งที่ยึดไว้">Held together by</th><th data-th="ในแบบจำลองนี้">In this model</th></tr></thead>
+    <tbody>
+      <tr><th data-th="เกลียวคู่ DNA">DNA double helix</th><td>2 nm</td><td data-th="การจับคู่และการซ้อนกันของเบส">Base pairing and base stacking</td><td data-th="รูปทรง B-DNA จาก 3DNA ชุดเดียวกับแท็บเกลียวคู่">3DNA B-DNA geometry, as in the Double helix tab</td></tr>
+      <tr><th data-th="นิวคลีโอโซม">Nucleosome</th><td>11 nm</td><td data-th="ออกตาเมอร์ของฮิสโตน (H2A, H2B, H3, H4 อย่างละ 2)">Histone octamer (two each of H2A, H2B, H3, H4)</td><td data-th="พิกัดจริงจาก PDB 1KX5 (147 คู่เบส)">Real coordinates, PDB 1KX5 (147 bp)</td></tr>
+      <tr><th data-th="เส้นใย 10 nm">10 nm fibre</th><td>10–11 nm</td><td data-th="DNA เชื่อมต่อนิวคลีโอโซม ฮิสโตน H1">Linker DNA joining nucleosomes; histone H1</td><td data-th="นิวคลีโอโซม 1KX5 แปดตัว DNA เชื่อมตรงยาว 40 คู่เบส">Eight 1KX5 nucleosomes, straight 40 bp linkers</td></tr>
+      <tr><th data-th="เส้นใย 30 nm">30 nm fibre</th><td>30 nm</td><td data-th="H1 หางฮิสโตน และไอออน Mg²⁺ ในหลอดทดลอง พบได้น้อยในเซลล์">H1, histone tails and Mg²⁺ in the test tube; rare in cells</td><td data-th="โซลีนอยด์ 6 นิวคลีโอโซมต่อรอบ ระยะเกลียว 11 nm">Solenoid, 6 nucleosomes per turn, 11 nm pitch</td></tr>
+      <tr><th data-th="ห่วงโครมาทิน">Loops</th><td data-th="หลายร้อย nm">Hundreds of nm</td><td data-th="โคฮีซิน (ระหว่างการแบ่งเซลล์) คอนเดนซิน (ไมโทซิส)">Cohesin (between divisions), condensin (mitosis)</td><td data-th="ห่วงยาว 290 nm จากแกนโปรตีน วาดเป็นท่อ 30 nm">290 nm loops from a protein axis, drawn as 30 nm tubes</td></tr>
+      <tr><th data-th="โครโมโซมระยะไมโทซิส">Mitotic chromosome</th><td data-th="โครมาทิดละประมาณ 0.7 µm">About 0.7 µm per chromatid</td><td data-th="คอนเดนซิน โคฮีซินที่เซนโทรเมียร์">Condensin; cohesin at the centromere</td><td data-th="ห่วง 600 ห่วง ยาว 2.4 µm">600 loops, 2.4 µm long</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" data-th="ระดับ 0 และ 1 ใช้ตำแหน่งอะตอมจริง ระดับ 2 ถึง 5 สร้างด้วยกฎตามขนาดจริง (1 หน่วย = 1 Å) และซ้อนกัน คือแต่ละระดับมีระดับก่อนหน้าอยู่ภายใน ที่ระดับ 3 นิวคลีโอโซมตรงกลางคือนิวคลีโอโซมเดียวกับระดับ 1 และเส้นใยที่ระดับ 4 ผ่านตำแหน่งของเส้นใย 30 nm นี้พอดี เส้นใย 10 nm และ 30 nm เป็นสองรูปแบบของสายเดียวกัน ไม่ได้ซ้อนกัน ลำดับขั้นแบบนี้คือแบบจำลองในตำรา ภาพจากเซลล์จริงแสดงว่าโครมาทินส่วนใหญ่เป็นสาย 10 nm ที่ขดอย่างไม่เป็นระเบียบ จัดเป็นห่วงและโดเมน ไม่ได้ขดเป็นเส้นใย 30 nm ที่เป็นระเบียบ แหล่งข้อมูลอยู่ในแท็บอ้างอิง">Levels 0 and 1 use real atom positions. Levels 2 to 5 are drawn by rule at true scale (1 unit = 1 Å) and are nested: each level holds the one before it. At level 3 the central nucleosome is the same one as at level 1, and the level 4 fibre runs exactly through this 30 nm fibre. The 10 nm and 30 nm fibres are two forms of the same string, not nested. This ladder of levels is the textbook model; images of real cells show most chromatin as an irregular 10 nm chain organised into loops and domains, not regular 30 nm fibres. Sources are in the References tab.</p>
+</div></section>
+
+<section class="band refs" id="refs" hidden><div class="wrap">
+  <h2 data-th="เอกสารอ้างอิง">References</h2>
+  <p class="lead" data-th="แหล่งที่มาของข้อเท็จจริง ตัวเลข และพิกัดโครงสร้างที่ใช้ในแท็บเกลียวคู่และแท็บการขดตัวของ DNA ตรวจสอบรายการบทความกับฐานข้อมูล PubMed แล้ว">Sources for the facts, numbers and structure coordinates used in the Double helix and DNA organization tabs. Journal articles were checked against PubMed.</p>
+  <h3 data-th="แหล่งที่อ้างถึง (APA 7)">Cited sources (APA 7th)</h3>
+  <ol class="cites">
+    <li>Alberts, B., Johnson, A., Lewis, J., Raff, M., Roberts, K., &amp; Walter, P. (2002). <i>Molecular biology of the cell</i> (4th ed.). Garland Science.</li>
+    <li>Alberts, B., Heald, R., Johnson, A., Morgan, D., Raff, M., Roberts, K., &amp; Walter, P. (2022). <i>Molecular biology of the cell</i> (7th ed.). W. W. Norton &amp; Company.</li>
+    <li>Davey, C. A., Sargent, D. F., Luger, K., Maeder, A. W., &amp; Richmond, T. J. (2002). Solvent mediated interactions in the structure of the nucleosome core particle at 1.9 Å resolution. <i>Journal of Molecular Biology, 319</i>(5), 1097–1113. <a href="https://doi.org/10.1016/S0022-2836(02)00386-8" target="_blank" rel="noopener">https://doi.org/10.1016/S0022-2836(02)00386-8</a></li>
+    <li>Dixon, J. R., Selvaraj, S., Yue, F., Kim, A., Li, Y., Shen, Y., Hu, M., Liu, J. S., &amp; Ren, B. (2012). Topological domains in mammalian genomes identified by analysis of chromatin interactions. <i>Nature, 485</i>(7398), 376–380. <a href="https://doi.org/10.1038/nature11082" target="_blank" rel="noopener">https://doi.org/10.1038/nature11082</a></li>
+    <li>Finch, J. T., &amp; Klug, A. (1976). Solenoidal model for superstructure in chromatin. <i>Proceedings of the National Academy of Sciences of the United States of America, 73</i>(6), 1897–1901. <a href="https://doi.org/10.1073/pnas.73.6.1897" target="_blank" rel="noopener">https://doi.org/10.1073/pnas.73.6.1897</a></li>
+    <li>Franklin, R. E., &amp; Gosling, R. G. (1953). Molecular configuration in sodium thymonucleate. <i>Nature, 171</i>(4356), 740–741. <a href="https://doi.org/10.1038/171740a0" target="_blank" rel="noopener">https://doi.org/10.1038/171740a0</a></li>
+    <li>Gibcus, J. H., Samejima, K., Goloborodko, A., Samejima, I., Naumova, N., Nuebler, J., Kanemaki, M. T., Xie, L., Paulson, J. R., Earnshaw, W. C., Mirny, L. A., &amp; Dekker, J. (2018). A pathway for mitotic chromosome formation. <i>Science, 359</i>(6376), Article eaao6135. <a href="https://doi.org/10.1126/science.aao6135" target="_blank" rel="noopener">https://doi.org/10.1126/science.aao6135</a></li>
+    <li>Kornberg, R. D. (1974). Chromatin structure: A repeating unit of histones and DNA. <i>Science, 184</i>(4139), 868–871. <a href="https://doi.org/10.1126/science.184.4139.868" target="_blank" rel="noopener">https://doi.org/10.1126/science.184.4139.868</a></li>
+    <li>Kornberg, R. D., &amp; Lorch, Y. (1999). Twenty-five years of the nucleosome, fundamental particle of the eukaryote chromosome. <i>Cell, 98</i>(3), 285–294. <a href="https://doi.org/10.1016/s0092-8674(00)81958-3" target="_blank" rel="noopener">https://doi.org/10.1016/s0092-8674(00)81958-3</a></li>
+    <li>Lu, X.-J., &amp; Olson, W. K. (2003). 3DNA: A software package for the analysis, rebuilding and visualization of three-dimensional nucleic acid structures. <i>Nucleic Acids Research, 31</i>(17), 5108–5121. <a href="https://doi.org/10.1093/nar/gkg680" target="_blank" rel="noopener">https://doi.org/10.1093/nar/gkg680</a></li>
+    <li>Lu, X.-J., &amp; Olson, W. K. (2008). 3DNA: A versatile, integrated software system for the analysis, rebuilding and visualization of three-dimensional nucleic-acid structures. <i>Nature Protocols, 3</i>(7), 1213–1227. <a href="https://doi.org/10.1038/nprot.2008.104" target="_blank" rel="noopener">https://doi.org/10.1038/nprot.2008.104</a></li>
+    <li>Luger, K., Mäder, A. W., Richmond, R. K., Sargent, D. F., &amp; Richmond, T. J. (1997). Crystal structure of the nucleosome core particle at 2.8 Å resolution. <i>Nature, 389</i>(6648), 251–260. <a href="https://doi.org/10.1038/38444" target="_blank" rel="noopener">https://doi.org/10.1038/38444</a></li>
+    <li>Maeshima, K., &amp; Eltsov, M. (2008). Packaging the genome: The structure of mitotic chromosomes. <i>Journal of Biochemistry, 143</i>(2), 145–153. <a href="https://doi.org/10.1093/jb/mvm214" target="_blank" rel="noopener">https://doi.org/10.1093/jb/mvm214</a></li>
+    <li>Maeshima, K., Hihara, S., &amp; Eltsov, M. (2010). Chromatin structure: Does the 30-nm fibre exist in vivo? <i>Current Opinion in Cell Biology, 22</i>(3), 291–297. <a href="https://doi.org/10.1016/j.ceb.2010.03.001" target="_blank" rel="noopener">https://doi.org/10.1016/j.ceb.2010.03.001</a></li>
+    <li>Marsden, M. P., &amp; Laemmli, U. K. (1979). Metaphase chromosome structure: Evidence for a radial loop model. <i>Cell, 17</i>(4), 849–858. <a href="https://doi.org/10.1016/0092-8674(79)90325-8" target="_blank" rel="noopener">https://doi.org/10.1016/0092-8674(79)90325-8</a></li>
+    <li>Nishino, Y., Eltsov, M., Joti, Y., Ito, K., Takata, H., Takahashi, Y., Hihara, S., Frangakis, A. S., Imamoto, N., Ishikawa, T., &amp; Maeshima, K. (2012). Human mitotic chromosomes consist predominantly of irregularly folded nucleosome fibres without a 30-nm chromatin structure. <i>The EMBO Journal, 31</i>(7), 1644–1653. <a href="https://doi.org/10.1038/emboj.2012.35" target="_blank" rel="noopener">https://doi.org/10.1038/emboj.2012.35</a></li>
+    <li>Olins, A. L., &amp; Olins, D. E. (1974). Spheroid chromatin units (ν bodies). <i>Science, 183</i>(4122), 330–332. <a href="https://doi.org/10.1126/science.183.4122.330" target="_blank" rel="noopener">https://doi.org/10.1126/science.183.4122.330</a></li>
+    <li>Ou, H. D., Phan, S., Deerinck, T. J., Thor, A., Ellisman, M. H., &amp; O'Shea, C. C. (2017). ChromEMT: Visualizing 3D chromatin structure and compaction in interphase and mitotic cells. <i>Science, 357</i>(6349), Article eaag0025. <a href="https://doi.org/10.1126/science.aag0025" target="_blank" rel="noopener">https://doi.org/10.1126/science.aag0025</a></li>
+    <li>Paulson, J. R., &amp; Laemmli, U. K. (1977). The structure of histone-depleted metaphase chromosomes. <i>Cell, 12</i>(3), 817–828. <a href="https://doi.org/10.1016/0092-8674(77)90280-x" target="_blank" rel="noopener">https://doi.org/10.1016/0092-8674(77)90280-x</a></li>
+    <li>Rao, S. S. P., Huntley, M. H., Durand, N. C., Stamenova, E. K., Bochkov, I. D., Robinson, J. T., Sanborn, A. L., Machol, I., Omer, A. D., Lander, E. S., &amp; Aiden, E. L. (2014). A 3D map of the human genome at kilobase resolution reveals principles of chromatin looping. <i>Cell, 159</i>(7), 1665–1680. <a href="https://doi.org/10.1016/j.cell.2014.11.021" target="_blank" rel="noopener">https://doi.org/10.1016/j.cell.2014.11.021</a></li>
+    <li>Schalch, T., Duda, S., Sargent, D. F., &amp; Richmond, T. J. (2005). X-ray structure of a tetranucleosome and its implications for the chromatin fibre. <i>Nature, 436</i>(7047), 138–141. <a href="https://doi.org/10.1038/nature03686" target="_blank" rel="noopener">https://doi.org/10.1038/nature03686</a></li>
+    <li>Song, F., Chen, P., Sun, D., Wang, M., Dong, L., Liang, D., Xu, R.-M., Zhu, P., &amp; Li, G. (2014). Cryo-EM study of the chromatin fiber reveals a double helix twisted by tetranucleosomal units. <i>Science, 344</i>(6182), 376–380. <a href="https://doi.org/10.1126/science.1251413" target="_blank" rel="noopener">https://doi.org/10.1126/science.1251413</a></li>
+    <li>Wang, J. C. (1979). Helical repeat of DNA in solution. <i>Proceedings of the National Academy of Sciences of the United States of America, 76</i>(1), 200–203. <a href="https://doi.org/10.1073/pnas.76.1.200" target="_blank" rel="noopener">https://doi.org/10.1073/pnas.76.1.200</a></li>
+    <li>Watson, J. D., &amp; Crick, F. H. C. (1953). Molecular structure of nucleic acids: A structure for deoxyribose nucleic acid. <i>Nature, 171</i>(4356), 737–738. <a href="https://doi.org/10.1038/171737a0" target="_blank" rel="noopener">https://doi.org/10.1038/171737a0</a></li>
+  </ol>
+  <h3 data-th="แหล่งข้อมูลพิกัดและข้อมูลอื่น">Coordinate and data sources</h3>
+  <ul class="ds">
+    <li><span data-th="DNA และ mRNA ในแท็บเกลียวคู่: ชิ้นส่วน B-DNA และ RNA ของ 3DNA (Lu &amp; Olson, 2003) ต่อกันด้วยคำสั่ง fnab ของ PyMOL (open-source 3.1, Schrödinger) แล้วตรวจความยาวพันธะ มุมการบิดของน้ำตาล และระยะพันธะไฮโดรเจนก่อนใช้ เอกสารประกอบคำสั่ง fnab ของ PyMOL อ้างถึงบทความ 3DNA ด้วยปีและเลขหน้าที่ไม่ตรงกับ PubMed รายการข้างบนคือฉบับที่ตรวจสอบแล้ว">DNA and mRNA in the Double helix tab: 3DNA B-DNA and RNA fragments (Lu &amp; Olson, 2003), joined with PyMOL's fnab command (open-source 3.1, Schrödinger) and checked for bond lengths, sugar pucker and hydrogen-bond distances. PyMOL's fnab help text cites the 3DNA paper with a year and pages that do not match PubMed; the entry above is the checked one.</span></li>
+    <li><span data-th="นิวคลีโอโซม: PDB 1KX5 อนุภาคแกนนิวคลีโอโซมที่มี DNA 147 คู่เบส จากผลึกเอกซ์เรย์ความละเอียด 1.9 Å (Davey et al., 2002) ใช้ตำแหน่ง Cα ของฮิสโตนทั้งแปดสาย (วาดเป็นผิวเรียบ) และตำแหน่ง P, C1′ และ N1/N3 ของ DNA ทุกนิวคลีโอไทด์ รัศมีเกลียวใหญ่ของ DNA วัดได้ 4.2 nm จากศูนย์กลางคู่เบส">Nucleosome: PDB 1KX5, nucleosome core particle with 147 bp of DNA, X-ray, 1.9 Å (Davey et al., 2002). Uses the Cα positions of all eight histone chains (drawn as smooth surfaces) and the P, C1′ and base N1/N3 positions of every DNA nucleotide. The DNA superhelix radius measured from base-pair centres is 4.2 nm.</span> <a href="https://www.rcsb.org/structure/1KX5" target="_blank" rel="noopener">1KX5</a></li>
+    <li><span data-th="ระดับ 2 ถึง 5 สร้างด้วยกฎ: เส้นใย 10 nm ต่อนิวคลีโอโซม 1KX5 ด้วย DNA ตรงยาว 40 คู่เบส ที่บิด 36° ต่อคู่เบส เส้นใย 30 nm เป็นโซลีนอยด์ 6 ตัวต่อรอบ รัศมี 9.2 nm ระยะเกลียว 11 nm ตามแบบของ Finch &amp; Klug (1976) โครโมโซมเป็นห่วง 300 ห่วงต่อโครมาทิด เรียงรอบแกนด้วยมุมทองคำ (137.5°) ห่วงยาว 290 nm และหดสั้นที่เซนโทรเมียร์และปลายโครโมโซม">Levels 2 to 5, drawn by rule: the 10 nm fibre joins 1KX5 nucleosomes with straight 40 bp linkers twisting 36° per base pair; the 30 nm fibre is a solenoid of 6 nucleosomes per turn, radius 9.2 nm, pitch 11 nm, after Finch &amp; Klug (1976); the chromosome has 300 loops per chromatid set around its axis by the golden angle (137.5°), 290 nm long and shorter at the centromere and the ends.</span></li>
+    <li><span data-th="การวาดภาพ 3 มิติ: three.js r128">3D drawing: three.js r128.</span></li>
+  </ul>
+  <h3 data-th="คำศัพท์อังกฤษ–ไทย">English–Thai glossary</h3>
+  <div style="overflow-x:auto"><table class="gl">
+    <thead><tr><th>English</th><th>ไทย</th></tr></thead>
+    <tbody>
+      <tr><td>Double helix</td><td>เกลียวคู่</td></tr>
+      <tr><td>Base pair · hydrogen bond</td><td>คู่เบส · พันธะไฮโดรเจน</td></tr>
+      <tr><td>Sugar–phosphate backbone</td><td>สายแกนน้ำตาล–ฟอสเฟต</td></tr>
+      <tr><td>Major groove · minor groove</td><td>ร่องใหญ่ · ร่องเล็ก</td></tr>
+      <tr><td>Antiparallel</td><td>สวนทางกัน</td></tr>
+      <tr><td>Chromatin</td><td>โครมาทิน</td></tr>
+      <tr><td>Nucleosome</td><td>นิวคลีโอโซม</td></tr>
+      <tr><td>Histone · histone octamer</td><td>ฮิสโตน · ออกตาเมอร์ของฮิสโตน</td></tr>
+      <tr><td>Histone tail</td><td>หางฮิสโตน</td></tr>
+      <tr><td>Linker DNA</td><td>DNA เชื่อม</td></tr>
+      <tr><td>Linker histone H1</td><td>ฮิสโตนเชื่อม H1</td></tr>
+      <tr><td>Beads on a string (10 nm fibre)</td><td>ลูกปัดบนเส้นด้าย (เส้นใย 10 nm)</td></tr>
+      <tr><td>30 nm fibre · solenoid</td><td>เส้นใย 30 nm · โซลีนอยด์</td></tr>
+      <tr><td>Chromatin loop · TAD</td><td>ห่วงโครมาทิน · โดเมน TAD</td></tr>
+      <tr><td>Cohesin · condensin</td><td>โคฮีซิน · คอนเดนซิน</td></tr>
+      <tr><td>Chromosome scaffold</td><td>โครงร่างโปรตีนของโครโมโซม</td></tr>
+      <tr><td>Sister chromatids</td><td>โครมาทิดพี่น้อง</td></tr>
+      <tr><td>Centromere · kinetochore</td><td>เซนโทรเมียร์ · ไคนีโทคอร์</td></tr>
+      <tr><td>Telomere</td><td>เทโลเมียร์</td></tr>
+      <tr><td>Mitosis · metaphase</td><td>ไมโทซิส · ระยะเมทาเฟส</td></tr>
+      <tr><td>Messenger RNA (mRNA)</td><td>เอ็มอาร์เอ็นเอ (mRNA)</td></tr>
+    </tbody>
+  </table></div>
+  <h3 data-th="อ่านเพิ่มเติม">Further reading</h3>
+  <ul class="fr">
+    <li><a href="https://pdb101.rcsb.org/motm/23" target="_blank" rel="noopener">PDB-101 Molecule of the Month: DNA</a><span data-th="บทความสั้นพร้อมภาพจากฐานข้อมูลโครงสร้างโปรตีน (ภาษาอังกฤษ)">Short illustrated article from the Protein Data Bank (English).</span></li>
+    <li><a href="https://pdb101.rcsb.org/motm/7" target="_blank" rel="noopener">PDB-101 Molecule of the Month: Nucleosome</a><span data-th="นิวคลีโอโซมและฮิสโตน (ภาษาอังกฤษ)">The nucleosome and its histones (English).</span></li>
+    <li><a href="https://openstax.org/books/biology-2e/pages/14-introduction" target="_blank" rel="noopener">OpenStax Biology 2e, Chapter 14: DNA Structure and Function</a><span data-th="ตำราเปิดฟรี (Clark, Douglas &amp; Choi, 2018)">Free open textbook (Clark, Douglas &amp; Choi, 2018).</span></li>
+    <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK21054/" target="_blank" rel="noopener">Molecular Biology of the Cell, 4th edition (NCBI Bookshelf)</a><span data-th="ตำราฉบับปี 2002 ค้นหาเนื้อหาได้ผ่านช่องค้นหาของ NCBI Bookshelf">2002 edition; searchable through the NCBI Bookshelf search box.</span></li>
+  </ul>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const TPL = {"G":{"a":[[1,"P",-0.356,1.83,-9.218],[1,"OP1",-0.311,2.587,-10.489],[1,"OP2",-1.334,0.722,-9.156],[1,"C5'",2.021,2.128,-8.156],[1,"O5'",1.105,1.277,-8.869],[1,"C4'",2.726,1.337,-7.072],[1,"O4'",1.986,1.334,-5.817],[1,"C3'",2.952,-0.145,-7.37],[1,"O3'",4.21,-0.536,-6.832],[1,"C2'",1.848,-0.868,-6.598],[1,"C1'",1.913,-0.002,-5.344],[1,"N1",0.233,0.007,-0.533],[1,"C2",1.516,0.154,-1.023],[1,"N2",2.476,0.326,-0.111],[1,"N3",1.811,0.131,-2.321],[1,"C4",0.709,-0.053,-3.095],[1,"C5",-0.599,-0.208,-2.7],[1,"C6",-0.914,-0.183,-1.317],[1,"O6",-2.01,-0.302,-0.775],[1,"N7",-1.43,-0.372,-3.807],[1,"C8",-0.606,-0.312,-4.826],[1,"N9",0.711,-0.119,-4.472],[2,"P",-0.356,-1.866,9.218],[2,"OP1",-0.311,-2.623,10.489],[2,"OP2",-1.334,-0.758,9.156],[2,"C5'",2.021,-2.164,8.156],[2,"O5'",1.105,-1.313,8.869],[2,"C4'",2.726,-1.373,7.072],[2,"O4'",1.986,-1.37,5.817],[2,"C3'",2.952,0.109,7.37],[2,"O3'",4.21,0.5,6.832],[2,"C2'",1.848,0.832,6.598],[2,"C1'",1.913,-0.034,5.344],[2,"N1",0.711,0.083,4.472],[2,"C2",0.897,-0.008,3.095],[2,"O2",2.04,-0.181,2.657],[2,"N3",-0.186,0.097,2.282],[2,"C4",-1.409,0.284,2.796],[2,"N4",-2.433,0.38,1.963],[2,"C5",-1.621,0.381,4.21],[2,"C6",-0.526,0.274,5.004]],"b":[[0,1],[0,2],[0,4],[3,4],[3,5],[5,6],[5,7],[6,10],[7,8],[7,9],[9,10],[10,21],[11,12],[11,17],[12,13],[12,14],[14,15],[15,16],[15,21],[16,17],[16,19],[17,18],[19,20],[20,21],[22,23],[22,24],[22,26],[25,26],[25,27],[27,28],[27,29],[28,32],[29,30],[29,31],[31,32],[32,33],[33,34],[33,40],[34,35],[34,36],[36,37],[37,38],[37,39],[39,40]]},"A":{"a":[[1,"P",-0.356,1.83,-9.218],[1,"OP1",-0.311,2.587,-10.488],[1,"OP2",-1.334,0.722,-9.156],[1,"C5'",2.021,2.128,-8.156],[1,"O5'",1.105,1.277,-8.869],[1,"C4'",2.726,1.337,-7.072],[1,"O4'",1.986,1.334,-5.817],[1,"C3'",2.952,-0.145,-7.37],[1,"O3'",4.21,-0.536,-6.832],[1,"C2'",1.848,-0.868,-6.598],[1,"C1'",1.913,-0.002,-5.344],[1,"N1",0.158,-0.002,-0.514],[1,"C2",1.38,0.136,-1.027],[1,"N3",1.758,0.125,-2.286],[1,"C4",0.7,-0.055,-3.102],[1,"C5",-0.604,-0.21,-2.728],[1,"C6",-0.881,-0.18,-1.35],[1,"N6",-2.113,-0.319,-0.841],[1,"N7",-1.415,-0.372,-3.843],[1,"C8",-0.589,-0.31,-4.841],[1,"N9",0.711,-0.119,-4.472],[2,"P",-0.356,-1.866,9.218],[2,"OP1",-0.311,-2.623,10.489],[2,"OP2",-1.334,-0.758,9.156],[2,"C5'",2.021,-2.164,8.156],[2,"O5'",1.105,-1.313,8.869],[2,"C4'",2.726,-1.373,7.072],[2,"O4'",1.986,-1.37,5.818],[2,"C3'",2.952,0.109,7.37],[2,"O3'",4.21,0.5,6.832],[2,"C2'",1.849,0.832,6.598],[2,"C1'",1.913,-0.034,5.344],[2,"N1",0.71,0.083,4.472],[2,"C2",0.911,-0.009,3.116],[2,"O2",2.01,-0.179,2.617],[2,"N3",-0.226,0.105,2.339],[2,"C4",-1.513,0.298,2.797],[2,"O4",-2.454,0.385,2.004],[2,"C5",-1.622,0.382,4.234],[2,"C7",-2.989,0.592,4.816],[2,"C6",-0.533,0.275,5.013]],"b":[[0,1],[0,2],[0,4],[3,4],[3,5],[5,6],[5,7],[6,10],[7,8],[7,9],[9,10],[10,20],[11,12],[11,16],[12,13],[13,14],[14,15],[14,20],[15,16],[15,18],[16,17],[18,19],[19,20],[21,22],[21,23],[21,25],[24,25],[24,26],[26,27],[26,28],[27,31],[28,29],[28,30],[30,31],[31,32],[32,33],[32,40],[33,34],[33,35],[35,36],[36,37],[36,38],[38,39],[38,40]]},"T":{"a":[[1,"P",-0.356,1.83,-9.218],[1,"OP1",-0.311,2.587,-10.489],[1,"OP2",-1.334,0.722,-9.156],[1,"C5'",2.021,2.128,-8.156],[1,"O5'",1.105,1.277,-8.869],[1,"C4'",2.726,1.337,-7.072],[1,"O4'",1.986,1.334,-5.817],[1,"C3'",2.952,-0.145,-7.369],[1,"O3'",4.21,-0.536,-6.832],[1,"C2'",1.848,-0.868,-6.598],[1,"C1'",1.913,-0.002,-5.344],[1,"N1",0.711,-0.119,-4.472],[1,"C2",0.911,-0.027,-3.116],[1,"O2",2.01,0.143,-2.617],[1,"N3",-0.226,-0.141,-2.338],[1,"C4",-1.513,-0.334,-2.797],[1,"O4",-2.454,-0.421,-2.004],[1,"C5",-1.622,-0.418,-4.234],[1,"C7",-2.989,-0.628,-4.815],[1,"C6",-0.533,-0.311,-5.013],[2,"P",-0.356,-1.866,9.218],[2,"OP1",-0.311,-2.623,10.489],[2,"OP2",-1.334,-0.758,9.156],[2,"C5'",2.021,-2.164,8.156],[2,"O5'",1.105,-1.313,8.869],[2,"C4'",2.726,-1.373,7.072],[2,"O4'",1.986,-1.37,5.817],[2,"C3'",2.952,0.109,7.37],[2,"O3'",4.21,0.5,6.832],[2,"C2'",1.848,0.832,6.598],[2,"C1'",1.913,-0.034,5.344],[2,"N1",0.159,-0.034,0.514],[2,"C2",1.38,-0.172,1.027],[2,"N3",1.758,-0.161,2.286],[2,"C4",0.7,0.019,3.103],[2,"C5",-0.604,0.174,2.728],[2,"C6",-0.881,0.144,1.351],[2,"N6",-2.113,0.283,0.841],[2,"N7",-1.415,0.336,3.843],[2,"C8",-0.589,0.274,4.841],[2,"N9",0.711,0.083,4.473]],"b":[[0,1],[0,2],[0,4],[3,4],[3,5],[5,6],[5,7],[6,10],[7,8],[7,9],[9,10],[10,11],[11,12],[11,19],[12,13],[12,14],[14,15],[15,16],[15,17],[17,18],[17,19],[20,21],[20,22],[20,24],[23,24],[23,25],[25,26],[25,27],[26,30],[27,28],[27,29],[29,30],[30,40],[31,32],[31,36],[32,33],[33,34],[34,35],[34,40],[35,36],[35,38],[36,37],[38,39],[39,40]]},"C":{"a":[[1,"P",-0.356,1.83,-9.218],[1,"OP1",-0.311,2.587,-10.489],[1,"OP2",-1.334,0.722,-9.156],[1,"C5'",2.021,2.128,-8.156],[1,"O5'",1.105,1.277,-8.869],[1,"C4'",2.726,1.337,-7.072],[1,"O4'",1.986,1.334,-5.817],[1,"C3'",2.952,-0.145,-7.37],[1,"O3'",4.21,-0.536,-6.832],[1,"C2'",1.848,-0.868,-6.598],[1,"C1'",1.913,-0.002,-5.344],[1,"N1",0.711,-0.119,-4.472],[1,"C2",0.897,-0.028,-3.095],[1,"O2",2.04,0.145,-2.657],[1,"N3",-0.186,-0.133,-2.282],[1,"C4",-1.409,-0.32,-2.796],[1,"N4",-2.433,-0.416,-1.963],[1,"C5",-1.621,-0.417,-4.21],[1,"C6",-0.526,-0.31,-5.004],[2,"P",-0.356,-1.866,9.218],[2,"OP1",-0.311,-2.623,10.489],[2,"OP2",-1.334,-0.758,9.156],[2,"C5'",2.021,-2.164,8.156],[2,"O5'",1.105,-1.313,8.869],[2,"C4'",2.726,-1.373,7.072],[2,"O4'",1.986,-1.37,5.817],[2,"C3'",2.952,0.109,7.37],[2,"O3'",4.21,0.5,6.832],[2,"C2'",1.848,0.832,6.598],[2,"C1'",1.913,-0.034,5.344],[2,"N1",0.233,-0.043,0.533],[2,"C2",1.516,-0.19,1.023],[2,"N2",2.476,-0.362,0.111],[2,"N3",1.811,-0.167,2.321],[2,"C4",0.709,0.017,3.095],[2,"C5",-0.599,0.172,2.7],[2,"C6",-0.914,0.147,1.317],[2,"O6",-2.01,0.266,0.775],[2,"N7",-1.43,0.336,3.807],[2,"C8",-0.606,0.276,4.826],[2,"N9",0.711,0.083,4.472]],"b":[[0,1],[0,2],[0,4],[3,4],[3,5],[5,6],[5,7],[6,10],[7,8],[7,9],[9,10],[10,11],[11,12],[11,18],[12,13],[12,14],[14,15],[15,16],[15,17],[17,18],[19,20],[19,21],[19,23],[22,23],[22,24],[24,25],[24,26],[25,29],[26,27],[26,28],[28,29],[29,40],[30,31],[30,36],[31,32],[31,33],[33,34],[34,35],[34,40],[35,36],[35,38],[36,37],[38,39],[39,40]]}};
+const $ = id => document.getElementById(id);
+const stage = $('stage');
+const DEG = Math.PI / 180, TW = -36 * DEG, RISE = 3.375;
+const SAMPLE = 'ATGGCGAATTCGTACCATGC';
+const RTPL = {"tw":-32.7007,"rise":2.5481,"G":{"a":[["P",3.062,-4.135,-8.034],["OP1",3.222,-5.35,-8.865],["OP2",1.89,-4.118,-7.13],["C5'",5.62,-3.587,-7.89],["O5'",4.396,-3.881,-7.19],["C4'",6.717,-3.258,-6.898],["O4'",6.485,-1.919,-6.372],["C3'",6.775,-4.14,-5.65],["O3'",7.397,-5.39,-5.917],["C2'",7.565,-3.208,-4.735],["C1'",6.873,-1.877,-5.009],["N1",5.184,-0.172,-0.514],["C2",6.473,-0.248,-1.004],["N2",7.437,0.188,-0.189],["N3",6.77,-0.722,-2.212],["C4",5.663,-1.117,-2.895],["C5",4.35,-1.079,-2.492],["C6",4.032,-0.574,-1.204],["O6",2.931,-0.462,-0.67],["N7",3.515,-1.579,-3.489],["C8",4.341,-1.899,-4.456],["N9",5.665,-1.647,-4.167],["O2'",8.948,-3.166,-5.094]],"b":[[0,1],[0,2],[0,4],[3,4],[3,5],[5,6],[5,7],[6,10],[7,8],[7,9],[9,10],[9,22],[10,21],[11,12],[11,17],[12,13],[12,14],[14,15],[15,16],[15,21],[16,17],[16,19],[17,18],[19,20],[20,21]]},"A":{"a":[["P",3.058,-4.135,-8.032],["OP1",3.218,-5.35,-8.863],["OP2",1.885,-4.118,-7.128],["C5'",5.616,-3.587,-7.888],["O5'",4.392,-3.881,-7.188],["C4'",6.712,-3.258,-6.896],["O4'",6.481,-1.919,-6.37],["C3'",6.771,-4.14,-5.648],["O3'",7.392,-5.39,-5.915],["C2'",7.56,-3.208,-4.733],["C1'",6.869,-1.877,-5.007],["N1",5.128,-0.167,-0.488],["C2",6.35,-0.262,-1.008],["N3",6.719,-0.716,-2.186],["C4",5.65,-1.121,-2.9],["C5",4.342,-1.086,-2.502],["C6",4.076,-0.578,-1.221],["N6",2.844,-0.485,-0.703],["N7",3.518,-1.584,-3.503],["C8",4.339,-1.9,-4.456],["N9",5.66,-1.647,-4.165],["O2'",8.943,-3.166,-5.092]],"b":[[0,1],[0,2],[0,4],[3,4],[3,5],[5,6],[5,7],[6,10],[7,8],[7,9],[9,10],[9,21],[10,20],[11,12],[11,16],[12,13],[13,14],[14,15],[14,20],[15,16],[15,18],[16,17],[18,19],[19,20]]},"U":{"a":[["P",3.054,-4.135,-8.027],["OP1",3.214,-5.35,-8.857],["OP2",1.883,-4.118,-7.122],["C5'",5.612,-3.587,-7.883],["O5'",4.389,-3.881,-7.183],["C4'",6.71,-3.258,-6.892],["O4'",6.478,-1.919,-6.367],["C3'",6.768,-4.139,-5.645],["O3'",7.388,-5.39,-5.911],["C2'",7.56,-3.207,-4.728],["O2'",8.955,-3.067,-4.915],["C1'",6.866,-1.876,-5.003],["N1",5.659,-1.646,-4.161],["C2",5.86,-1.106,-2.914],["O2",6.964,-0.818,-2.486],["N3",4.719,-0.906,-2.163],["C4",3.425,-1.195,-2.545],["O4",2.481,-0.972,-1.785],["C5",3.315,-1.759,-3.872],["C6",4.408,-1.963,-4.624]],"b":[[0,1],[0,2],[0,4],[3,4],[3,5],[5,6],[5,7],[6,11],[7,8],[7,9],[9,10],[9,11],[11,12],[12,13],[12,19],[13,14],[13,15],[15,16],[16,17],[16,18],[18,19]]},"C":{"a":[["P",3.061,-4.132,-8.02],["OP1",3.222,-5.346,-8.852],["OP2",1.89,-4.115,-7.117],["C5'",5.62,-3.583,-7.876],["O5'",4.396,-3.878,-7.177],["C4'",6.716,-3.254,-6.885],["O4'",6.484,-1.915,-6.358],["C3'",6.774,-4.136,-5.637],["O3'",7.397,-5.386,-5.904],["C2'",7.564,-3.205,-4.722],["C1'",6.872,-1.874,-4.995],["N1",5.664,-1.644,-4.153],["C2",5.851,-1.097,-2.886],["O2",6.999,-0.828,-2.515],["N3",4.762,-0.881,-2.103],["C4",3.534,-1.186,-2.541],["N4",2.506,-0.954,-1.74],["C5",3.321,-1.749,-3.841],["C6",4.421,-1.958,-4.608],["O2'",8.948,-3.162,-5.081]],"b":[[0,1],[0,2],[0,4],[3,4],[3,5],[5,6],[5,7],[6,10],[7,8],[7,9],[9,10],[9,19],[10,11],[11,12],[11,18],[12,13],[12,14],[14,15],[15,16],[15,17],[17,18]]}}, RTW = RTPL.tw * DEG, RRISE = RTPL.rise, OFF = 25, RBBC = '#f0cfe0';
+const toR = b => b === 'T' ? 'U' : b;
+const COMP = {A:'T', T:'A', G:'C', C:'G'};
+const BCOL = {A:'#e4572e', T:'#f2b134', G:'#2a9d5c', C:'#3f7fd9', U:'#c2459b'};
+const ECOL = {C:'#a7b0b8', N:'#5b78ff', O:'#ff4d42', P:'#ff9a3c'};
+const ERAD = {C:.36, N:.35, O:.34, P:.5};
+const SUGC = '#b8a5ec', BBC = '#cfd8e0', GLYC = '#eef1f4', HBC = '#a8ecff';
+const PUR = {A:true, G:true};
+const PERIM = {pur:['N1','C2','N3','C4','N9','C8','N7','C5','C6'], pyr:['N1','C2','N3','C4','C5','C6']};
+const RINGA = new Set(['N1','C2','N3','C4','C5','C6','N7','C8','N9']);
+const EXO = {A:[['C6','N6']], G:[['C6','O6'],['C2','N2']], C:[['C2','O2'],['C4','N4']], T:[['C2','O2'],['C4','O4'],['C5','C7']], U:[['C2','O2'],['C4','O4']]};
+// Watson-Crick H-bonds for the pair whose strand-1 base is the key: [strand, atom, strand, atom, donor (0 = first, 1 = second)]
+const HBP = {
+  G:[[1,'O6',2,'N4',1],[1,'N1',2,'N3',0],[1,'N2',2,'O2',0]],
+  C:[[2,'O6',1,'N4',1],[2,'N1',1,'N3',0],[2,'N2',1,'O2',0]],
+  A:[[1,'N6',2,'O4',0],[1,'N1',2,'N3',1]],
+  T:[[2,'N6',1,'O4',0],[2,'N1',1,'N3',1]]
+};
+const PHOS = new Set(['P','OP1','OP2']);
+const SUG = new Set(["C1'","C2'","C3'","C4'","C5'","O4'","O3'","O5'","O2'"]);
+const PDE = new Set(["C3'|O3'","O3'|P","O5'|P","C5'|O5'"]);
+const partOf = nm => PHOS.has(nm) ? 'phos' : SUG.has(nm) ? 'sugar' : 'base';
+const pr = s => s.replace(/'/g, '′');
+const f2 = d => d.toFixed(2);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const L = {
+  en: {
+    name:{A:'Adenine', T:'Thymine', G:'Guanine', C:'Cytosine', U:'Uracil'},
+    el:{C:'Carbon', N:'Nitrogen', O:'Oxygen', P:'Phosphorus'},
+    cat:{backbone:'Sugar-phosphate backbone', phos:'Phosphate group', sugar:'Deoxyribose sugar', hb:'Hydrogen bonds', gly:'N-glycosidic bond', pde:'Phosphodiester bond'},
+    end: e => e + ' end',
+    where: (s, k, n) => `Strand ${s} · nucleotide ${k} of ${n}, counted 5′→3′`,
+    between: (s, a, b) => `Strand ${s} · links nucleotides ${a} and ${b}`,
+    pairOf: (i, b1, b2) => `Base pair ${i} · ${b1}·${b2}`,
+    strand: s => `Strand ${s}`,
+    partner: (b, s) => `Its partner is ${L.en.name[b].toLowerCase()} (${b}) on strand ${s}.`,
+    atomOf: (nm, b) => `${pr(nm)} of ${L.en.name[b].toLowerCase()}`,
+    partN: {phos:'Phosphate group', sugar:'Deoxyribose sugar', rsugar:'Ribose sugar'},
+    baseOf: b => `${L.en.name[b]} base`,
+    partIn: (p, b) => p === 'phos' ? 'phosphate group' : p === 'sugar' ? 'deoxyribose sugar' : p === 'rsugar' ? 'ribose sugar' : `${L.en.name[b].toLowerCase()} base`,
+    base: {
+      A:'A purine: a six-membered ring fused to a five-membered ring. It pairs with thymine through 2 hydrogen bonds.',
+      G:'A purine with a carbonyl oxygen (O6) and an amino group (N2). It pairs with cytosine through 3 hydrogen bonds.',
+      C:'A pyrimidine: a single six-membered ring. It pairs with guanine through 3 hydrogen bonds.',
+      T:'A pyrimidine with a methyl group (C7) on C5. DNA uses thymine; RNA uses uracil, which has no methyl there. It pairs with adenine through 2 hydrogen bonds.'
+    },
+    sugarT:'Deoxyribose (sugar)',
+    sugar:'A five-carbon sugar with carbons numbered 1′ to 5′. "Deoxy" means C2′ has no –OH, unlike the ribose of RNA. C1′ holds the base; C3′ and C5′ connect to phosphates. In B-DNA the ring puckers C2′-endo.',
+    phos:'One phosphorus with four oxygens. Two oxygens bridge to sugars (C3′ of one nucleotide, C5′ of the next) and two share a negative charge, so the backbone is negatively charged at cell pH.',
+    phos5:'This is the 5′ end of the strand, so nothing is attached on its 5′ side.',
+    backbone:'Sugars and phosphates alternate along each strand, joined by phosphodiester bonds. The bases point inward; the two backbones wind around the outside and run in opposite directions (antiparallel).',
+    hbT:'Hydrogen bond',
+    hb: (d, a) => `From ${d} (donor, N–H) to ${a} (acceptor). The hydrogen on the donor is attracted to a lone pair on the acceptor. Hydrogen atoms are not drawn, so the dashes join donor and acceptor. A·T pairs have 2 of these bonds and G·C pairs have 3, so GC-rich DNA needs more heat to separate.`,
+    gly:'A covalent bond from C1′ of the sugar to the base: N9 of a purine or N1 of a pyrimidine. In B-DNA the base sits in the anti position relative to the sugar.',
+    pde:'The chain C3′–O3′–P–O5′–C5′ joins one sugar to the next through a phosphate. DNA polymerase makes this link by adding each new nucleotide to a free 3′–OH, so new DNA always grows 5′→3′.',
+    bpT: (i, b1, b2) => `Base pair ${i}: ${b1}·${b2}`,
+    bp: (b1, b2, h, c) => `${L.en.name[b1]} on strand 1 pairs with ${L.en.name[b2].toLowerCase()} on strand 2 through ${h} hydrogen bonds. A purine always pairs with a pyrimidine, so every pair has the same width (C1′ to C1′ is ${c} Å here) and the helix stays even.`,
+    bondT: (a, b) => `Covalent bond ${a}–${b}`,
+    bond: (p, ring) => `Two atoms sharing a pair of electrons, part of the ${p}.` + (ring ? ' Ring bonds in a base are partly double (aromatic), which keeps the base flat.' : ''),
+    len: d => `Length in this model: ${f2(d)} Å (${(d / 10).toFixed(3)} nm)`,
+    stats: (n, h, g) => `${n} base pairs · ${h} hydrogen bonds · GC ${g}%`,
+    rcat: {mrna:'mRNA strand', ribose:'Ribose 2′-OH', U:'Uracil (U)'},
+    rnaT:'mRNA strand',
+    rnaSub:'Copied from DNA strand 2 (the template), read 5′→3′',
+    rna:'Messenger RNA is made by RNA polymerase, which reads the template strand (strand 2) 3′→5′ and builds the RNA 5′→3′. So the mRNA has the same sequence as DNA strand 1, with U in place of T. It is single-stranded; here it is drawn as one stacked A-form helix (11 nucleotides per turn), the shape RNA takes when its bases stack. In a cell it is flexible and folds on itself.',
+    rwhere: (k, n) => `mRNA · nucleotide ${k} of ${n}, counted 5′→3′`,
+    rbetween: (a, b) => `mRNA · links nucleotides ${a} and ${b}`,
+    copied: tb => `It was copied from ${L.en.name[tb].toLowerCase()} (${tb}) on the template strand.`,
+    rbase: {
+      A:'A purine: a six-membered ring fused to a five-membered ring. In RNA it pairs with uracil through 2 hydrogen bonds.',
+      G:'A purine with a carbonyl oxygen (O6) and an amino group (N2). It pairs with cytosine through 3 hydrogen bonds.',
+      C:'A pyrimidine: a single six-membered ring. It pairs with guanine through 3 hydrogen bonds.',
+      U:'A pyrimidine like thymine but without the methyl group on C5. RNA uses uracil where DNA uses thymine. It pairs with adenine through 2 hydrogen bonds.'
+    },
+    riboseT:'Ribose (sugar)',
+    ribose:'The sugar of RNA. It is like deoxyribose but keeps an –OH on C2′ (the red ball). That oxygen pulls the ring into the C3′-endo pucker, which gives RNA its A-form shape, and it makes RNA easier to break: the 2′-OH can attack the phosphate next to it and cut the chain.',
+    ohT:'2′-OH group',
+    oh:'The hydroxyl group on C2′ of ribose, which DNA does not have. It can attack the neighbouring phosphate and cut the chain. This is one reason RNA is much less stable than DNA, and one reason DNA, not RNA, stores genetic information long term.'
+  },
+  th: {
+    name:{A:'อะดีนีน', T:'ไทมีน', G:'กัวนีน', C:'ไซโทซีน', U:'ยูราซิล'},
+    el:{C:'คาร์บอน', N:'ไนโตรเจน', O:'ออกซิเจน', P:'ฟอสฟอรัส'},
+    cat:{backbone:'สายแกนน้ำตาล-ฟอสเฟต', phos:'หมู่ฟอสเฟต', sugar:'น้ำตาลดีออกซีไรโบส', hb:'พันธะไฮโดรเจน', gly:'พันธะเอ็น-ไกลโคซิดิก', pde:'พันธะฟอสโฟไดเอสเทอร์'},
+    end: e => 'ปลาย ' + e,
+    where: (s, k, n) => `สาย ${s} · นิวคลีโอไทด์ที่ ${k} จาก ${n} นับจาก 5′ ไป 3′`,
+    between: (s, a, b) => `สาย ${s} · เชื่อมนิวคลีโอไทด์ที่ ${a} กับ ${b}`,
+    pairOf: (i, b1, b2) => `คู่เบสที่ ${i} · ${b1}·${b2}`,
+    strand: s => `สาย ${s}`,
+    partner: (b, s) => `คู่ของเบสนี้คือ${L.th.name[b]} (${b}) บนสาย ${s}`,
+    atomOf: (nm, b) => `${pr(nm)} ของ${L.th.name[b]}`,
+    partN: {phos:'หมู่ฟอสเฟต', sugar:'น้ำตาลดีออกซีไรโบส', rsugar:'น้ำตาลไรโบส'},
+    baseOf: b => 'เบส' + L.th.name[b],
+    partIn: (p, b) => p === 'phos' ? 'หมู่ฟอสเฟต' : p === 'sugar' ? 'น้ำตาลดีออกซีไรโบส' : p === 'rsugar' ? 'น้ำตาลไรโบส' : 'เบส' + L.th.name[b],
+    base: {
+      A:'เบสพิวรีน มีวงแหวน 6 เหลี่ยมเชื่อมกับวงแหวน 5 เหลี่ยม จับคู่กับไทมีนด้วยพันธะไฮโดรเจน 2 พันธะ',
+      G:'เบสพิวรีนที่มีออกซิเจนของหมู่คาร์บอนิล (O6) และหมู่อะมิโน (N2) จับคู่กับไซโทซีนด้วยพันธะไฮโดรเจน 3 พันธะ',
+      C:'เบสไพริมิดีน มีวงแหวน 6 เหลี่ยมวงเดียว จับคู่กับกัวนีนด้วยพันธะไฮโดรเจน 3 พันธะ',
+      T:'เบสไพริมิดีนที่มีหมู่เมทิล (C7) ที่ C5 พบใน DNA ส่วน RNA ใช้ยูราซิลซึ่งไม่มีหมู่เมทิลตรงนี้ จับคู่กับอะดีนีนด้วยพันธะไฮโดรเจน 2 พันธะ'
+    },
+    sugarT:'น้ำตาลดีออกซีไรโบส',
+    sugar:'น้ำตาลที่มีคาร์บอน 5 อะตอม ระบุตำแหน่งเป็น 1′ ถึง 5′ คำว่า "ดีออกซี" หมายถึง C2′ ไม่มีหมู่ –OH ต่างจากน้ำตาลไรโบสใน RNA  C1′ ต่อกับเบส ส่วน C3′ และ C5′ ต่อกับหมู่ฟอสเฟต วงน้ำตาลใน B-DNA บิดตัวแบบ C2′-endo',
+    phos:'ฟอสฟอรัส 1 อะตอมกับออกซิเจน 4 อะตอม ออกซิเจน 2 อะตอมเชื่อมกับน้ำตาล (C3′ ของนิวคลีโอไทด์หนึ่งและ C5′ ของนิวคลีโอไทด์ถัดไป) อีก 2 อะตอมรับประจุลบร่วมกัน สายแกนจึงมีประจุลบที่ pH ในเซลล์',
+    phos5:'ตรงนี้คือปลาย 5′ ของสาย จึงไม่มีนิวคลีโอไทด์อื่นต่ออยู่ทางด้าน 5′',
+    backbone:'น้ำตาลและหมู่ฟอสเฟตเรียงสลับกันไปตามสาย เชื่อมกันด้วยพันธะฟอสโฟไดเอสเทอร์ เบสหันเข้าด้านใน ส่วนสายแกนทั้งสองพันอยู่ด้านนอกและวางตัวสวนทางกัน (antiparallel)',
+    hbT:'พันธะไฮโดรเจน',
+    hb: (d, a) => `จาก ${d} (อะตอมให้ไฮโดรเจน, N–H) ไปยัง ${a} (อะตอมรับ) ไฮโดรเจนของอะตอมให้ถูกดึงดูดกับอิเล็กตรอนคู่โดดเดี่ยวของอะตอมรับ แบบจำลองนี้ไม่แสดงอะตอมไฮโดรเจน เส้นประจึงลากระหว่างอะตอมให้กับอะตอมรับ คู่ A·T มีพันธะไฮโดรเจน 2 พันธะ คู่ G·C มี 3 พันธะ DNA ที่มี GC มากจึงต้องใช้ความร้อนสูงกว่าในการแยกสาย`,
+    gly:'พันธะโคเวเลนต์ระหว่าง C1′ ของน้ำตาลกับเบส ที่ N9 ของพิวรีนหรือ N1 ของไพริมิดีน ใน B-DNA เบสวางตัวแบบ anti เทียบกับน้ำตาล',
+    pde:'ลำดับ C3′–O3′–P–O5′–C5′ เชื่อมน้ำตาลตัวหนึ่งกับตัวถัดไปผ่านหมู่ฟอสเฟต DNA พอลิเมอเรสสร้างพันธะนี้โดยต่อนิวคลีโอไทด์ใหม่เข้ากับหมู่ 3′–OH อิสระ DNA สายใหม่จึงยาวขึ้นในทิศ 5′ ไป 3′ เสมอ',
+    bpT: (i, b1, b2) => `คู่เบสที่ ${i}: ${b1}·${b2}`,
+    bp: (b1, b2, h, c) => `${L.th.name[b1]}บนสาย 1 จับคู่กับ${L.th.name[b2]}บนสาย 2 ด้วยพันธะไฮโดรเจน ${h} พันธะ พิวรีนจับคู่กับไพริมิดีนเสมอ ทุกคู่จึงกว้างเท่ากัน (ระยะ C1′ ถึง C1′ ในแบบจำลองนี้ ${c} Å) เกลียวจึงสม่ำเสมอ`,
+    bondT: (a, b) => `พันธะโคเวเลนต์ ${a}–${b}`,
+    bond: (p, ring) => `อะตอม 2 อะตอมใช้อิเล็กตรอนคู่ร่วมกัน เป็นส่วนหนึ่งของ${p}` + (ring ? ' พันธะในวงแหวนของเบสมีลักษณะกึ่งพันธะคู่ (อะโรมาติก) เบสจึงแบนราบ' : ''),
+    len: d => `ความยาวในแบบจำลองนี้ ${f2(d)} Å (${(d / 10).toFixed(3)} nm)`,
+    stats: (n, h, g) => `${n} คู่เบส · พันธะไฮโดรเจน ${h} พันธะ · GC ${g}%`,
+    rcat: {mrna:'สาย mRNA', ribose:'2′-OH ของไรโบส', U:'ยูราซิล (U)'},
+    rnaT:'สาย mRNA',
+    rnaSub:'ถอดรหัสจาก DNA สาย 2 (สายแม่แบบ) อ่านจาก 5′ ไป 3′',
+    rna:'RNA นำรหัส (mRNA) สร้างโดย RNA พอลิเมอเรส ซึ่งอ่านสายแม่แบบ (สาย 2) ในทิศ 3′ ไป 5′ และสร้าง RNA ในทิศ 5′ ไป 3′ mRNA จึงมีลำดับเบสเหมือน DNA สาย 1 แต่ใช้ U แทน T  mRNA เป็นสายเดี่ยว ในภาพนี้วาดเป็นเกลียวแบบ A ที่เบสเรียงซ้อนกัน (11 นิวคลีโอไทด์ต่อรอบ) ซึ่งเป็นรูปร่างของ RNA เมื่อเบสซ้อนกัน ในเซลล์ mRNA ยืดหยุ่นและพับตัวได้',
+    rwhere: (k, n) => `mRNA · นิวคลีโอไทด์ที่ ${k} จาก ${n} นับจาก 5′ ไป 3′`,
+    rbetween: (a, b) => `mRNA · เชื่อมนิวคลีโอไทด์ที่ ${a} กับ ${b}`,
+    copied: tb => `ถอดรหัสมาจาก${L.th.name[tb]} (${tb}) บนสายแม่แบบ`,
+    rbase: {
+      A:'เบสพิวรีน มีวงแหวน 6 เหลี่ยมเชื่อมกับวงแหวน 5 เหลี่ยม ใน RNA จับคู่กับยูราซิลด้วยพันธะไฮโดรเจน 2 พันธะ',
+      G:'เบสพิวรีนที่มีออกซิเจนของหมู่คาร์บอนิล (O6) และหมู่อะมิโน (N2) จับคู่กับไซโทซีนด้วยพันธะไฮโดรเจน 3 พันธะ',
+      C:'เบสไพริมิดีน มีวงแหวน 6 เหลี่ยมวงเดียว จับคู่กับกัวนีนด้วยพันธะไฮโดรเจน 3 พันธะ',
+      U:'เบสไพริมิดีนคล้ายไทมีนแต่ไม่มีหมู่เมทิลที่ C5  RNA ใช้ยูราซิลในตำแหน่งที่ DNA ใช้ไทมีน จับคู่กับอะดีนีนด้วยพันธะไฮโดรเจน 2 พันธะ'
+    },
+    riboseT:'น้ำตาลไรโบส',
+    ribose:'น้ำตาลของ RNA คล้ายดีออกซีไรโบสแต่มีหมู่ –OH ที่ C2′ (ลูกกลมสีแดง) ออกซิเจนตัวนี้ทำให้วงน้ำตาลบิดตัวแบบ C3′-endo จน RNA มีรูปร่างแบบ A และทำให้ RNA ถูกตัดได้ง่ายกว่า เพราะหมู่ 2′-OH เข้าทำปฏิกิริยากับหมู่ฟอสเฟตที่อยู่ติดกันและตัดสายได้',
+    ohT:'หมู่ 2′-OH',
+    oh:'หมู่ไฮดรอกซิลที่ C2′ ของน้ำตาลไรโบส เป็นหมู่ที่ DNA ไม่มี หมู่นี้เข้าทำปฏิกิริยากับหมู่ฟอสเฟตข้างเคียงและตัดสายได้ นี่เป็นเหตุผลหนึ่งที่ RNA เสถียรน้อยกว่า DNA มาก และเป็นเหตุผลหนึ่งที่ DNA ไม่ใช่ RNA ทำหน้าที่เก็บข้อมูลพันธุกรรมระยะยาว'
+  }
+};
+
+const ROLE = {
+  en: {
+    P:'Phosphorus at the centre of the phosphate group.',
+    OP:'Non-bridging phosphate oxygen. This oxygen and its twin share one negative charge.',
+    "O5'":'Bridging oxygen that joins the phosphate to C5′ of this sugar.',
+    "O3'":'Oxygen on C3′. It bonds to the next phosphate along the strand.',
+    "O3'end":'Oxygen on C3′. This nucleotide is at the 3′ end, so here it is a free 3′–OH.',
+    "C1'":'Carbon 1′ of deoxyribose. It carries the base through the N-glycosidic bond.',
+    "C2'":'Carbon 2′ of deoxyribose. It has no –OH: that missing oxygen is the "deoxy" in deoxyribose.',
+    "C3'":'Carbon 3′ of deoxyribose. It links through O3′ to the next phosphate.',
+    "C4'":'Carbon 4′ of deoxyribose, in the ring beside O4′.',
+    "C5'":'Carbon 5′, outside the ring. It links through O5′ to the phosphate.',
+    "O4'":'The ring oxygen of deoxyribose.',
+    C7:'Carbon of the methyl group (–CH₃) of thymine. Uracil in RNA has no methyl here.',
+    glyN:'Ring nitrogen bonded to C1′ of the sugar (the N-glycosidic bond).',
+    N7:'Ring nitrogen exposed in the major groove, where many proteins read the sequence.',
+    N3pur:'Ring nitrogen facing the minor groove.',
+    O2T:'Carbonyl oxygen facing the minor groove.',
+    A_N6:'Amino nitrogen (–NH₂). Donates a hydrogen bond to O4 of thymine (or of uracil in RNA).',
+    A_N1:'Ring nitrogen. Accepts a hydrogen bond from N3–H of thymine (or of uracil in RNA).',
+    "O2'":'The 2′-OH oxygen of ribose. In DNA this carbon carries only hydrogens.',
+    "C2'r":'Carbon 2′ of ribose. It carries the 2′-OH (O2′) that DNA lacks.',
+    U_N3:'Ring N–H. When paired, it donates a hydrogen bond to N1 of adenine.',
+    U_O4:'Carbonyl oxygen. When paired, it accepts a hydrogen bond from N6–H of adenine.',
+    U_C5:'Carbon 5 of uracil. Thymine carries a methyl group here; uracil has only a hydrogen.',
+    U_O2:'Carbonyl oxygen on C2.',
+    T_N3:'Ring N–H. Donates a hydrogen bond to N1 of adenine.',
+    T_O4:'Carbonyl oxygen. Accepts a hydrogen bond from N6–H of adenine.',
+    G_O6:'Carbonyl oxygen. Accepts a hydrogen bond from N4–H of cytosine.',
+    G_N1:'Ring N–H. Donates a hydrogen bond to N3 of cytosine.',
+    G_N2:'Amino nitrogen (–NH₂). Donates a hydrogen bond to O2 of cytosine.',
+    C_N4:'Amino nitrogen (–NH₂). Donates a hydrogen bond to O6 of guanine.',
+    C_N3:'Ring nitrogen. Accepts a hydrogen bond from N1–H of guanine.',
+    C_O2:'Carbonyl oxygen. Accepts a hydrogen bond from N2–H of guanine.',
+    ring: (a, b) => `Atom ${a} in the ring of ${b.toLowerCase()}.`
+  },
+  th: {
+    P:'ฟอสฟอรัสซึ่งอยู่กลางหมู่ฟอสเฟต',
+    OP:'ออกซิเจนของหมู่ฟอสเฟตที่ไม่ได้เชื่อมกับน้ำตาล ออกซิเจนตัวนี้กับอีกตัวหนึ่งรับประจุลบ 1 ประจุร่วมกัน',
+    "O5'":'ออกซิเจนที่เชื่อมหมู่ฟอสเฟตกับ C5′ ของน้ำตาลตัวนี้',
+    "O3'":'ออกซิเจนที่ C3′ ต่อกับหมู่ฟอสเฟตตัวถัดไปในสาย',
+    "O3'end":'ออกซิเจนที่ C3′ นิวคลีโอไทด์นี้อยู่ที่ปลาย 3′ ตรงนี้จึงเป็นหมู่ 3′–OH อิสระ',
+    "C1'":'คาร์บอนตำแหน่ง 1′ ของน้ำตาลดีออกซีไรโบส ต่อกับเบสด้วยพันธะเอ็น-ไกลโคซิดิก',
+    "C2'":'คาร์บอนตำแหน่ง 2′ ของน้ำตาลดีออกซีไรโบส ไม่มีหมู่ –OH ออกซิเจนที่ขาดไปตรงนี้คือที่มาของคำว่า "ดีออกซี"',
+    "C3'":'คาร์บอนตำแหน่ง 3′ ของน้ำตาลดีออกซีไรโบส ต่อกับหมู่ฟอสเฟตตัวถัดไปผ่าน O3′',
+    "C4'":'คาร์บอนตำแหน่ง 4′ ของน้ำตาลดีออกซีไรโบส อยู่ในวงติดกับ O4′',
+    "C5'":'คาร์บอนตำแหน่ง 5′ อยู่นอกวงน้ำตาล ต่อกับหมู่ฟอสเฟตผ่าน O5′',
+    "O4'":'ออกซิเจนในวงของน้ำตาลดีออกซีไรโบส',
+    C7:'คาร์บอนของหมู่เมทิล (–CH₃) ของไทมีน ยูราซิลใน RNA ไม่มีหมู่เมทิลตรงนี้',
+    glyN:'ไนโตรเจนในวงแหวนที่ต่อกับ C1′ ของน้ำตาล (พันธะเอ็น-ไกลโคซิดิก)',
+    N7:'ไนโตรเจนในวงแหวนที่หันออกทางร่องใหญ่ ซึ่งเป็นด้านที่โปรตีนหลายชนิดใช้อ่านลำดับเบส',
+    N3pur:'ไนโตรเจนในวงแหวนที่หันออกทางร่องเล็ก',
+    O2T:'ออกซิเจนของหมู่คาร์บอนิลที่หันออกทางร่องเล็ก',
+    A_N6:'ไนโตรเจนของหมู่อะมิโน (–NH₂) ให้ไฮโดรเจนสร้างพันธะไฮโดรเจนกับ O4 ของไทมีน (หรือของยูราซิลใน RNA)',
+    A_N1:'ไนโตรเจนในวงแหวน รับพันธะไฮโดรเจนจาก N3–H ของไทมีน (หรือของยูราซิลใน RNA)',
+    "O2'":'ออกซิเจนของหมู่ 2′-OH ของน้ำตาลไรโบส ใน DNA คาร์บอนตำแหน่งนี้มีแต่ไฮโดรเจน',
+    "C2'r":'คาร์บอนตำแหน่ง 2′ ของน้ำตาลไรโบส มีหมู่ 2′-OH (O2′) ซึ่ง DNA ไม่มี',
+    U_N3:'N–H ในวงแหวน เมื่อจับคู่จะให้ไฮโดรเจนสร้างพันธะไฮโดรเจนกับ N1 ของอะดีนีน',
+    U_O4:'ออกซิเจนของหมู่คาร์บอนิล เมื่อจับคู่จะรับพันธะไฮโดรเจนจาก N6–H ของอะดีนีน',
+    U_C5:'คาร์บอนตำแหน่ง 5 ของยูราซิล ไทมีนมีหมู่เมทิลตรงนี้ ส่วนยูราซิลมีเพียงไฮโดรเจน',
+    U_O2:'ออกซิเจนของหมู่คาร์บอนิลที่ C2',
+    T_N3:'N–H ในวงแหวน ให้ไฮโดรเจนสร้างพันธะไฮโดรเจนกับ N1 ของอะดีนีน',
+    T_O4:'ออกซิเจนของหมู่คาร์บอนิล รับพันธะไฮโดรเจนจาก N6–H ของอะดีนีน',
+    G_O6:'ออกซิเจนของหมู่คาร์บอนิล รับพันธะไฮโดรเจนจาก N4–H ของไซโทซีน',
+    G_N1:'N–H ในวงแหวน ให้ไฮโดรเจนสร้างพันธะไฮโดรเจนกับ N3 ของไซโทซีน',
+    G_N2:'ไนโตรเจนของหมู่อะมิโน (–NH₂) ให้ไฮโดรเจนสร้างพันธะไฮโดรเจนกับ O2 ของไซโทซีน',
+    C_N4:'ไนโตรเจนของหมู่อะมิโน (–NH₂) ให้ไฮโดรเจนสร้างพันธะไฮโดรเจนกับ O6 ของกัวนีน',
+    C_N3:'ไนโตรเจนในวงแหวน รับพันธะไฮโดรเจนจาก N1–H ของกัวนีน',
+    C_O2:'ออกซิเจนของหมู่คาร์บอนิล รับพันธะไฮโดรเจนจาก N2–H ของกัวนีน',
+    ring: (a, b) => `อะตอม ${a} ในวงแหวนของ${b}`
+  }
+};
+function roleKey(nm, b, end3, isR) {
+  if (nm === 'OP1' || nm === 'OP2') return 'OP';
+  if (nm === "O3'") return end3 ? "O3'end" : "O3'";
+  if (isR && nm === "C2'") return "C2'r";
+  if (['P', "O5'", "C1'", "C2'", "C3'", "C4'", "C5'", "O4'", "O2'", 'C7'].includes(nm)) return nm;
+  if (ROLE.en[b + '_' + nm]) return b + '_' + nm;
+  if ((PUR[b] && nm === 'N9') || (!PUR[b] && nm === 'N1')) return 'glyN';
+  if (PUR[b] && nm === 'N7') return 'N7';
+  if (PUR[b] && nm === 'N3') return 'N3pur';
+  if (b === 'T' && nm === 'O2') return 'O2T';
+  return null;
+}
+
+/* ---------- state ---------- */
+const st = {seq:SAMPLE, lang:'en', view:'simple', labels:true, spin:false, rna:true, tab:'helix', otau:0};
+function save() { try { localStorage.setItem('dna3d', JSON.stringify(st)); } catch (e) {} }
+window.claude?.hot?.snapshot?.(() => ({...st}));
+
+let THREEok = typeof THREE !== 'undefined' && THREE.OrbitControls;
+let renderer, scene, camera, controls, outer, model, simple, atomic, shared, haloMesh;
+let seq = '', n = 0, atoms = [], amap = new Map(), bonds = [], hbs = [], cand = {}, ends = [], yTop = 0, yBot = 0, junk = [];
+let rmodel, rsimple, ratomic, rHalo, ratoms = [], rmap = new Map(), rbonds = [], rseq = '', rcand = {}, rends = [], ryTop = 0, ryBot = 0, rjunk = [];
+let sel = null, tagList = [], dirty = true, land = null, anim = null, interacting = false, itimer = 0;
+const lastPick = {};
+const M = {};
+const G = {};
+
+const ix = (i, s, nm) => amap.get(i + '|' + s + '|' + nm);
+const nucNo = (i, s) => s === 1 ? i + 1 : n - i;
+const prevI = (i, s) => s === 1 ? i - 1 : i + 1;
+const nextI = (i, s) => s === 1 ? i + 1 : i - 1;
+const ok = i => i >= 0 && i < n;
+const baseAt = (i, s) => s === 1 ? seq[i] : COMP[seq[i]];
+const dist = (a, b) => atoms[a].p.distanceTo(atoms[b].p);
+const nuc = (i, s, pt) => { const r = []; atoms.forEach((a, k) => { if (a.i === i && a.s === s && (!pt || a.pt === pt)) r.push(k); }); return r; };
+
+/* ---------- geometry helpers ---------- */
+let UP, mtx, qt, sv, dv, mv, Q0, V1, V2, V3, W1, W2, W3, LV, col;
+function stickM(a, b, r) { dv.subVectors(b, a); const len = dv.length() || 1e-6; qt.setFromUnitVectors(UP, dv.multiplyScalar(1 / len)); mv.addVectors(a, b).multiplyScalar(.5); sv.set(r, len, r); return mtx.compose(mv, qt, sv); }
+function ballM(p, r) { sv.set(r, r, r); return mtx.compose(p, Q0, sv); }
+function track(o) { junk.push(o); return o; }
+
+function slab(pts, th) {
+  const k = pts.length, c = new THREE.Vector3();
+  pts.forEach(p => c.add(p)); c.multiplyScalar(1 / k);
+  const nr = new THREE.Vector3();
+  for (let i = 0; i < k; i++) { const a = pts[i], b = pts[(i + 1) % k]; nr.x += (a.y - b.y) * (a.z + b.z); nr.y += (a.z - b.z) * (a.x + b.x); nr.z += (a.x - b.x) * (a.y + b.y); }
+  nr.normalize();
+  const u = new THREE.Vector3().subVectors(pts[0], c); u.addScaledVector(nr, -u.dot(nr)).normalize();
+  const v = new THREE.Vector3().crossVectors(nr, u);
+  const p2 = pts.map(p => { const d = p.clone().sub(c); return new THREE.Vector2(d.dot(u), d.dot(v)); });
+  const tris = THREE.ShapeUtils.triangulateShape(p2, []);
+  const h = th / 2, top = pts.map(p => p.clone().addScaledVector(nr, h)), bot = pts.map(p => p.clone().addScaledVector(nr, -h));
+  const pos = [];
+  const push = (...vs) => vs.forEach(q => pos.push(q.x, q.y, q.z));
+  tris.forEach(([a, b, d]) => { push(top[a], top[b], top[d]); push(bot[a], bot[d], bot[b]); });
+  for (let i = 0; i < k; i++) { const j = (i + 1) % k; push(top[i], bot[i], bot[j], top[i], bot[j], top[j]); }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.computeVertexNormals();
+  if (nr.y < 0) nr.negate();
+  return {g, c, nr};
+}
+
+function letterMat(ch) {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 128;
+  const x = cv.getContext('2d');
+  x.font = '700 92px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.lineWidth = 16; x.lineJoin = 'round'; x.strokeStyle = 'rgba(6,10,14,.92)'; x.strokeText(ch, 64, 70);
+  x.fillStyle = '#ffffff'; x.fillText(ch, 64, 70);
+  return new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv), transparent:true, depthWrite:false});
+}
+
+/* ---------- build the molecule ---------- */
+const btype = (a, b) => btypeA(atoms[a], atoms[b]);
+function btypeA(A, B) {
+  const key = [A.nm, B.nm].sort().join('|');
+  if (A.i === B.i && A.s === B.s && ((key === "C1'|N9" && PUR[A.b]) || (key === "C1'|N1" && !PUR[A.b]))) return 'gly';
+  if (PDE.has(key)) return 'pde';
+  return A.pt === B.pt ? A.pt : 'mixed';
+}
+
+function clearModel() {
+  junk.forEach(o => o.dispose && o.dispose()); junk = [];
+  [simple, atomic, shared].forEach(g => { while (g.children.length) g.remove(g.children[0]); });
+}
+
+function build(sq) {
+  clearModel();
+  seq = sq; n = sq.length; atoms = []; amap.clear(); hbs = [];
+  const raw = [];
+  const y0 = RISE * (n - 1) / 2;
+  for (let i = 0; i < n; i++) {
+    const tp = TPL[sq[i]], c = Math.cos(TW * i), s = Math.sin(TW * i), o = atoms.length;
+    for (const [sn, nm, x, y, z] of tp.a) {
+      amap.set(i + '|' + sn + '|' + nm, atoms.length);
+      const b = sn === 1 ? sq[i] : COMP[sq[i]];
+      atoms.push({i, s:sn, nm, el:nm[0], b, pt:partOf(nm), p:new THREE.Vector3(c * x + s * z, y - RISE * i + y0, -s * x + c * z)});
+    }
+    for (const [a, b] of tp.b) raw.push([o + a, o + b]);
+    HBP[sq[i]].forEach(([s1, a1, s2, a2, d], k) => hbs.push({i, k, a:ix(i, s1, a1), b:ix(i, s2, a2), d}));
+  }
+  for (let i = 0; i < n - 1; i++) { raw.push([ix(i, 1, "O3'"), ix(i + 1, 1, 'P')]); raw.push([ix(i + 1, 2, "O3'"), ix(i, 2, 'P')]); }
+  bonds = raw.map(([a, b]) => ({a, b, t:btype(a, b)}));
+  yTop = -1e9; yBot = 1e9; atoms.forEach(a => { yTop = Math.max(yTop, a.p.y); yBot = Math.min(yBot, a.p.y); });
+
+  /* simple view */
+  for (const s of [1, 2]) {
+    const order = [...Array(n).keys()]; if (s === 2) order.reverse();
+    const pts = order.map(i => atoms[ix(i, s, 'P')].p.clone());
+    pts.push(atoms[ix(order[n - 1], s, "O3'")].p.clone());
+    const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+    const tube = new THREE.Mesh(track(new THREE.TubeGeometry(curve, n * 12, .5, 10, false)), M.tube);
+    tube.userData.pick = () => ({t:'bb', s});
+    simple.add(tube);
+  }
+  const plist = []; atoms.forEach((a, k) => { if (a.nm === 'P') plist.push(k); });
+  const ps = track(new THREE.InstancedMesh(G.sph, M.phos, plist.length)); ps.frustumCulled = false;
+  plist.forEach((k, j) => ps.setMatrixAt(j, ballM(atoms[k].p, 1.05)));
+  ps.userData.pick = j => ({t:'phos', i:atoms[plist[j]].i, s:atoms[plist[j]].s});
+  simple.add(ps);
+
+  const sticks = [], caps = [];
+  for (let i = 0; i < n; i++) for (const s of [1, 2]) {
+    const b = baseAt(i, s), g = nm => ix(i, s, nm), P = nm => atoms[g(nm)].p;
+    const sg = slab(["C1'", "C2'", "C3'", "C4'", "O4'"].map(P), .4);
+    const sm = new THREE.Mesh(track(sg.g), M.sugar); sm.userData.pick = () => ({t:'sugar', i, s});
+    const se = new THREE.LineSegments(track(new THREE.EdgesGeometry(sg.g, 20)), M.edge);
+    const bs = slab(PERIM[PUR[b] ? 'pur' : 'pyr'].map(P), .7);
+    const bm = new THREE.Mesh(track(bs.g), M.base[b]); bm.userData.pick = () => ({t:'base', i, s});
+    const be = new THREE.LineSegments(track(new THREE.EdgesGeometry(bs.g, 20)), M.edge);
+    const sp = new THREE.Sprite(M.letter[b]); sp.position.copy(bs.c).addScaledVector(bs.nr, 1.05); sp.scale.set(1.4, 1.4, 1);
+    simple.add(sm, se, bm, be, sp);
+    const pv = prevI(i, s), nx = nextI(i, s);
+    const into = ok(pv) ? {t:'pde', s, a:pv, b:i} : {t:'phos', i, s};
+    const out = ok(nx) ? {t:'pde', s, a:i, b:nx} : {t:'sugar', i, s};
+    sticks.push([g("C4'"), g("C5'"), .26, BBC, {t:'sugar', i, s}]);
+    sticks.push([g("C5'"), g("O5'"), .26, BBC, into]);
+    sticks.push([g("O5'"), g('P'), .26, BBC, into]);
+    sticks.push([g("C3'"), g("O3'"), .26, BBC, out]);
+    if (ok(nx)) sticks.push([g("O3'"), ix(nx, s, 'P'), .26, BBC, out]);
+    sticks.push([g("C1'"), g(PUR[b] ? 'N9' : 'N1'), .3, GLYC, {t:'gly', i, s}]);
+    caps.push([g("C5'"), .26, BBC, {t:'sugar', i, s}], [g("O5'"), .26, BBC, into], [g("O3'"), .26, BBC, out]);
+    EXO[b].forEach(([r, x]) => { sticks.push([g(r), g(x), .3, BCOL[b], {t:'base', i, s}]); caps.push([g(x), .3, BCOL[b], {t:'base', i, s}]); });
+  }
+  const sk = track(new THREE.InstancedMesh(G.cyl, M.stick, sticks.length)); sk.frustumCulled = false;
+  sticks.forEach(([a, b, r, c], j) => { sk.setMatrixAt(j, stickM(atoms[a].p, atoms[b].p, r)); sk.setColorAt(j, col.set(c)); });
+  sk.userData.pick = j => sticks[j][4];
+  const cp = track(new THREE.InstancedMesh(G.sph, M.stick, caps.length)); cp.frustumCulled = false;
+  caps.forEach(([a, r, c], j) => { cp.setMatrixAt(j, ballM(atoms[a].p, r)); cp.setColorAt(j, col.set(c)); });
+  cp.userData.pick = j => caps[j][3];
+  simple.add(sk, cp);
+
+  /* hydrogen bonds, shown in both views */
+  const ND = 5;
+  const dash = track(new THREE.InstancedMesh(G.cyl, M.hb, hbs.length * ND)); dash.frustumCulled = false;
+  const hp = track(new THREE.InstancedMesh(G.cyl, M.pick, hbs.length)); hp.frustumCulled = false;
+  hbs.forEach((h, k) => {
+    const A = atoms[h.a].p, B = atoms[h.b].p;
+    for (let d = 0; d < ND; d++) {
+      V1.lerpVectors(A, B, (2 * d) / (2 * ND - 1)); V2.lerpVectors(A, B, (2 * d + 1) / (2 * ND - 1));
+      dash.setMatrixAt(k * ND + d, stickM(V1, V2, .12));
+    }
+    hp.setMatrixAt(k, stickM(A, B, .5));
+  });
+  hp.userData.pick = k => ({t:'hb', h:k});
+  shared.add(dash, hp);
+
+  /* atomic view */
+  const as = track(new THREE.InstancedMesh(G.sph, M.atom, atoms.length)); as.frustumCulled = false;
+  atoms.forEach((a, k) => { as.setMatrixAt(k, ballM(a.p, ERAD[a.el])); as.setColorAt(k, col.set(ECOL[a.el])); });
+  as.userData.pick = k => ({t:'atom', k});
+  const bh = track(new THREE.InstancedMesh(G.cyl, M.atom, bonds.length * 2)); bh.frustumCulled = false;
+  bonds.forEach((bd, k) => {
+    const A = atoms[bd.a], B = atoms[bd.b];
+    V3.lerpVectors(A.p, B.p, .5);
+    bh.setMatrixAt(2 * k, stickM(A.p, V3, .14)); bh.setColorAt(2 * k, col.set(ECOL[A.el]));
+    bh.setMatrixAt(2 * k + 1, stickM(V3, B.p, .14)); bh.setColorAt(2 * k + 1, col.set(ECOL[B.el]));
+  });
+  bh.userData.pick = m => ({t:'bond', k:m >> 1});
+  atomic.add(as, bh);
+
+  /* label anchor candidates (model coordinates) */
+  cand = {backbone:[], phos:[], sugar:[], A:[], T:[], G:[], C:[], hb:[], gly:[], pde:[]};
+  for (let i = 0; i < n; i++) for (const s of [1, 2]) {
+    const b = baseAt(i, s), P = nm => atoms[ix(i, s, nm)].p;
+    cand.phos.push(P('P'));
+    cand.sugar.push(new THREE.Vector3().add(P("C1'")).add(P("C2'")).add(P("C3'")).add(P("C4'")).add(P("O4'")).multiplyScalar(.2));
+    const bc = new THREE.Vector3(); PERIM[PUR[b] ? 'pur' : 'pyr'].forEach(nm => bc.add(P(nm))); cand[b].push(bc.multiplyScalar(1 / PERIM[PUR[b] ? 'pur' : 'pyr'].length));
+    cand.gly.push(new THREE.Vector3().addVectors(P("C1'"), P(PUR[b] ? 'N9' : 'N1')).multiplyScalar(.5));
+    const nx = nextI(i, s);
+    if (ok(nx)) {
+      const q = atoms[ix(nx, s, 'P')].p;
+      cand.backbone.push(new THREE.Vector3().addVectors(P('P'), q).multiplyScalar(.5));
+      cand.pde.push(new THREE.Vector3().addVectors(P("O3'"), q).multiplyScalar(.5));
+    }
+  }
+  hbs.forEach(h => { if (h.k === 1) cand.hb.push(new THREE.Vector3().addVectors(atoms[h.a].p, atoms[h.b].p).multiplyScalar(.5)); });
+  ends = [
+    {p:atoms[ix(0, 1, 'P')].p, e:'5′', top:true},
+    {p:atoms[ix(n - 1, 1, "O3'")].p, e:'3′', top:false},
+    {p:atoms[ix(n - 1, 2, 'P')].p, e:'5′', top:false},
+    {p:atoms[ix(0, 2, "O3'")].p, e:'3′', top:true}
+  ];
+  Object.keys(lastPick).forEach(k => delete lastPick[k]);
+  setVisibility();
+}
+
+function setVisibility() {
+  simple.visible = st.view === 'simple';
+  atomic.visible = st.view === 'atoms';
+  if (rmodel) {
+    rsimple.visible = simple.visible; ratomic.visible = atomic.visible;
+    rmodel.visible = !!st.rna;
+    model.position.x = st.rna ? -OFF / 2 : 0; rmodel.position.x = OFF / 2;
+  }
+  $('key').hidden = st.view !== 'atoms';
+}
+
+/* ---------- mRNA strand: copy of the template (strand 2), same sequence as strand 1 with U for T ---------- */
+const rix = (i, nm) => rmap.get(i + '|' + nm);
+const rnuc = (i, pt) => { const r = []; ratoms.forEach((a, k) => { if (a.i === i && (!pt || a.pt === pt)) r.push(k); }); return r; };
+const rdist = (a, b) => ratoms[a].p.distanceTo(ratoms[b].p);
+function buildRNA() {
+  rjunk.forEach(o => o.dispose && o.dispose()); rjunk = [];
+  [rsimple, ratomic].forEach(g => { while (g.children.length) g.remove(g.children[0]); });
+  const rt = o => { rjunk.push(o); return o; };
+  rseq = [...seq].map(toR).join(''); ratoms = []; rmap.clear();
+  const raw = [];
+  for (let i = 0; i < n; i++) {
+    const b = rseq[i], tp = RTPL[b], c = Math.cos(RTW * i), s = Math.sin(RTW * i), o = ratoms.length;
+    for (const [nm, x, y, z] of tp.a) {
+      rmap.set(i + '|' + nm, ratoms.length);
+      ratoms.push({i, s:0, nm, el:nm[0], b, pt:partOf(nm), p:new THREE.Vector3(c * x + s * z, y - RRISE * i, -s * x + c * z)});
+    }
+    for (const [a, b2] of tp.b) raw.push([o + a, o + b2]);
+  }
+  for (let i = 0; i < n - 1; i++) raw.push([rix(i, "O3'"), rix(i + 1, 'P')]);
+  let top = -1e9, bot = 1e9;
+  ratoms.forEach(a => { top = Math.max(top, a.p.y); bot = Math.min(bot, a.p.y); });
+  const mid = (top + bot) / 2; ratoms.forEach(a => { a.p.y -= mid; }); ryTop = top - mid; ryBot = bot - mid;
+  rbonds = raw.map(([a, b]) => ({a, b, t:btypeA(ratoms[a], ratoms[b])}));
+  const P = (i, nm) => ratoms[rix(i, nm)].p;
+
+  /* simple view */
+  const pts = []; for (let i = 0; i < n; i++) pts.push(P(i, 'P').clone()); pts.push(P(n - 1, "O3'").clone());
+  const tube = new THREE.Mesh(rt(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'centripetal'), n * 12, .5, 10, false)), M.rtube);
+  tube.userData.pick = () => ({t:'rbb'});
+  rsimple.add(tube);
+  const ps = rt(new THREE.InstancedMesh(G.sph, M.phos, n)); ps.frustumCulled = false;
+  for (let i = 0; i < n; i++) ps.setMatrixAt(i, ballM(P(i, 'P'), 1.05));
+  ps.userData.pick = i => ({t:'rphos', i});
+  rsimple.add(ps);
+  const sticks = [], caps = [];
+  for (let i = 0; i < n; i++) {
+    const b = rseq[i], g = nm => rix(i, nm), Q = nm => P(i, nm);
+    const sg = slab(["C1'", "C2'", "C3'", "C4'", "O4'"].map(Q), .4);
+    const sm = new THREE.Mesh(rt(sg.g), M.sugar); sm.userData.pick = () => ({t:'rsugar', i});
+    const se = new THREE.LineSegments(rt(new THREE.EdgesGeometry(sg.g, 20)), M.edge);
+    const bs = slab(PERIM[PUR[b] ? 'pur' : 'pyr'].map(Q), .7);
+    const bm = new THREE.Mesh(rt(bs.g), M.base[b]); bm.userData.pick = () => ({t:'rbase', i});
+    const be = new THREE.LineSegments(rt(new THREE.EdgesGeometry(bs.g, 20)), M.edge);
+    const sp = new THREE.Sprite(M.letter[b]); sp.position.copy(bs.c).addScaledVector(bs.nr, 1.05); sp.scale.set(1.4, 1.4, 1);
+    rsimple.add(sm, se, bm, be, sp);
+    const into = i > 0 ? {t:'rpde', a:i - 1, b:i} : {t:'rphos', i};
+    const out = i < n - 1 ? {t:'rpde', a:i, b:i + 1} : {t:'rsugar', i};
+    sticks.push([g("C4'"), g("C5'"), .26, RBBC, {t:'rsugar', i}], [g("C5'"), g("O5'"), .26, RBBC, into], [g("O5'"), g('P'), .26, RBBC, into], [g("C3'"), g("O3'"), .26, RBBC, out]);
+    if (i < n - 1) sticks.push([g("O3'"), rix(i + 1, 'P'), .26, RBBC, out]);
+    sticks.push([g("C1'"), g(PUR[b] ? 'N9' : 'N1'), .3, GLYC, {t:'rgly', i}], [g("C2'"), g("O2'"), .3, ECOL.O, {t:'roh', i}]);
+    caps.push([g("C5'"), .26, RBBC, {t:'rsugar', i}], [g("O5'"), .26, RBBC, into], [g("O3'"), .26, RBBC, out], [g("O2'"), .55, ECOL.O, {t:'roh', i}]);
+    EXO[b].forEach(([r, x]) => { sticks.push([g(r), g(x), .3, BCOL[b], {t:'rbase', i}]); caps.push([g(x), .3, BCOL[b], {t:'rbase', i}]); });
+  }
+  const sk = rt(new THREE.InstancedMesh(G.cyl, M.stick, sticks.length)); sk.frustumCulled = false;
+  sticks.forEach(([a, b, r, c], j) => { sk.setMatrixAt(j, stickM(ratoms[a].p, ratoms[b].p, r)); sk.setColorAt(j, col.set(c)); });
+  sk.userData.pick = j => sticks[j][4];
+  const cp = rt(new THREE.InstancedMesh(G.sph, M.stick, caps.length)); cp.frustumCulled = false;
+  caps.forEach(([a, r, c], j) => { cp.setMatrixAt(j, ballM(ratoms[a].p, r)); cp.setColorAt(j, col.set(c)); });
+  cp.userData.pick = j => caps[j][3];
+  rsimple.add(sk, cp);
+
+  /* atomic view */
+  const as = rt(new THREE.InstancedMesh(G.sph, M.atom, ratoms.length)); as.frustumCulled = false;
+  ratoms.forEach((a, k) => { as.setMatrixAt(k, ballM(a.p, ERAD[a.el])); as.setColorAt(k, col.set(ECOL[a.el])); });
+  as.userData.pick = k => ({t:'ratom', k});
+  const bh = rt(new THREE.InstancedMesh(G.cyl, M.atom, rbonds.length * 2)); bh.frustumCulled = false;
+  rbonds.forEach((bd, k) => {
+    const A = ratoms[bd.a], B = ratoms[bd.b];
+    V3.lerpVectors(A.p, B.p, .5);
+    bh.setMatrixAt(2 * k, stickM(A.p, V3, .14)); bh.setColorAt(2 * k, col.set(ECOL[A.el]));
+    bh.setMatrixAt(2 * k + 1, stickM(V3, B.p, .14)); bh.setColorAt(2 * k + 1, col.set(ECOL[B.el]));
+  });
+  bh.userData.pick = m => ({t:'rbond', k:m >> 1});
+  ratomic.add(as, bh);
+
+  /* label anchors */
+  rcand = {mrna:[], ribose:[], U:[]};
+  for (let i = 0; i < n; i++) {
+    if (i < n - 1) rcand.mrna.push(new THREE.Vector3().addVectors(P(i, 'P'), P(i + 1, 'P')).multiplyScalar(.5));
+    rcand.ribose.push(P(i, "O2'"));
+    if (rseq[i] === 'U') { const bc = new THREE.Vector3(); PERIM.pyr.forEach(nm => bc.add(P(i, nm))); rcand.U.push(bc.multiplyScalar(1 / 6)); }
+  }
+  rends = [{p:P(0, 'P'), e:'5′', top:true}, {p:P(n - 1, "O3'"), e:'3′', top:false}];
+  Object.keys(lastPick).forEach(k => { if (k[0] === 'r') delete lastPick[k]; });
+  setVisibility();
+}
+
+/* ---------- info cards ---------- */
+function bondCard(k, t) {
+  const bd = bonds[k], A = atoms[bd.a], B = atoms[bd.b];
+  if (bd.t === 'gly') return cardData({t:'gly', i:A.i, s:A.s});
+  if (bd.t === 'pde') {
+    let a, b;
+    if (A.i !== B.i) { const o = A.nm === "O3'" ? A : B, p = A.nm === 'P' ? A : B; a = o.i; b = p.i; }
+    else if (A.nm === "C3'" || B.nm === "C3'") { a = A.i; b = nextI(a, A.s); }
+    else { b = A.i; a = prevI(b, A.s); }
+    if (ok(a) && ok(b)) return cardData({t:'pde', s:A.s, a, b});
+  }
+  const ring = A.pt === 'base' && B.pt === 'base' && RINGA.has(A.nm) && RINGA.has(B.nm);
+  const p = (A.pt === 'phos' || B.pt === 'phos') ? 'phos' : A.pt === 'base' && B.pt === 'base' ? 'base' : 'sugar';
+  return {sw:ECOL[A.el], title:t.bondT(pr(A.nm), pr(B.nm)), sub:t.where(A.s, nucNo(A.i, A.s), n), body:t.bond(t.partIn(p, A.b), ring), meas:t.len(dist(bd.a, bd.b)), halo:[bd.a, bd.b]};
+}
+
+function cardData(x) {
+  const t = L[st.lang];
+  switch (x.t) {
+    case 'base': { const b = baseAt(x.i, x.s); return {sw:BCOL[b], title:`${t.name[b]} (${b})`, sub:t.where(x.s, nucNo(x.i, x.s), n), body:t.base[b] + ' ' + t.partner(COMP[b], 3 - x.s), halo:nuc(x.i, x.s, 'base')}; }
+    case 'sugar': return {sw:SUGC, title:t.sugarT, sub:t.where(x.s, nucNo(x.i, x.s), n), body:t.sugar, halo:nuc(x.i, x.s, 'sugar')};
+    case 'phos': {
+      const h = [...nuc(x.i, x.s, 'phos'), ix(x.i, x.s, "O5'")], pv = prevI(x.i, x.s);
+      if (ok(pv)) h.push(ix(pv, x.s, "O3'"));
+      return {sw:ECOL.P, title:t.cat.phos, sub:t.where(x.s, nucNo(x.i, x.s), n), body:t.phos + (ok(pv) ? '' : ' ' + t.phos5), halo:h};
+    }
+    case 'bb': return {sw:BBC, title:t.cat.backbone, sub:t.strand(x.s), body:t.backbone, halo:plistOf(x.s), tags:false, big:true};
+    case 'hb': {
+      const h = hbs[x.h], A = atoms[h.a], B = atoms[h.b], D = h.d ? B : A, R = h.d ? A : B;
+      return {sw:HBC, title:t.hbT, sub:t.pairOf(h.i + 1, seq[h.i], COMP[seq[h.i]]), body:t.hb(t.atomOf(D.nm, D.b), t.atomOf(R.nm, R.b)), meas:t.len(dist(h.a, h.b)), halo:[h.a, h.b]};
+    }
+    case 'gly': { const b = baseAt(x.i, x.s), a1 = ix(x.i, x.s, "C1'"), a2 = ix(x.i, x.s, PUR[b] ? 'N9' : 'N1'); return {sw:GLYC, title:t.cat.gly, sub:t.where(x.s, nucNo(x.i, x.s), n), body:t.gly, meas:t.len(dist(a1, a2)), halo:[a1, a2]}; }
+    case 'pde': { const o = ix(x.a, x.s, "O3'"), p = ix(x.b, x.s, 'P'); return {sw:BBC, title:t.cat.pde, sub:t.between(x.s, nucNo(x.a, x.s), nucNo(x.b, x.s)), body:t.pde, meas:t.len(dist(o, p)) + ' · O3′–P', halo:[ix(x.a, x.s, "C3'"), o, p, ix(x.b, x.s, "O5'"), ix(x.b, x.s, "C5'")]}; }
+    case 'atom': {
+      const a = atoms[x.k], end3 = a.nm === "O3'" && !ok(nextI(a.i, a.s)), rk = roleKey(a.nm, a.b, end3), R = ROLE[st.lang];
+      const part = a.pt === 'base' ? t.baseOf(a.b) : t.partN[a.pt];
+      return {sw:ECOL[a.el], title:`${pr(a.nm)} · ${t.el[a.el]}`, sub:part + ' · ' + t.where(a.s, nucNo(a.i, a.s), n), body:rk ? R[rk] : R.ring(pr(a.nm), t.name[a.b]), halo:[x.k]};
+    }
+    case 'bond': return bondCard(x.k, t);
+    case 'rbb': return {sw:RBBC, title:t.rnaT, sub:t.rnaSub, body:t.rna, halo:ratoms.map((a, k) => a.nm === 'P' ? k : -1).filter(k => k >= 0), tags:false, big:true, r:true};
+    case 'rbase': { const b = rseq[x.i]; return {sw:BCOL[b], title:`${t.name[b]} (${b})`, sub:t.rwhere(x.i + 1, n), body:t.rbase[b] + ' ' + t.copied(COMP[seq[x.i]]), halo:rnuc(x.i, 'base'), r:true}; }
+    case 'rsugar': return {sw:SUGC, title:t.riboseT, sub:t.rwhere(x.i + 1, n), body:t.ribose, halo:rnuc(x.i, 'sugar'), r:true};
+    case 'roh': { const a = rix(x.i, "C2'"), b = rix(x.i, "O2'"); return {sw:ECOL.O, title:t.ohT, sub:t.rwhere(x.i + 1, n), body:t.oh, meas:t.len(rdist(a, b)) + ' · C2′–O2′', halo:[a, b], r:true}; }
+    case 'rphos': {
+      const h = [...rnuc(x.i, 'phos'), rix(x.i, "O5'")];
+      if (x.i > 0) h.push(rix(x.i - 1, "O3'"));
+      return {sw:ECOL.P, title:t.cat.phos, sub:t.rwhere(x.i + 1, n), body:t.phos + (x.i > 0 ? '' : ' ' + t.phos5), halo:h, r:true};
+    }
+    case 'rgly': { const b = rseq[x.i], a1 = rix(x.i, "C1'"), a2 = rix(x.i, PUR[b] ? 'N9' : 'N1'); return {sw:GLYC, title:t.cat.gly, sub:t.rwhere(x.i + 1, n), body:t.gly, meas:t.len(rdist(a1, a2)), halo:[a1, a2], r:true}; }
+    case 'rpde': { const o = rix(x.a, "O3'"), p = rix(x.b, 'P'); return {sw:RBBC, title:t.cat.pde, sub:t.rbetween(x.a + 1, x.b + 1), body:t.pde, meas:t.len(rdist(o, p)) + ' · O3′–P', halo:[rix(x.a, "C3'"), o, p, rix(x.b, "O5'"), rix(x.b, "C5'")], r:true}; }
+    case 'ratom': {
+      const a = ratoms[x.k], rk = roleKey(a.nm, a.b, a.nm === "O3'" && a.i === n - 1, true), R = ROLE[st.lang];
+      const part = a.pt === 'base' ? t.baseOf(a.b) : t.partN[a.pt === 'sugar' ? 'rsugar' : a.pt];
+      const body = (rk ? R[rk] : R.ring(pr(a.nm), t.name[a.b])).replace(/deoxyribose/g, 'ribose').replace(/ดีออกซีไรโบส/g, 'ไรโบส');
+      return {sw:ECOL[a.el], title:`${pr(a.nm)} · ${t.el[a.el]}`, sub:part + ' · ' + t.rwhere(a.i + 1, n), body, halo:[x.k], r:true};
+    }
+    case 'rbond': return rbondCard(x.k, t);
+    case 'bp': {
+      const b1 = seq[x.i], b2 = COMP[b1], h = PUR[b1] ? (b1 === 'A' ? 2 : 3) : (b1 === 'T' ? 2 : 3);
+      return {sw:BCOL[b1], title:t.bpT(x.i + 1, b1, b2), sub:'', body:t.bp(b1, b2, h, f2(dist(ix(x.i, 1, "C1'"), ix(x.i, 2, "C1'")))), halo:[...nuc(x.i, 1, 'base'), ...nuc(x.i, 2, 'base')], tags:false};
+    }
+  }
+  return null;
+}
+function rbondCard(k, t) {
+  const bd = rbonds[k], A = ratoms[bd.a], B = ratoms[bd.b];
+  if (bd.t === 'gly') return cardData({t:'rgly', i:A.i});
+  if (A.nm === "O2'" || B.nm === "O2'") return cardData({t:'roh', i:A.i});
+  if (bd.t === 'pde') {
+    let a, b;
+    if (A.i !== B.i) { a = Math.min(A.i, B.i); b = a + 1; }
+    else if (A.nm === "C3'" || B.nm === "C3'") { a = A.i; b = a + 1; }
+    else { b = A.i; a = b - 1; }
+    if (a >= 0 && b < n) return cardData({t:'rpde', a, b});
+  }
+  const ring = A.pt === 'base' && B.pt === 'base' && RINGA.has(A.nm) && RINGA.has(B.nm);
+  const p = (A.pt === 'phos' || B.pt === 'phos') ? 'phos' : A.pt === 'base' && B.pt === 'base' ? 'base' : 'rsugar';
+  return {sw:ECOL[A.el], title:t.bondT(pr(A.nm), pr(B.nm)), sub:t.rwhere(A.i + 1, n), body:t.bond(t.partIn(p, A.b), ring), meas:t.len(rdist(bd.a, bd.b)), halo:[bd.a, bd.b], r:true};
+}
+function plistOf(s) { const r = []; atoms.forEach((a, k) => { if (a.s === s && a.nm === 'P') r.push(k); }); return r; }
+
+function renderCard() {
+  const cd = $('card'), c = sel ? cardData(sel) : null;
+  if (!c) { cd.hidden = true; return; }
+  cd.hidden = false;
+  $('csw').style.background = c.sw || 'transparent';
+  $('ctitle').textContent = c.title;
+  $('csub').textContent = c.sub || ''; $('csub').hidden = !c.sub;
+  $('cbody').textContent = c.body || '';
+  $('cmeas').textContent = c.meas || ''; $('cmeas').hidden = !c.meas;
+}
+const HMAX = 128;
+function updateHalo() {
+  if (!haloMesh) return;
+  const c = sel ? cardData(sel) : null, h = c && c.halo ? c.halo.filter(k => k != null) : [];
+  const isR = !!(c && c.r), arr = isR ? ratoms : atoms, hm = isR ? rHalo : haloMesh;
+  (isR ? haloMesh : rHalo).count = 0;
+  const r = c && c.big ? 1.6 : st.view === 'atoms' ? .8 : 1.2;
+  hm.count = Math.min(h.length, HMAX);
+  h.slice(0, HMAX).forEach((k, j) => hm.setMatrixAt(j, ballM(arr[k].p, r)));
+  hm.instanceMatrix.needsUpdate = true;
+  tagList = c && c.tags !== false && st.view === 'atoms' ? h.map(k => ({a:arr[k], g:isR ? rmodel : model})) : [];
+  dirty = true;
+}
+function select(x) {
+  sel = x; renderCard(); updateHalo();
+  document.querySelectorAll('#dup .bp').forEach(b => b.setAttribute('aria-pressed', String(!!(sel && sel.t === 'bp' && sel.i === +b.dataset.i))));
+}
+
+/* ---------- labels ---------- */
+const CATS = ['backbone', 'phos', 'sugar', 'A', 'T', 'G', 'C', 'hb', 'gly', 'pde'];
+const labs = [], tags = [];
+let rects = [];
+function labEl(k) { if (!labs[k]) { const d = document.createElement('div'); d.className = 'lab'; $('labs').appendChild(d); labs[k] = {el:d, key:''}; } return labs[k]; }
+function tagEl(k) { if (!tags[k]) { const d = document.createElement('div'); d.className = 'tag'; $('labs').appendChild(d); tags[k] = {el:d}; } return tags[k]; }
+function showLab(k, key, html, cls) {
+  const o = labEl(k); o.el.style.display = '';
+  if (o.key !== key) { o.el.className = 'lab' + (cls ? ' ' + cls : ''); o.el.innerHTML = html; o.key = key; o.w = o.el.offsetWidth; o.h = o.el.offsetHeight; }
+  return o;
+}
+function placeBox(o, cx, cy, W, H, nx, ny, ox = 0, oy = 0) {
+  const x0 = cx - o.w / 2, y0 = cy - o.h / 2, row = Math.abs(ox) * o.w + Math.abs(oy) * o.h + 8;
+  for (let it = 0; it < 26; it++) {
+    const k = it % 13, rr = it < 13 ? 0 : row;
+    if (rr && !ox && !oy) break;
+    const step = Math.ceil(k / 2) * (k % 2 ? 1 : -1) * (o.h + 6);
+    const x = Math.min(W - o.w - 6, Math.max(6, x0 + nx * step + ox * rr)), y = Math.min(H - o.h - 6, Math.max(6, y0 + ny * step + oy * rr));
+    if (!rects.some(r => x < r[0] + r[2] + 4 && x + o.w + 4 > r[0] && y < r[1] + r[3] + 4 && y + o.h + 4 > r[1])) {
+      rects.push([x, y, o.w, o.h]);
+      o.el.style.transform = `translate(${x}px,${y}px)`;
+      return [x, y];
+    }
+  }
+  o.el.style.display = 'none';
+  return null;
+}
+function block(el) { if (!el.hidden) rects.push([el.offsetLeft, el.offsetTop, el.offsetWidth, el.offsetHeight]); }
+function toScr(local, W, H, g = model) {
+  W1.copy(local).applyMatrix4(g.matrixWorld);
+  W2.copy(W1).applyMatrix4(camera.matrixWorldInverse);
+  if (W2.z > -camera.near) return null;
+  W1.project(camera);
+  return [(W1.x + 1) / 2 * W, (1 - W1.y) / 2 * H, W2.z];
+}
+function axisZ(y, g = model) { W3.set(0, y, 0).applyMatrix4(g.matrixWorld).applyMatrix4(camera.matrixWorldInverse); return W3.z; }
+const dot = s => `M${(s[0] - 2.6).toFixed(1)} ${s[1].toFixed(1)}a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0`;
+function axisInfo(g, top, bot, W, H) {
+  const a0 = toScr(LV.set(0, top, 0), W, H, g); if (!a0) return null;
+  const a1 = toScr(LV.set(0, bot, 0), W, H, g); if (!a1) return null;
+  const len = Math.hypot(a1[0] - a0[0], a1[1] - a0[1]); if (len < 60) return null;
+  const dx = (a1[0] - a0[0]) / len, dy = (a1[1] - a0[1]) / len;
+  return {a0, a1, dx, dy, px:-dy, py:dx, cl:clip(a0, a1, W, H, 16) || [0, 1], c:[(a0[0] + a1[0]) / 2, (a0[1] + a1[1]) / 2]};
+}
+/* one molecule's labels: categories spread along its axis, ends at its tips */
+function pass(g, ax, top, bot, R, cats, cnd, endsL, textOf, side0, pre, W, H, acc) {
+  const t = L[st.lang], {a0, a1, dx, dy, px, py, cl} = ax, my = (top + bot) / 2;
+  const c = toScr(LV.set(0, my, 0), W, H, g);
+  V1.set(0, my, 0).applyMatrix4(g.matrixWorld);
+  V2.set(1, 0, 0).applyQuaternion(camera.quaternion).multiplyScalar(R).add(V1).project(camera);
+  const Rpx = c ? Math.hypot((V2.x + 1) / 2 * W - c[0], (1 - V2.y) / 2 * H - c[1]) : 80;
+  cats.forEach((k, ci) => {
+    const f = cl[0] + (cl[1] - cl[0]) * (.05 + .9 * (ci + .5) / cats.length);
+    const tx = a0[0] + (a1[0] - a0[0]) * f, ty = a0[1] + (a1[1] - a0[1]) * f, want = side0 || (ci % 2 ? 1 : -1), lk = pre + k;
+    let best = -1, bs = 1e9, bsS = null, prevS = null, prevSc = 1e9;
+    cnd[k].forEach((p, j) => {
+      const s = toScr(p, W, H, g); if (!s) return;
+      if (s[0] < 14 || s[0] > W - 14 || s[1] < 14 || s[1] > H - 14) return;
+      if (s[2] < axisZ(p.y, g) - 1.2) return;
+      const po = (s[0] - tx) * px + (s[1] - ty) * py;
+      const sc = Math.abs((s[0] - tx) * dx + (s[1] - ty) * dy) + (Math.abs(po) > 4 && Math.sign(po) !== want ? 2000 : 0);
+      if (sc < bs) { bs = sc; best = j; bsS = s; }
+      if (j === lastPick[lk]) { prevS = s; prevSc = sc; }
+    });
+    if (prevS && prevSc < bs + 22) { best = lastPick[lk]; bsS = prevS; }
+    if (best < 0) return;
+    lastPick[lk] = best;
+    const s = bsS, o = showLab(acc.used++, lk + st.lang, textOf(k));
+    const along = (s[0] - a0[0]) * dx + (s[1] - a0[1]) * dy, fx = a0[0] + dx * along, fy = a0[1] + dy * along;
+    const off = (s[0] - fx) * px + (s[1] - fy) * py, side = Math.abs(off) > 4 ? Math.sign(off) : want;
+    const ext = Math.abs(px) * o.w / 2 + Math.abs(py) * o.h / 2, gap = Rpx + 18 + ext;
+    const xy = placeBox(o, fx + px * side * gap, fy + py * side * gap, W, H, dx, dy, px * side, py * side);
+    if (xy) { acc.path = leader(acc.path, s, xy[0], xy[1], o.w, o.h); acc.dots += dot(s); }
+  });
+  endsL.forEach(e => {
+    const s = toScr(e.p, W, H, g); if (!s || s[0] < 0 || s[0] > W || s[1] < 0 || s[1] > H) return;
+    const o = showLab(acc.used++, 'end' + e.e + st.lang, t.end(e.e), 'end');
+    const out = e.top ? -1 : 1, extD = Math.abs(dx) * o.w / 2 + Math.abs(dy) * o.h / 2;
+    const along = (s[0] - a0[0]) * dx + (s[1] - a0[1]) * dy, off = (s[0] - a0[0] - dx * along) * px + (s[1] - a0[1] - dy * along) * py;
+    const side = off >= 0 ? 1 : -1;
+    const xy = placeBox(o, s[0] + dx * out * (extD + 14), s[1] + dy * out * (extD + 14), W, H, px * side, py * side);
+    if (xy) { acc.path = leader(acc.path, s, xy[0], xy[1], o.w, o.h); acc.dots += dot(s); }
+  });
+}
+function clip(a, b, W, H, m) {
+  let t0 = 0, t1 = 1; const dx = b[0] - a[0], dy = b[1] - a[1];
+  const P = [-dx, dx, -dy, dy], Q = [a[0] - m, W - m - a[0], a[1] - m, H - m - a[1]];
+  for (let i = 0; i < 4; i++) {
+    if (P[i] === 0) { if (Q[i] < 0) return null; }
+    else { const r = Q[i] / P[i]; if (P[i] < 0) { if (r > t1) return null; if (r > t0) t0 = r; } else { if (r < t0) return null; if (r < t1) t1 = r; } }
+  }
+  return [t0, t1];
+}
+function leader(path, s, x, y, w, h) {
+  const ex = Math.min(x + w, Math.max(x, s[0])), ey = Math.min(y + h, Math.max(y, s[1]));
+  return path + `M${s[0].toFixed(1)} ${s[1].toFixed(1)}L${ex.toFixed(1)} ${ey.toFixed(1)}`;
+}
+function updateLabels() {
+  const W = stage.clientWidth, H = stage.clientHeight, t = L[st.lang];
+  const acc = {used:0, path:'', dots:''};
+  let ut = 0;
+  rects = []; block($('key')); block($('card'));
+  if (st.labels && n) {
+    const ad = axisInfo(model, yTop, yBot, W, H), ar = st.rna && rmodel ? axisInfo(rmodel, ryTop, ryBot, W, H) : null;
+    let ds = 0, rs = 0;
+    if (ad && ar) {
+      const s = Math.sign((ar.c[0] - ad.c[0]) * ad.px + (ar.c[1] - ad.c[1]) * ad.py) || 1;
+      ds = -s; rs = s * (Math.sign(ad.px * ar.px + ad.py * ar.py) || 1);
+    }
+    const dcats = sel ? [] : CATS.filter(k => cand[k] && cand[k].length);
+    const rcats = sel ? [] : ['mrna', 'ribose', 'U'].filter(k => rcand[k] && rcand[k].length);
+    const dtext = k => 'ATGC'.includes(k) ? `<span class="d" style="background:${BCOL[k]}"></span>${t.name[k]} (${k})` : t.cat[k];
+    const rtext = k => k === 'U' ? `<span class="d" style="background:${BCOL.U}"></span>${t.rcat.U}` : t.rcat[k];
+    if (ad) pass(model, ad, yTop, yBot, 10.4, dcats, cand, ends, dtext, ds, '', W, H, acc);
+    if (ar) pass(rmodel, ar, ryTop, ryBot, 9.6, rcats, rcand, rends, rtext, rs, 'r', W, H, acc);
+  }
+  tagList.forEach(({a, g}) => {
+    const s = toScr(a.p, W, H, g); if (!s) return;
+    const o = tagEl(ut++); o.el.textContent = pr(a.nm); o.el.style.display = '';
+    o.el.style.transform = `translate(${(s[0] + 6).toFixed(1)}px,${(s[1] - 20).toFixed(1)}px)`;
+  });
+  for (let k = acc.used; k < labs.length; k++) labs[k].el.style.display = 'none';
+  for (let k = ut; k < tags.length; k++) tags[k].el.style.display = 'none';
+  $('lines').innerHTML = acc.path ? `<path d="${acc.path}" stroke="rgba(235,243,247,.62)" stroke-width="1.2" fill="none"/><path d="${acc.dots}" fill="#eef4f7"/>` : '';
+}
+
+/* ---------- camera ---------- */
+function fit() {
+  const W = stage.clientWidth || 1, H = stage.clientHeight || 1, asp = W / H;
+  const len = Math.max(yTop - yBot, st.rna ? ryTop - ryBot : 0) + 4, wid = st.rna ? OFF + 23 : 23;
+  const sw = land ? len : wid, sh = land ? wid + 18 : len, tn = Math.tan(camera.fov * DEG / 2);
+  const d = Math.max((sh / 2) / tn, (sw / 2) / (tn * asp)) * 1.08 + 11;
+  model.rotation.y = 0; if (rmodel) rmodel.rotation.y = 0;
+  controls.target.set(0, 0, 0);
+  camera.position.set(0, d * .1, d);
+  camera.near = .5; camera.far = d * 8; camera.updateProjectionMatrix();
+  controls.minDistance = 6; controls.maxDistance = d * 3;
+  controls.update(); anim = null; dirty = true;
+}
+function focusBp(i) {
+  model.updateMatrixWorld(true);
+  const to = new THREE.Vector3(0, RISE * ((n - 1) / 2 - i), 0).applyMatrix4(model.matrixWorld);
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  anim = {t0:performance.now(), dur:reduced ? 1 : 650, fT:controls.target.clone(), tT:to, fP:camera.position.clone(), tP:to.clone().addScaledVector(dir, 34)};
+}
+
+/* ---------- UI ---------- */
+function press(id, on) { $(id).setAttribute('aria-pressed', String(!!on)); }
+function setLang(l) {
+  st.lang = l; document.documentElement.lang = l;
+  document.querySelectorAll('[data-th]').forEach(e => { if (e.dataset.en == null) e.dataset.en = e.textContent; e.textContent = l === 'th' ? e.dataset.th : e.dataset.en; });
+  $('close').setAttribute('aria-label', l === 'th' ? 'ปิด' : 'Close');
+  press('lang-en', l === 'en'); press('lang-th', l === 'th');
+  renderCard(); renderStats(); dirty = true;
+  if (ORG.ok) { orgCaption(); orgCard(); ORG.dirty = true; }
+  save();
+}
+function setView(v) { st.view = v; press('v-simple', v === 'simple'); press('v-atoms', v === 'atoms'); if (simple) { setVisibility(); updateHalo(); } save(); }
+function renderStats() {
+  if (!seq) return;
+  let h = 0, gc = 0; for (const b of seq) { if (b === 'G' || b === 'C') { h += 3; gc++; } else h += 2; }
+  $('stats').textContent = L[st.lang].stats(n, h, Math.round(100 * gc / n));
+}
+function renderDuplex() {
+  const bars = b => (b === 'A' || b === 'T') ? '||' : '|||';
+  $('dup').classList.toggle('r', !!st.rna);
+  $('dup').innerHTML = `<div class="end"><span>5′</span><span></span><span>3′</span><span class="sp"></span><span class="m">5′</span></div>` +
+    [...seq].map((b, i) => `<button class="bp" data-i="${i}" aria-pressed="false" aria-label="${i + 1}: ${b}·${COMP[b]}"><b style="--c:${BCOL[b]}">${b}</b><i>${bars(b)}</i><b style="--c:${BCOL[COMP[b]]}">${COMP[b]}</b><span class="sp"></span><b class="m" style="--c:${BCOL[toR(b)]}">${toR(b)}</b></button>`).join('') +
+    `<div class="end"><span>3′</span><span></span><span>5′</span><span class="sp"></span><span class="m">3′</span></div>`;
+  $('seqmsg').hidden = seq !== SAMPLE;
+}
+function setRna(on) {
+  st.rna = !!on; press('t-rna', st.rna);
+  if (rmodel) {
+    setVisibility();
+    if (!st.rna && sel && sel.t[0] === 'r') select(null);
+    fit();
+  }
+  if (seq) renderDuplex();
+  dirty = true; save();
+}
+const clean = v => v.toUpperCase().replace(/[^ACGT]/g, '');
+function doBuild() {
+  const v = clean($('seq').value);
+  if (v.length < 4 || v.length > 40) { $('seqerr').hidden = false; return; }
+  $('seqerr').hidden = true; $('seq').value = v;
+  st.seq = v; save();
+  if (!controls) return;
+  build(v); buildRNA(); select(null); renderDuplex(); renderStats(); fit(); save();
+}
+
+/* ================= DNA ORGANIZATION TAB =================
+   Level 0 helix and level 1 nucleosome use real coordinates (3DNA B-DNA geometry; nucleosome PDB 1KX5).
+   Levels 2-5 are drawn by rule at true scale (1 unit = 1 Å) and nested, so each level holds the one before it. */
+const NUC = {"ca":{"A":[[52.1,38.9,49.4],[54.8,36.3,49.1],[55.7,33.9,46.3],[55.4,30.7,48.3],[52.1,28.8,48.5],[52.5,27.7,44.9],[56.2,28.0,43.9],[54.6,25.5,41.5],[57.4,26.0,38.9],[56.4,27.7,35.7],[55.4,24.8,33.5],[55.6,21.0,33.5],[52.8,18.5,34.1],[55.3,15.9,35.3],[54.4,14.5,38.7],[57.7,12.8,39.7],[59.0,16.4,39.8],[62.5,17.8,40.2],[64.3,14.8,41.6],[64.6,11.3,40.1],[61.6,9.1,39.0],[59.8,9.7,35.7],[56.5,7.9,35.6],[53.4,8.6,33.5],[51.6,10.1,36.5],[49.6,13.3,36.2],[46.4,13.5,38.2],[44.6,10.2,38.1],[45.8,6.8,39.4],[49.6,6.2,39.1],[48.9,3.0,41.1],[46.8,0.0,40.1],[43.3,-0.4,41.4],[40.6,2.3,41.8],[39.8,5.7,40.3],[37.5,8.0,42.4],[34.2,8.1,40.5],[35.1,8.1,36.8],[32.8,9.9,34.4],[29.6,8.3,33.3],[26.7,9.6,31.2],[23.3,8.5,32.4],[21.5,5.7,30.6],[19.7,7.3,27.6],[22.0,10.3,27.2],[24.3,8.5,24.7],[21.3,6.8,23.0],[19.9,10.3,22.4],[23.3,11.5,21.1],[23.4,8.5,18.6],[19.8,9.2,17.4],[20.9,12.8,16.6],[24.1,11.7,15.0],[22.5,9.1,12.7],[19.5,11.2,11.8],[21.9,13.8,10.6],[23.9,11.5,8.3],[23.0,9.4,5.3],[25.7,6.7,5.2],[24.7,3.1,5.1],[24.6,1.6,8.5],[25.1,-2.2,7.9],[28.6,-3.3,6.9],[29.1,-3.8,3.1],[30.7,-7.2,2.9],[28.4,-8.9,5.4],[25.4,-7.5,3.5],[26.8,-8.6,0.2],[27.2,-12.1,1.5],[23.6,-12.2,2.8],[22.3,-11.1,-0.6],[24.4,-13.7,-2.6],[23.3,-16.4,-0.2],[19.6,-15.5,-0.6],[19.8,-15.3,-4.4],[21.6,-18.7,-4.7],[18.3,-20.2,-3.4],[16.5,-18.9,-6.5],[19.2,-19.3,-9.1],[22.7,-20.7,-8.7],[25.9,-19.2,-10.2],[24.6,-15.6,-10.4],[26.8,-12.6,-10.6],[25.7,-9.1,-9.3],[26.5,-5.7,-10.6],[28.0,-3.7,-7.7],[25.2,-1.2,-8.0],[22.6,-4.0,-7.7],[23.9,-4.9,-4.3],[24.1,-1.2,-3.3],[20.5,-0.7,-4.5],[19.4,-3.6,-2.4],[21.2,-2.2,0.6],[19.8,1.3,0.2],[16.3,-0.2,-0.1],[16.8,-2.6,2.8],[18.1,0.1,5.2],[15.4,2.6,4.2],[12.8,-0.1,4.9],[14.2,-1.0,8.3],[14.7,2.5,9.4],[11.0,3.4,8.5],[9.9,0.2,10.2],[11.7,1.2,13.4],[10.0,4.5,13.3],[6.6,2.7,13.3],[7.8,0.1,15.8],[8.8,3.1,18.1],[5.3,4.6,17.8],[3.8,1.2,18.8],[6.1,1.0,21.9],[5.2,4.5,22.9],[1.5,3.7,22.4],[1.9,1.0,25.0],[3.5,3.6,27.4],[7.0,2.1,26.9],[10.2,3.6,25.6],[11.8,0.3,24.8],[10.9,-1.4,21.5],[10.0,-5.0,21.6],[9.3,-7.8,19.1],[5.5,-7.3,19.7],[5.9,-3.7,18.5],[7.6,-4.8,15.3],[4.9,-7.4,14.8],[2.1,-5.0,15.4],[3.5,-2.5,12.9],[4.0,-5.2,10.2],[0.5,-6.5,10.8],[-1.1,-3.0,10.4],[1.1,-2.3,7.3],[-0.3,-5.5,5.7],[3.1,-7.2,5.7],[2.0,-9.9,8.2],[-1.7,-9.4,7.6]],"B":[[45.5,-23.5,27.4],[42.0,-22.5,28.6],[42.9,-19.3,30.4],[40.7,-16.4,31.4],[37.0,-16.0,31.2],[36.9,-12.6,29.6],[39.8,-10.1,29.9],[43.4,-9.7,28.9],[45.5,-12.8,28.3],[45.1,-14.9,25.1],[42.6,-17.5,23.9],[40.0,-16.1,26.3],[36.4,-15.5,25.2],[36.0,-13.8,21.9],[38.6,-15.6,19.8],[37.3,-17.0,16.5],[39.2,-17.0,13.2],[37.5,-17.8,9.9],[35.5,-15.8,7.4],[32.2,-17.3,6.2],[32.0,-20.0,3.6],[29.0,-21.0,5.7],[28.8,-19.2,9.0],[27.2,-15.9,10.2],[25.7,-14.4,7.0],[22.3,-13.3,8.4],[24.1,-13.5,11.7],[26.5,-11.1,10.1],[24.0,-8.3,10.3],[25.3,-7.3,13.7],[23.6,-6.1,16.9],[25.5,-2.8,16.5],[24.3,-2.3,12.9],[20.7,-3.0,13.9],[21.1,-0.6,16.8],[22.3,2.1,14.4],[19.4,1.5,12.1],[17.1,1.9,15.1],[18.8,5.1,16.1],[18.2,6.6,12.7],[14.6,5.4,13.2],[14.5,7.5,16.4],[14.6,4.5,18.8],[16.1,5.2,22.3],[15.9,1.8,24.0],[16.0,-1.7,22.6],[14.8,-5.1,23.9],[17.4,-7.9,23.7],[15.0,-9.9,21.5],[14.8,-7.1,18.8],[18.0,-8.2,17.1],[16.8,-11.7,16.1],[13.4,-10.3,15.2],[15.0,-7.7,12.9],[17.2,-10.4,11.2],[14.0,-12.4,10.4],[12.2,-9.4,9.0],[15.2,-8.3,6.9],[15.6,-11.8,5.5],[11.9,-11.8,4.4],[12.3,-8.4,2.8],[15.4,-9.5,0.8],[13.9,-12.9,-0.1],[10.9,-11.0,-1.6],[12.9,-8.4,-3.4],[15.6,-10.8,-4.6],[13.1,-13.4,-5.8],[11.6,-10.8,-8.2],[14.9,-9.4,-9.3],[16.2,-12.8,-10.2],[12.9,-13.4,-12.1],[13.7,-10.4,-14.2],[17.3,-11.6,-14.6],[16.3,-15.0,-15.9],[13.6,-13.6,-18.2],[16.4,-11.5,-19.8],[18.5,-14.7,-20.2],[21.2,-13.1,-18.1],[23.5,-14.6,-15.5],[24.1,-11.2,-13.8],[21.6,-9.4,-11.5],[21.6,-5.8,-12.6],[20.7,-2.7,-10.6],[17.7,-2.3,-13.0],[16.5,-5.8,-12.1],[16.5,-4.6,-8.5],[14.9,-1.3,-9.3],[12.0,-3.0,-11.2],[11.6,-5.6,-8.4],[11.4,-2.8,-5.8],[8.9,-0.8,-7.8],[6.5,-3.7,-8.2],[6.7,-4.3,-4.5],[5.6,-0.7,-3.9],[9.1,0.4,-2.8],[10.2,2.6,-5.7],[13.9,3.5,-5.3],[15.5,6.6,-7.0],[19.2,6.8,-7.8],[19.9,3.6,-9.6],[18.4,4.0,-13.1],[21.6,4.8,-15.0]],"C":[[1.5,-22.6,-52.8],[0.4,-19.8,-55.2],[-3.1,-18.6,-54.4],[-5.1,-20.4,-57.1],[-7.8,-22.4,-55.3],[-8.1,-24.8,-52.3],[-10.4,-27.5,-51.1],[-11.2,-29.6,-48.1],[-11.3,-28.8,-44.4],[-9.2,-30.7,-41.8],[-7.4,-28.0,-39.9],[-10.7,-26.9,-38.3],[-13.1,-24.3,-39.7],[-15.3,-25.2,-36.8],[-12.4,-25.7,-34.4],[-11.8,-22.8,-32.0],[-8.3,-22.0,-30.7],[-9.8,-22.8,-27.3],[-10.7,-26.4,-28.3],[-7.3,-26.6,-30.0],[-5.6,-25.6,-26.7],[-7.9,-27.9,-24.6],[-9.5,-24.9,-22.9],[-12.9,-23.7,-21.7],[-12.0,-20.0,-21.5],[-12.0,-18.1,-24.9],[-8.6,-17.9,-26.6],[-9.9,-15.7,-29.4],[-11.4,-13.1,-26.9],[-8.3,-13.1,-24.8],[-6.2,-12.4,-27.9],[-8.5,-9.5,-28.9],[-8.5,-8.0,-25.4],[-4.6,-8.2,-25.3],[-4.5,-6.3,-28.6],[-7.1,-3.8,-27.6],[-5.4,-2.9,-24.3],[-2.2,-1.5,-25.7],[0.2,-3.7,-23.9],[2.7,-4.1,-26.7],[2.9,-3.5,-30.5],[2.6,-7.3,-31.1],[1.0,-10.3,-29.3],[2.2,-13.7,-30.2],[-0.2,-16.6,-30.9],[0.7,-18.4,-27.7],[0.2,-15.5,-25.3],[-3.6,-15.6,-25.3],[-3.5,-19.3,-25.0],[-1.3,-19.2,-22.0],[-3.2,-16.4,-20.4],[-6.7,-18.0,-21.0],[-5.3,-21.3,-19.4],[-4.2,-19.3,-16.3],[-7.5,-17.4,-16.0],[-9.4,-20.7,-16.3],[-7.1,-22.3,-13.7],[-7.6,-19.5,-11.2],[-11.3,-19.5,-11.8],[-11.5,-23.3,-11.1],[-9.5,-22.8,-7.9],[-11.8,-20.1,-6.5],[-15.0,-21.9,-7.6],[-13.8,-25.2,-6.0],[-13.2,-23.6,-2.6],[-16.3,-21.4,-2.9],[-18.6,-24.3,-3.7],[-17.1,-26.0,-0.7],[-18.0,-22.9,1.5],[-21.6,-23.0,0.1],[-21.8,-26.8,0.9],[-20.4,-26.1,4.4],[-23.2,-23.6,4.9],[-25.8,-26.0,3.5],[-26.4,-24.0,0.4],[-26.3,-25.1,-3.2],[-26.0,-21.6,-4.8],[-22.7,-19.7,-4.5],[-23.2,-16.1,-3.3],[-20.6,-13.4,-2.6],[-20.2,-14.5,1.0],[-19.0,-18.0,-0.1],[-16.4,-16.4,-2.5],[-15.2,-14.2,0.4],[-15.0,-17.2,2.8],[-13.1,-19.2,0.1],[-10.6,-16.4,-0.5],[-9.9,-15.3,3.0],[-9.5,-18.8,4.4],[-7.0,-19.7,1.6],[-3.5,-18.3,2.2],[-2.6,-17.8,-1.4],[-5.9,-16.4,-2.8],[-6.0,-14.1,0.3],[-2.6,-12.7,-0.7],[-3.5,-12.5,-4.4],[-6.6,-10.6,-3.4],[-5.1,-8.7,-0.5],[-6.2,-5.3,-1.7],[-9.5,-6.3,-3.1],[-12.9,-6.0,-1.6],[-15.6,-8.5,-2.5],[-18.9,-6.7,-2.2],[-21.4,-8.4,0.2],[-18.7,-10.6,1.4],[-18.6,-9.7,5.1],[-15.5,-10.8,7.1],[-14.3,-14.1,8.6],[-15.6,-14.8,12.2],[-12.7,-13.8,14.4],[-12.7,-12.6,18.0],[-9.4,-11.7,19.7],[-8.7,-14.1,22.6],[-8.3,-11.5,25.2],[-11.9,-10.3,24.6],[-13.5,-13.6,25.7],[-14.8,-13.9,29.2],[-13.4,-16.2,31.9],[-11.8,-16.7,35.3],[-15.5,-17.2,36.0],[-15.2,-13.4,36.3],[-15.2,-13.2,40.0],[-12.3,-11.1,41.3],[-9.7,-12.9,43.4],[-11.1,-12.3,46.9],[-14.8,-12.7,46.0],[-15.7,-9.3,44.6],[-15.7,-7.4,41.3]],"D":[[-28.7,-14.5,-49.6],[-26.7,-11.4,-48.9],[-26.1,-9.1,-45.9],[-23.2,-6.8,-46.6],[-22.2,-4.2,-47.5],[-23.8,-1.2,-45.7],[-25.7,0.6,-44.3],[-27.7,-0.7,-41.4],[-24.6,-1.7,-39.4],[-26.1,-1.0,-36.0],[-29.7,-1.2,-36.9],[-32.9,-1.9,-34.9],[-35.6,0.6,-34.1],[-35.8,3.4,-36.6],[-38.8,5.7,-35.9],[-41.3,2.9,-35.9],[-42.3,0.6,-38.8],[-42.7,-2.9,-37.4],[-44.1,-6.1,-38.8],[-44.6,-8.6,-35.9],[-43.0,-9.2,-32.5],[-42.0,-6.1,-30.5],[-38.3,-6.2,-29.8],[-34.7,-4.9,-30.2],[-34.9,-1.2,-29.2],[-32.1,0.4,-31.2],[-29.5,-2.2,-30.6],[-27.7,-1.9,-27.3],[-23.9,-2.1,-27.7],[-22.9,-5.5,-26.4],[-21.3,-5.8,-23.0],[-19.3,-9.0,-23.0],[-18.4,-11.0,-19.8],[-16.7,-14.2,-18.8],[-20.0,-15.5,-17.3],[-20.6,-18.4,-19.7],[-17.0,-19.6,-19.2],[-17.1,-19.2,-15.4],[-20.3,-21.2,-15.5],[-18.7,-23.9,-17.6],[-15.9,-24.3,-15.1],[-18.2,-24.2,-12.1],[-20.1,-27.3,-13.6],[-16.8,-29.1,-14.0],[-15.8,-28.7,-10.4],[-19.2,-28.6,-8.7],[-21.8,-30.2,-11.0],[-24.8,-29.5,-8.8],[-23.8,-26.1,-7.5],[-25.2,-22.9,-8.9],[-24.0,-19.3,-8.6],[-26.0,-16.1,-8.0],[-25.7,-13.2,-10.4],[-24.0,-11.0,-7.7],[-21.4,-13.8,-7.2],[-21.1,-14.0,-11.0],[-20.4,-10.3,-11.1],[-17.7,-10.8,-8.5],[-16.2,-13.6,-10.7],[-16.3,-11.4,-13.8],[-14.4,-8.7,-11.8],[-11.9,-11.2,-10.6],[-11.1,-12.5,-14.1],[-10.8,-9.0,-15.6],[-8.6,-7.9,-12.7],[-6.2,-10.8,-13.0],[-6.2,-10.4,-16.8],[-5.2,-6.7,-16.4],[-2.6,-7.5,-13.7],[-0.9,-10.2,-15.7],[-1.1,-8.3,-19.0],[0.3,-5.1,-17.4],[3.2,-7.0,-15.8],[3.9,-8.7,-19.2],[3.8,-5.3,-21.0],[6.3,-3.9,-18.5],[8.5,-7.0,-18.9],[8.5,-6.6,-22.7],[9.3,-2.9,-22.5],[12.1,-3.4,-19.9],[13.6,-5.9,-22.4],[13.0,-3.7,-25.4],[10.8,-6.2,-27.1],[7.7,-5.2,-29.0],[6.0,-8.6,-28.7],[4.3,-10.2,-25.7],[4.7,-13.9,-26.1],[3.7,-16.8,-23.8],[7.1,-16.3,-22.3],[6.2,-12.8,-21.0],[2.9,-14.1,-19.8],[4.7,-16.9,-17.9],[7.1,-14.6,-16.2],[4.3,-12.1,-15.4],[2.5,-15.1,-13.8],[5.5,-16.0,-11.7],[5.9,-12.4,-10.5],[2.2,-11.9,-9.7],[1.0,-15.2,-8.2],[1.9,-16.6,-4.9],[3.8,-19.8,-4.6],[1.6,-22.9,-5.3],[-0.8,-20.9,-7.5],[1.9,-19.7,-9.8],[3.3,-23.2,-10.0],[-0.0,-24.8,-11.0],[-0.9,-21.8,-13.3],[2.5,-22.1,-15.1],[1.9,-25.9,-15.6],[-1.6,-25.3,-17.1],[-0.4,-22.4,-19.3],[2.5,-24.5,-20.6],[0.4,-27.5,-21.2],[-2.1,-25.4,-23.1],[0.5,-23.8,-25.4],[2.2,-27.1,-26.1],[-1.2,-28.7,-27.0],[-2.2,-25.7,-29.1],[1.0,-25.9,-31.1],[0.7,-29.7,-31.5],[-2.2,-29.2,-33.8],[-2.3,-28.6,-37.6]],"E":[[-26.5,-35.0,85.3],[-29.2,-33.8,87.7],[-30.7,-37.3,88.2],[-34.3,-36.0,87.6],[-36.2,-35.9,84.3],[-36.5,-33.2,81.7],[-34.8,-34.2,78.5],[-33.6,-30.6,78.0],[-29.8,-30.8,77.9],[-27.9,-31.2,74.6],[-30.1,-32.3,71.7],[-30.7,-28.8,70.2],[-31.4,-27.7,73.7],[-28.5,-26.3,75.8],[-27.7,-23.4,73.5],[-27.5,-22.8,69.8],[-25.3,-24.5,67.2],[-28.2,-25.3,64.8],[-30.6,-23.0,63.0],[-28.3,-22.8,60.0],[-27.9,-21.5,56.4],[-28.7,-18.3,54.5],[-32.1,-16.7,55.1],[-33.4,-15.3,51.8],[-32.7,-14.7,48.1],[-34.5,-17.5,46.2],[-37.2,-16.1,43.9],[-38.1,-13.0,46.0],[-39.3,-13.9,49.5],[-39.4,-10.2,50.6],[-38.1,-10.5,54.1],[-34.8,-9.0,53.1],[-31.7,-11.0,52.1],[-30.9,-10.8,48.5],[-32.0,-7.5,46.8],[-34.3,-7.8,43.7],[-34.3,-9.8,40.4],[-34.8,-8.4,36.9],[-32.6,-10.3,34.4],[-29.4,-8.6,33.1],[-26.6,-10.0,31.0],[-23.2,-8.9,32.2],[-21.4,-5.9,30.5],[-19.6,-7.4,27.6],[-21.8,-10.5,27.1],[-24.2,-8.8,24.6],[-21.2,-7.0,22.9],[-19.7,-10.4,22.2],[-23.0,-11.7,21.0],[-23.2,-8.8,18.6],[-19.6,-9.4,17.3],[-20.6,-13.0,16.5],[-23.8,-11.9,14.9],[-22.3,-9.2,12.7],[-19.3,-11.3,11.7],[-21.6,-14.0,10.4],[-23.7,-11.6,8.3],[-22.9,-9.4,5.3],[-25.6,-6.8,5.1],[-24.6,-3.2,5.1],[-24.6,-1.6,8.6],[-25.1,2.1,7.9],[-28.7,3.0,6.9],[-29.0,3.5,3.2],[-30.8,6.9,2.8],[-28.6,8.7,5.4],[-25.5,7.4,3.7],[-26.9,8.5,0.3],[-27.4,12.1,1.6],[-23.8,12.2,2.9],[-22.5,11.1,-0.5],[-24.7,13.7,-2.2],[-23.6,16.5,0.2],[-19.9,15.8,-0.2],[-20.1,15.4,-4.0],[-22.2,18.6,-4.2],[-19.4,20.5,-2.4],[-17.0,19.3,-5.2],[-19.3,19.9,-8.1],[-22.9,21.1,-8.3],[-25.7,19.5,-10.4],[-24.5,15.9,-10.2],[-26.8,12.9,-10.5],[-25.8,9.4,-9.3],[-26.4,6.0,-10.7],[-27.9,4.1,-7.7],[-25.2,1.4,-8.1],[-22.6,4.2,-7.8],[-23.9,5.0,-4.3],[-24.1,1.3,-3.3],[-20.4,0.9,-4.6],[-19.3,3.8,-2.4],[-21.2,2.3,0.6],[-19.8,-1.2,0.1],[-16.3,0.3,-0.1],[-16.8,2.6,2.8],[-18.0,-0.0,5.1],[-15.3,-2.5,4.2],[-12.8,0.3,4.8],[-14.2,1.1,8.2],[-14.6,-2.5,9.3],[-10.9,-3.3,8.4],[-9.8,-0.1,10.2],[-11.7,-1.1,13.3],[-9.9,-4.4,13.2],[-6.5,-2.6,13.1],[-7.7,-0.1,15.8],[-8.7,-3.1,18.1],[-5.2,-4.6,17.7],[-3.8,-1.2,18.8],[-6.1,-1.0,21.9],[-5.1,-4.6,22.8],[-1.5,-3.7,22.3],[-1.9,-1.1,25.0],[-3.5,-3.6,27.4],[-7.0,-2.3,26.8],[-10.2,-3.8,25.4],[-11.7,-0.3,24.7],[-10.8,1.4,21.4],[-10.1,5.1,21.7],[-9.3,7.9,19.2],[-5.5,7.4,19.7],[-5.8,3.7,18.5],[-7.5,4.8,15.3],[-4.8,7.5,14.9],[-2.0,5.0,15.4],[-3.5,2.5,12.9],[-4.0,5.3,10.3],[-0.4,6.5,10.8],[1.1,3.1,10.4],[-1.0,2.5,7.3],[0.4,5.6,5.8],[-3.0,7.3,5.7],[-1.7,10.0,8.0],[2.1,10.1,8.4]],"F":[[-41.7,13.4,-21.1],[-38.8,15.2,-22.7],[-39.8,18.8,-22.1],[-38.5,21.3,-19.6],[-35.3,23.3,-20.0],[-32.1,22.0,-18.4],[-28.8,23.8,-19.1],[-28.0,24.4,-15.4],[-29.3,20.9,-14.7],[-33.0,20.5,-14.1],[-36.1,22.6,-13.4],[-39.7,23.6,-14.3],[-41.4,26.8,-13.3],[-45.0,26.0,-12.2],[-43.5,24.9,-8.8],[-42.2,21.4,-9.4],[-38.4,21.1,-8.9],[-37.0,20.0,-5.5],[-33.5,20.0,-3.9],[-33.4,21.3,-0.3],[-30.1,22.3,1.2],[-27.9,19.4,2.3],[-26.1,19.9,5.6],[-24.8,18.0,8.6],[-25.5,14.6,7.0],[-22.3,13.1,8.6],[-24.6,12.9,11.7],[-26.6,10.4,9.7],[-23.7,8.0,10.4],[-25.1,7.2,13.8],[-23.7,5.8,17.0],[-25.6,2.5,16.6],[-24.3,2.2,13.0],[-20.7,2.8,14.0],[-21.1,0.4,16.9],[-22.3,-2.2,14.4],[-19.3,-1.6,12.1],[-16.9,-1.9,15.1],[-18.6,-5.2,16.1],[-18.1,-6.7,12.6],[-14.5,-5.4,13.1],[-14.4,-7.5,16.3],[-14.5,-4.6,18.8],[-16.0,-5.3,22.1],[-15.8,-1.9,23.9],[-15.8,1.6,22.5],[-14.8,4.9,24.0],[-17.3,7.8,23.8],[-15.0,9.9,21.6],[-14.8,7.1,18.9],[-18.0,8.2,17.2],[-17.0,11.6,16.1],[-13.5,10.4,15.3],[-15.0,7.7,13.0],[-17.2,10.3,11.2],[-14.1,12.4,10.6],[-12.2,9.4,9.1],[-15.2,8.4,7.0],[-15.6,11.9,5.7],[-12.0,12.0,4.6],[-12.3,8.6,3.0],[-15.5,9.6,1.1],[-14.1,13.0,0.0],[-11.1,11.3,-1.5],[-13.0,8.6,-3.5],[-15.7,11.0,-4.6],[-13.2,13.6,-5.7],[-11.6,11.1,-8.1],[-14.9,9.6,-9.2],[-16.2,13.0,-10.1],[-13.0,13.8,-11.9],[-13.6,10.7,-14.1],[-17.3,11.8,-14.5],[-16.3,15.3,-15.6],[-13.5,14.1,-17.9],[-16.1,12.0,-19.7],[-18.4,15.0,-20.0],[-21.1,13.4,-18.0],[-23.3,14.9,-15.3],[-24.1,11.5,-13.7],[-21.5,9.6,-11.5],[-21.5,6.0,-12.6],[-20.7,2.9,-10.6],[-17.7,2.6,-13.0],[-16.4,6.1,-12.0],[-16.5,4.9,-8.4],[-14.8,1.5,-9.2],[-12.0,3.3,-11.1],[-11.5,5.8,-8.4],[-11.4,3.0,-5.8],[-8.9,1.1,-7.9],[-6.6,4.1,-8.3],[-6.5,4.5,-4.5],[-5.6,0.9,-4.0],[-9.1,-0.1,-2.8],[-10.2,-2.4,-5.7],[-13.8,-3.3,-5.5],[-15.4,-6.3,-7.2],[-19.1,-6.6,-7.9],[-19.9,-3.4,-9.6],[-18.5,-3.8,-13.1],[-15.1,-3.5,-14.6]],"G":[[8.1,37.2,-52.7],[5.6,34.5,-53.6],[6.5,30.8,-53.6],[3.5,29.5,-51.7],[2.8,27.3,-48.6],[6.2,28.5,-47.2],[7.4,25.0,-47.9],[10.7,26.3,-49.2],[13.5,28.3,-47.6],[14.8,27.5,-44.1],[13.7,24.0,-44.9],[15.9,23.1,-41.9],[14.7,22.4,-38.3],[13.5,25.9,-37.9],[12.4,26.0,-34.2],[12.3,23.0,-31.9],[8.8,22.2,-30.5],[10.2,22.9,-27.0],[11.3,26.4,-28.1],[7.8,27.0,-29.6],[6.3,25.9,-26.3],[8.6,28.1,-24.3],[10.0,25.0,-22.6],[13.4,23.7,-21.6],[12.2,20.1,-21.5],[12.3,18.1,-24.8],[8.9,18.0,-26.3],[10.0,15.7,-29.2],[11.5,13.2,-26.9],[8.4,13.3,-24.7],[6.3,12.7,-27.8],[8.5,9.8,-28.8],[8.4,8.2,-25.4],[4.6,8.5,-25.2],[4.4,6.7,-28.6],[6.9,4.0,-27.7],[5.3,3.5,-24.3],[2.1,1.9,-25.7],[-0.1,4.2,-23.7],[-2.5,4.6,-26.6],[-2.9,4.0,-30.4],[-2.4,7.7,-31.1],[-0.9,10.7,-29.3],[-2.2,14.2,-30.0],[0.3,17.0,-30.7],[-0.5,19.0,-27.6],[-0.1,16.0,-25.2],[3.7,15.9,-25.2],[3.8,19.7,-24.8],[1.4,19.7,-21.8],[3.3,16.8,-20.3],[6.8,18.3,-20.9],[5.6,21.5,-19.2],[4.4,19.5,-16.2],[7.7,17.6,-15.9],[9.7,20.8,-16.2],[7.5,22.5,-13.6],[7.9,19.7,-11.1],[11.6,19.5,-11.6],[11.8,23.3,-10.9],[9.8,23.0,-7.7],[12.0,20.3,-6.3],[15.3,21.9,-7.5],[14.2,25.2,-6.0],[13.5,23.6,-2.6],[16.7,21.4,-2.7],[18.8,24.4,-3.6],[17.3,26.2,-0.6],[18.2,23.2,1.5],[21.8,23.1,0.2],[22.0,26.8,1.0],[20.7,26.3,4.5],[23.4,23.7,5.0],[26.2,26.0,3.8],[26.6,24.2,0.5],[26.4,25.3,-3.1],[26.1,21.8,-4.6],[22.8,19.8,-4.3],[23.4,16.2,-3.1],[20.8,13.5,-2.4],[20.4,14.7,1.2],[19.2,18.1,-0.0],[16.6,16.5,-2.3],[15.4,14.4,0.6],[15.2,17.4,2.9],[13.3,19.3,0.3],[10.7,16.6,-0.4],[10.1,15.5,3.1],[9.7,19.0,4.5],[7.2,19.8,1.8],[3.8,18.4,2.5],[2.7,18.0,-1.2],[6.1,16.7,-2.5],[6.2,14.3,0.4],[2.8,13.0,-0.5],[3.6,12.7,-4.2],[6.8,10.8,-3.3],[5.2,9.0,-0.4],[6.2,5.6,-1.6],[9.5,6.6,-3.0],[13.0,6.1,-1.5],[15.7,8.7,-2.3],[19.0,6.8,-2.1],[21.6,8.4,0.3],[18.8,10.7,1.5],[18.7,9.8,5.2],[15.7,10.9,7.3],[14.5,14.2,8.9],[15.7,14.9,12.4],[12.8,13.9,14.6],[12.9,12.6,18.2],[9.6,11.6,19.9],[9.0,14.1,22.8],[8.5,11.4,25.4],[12.1,10.2,24.8],[13.7,13.6,25.7],[15.4,13.9,29.1],[13.5,14.3,32.3],[10.7,11.7,32.3],[8.7,13.1,29.4],[8.8,16.7,28.4],[9.4,17.9,24.8],[10.6,21.3,25.9],[13.0,22.9,23.4],[12.6,26.4,22.0],[15.3,26.5,19.3],[13.6,24.5,16.5],[10.5,23.6,18.5]],"H":[[60.6,-7.2,-49.0],[58.9,-4.9,-46.4],[60.4,-2.1,-44.3],[57.9,-2.3,-41.5],[55.6,0.6,-42.5],[54.3,0.5,-39.0],[55.9,-0.4,-35.6],[54.6,-2.9,-33.0],[52.9,-0.7,-30.4],[49.3,-1.8,-31.1],[47.5,-2.3,-34.4],[48.2,-1.4,-38.1],[46.0,0.4,-40.6],[43.4,-1.6,-42.7],[43.7,-0.2,-46.2],[41.3,2.8,-46.0],[39.7,4.4,-43.0],[36.1,5.1,-42.0],[34.4,8.5,-42.0],[31.4,7.1,-40.0],[30.3,3.9,-38.4],[33.4,2.2,-37.1],[34.5,5.7,-36.2],[33.0,5.5,-32.8],[29.3,4.3,-32.8],[29.7,0.7,-31.7],[29.5,0.7,-27.9],[27.6,3.9,-28.6],[24.2,2.3,-27.8],[22.7,5.7,-26.9],[21.4,5.8,-23.3],[19.4,9.0,-23.0],[18.4,10.8,-19.8],[16.9,14.1,-18.6],[20.2,15.2,-17.1],[21.0,18.1,-19.5],[17.4,19.4,-19.2],[17.3,19.1,-15.4],[20.6,21.0,-15.4],[19.1,23.9,-17.5],[16.2,24.2,-15.1],[18.5,24.3,-12.1],[20.3,27.3,-13.7],[17.0,29.2,-14.1],[16.1,28.6,-10.4],[19.5,28.7,-8.8],[22.2,30.1,-11.2],[25.0,29.6,-8.7],[24.1,26.1,-7.5],[25.5,22.8,-8.9],[24.2,19.2,-8.5],[26.2,16.1,-7.8],[26.0,13.1,-10.2],[24.2,11.0,-7.6],[21.7,13.8,-7.1],[21.2,14.2,-10.8],[20.5,10.4,-11.1],[17.8,10.9,-8.4],[16.4,13.7,-10.6],[16.5,11.5,-13.7],[14.6,8.7,-11.7],[12.1,11.4,-10.6],[11.2,12.7,-14.0],[11.0,9.1,-15.4],[8.7,8.1,-12.5],[6.3,11.0,-12.9],[6.3,10.6,-16.7],[5.3,6.9,-16.2],[2.6,7.7,-13.6],[1.1,10.5,-15.6],[1.2,8.6,-18.9],[-0.2,5.5,-17.3],[-3.1,7.4,-15.8],[-3.7,9.1,-19.2],[-3.7,5.7,-20.8],[-6.3,4.3,-18.5],[-8.4,7.4,-18.8],[-8.5,7.1,-22.6],[-9.2,3.4,-22.4],[-12.0,3.9,-19.9],[-13.6,6.3,-22.4],[-13.0,4.2,-25.4],[-10.7,6.7,-27.0],[-7.6,5.6,-28.9],[-5.9,9.0,-28.5],[-4.1,10.6,-25.6],[-4.5,14.3,-25.9],[-3.6,17.2,-23.6],[-7.0,16.8,-22.0],[-6.1,13.3,-20.7],[-2.7,14.6,-19.5],[-4.5,17.4,-17.7],[-7.1,15.1,-16.0],[-4.3,12.6,-15.2],[-2.3,15.4,-13.5],[-5.4,16.4,-11.5],[-5.8,12.8,-10.3],[-2.1,12.2,-9.5],[-0.8,15.4,-8.0],[-1.7,16.9,-4.6],[-3.8,20.1,-4.5],[-1.5,23.1,-5.0],[1.0,21.1,-7.1],[-1.8,20.1,-9.5],[-3.1,23.7,-9.9],[0.3,25.0,-10.9],[1.1,22.0,-13.0],[-2.2,22.5,-14.8],[-1.4,26.3,-15.2],[2.0,25.5,-16.7],[0.7,22.8,-19.0],[-2.1,25.1,-20.3],[0.4,27.9,-20.8],[2.8,25.8,-22.9],[0.1,24.5,-25.1],[-1.3,28.0,-25.7],[2.1,29.4,-26.5],[3.0,26.4,-28.7],[-0.4,26.9,-30.5],[-0.0,30.6,-31.1],[3.4,29.7,-32.4],[4.6,29.9,-36.0]]},"type":{"A":"H3","E":"H3","B":"H4","F":"H4","C":"H2A","G":"H2A","D":"H2B","H":"H2B"},"I":{"P":[[-24.0,-29.7,42.3],[-27.6,-30.4,40.8],[-33.8,-27.7,41.1],[-37.3,-22.6,38.9],[-38.1,-16.8,35.6],[-36.2,-12.4,30.9],[-33.2,-12.7,24.7],[-27.9,-15.5,21.1],[-27.1,-21.0,17.4],[-28.3,-26.5,14.7],[-32.9,-29.9,11.3],[-38.8,-32.2,9.7],[-43.6,-29.4,6.3],[-46.9,-24.8,3.6],[-47.8,-19.1,0.1],[-45.6,-13.2,-2.3],[-41.0,-10.7,-5.7],[-34.6,-9.2,-6.9],[-30.2,-14.1,-9.2],[-29.7,-20.2,-11.9],[-32.1,-23.8,-16.9],[-35.6,-26.1,-21.6],[-37.4,-24.1,-28.6],[-39.3,-19.5,-33.1],[-36.3,-15.0,-36.5],[-32.3,-10.1,-38.1],[-27.3,-6.3,-37.7],[-21.1,-4.3,-35.8],[-16.3,-7.4,-31.6],[-14.0,-13.6,-30.1],[-11.0,-18.6,-33.0],[-9.4,-22.3,-38.4],[-7.4,-23.5,-44.4],[-5.7,-21.2,-50.3],[-0.4,-17.1,-52.3],[2.7,-11.2,-52.1],[6.6,-6.9,-48.6],[8.6,-4.4,-42.7],[10.6,-5.2,-36.6],[10.6,-8.6,-30.5],[14.5,-13.6,-28.7],[17.7,-19.5,-29.9],[23.4,-21.5,-32.6],[29.9,-19.7,-33.8],[34.7,-15.2,-33.5],[37.2,-9.9,-31.1],[37.2,-3.7,-28.5],[35.5,-0.7,-22.8],[31.2,-0.8,-17.3],[29.7,-4.8,-12.4],[30.4,-10.4,-8.9],[34.3,-15.4,-6.5],[40.0,-16.7,-3.9],[46.4,-15.1,-2.8],[50.4,-10.3,-0.3],[52.1,-8.1,4.4],[50.8,-1.4,6.8],[47.0,1.9,10.9],[41.1,3.8,12.8],[34.3,2.4,12.0],[30.4,-2.5,14.2],[29.3,-8.9,16.6],[30.5,-12.6,21.9],[32.4,-13.1,28.4],[33.1,-10.2,34.2],[31.9,-5.5,38.8],[27.9,-1.0,41.0],[23.0,3.3,40.4],[19.1,7.1,36.1],[13.9,5.5,32.5],[10.0,1.0,29.5],[7.0,-5.2,29.9],[3.1,-8.2,34.4],[1.3,-10.0,40.6],[-2.0,-7.5,45.7],[-6.1,-2.8,47.9],[-9.9,2.8,47.7],[-13.8,7.0,44.6],[-15.2,11.3,39.3],[-17.3,9.9,33.2],[-15.7,5.9,27.7],[-19.6,0.7,25.5],[-23.3,-5.1,26.6],[-29.4,-6.9,28.9],[-35.6,-5.0,30.0],[-40.4,-0.7,29.2],[-43.8,4.8,27.6],[-44.2,9.1,22.7],[-42.5,11.4,16.9],[-37.4,12.1,12.6],[-33.9,9.1,7.8],[-32.8,2.8,5.1],[-36.3,-2.3,2.5],[-41.5,-4.3,-0.8],[-45.9,-3.2,-5.4],[-47.8,0.8,-10.3],[-48.5,6.3,-13.4],[-46.0,11.4,-17.0],[-42.1,17.0,-17.6],[-35.7,17.8,-18.8],[-29.3,16.8,-16.4],[-25.2,12.2,-18.6],[-24.0,5.7,-20.8],[-24.5,2.9,-27.0],[-27.2,1.5,-33.2],[-26.3,4.1,-39.2],[-24.3,8.9,-43.6],[-22.1,15.1,-44.8],[-16.7,18.6,-44.3],[-11.6,21.7,-41.1],[-7.5,21.1,-35.4],[-3.1,16.1,-33.9],[-0.6,10.0,-34.5],[0.7,4.8,-39.1],[4.1,3.6,-44.3],[9.2,6.0,-47.8],[13.5,10.2,-51.0],[17.2,15.4,-49.4],[20.1,20.2,-45.6],[20.4,22.9,-39.7],[20.1,22.2,-33.0],[20.6,18.8,-27.6],[21.2,13.0,-23.9],[25.7,7.9,-23.6],[31.7,5.3,-25.3],[37.7,6.4,-25.3],[43.3,10.2,-25.2],[45.9,15.9,-22.7],[45.9,20.8,-18.6],[43.1,25.8,-14.8],[37.8,27.3,-11.0],[33.7,26.2,-6.1],[29.8,22.4,-1.7],[31.2,17.8,2.6],[34.8,12.5,4.8],[40.2,12.9,9.0],[44.3,16.2,12.9],[47.1,20.9,16.3],[45.8,26.2,20.1],[40.8,29.3,23.3],[34.2,31.7,23.3],[28.4,29.1,25.1],[23.9,24.3,25.3],[22.5,18.2,27.5],[23.7,13.3,31.7],[25.5,12.1,38.1],[29.5,12.0,43.6]],"C1":[[-25.0,-27.5,42.0],[-30.1,-26.0,41.4],[-33.1,-23.0,39.1],[-34.7,-19.4,35.9],[-34.6,-16.1,32.2],[-33.3,-15.9,27.3],[-30.8,-16.9,23.6],[-30.2,-20.1,20.1],[-31.0,-24.3,17.3],[-33.5,-26.7,14.1],[-37.3,-28.8,11.7],[-41.0,-27.4,8.7],[-43.2,-24.3,5.6],[-44.4,-20.8,2.1],[-43.9,-16.8,-0.8],[-41.3,-15.1,-4.6],[-37.1,-12.4,-6.3],[-34.2,-14.1,-8.8],[-33.0,-17.9,-11.6],[-33.6,-20.5,-15.6],[-35.7,-22.0,-20.1],[-36.8,-21.9,-25.1],[-37.4,-19.1,-29.5],[-35.4,-15.3,-32.5],[-32.3,-12.3,-34.5],[-27.6,-10.4,-35.9],[-23.4,-7.6,-35.8],[-19.4,-8.4,-34.2],[-16.3,-12.1,-33.3],[-13.5,-15.8,-35.0],[-11.7,-18.9,-38.0],[-9.3,-20.2,-42.9],[-6.8,-18.9,-46.6],[-2.5,-16.4,-49.1],[0.7,-13.1,-49.2],[4.3,-9.9,-47.3],[7.1,-8.2,-43.7],[10.1,-8.4,-39.8],[11.3,-9.2,-34.6],[14.6,-11.2,-32.4],[17.1,-15.9,-31.8],[21.5,-17.7,-33.0],[26.5,-17.5,-33.4],[30.6,-14.7,-32.8],[33.3,-11.7,-29.9],[34.9,-7.2,-28.3],[35.7,-5.0,-23.9],[33.2,-3.7,-19.7],[33.3,-4.8,-15.1],[32.8,-8.6,-11.8],[35.2,-12.0,-8.9],[39.4,-13.3,-6.3],[43.8,-12.3,-4.6],[47.1,-10.0,-1.9],[47.9,-8.1,2.9],[48.4,-4.8,5.4],[46.0,-1.2,8.8],[42.7,-0.4,12.5],[37.9,0.6,12.7],[34.6,-1.7,15.0],[32.3,-6.1,16.9],[32.2,-8.9,21.0],[32.5,-10.0,25.8],[32.4,-8.2,30.5],[31.1,-5.4,34.7],[27.9,-2.6,37.0],[23.7,-0.6,38.3],[20.2,3.1,36.8],[15.8,3.3,35.7],[12.5,0.8,33.1],[8.8,-2.6,32.6],[5.3,-4.5,34.6],[3.0,-6.6,38.9],[-0.1,-5.4,42.5],[-3.8,-2.1,44.4],[-7.4,1.1,44.7],[-11.6,3.5,42.9],[-14.0,7.3,40.1],[-17.0,7.2,36.8],[-17.3,5.7,31.7],[-19.7,3.0,29.0],[-22.8,-1.4,28.4],[-27.4,-3.2,29.1],[-32.2,-2.6,29.2],[-36.2,0.1,28.5],[-39.9,3.6,26.8],[-41.0,6.1,23.1],[-42.0,7.4,18.6],[-39.9,8.9,14.0],[-37.9,8.3,9.7],[-36.0,4.8,6.9],[-37.7,1.4,4.1],[-40.9,-0.3,0.9],[-44.1,-0.4,-2.9],[-45.9,1.9,-7.0],[-45.8,5.7,-10.2],[-44.4,9.5,-13.7],[-41.8,13.2,-15.8],[-37.9,14.1,-18.3],[-32.6,14.6,-17.7],[-29.2,12.9,-19.9],[-26.7,8.7,-21.4],[-25.8,6.6,-25.6],[-27.0,4.7,-30.6],[-26.4,6.1,-35.6],[-24.5,8.9,-39.7],[-22.1,12.9,-41.3],[-17.8,15.1,-42.0],[-13.0,17.5,-41.4],[-9.5,18.9,-38.3],[-5.7,16.5,-37.0],[-3.2,12.3,-36.8],[-0.6,8.7,-39.3],[2.6,7.4,-43.1],[6.8,8.7,-45.7],[10.7,10.8,-48.0],[14.1,13.8,-47.3],[17.4,17.6,-44.8],[19.0,19.2,-40.7],[20.0,19.3,-36.0],[21.6,17.3,-31.7],[22.4,14.6,-27.5],[25.5,11.1,-26.2],[30.0,8.9,-26.3],[35.1,9.8,-26.0],[39.5,12.1,-25.4],[42.2,14.9,-23.1],[42.8,18.6,-19.5],[41.8,22.2,-16.0],[39.2,23.5,-12.2],[36.9,23.5,-7.6],[33.4,22.4,-3.6],[34.0,20.5,0.5],[35.5,16.5,3.3],[38.4,15.8,6.7],[41.9,17.7,10.1],[43.6,21.2,13.6],[42.9,24.9,17.2],[40.5,26.5,20.5],[36.3,28.3,22.2],[32.1,27.2,24.7],[27.9,24.2,25.4],[26.3,20.3,27.8],[26.1,17.0,31.2],[26.3,15.5,35.7],[28.6,15.0,40.4],[28.9,17.7,44.4]],"T":[[-25.1,-22.4,42.5],[-27.7,-23.3,40.3],[-29.8,-22.4,37.5],[-30.0,-20.4,34.0],[-31.3,-19.8,30.7],[-33.4,-19.5,27.8],[-33.2,-21.4,24.3],[-33.6,-20.9,21.0],[-34.3,-22.6,18.0],[-35.6,-23.8,15.0],[-38.4,-23.9,12.3],[-39.1,-24.3,8.9],[-39.8,-22.8,5.6],[-40.8,-21.3,2.1],[-39.7,-19.7,-1.0],[-40.5,-18.7,-4.3],[-38.6,-17.3,-7.2],[-37.8,-17.3,-10.4],[-37.5,-17.3,-14.0],[-35.5,-17.5,-16.5],[-37.3,-17.2,-20.9],[-36.0,-18.5,-24.1],[-34.8,-17.3,-27.6],[-32.0,-13.9,-29.0],[-30.2,-13.9,-31.9],[-26.9,-13.4,-33.9],[-23.8,-12.7,-35.2],[-20.7,-12.9,-36.4],[-17.9,-13.7,-37.9],[-15.2,-14.5,-39.7],[-12.2,-15.2,-41.4],[-9.2,-16.6,-42.3],[-5.7,-14.3,-44.7],[-2.6,-14.8,-45.7],[0.8,-12.9,-44.1],[4.1,-12.6,-44.8],[7.4,-11.8,-43.3],[10.6,-11.7,-41.4],[13.1,-11.9,-38.5],[16.2,-11.4,-37.2],[19.0,-12.8,-35.5],[22.2,-12.9,-34.6],[25.1,-12.5,-32.8],[28.0,-12.8,-30.9],[30.2,-12.3,-28.0],[31.4,-9.2,-25.2],[35.1,-8.6,-23.4],[35.0,-6.9,-19.7],[36.3,-6.1,-16.8],[36.2,-7.9,-13.1],[39.2,-9.3,-10.7],[39.8,-9.8,-7.3],[42.3,-8.9,-4.9],[43.5,-6.4,-2.1],[43.0,-7.0,1.7],[43.3,-5.3,4.9],[42.3,-4.7,8.2],[41.9,-5.3,11.6],[39.5,-3.9,14.4],[37.5,-2.2,17.2],[36.0,-4.9,20.2],[33.4,-5.7,22.2],[32.9,-5.0,26.1],[30.7,-5.5,28.7],[28.8,-4.4,31.9],[26.2,-3.6,33.8],[22.6,-3.5,34.2],[19.4,-1.8,35.8],[16.4,0.4,38.0],[12.8,-0.2,36.7],[9.6,-1.3,37.5],[6.3,-1.1,38.3],[3.2,-1.5,39.8],[-0.2,-0.7,40.2],[-3.5,-1.0,41.0],[-6.9,0.5,41.1],[-10.4,1.1,40.3],[-13.5,2.6,38.3],[-16.9,2.3,37.9],[-19.2,4.1,34.5],[-21.6,4.2,31.9],[-24.9,2.0,31.5],[-28.1,1.7,30.4],[-30.6,2.2,28.3],[-33.7,1.7,26.2],[-35.9,3.9,23.5],[-38.7,3.8,21.4],[-39.4,3.2,17.6],[-41.0,5.3,14.3],[-41.1,6.7,10.5],[-39.6,5.6,6.9],[-40.2,4.1,3.9],[-41.4,3.3,0.8],[-42.6,3.0,-2.6],[-43.3,6.1,-5.8],[-41.4,7.8,-8.5],[-41.3,8.3,-12.1],[-38.3,9.8,-14.4],[-37.0,9.2,-17.3],[-34.2,10.1,-19.4],[-32.8,10.6,-22.7],[-29.1,10.3,-23.8],[-28.3,10.7,-27.3],[-27.1,9.7,-31.1],[-25.1,9.0,-33.8],[-22.7,9.9,-36.6],[-20.2,11.6,-38.5],[-16.9,12.1,-40.0],[-13.2,13.8,-40.7],[-10.0,14.3,-40.6],[-6.9,14.0,-41.3],[-3.7,13.0,-41.9],[-0.4,11.8,-41.2],[2.9,12.5,-43.9],[6.5,11.8,-43.8],[9.7,13.9,-44.1],[12.9,13.1,-43.8],[16.3,15.0,-42.3],[19.2,15.6,-40.0],[21.3,16.0,-37.2],[23.4,15.6,-34.3],[25.6,14.2,-31.5],[28.4,13.3,-29.7],[30.7,12.4,-27.1],[34.4,14.9,-26.6],[36.9,16.4,-24.7],[38.9,15.3,-21.6],[38.2,17.8,-17.4],[39.9,19.3,-14.9],[39.7,20.1,-11.0],[39.3,20.7,-7.3],[38.2,20.6,-3.8],[37.2,21.9,-0.6],[38.5,20.6,2.7],[38.8,20.8,6.0],[39.6,22.2,9.3],[40.1,22.1,12.8],[38.1,24.7,15.6],[36.7,23.6,18.7],[34.8,23.4,21.6],[33.8,24.0,24.9],[31.7,21.4,27.5],[29.2,21.1,29.8],[28.1,19.7,32.7],[28.3,20.1,36.3],[27.9,20.1,39.9],[26.1,19.4,42.8]]},"J":{"P":[[24.6,29.5,43.2],[28.2,29.8,41.4],[33.9,27.6,41.2],[37.2,23.0,37.7],[38.5,16.4,35.6],[36.4,12.2,30.9],[33.1,12.5,24.8],[28.1,15.3,21.1],[27.0,20.4,17.2],[28.4,26.0,14.4],[32.3,31.0,12.2],[37.9,32.9,9.2],[43.4,30.2,6.6],[46.8,25.9,3.3],[47.6,20.7,-0.7],[46.0,14.2,-2.7],[41.2,11.0,-5.4],[34.2,10.2,-5.9],[30.2,14.5,-9.3],[29.5,20.6,-12.7],[31.9,24.6,-16.9],[34.9,26.6,-22.5],[36.9,24.7,-28.3],[38.4,20.2,-33.0],[36.7,14.9,-36.3],[32.6,10.1,-37.8],[27.0,6.8,-38.1],[21.2,4.3,-35.2],[16.7,7.6,-31.6],[13.9,13.4,-30.0],[11.2,18.5,-33.0],[9.8,22.5,-38.2],[8.2,23.4,-44.6],[5.3,20.7,-50.2],[1.3,16.3,-52.9],[-2.9,11.6,-52.1],[-6.3,6.9,-48.5],[-8.1,4.4,-42.5],[-10.1,5.4,-36.5],[-10.4,8.9,-30.5],[-14.6,13.8,-28.9],[-17.9,19.8,-30.3],[-23.5,21.6,-33.6],[-29.6,19.4,-35.1],[-34.4,14.8,-34.4],[-36.7,9.3,-31.8],[-35.9,2.8,-29.3],[-35.2,1.2,-22.8],[-30.9,1.1,-17.4],[-29.7,5.1,-12.5],[-30.3,10.8,-9.1],[-34.4,15.9,-6.9],[-40.3,16.0,-4.4],[-46.5,14.6,-2.7],[-50.4,11.2,0.2],[-51.7,6.6,4.5],[-50.6,1.2,7.8],[-46.6,-2.7,11.1],[-40.5,-4.9,12.5],[-33.7,-3.2,11.6],[-30.4,2.2,13.9],[-29.7,8.5,16.2],[-31.7,12.5,21.0],[-32.0,12.8,27.8],[-32.6,10.0,33.7],[-32.4,5.2,38.4],[-28.4,0.6,40.7],[-23.4,-3.7,40.1],[-19.1,-7.3,36.0],[-13.8,-5.6,32.6],[-10.0,-1.1,29.5],[-7.3,5.3,30.0],[-4.3,9.2,34.3],[-1.0,9.9,40.1],[2.3,7.5,45.1],[6.0,2.9,47.9],[9.7,-2.5,47.6],[13.5,-6.8,44.8],[14.5,-11.2,39.4],[16.6,-10.2,33.3],[15.5,-6.1,27.7],[19.5,-0.8,25.5],[23.4,4.8,26.7],[29.4,6.6,29.0],[35.6,4.6,30.3],[40.3,-0.2,29.6],[43.7,-5.4,27.8],[43.3,-10.5,23.4],[41.9,-12.6,17.4],[36.3,-13.4,13.1],[34.3,-10.0,7.7],[32.9,-3.4,5.6],[36.5,1.4,2.6],[41.9,3.2,-0.7],[46.1,2.4,-4.9],[48.6,-1.1,-9.3],[47.9,-5.9,-13.6],[47.2,-12.3,-15.9],[41.9,-17.1,-17.6],[35.5,-17.6,-18.3],[29.0,-16.3,-16.5],[25.1,-11.7,-18.7],[24.2,-5.0,-20.5],[25.5,-2.1,-26.4],[27.2,-1.7,-33.1],[26.9,-4.7,-38.8],[26.2,-9.8,-43.2],[22.7,-15.5,-44.2],[17.4,-19.1,-43.4],[11.8,-21.6,-40.5],[7.5,-20.9,-35.2],[3.3,-15.5,-33.9],[1.0,-9.5,-34.6],[-0.9,-4.7,-38.9],[-4.1,-3.8,-44.6],[-8.5,-6.0,-48.7],[-13.2,-9.8,-51.1],[-17.3,-15.0,-49.6],[-20.1,-19.6,-45.8],[-20.6,-22.8,-39.6],[-19.9,-22.1,-33.1],[-20.4,-18.7,-27.8],[-21.1,-13.0,-23.8],[-25.4,-7.7,-23.8],[-31.3,-5.2,-25.2],[-37.7,-6.4,-25.6],[-43.3,-9.9,-25.9],[-46.1,-14.9,-22.8],[-46.3,-19.9,-18.3],[-43.6,-24.8,-14.7],[-37.7,-27.2,-11.1],[-33.5,-26.0,-6.3],[-29.6,-22.4,-1.8],[-30.9,-17.7,2.6],[-34.5,-12.0,4.6],[-39.8,-11.9,8.8],[-43.6,-15.1,13.1],[-46.9,-19.8,15.9],[-45.7,-24.5,20.3],[-41.5,-29.3,23.0],[-35.1,-31.6,23.7],[-28.7,-29.5,24.5],[-24.1,-24.5,24.9],[-22.4,-18.5,27.1],[-23.5,-13.6,31.5],[-25.4,-12.3,37.9],[-28.9,-12.5,43.5]],"C1":[[25.4,27.3,43.0],[30.4,25.4,41.7],[33.0,23.3,38.5],[35.2,19.0,36.2],[34.7,16.0,32.2],[33.3,15.8,27.5],[30.8,16.8,23.7],[30.1,20.2,20.1],[30.8,24.0,17.3],[33.1,27.6,14.4],[37.1,29.4,11.5],[40.4,28.1,8.7],[43.3,25.1,5.5],[44.1,21.9,1.7],[44.3,17.7,-1.0],[41.4,15.5,-4.4],[37.3,12.8,-5.9],[34.4,14.5,-8.9],[32.6,18.3,-11.5],[33.7,21.0,-15.6],[35.2,23.2,-20.3],[36.7,22.3,-25.0],[37.0,19.7,-29.2],[35.7,15.7,-32.4],[32.4,12.5,-34.3],[28.0,10.4,-35.6],[23.7,7.6,-35.5],[19.4,8.7,-34.7],[16.6,12.2,-33.1],[13.8,15.7,-34.9],[11.7,18.8,-37.9],[9.6,20.0,-42.6],[6.9,19.1,-46.8],[2.6,16.7,-48.9],[-0.5,13.3,-49.3],[-4.0,10.0,-47.2],[-6.6,8.2,-43.5],[-9.6,8.5,-39.7],[-10.9,9.5,-34.7],[-14.5,11.4,-32.5],[-17.1,16.0,-32.1],[-21.8,17.7,-34.0],[-26.3,17.1,-34.4],[-30.5,14.5,-33.7],[-33.1,11.5,-30.7],[-34.1,6.7,-28.9],[-34.7,4.9,-24.5],[-32.9,4.1,-19.9],[-33.1,5.0,-15.2],[-32.6,9.1,-12.1],[-35.1,12.4,-9.1],[-39.0,12.9,-6.7],[-43.8,12.2,-4.9],[-47.0,9.4,-1.9],[-48.5,6.9,1.8],[-48.1,3.5,5.2],[-45.7,1.3,9.2],[-42.4,-1.0,12.0],[-37.4,-1.5,12.4],[-34.4,1.0,14.6],[-32.7,5.5,16.7],[-32.8,8.3,20.6],[-32.5,9.6,25.3],[-32.4,7.9,30.1],[-31.3,5.1,34.2],[-28.3,2.3,36.7],[-24.0,0.2,38.2],[-20.3,-3.4,36.6],[-15.8,-3.4,35.8],[-12.5,-0.9,33.1],[-8.9,2.6,32.6],[-6.1,5.6,35.0],[-3.2,6.7,38.7],[0.1,5.2,42.2],[3.6,2.5,44.4],[7.3,-0.8,44.5],[11.4,-3.3,42.9],[13.5,-7.3,40.2],[16.5,-7.4,36.7],[17.2,-5.9,31.7],[19.5,-3.0,29.1],[22.8,1.1,28.5],[27.4,2.9,29.2],[32.2,2.2,29.6],[36.3,-0.9,28.6],[39.7,-4.3,27.0],[40.4,-7.3,23.3],[41.5,-8.5,19.0],[38.5,-10.5,15.0],[37.8,-9.3,10.3],[35.9,-5.7,7.4],[37.9,-2.2,4.4],[40.9,-0.7,0.8],[43.6,-0.7,-3.4],[46.1,-2.6,-6.5],[45.8,-5.3,-10.3],[45.0,-9.8,-13.1],[42.0,-13.2,-15.3],[37.9,-13.9,-17.8],[32.6,-14.1,-17.4],[29.3,-12.4,-19.9],[26.9,-8.1,-21.2],[26.3,-6.1,-25.1],[27.3,-4.7,-30.3],[26.6,-6.6,-35.2],[25.5,-9.5,-38.9],[22.3,-13.4,-40.6],[18.2,-15.2,-41.5],[13.6,-17.5,-40.8],[9.7,-18.7,-37.9],[5.9,-16.2,-37.0],[3.6,-11.7,-36.9],[0.8,-8.6,-39.5],[-2.1,-7.1,-43.3],[-6.3,-8.3,-46.2],[-10.5,-10.7,-48.0],[-14.1,-14.2,-47.2],[-17.0,-17.0,-44.8],[-19.1,-19.3,-40.9],[-19.9,-19.1,-36.0],[-21.5,-17.3,-31.8],[-22.5,-14.4,-27.4],[-25.2,-11.1,-26.3],[-29.7,-8.9,-26.3],[-34.7,-9.2,-26.4],[-39.4,-11.2,-25.7],[-41.9,-14.7,-22.9],[-42.9,-18.2,-19.4],[-42.1,-21.1,-16.0],[-39.4,-23.2,-12.3],[-36.7,-23.4,-7.8],[-33.4,-22.2,-3.5],[-33.8,-20.1,0.3],[-35.2,-16.0,3.2],[-38.1,-15.1,6.7],[-41.6,-16.9,10.1],[-43.5,-20.2,13.4],[-43.2,-23.3,17.2],[-41.0,-26.2,20.3],[-36.7,-28.2,22.1],[-32.0,-27.5,23.8],[-28.2,-24.4,25.3],[-26.1,-20.4,27.6],[-25.8,-17.2,31.0],[-26.1,-15.7,35.5],[-28.1,-15.4,40.5],[-27.9,-18.2,44.6]],"T":[[25.5,22.1,42.8],[28.1,22.8,40.4],[29.5,22.4,37.5],[30.6,19.9,34.0],[31.4,19.7,30.8],[33.4,19.4,27.9],[33.1,21.4,24.4],[33.5,20.9,21.1],[34.2,22.8,18.1],[35.4,24.8,15.0],[38.4,24.5,12.5],[38.6,24.8,8.9],[39.9,23.6,5.6],[40.5,22.4,2.4],[39.8,20.1,-1.0],[40.6,19.1,-4.3],[38.6,17.6,-7.1],[38.0,17.7,-10.4],[37.3,18.3,-13.7],[35.5,18.0,-16.5],[36.2,18.2,-20.1],[35.9,19.0,-23.6],[34.6,17.7,-27.3],[32.2,14.5,-28.9],[30.3,14.4,-31.9],[27.2,13.4,-33.7],[24.1,12.7,-34.9],[21.3,13.1,-36.6],[18.2,13.9,-37.6],[15.2,14.3,-39.6],[12.6,15.0,-41.2],[9.1,16.5,-41.9],[6.3,14.7,-44.4],[3.1,15.3,-45.6],[-0.4,13.5,-44.2],[-3.5,12.7,-44.8],[-7.2,11.8,-43.0],[-10.2,11.7,-41.5],[-12.8,12.3,-38.4],[-15.8,11.4,-37.4],[-18.7,13.0,-36.0],[-22.0,12.7,-35.1],[-25.1,12.2,-33.7],[-27.9,13.0,-31.5],[-30.1,12.4,-28.7],[-31.2,9.2,-25.5],[-34.5,8.5,-23.8],[-34.7,7.2,-20.1],[-36.1,6.3,-17.1],[-36.1,8.5,-13.2],[-38.7,9.2,-10.8],[-39.4,9.4,-7.6],[-42.0,9.0,-5.4],[-43.7,5.5,-2.6],[-43.7,5.2,0.9],[-43.1,4.3,4.3],[-42.2,4.6,7.5],[-41.8,4.0,11.2],[-39.6,2.8,14.1],[-37.5,1.2,16.8],[-36.4,3.9,19.8],[-33.7,5.0,21.9],[-33.0,4.5,25.6],[-30.7,5.2,28.2],[-29.1,4.1,31.5],[-26.2,3.3,33.7],[-22.7,3.1,34.2],[-19.5,1.5,35.6],[-16.6,-0.6,38.2],[-12.9,0.2,36.6],[-9.7,1.4,37.5],[-6.6,2.1,38.6],[-3.3,1.6,39.8],[0.1,2.0,40.3],[3.4,1.1,40.9],[6.8,-0.1,40.9],[10.3,-0.9,40.3],[13.3,-2.5,38.3],[16.7,-2.5,37.7],[19.0,-4.5,34.6],[21.4,-4.3,32.0],[24.8,-2.3,31.7],[28.0,-2.0,30.6],[30.8,-2.7,28.6],[33.5,-2.3,26.6],[35.5,-4.5,23.9],[38.3,-4.7,21.8],[39.2,-4.0,18.4],[40.1,-7.1,14.6],[41.2,-8.0,11.1],[39.6,-6.2,7.6],[40.4,-4.9,4.4],[41.3,-4.2,1.5],[42.6,-4.0,-2.1],[43.4,-6.7,-5.4],[41.4,-7.1,-8.2],[41.9,-8.6,-11.6],[38.5,-9.8,-13.8],[37.1,-9.0,-17.1],[34.4,-9.6,-19.2],[33.1,-10.0,-22.3],[29.3,-9.8,-23.5],[28.3,-10.4,-26.9],[27.4,-9.8,-30.4],[24.9,-9.3,-33.2],[23.4,-10.3,-36.0],[20.4,-11.9,-37.9],[17.5,-12.0,-39.7],[13.6,-13.8,-40.6],[10.2,-14.4,-40.7],[7.3,-13.7,-41.2],[3.9,-12.7,-42.0],[0.7,-11.8,-41.3],[-2.5,-12.2,-44.3],[-6.4,-11.2,-43.9],[-9.2,-13.8,-44.1],[-12.4,-13.8,-43.9],[-15.8,-14.6,-42.4],[-18.7,-15.8,-40.0],[-21.1,-15.8,-37.1],[-23.7,-15.6,-34.2],[-25.5,-14.1,-31.5],[-28.3,-13.4,-29.7],[-30.4,-12.5,-27.0],[-34.5,-14.3,-26.8],[-36.9,-15.5,-24.5],[-38.6,-15.0,-21.5],[-38.0,-17.7,-17.7],[-40.1,-18.2,-15.0],[-39.7,-19.7,-11.4],[-39.0,-20.5,-7.5],[-38.0,-20.2,-3.9],[-37.2,-21.4,-0.5],[-38.4,-20.0,2.5],[-38.8,-20.2,6.1],[-39.4,-21.4,9.3],[-40.1,-21.5,12.9],[-38.3,-23.4,15.7],[-36.9,-23.6,18.8],[-34.9,-23.4,21.7],[-33.6,-24.2,24.7],[-31.8,-21.4,27.4],[-29.1,-21.2,29.6],[-27.7,-20.1,32.4],[-28.1,-20.2,36.4],[-27.4,-20.5,39.8],[-25.4,-19.9,42.6]]},"seqI":"ATCAATATCCACCTGCAGATACTACCAAAAGTGTATTTGGAAACTGCTCCATCAAAAGGCATGTTCAGCTGGAATCCAGCTGAACATGCCTTTTGATGGAGCAGTTTCCAAATACACTTTTGGTAGTATCTGCAGGTGGATATTGAT","seqJ":"ATCAATATCCACCTGCAGATACTACCAAAAGTGTATTTGGAAACTGCTCCATCAAAAGGCATGTTCAGCTGGATTCCAGCTGAACATGCCTTTTGATGGAGCAGTTTCCAAATACACTTTTGGTAGTATCTGCAGGTGGATATTGAT","R":42.0,"pitch":25.7};
+const OT = (en, th) => ({en, th});
+const HCOL = {H3:'#5b7be0', H4:'#46a758', H2A:'#e9c46a', H2B:'#e76f51', H1:'#c77dff'};
+const OSTEPS = [
+  {t:OT('DNA double helix', 'เกลียวคู่ DNA'), b:OT('About 2 nm wide. A human cell holds about 2 m of DNA, yet its nucleus is only a few micrometres across. To fit, and to be shared out correctly when the cell divides, DNA is packed in several levels. This stretch is the DNA at the middle of the nucleosome in the next step.', 'กว้างประมาณ 2 nm เซลล์มนุษย์หนึ่งเซลล์มี DNA ยาวรวมประมาณ 2 เมตร แต่นิวเคลียสกว้างเพียงไม่กี่ไมโครเมตร DNA จึงถูกอัดเป็นหลายระดับ ทั้งเพื่อให้บรรจุลงได้และเพื่อให้แบ่งไปยังเซลล์ลูกได้ถูกต้องเมื่อเซลล์แบ่งตัว DNA ช่วงนี้คือส่วนกลางของนิวคลีโอโซมในขั้นถัดไป'), w:'2 nm'},
+  {t:OT('Nucleosome', 'นิวคลีโอโซม'), b:OT('147 base pairs of DNA wrap about 1.7 turns around a core of eight histones: two each of H2A, H2B, H3 and H4. The core particle is about 11 nm across. Histones are rich in positively charged lysine and arginine, which hold the negatively charged DNA backbone. Their tails stick out and carry chemical marks that help switch genes on and off. Linker histone H1 sits where the DNA enters and leaves; it is not in this crystal structure, so it is drawn as a simple shape.', 'DNA 147 คู่เบสพันรอบแกนโปรตีนฮิสโตนแปดหน่วยประมาณ 1.7 รอบ แกนนี้ประกอบด้วย H2A, H2B, H3 และ H4 อย่างละสองหน่วย อนุภาคแกนกว้างประมาณ 11 nm ฮิสโตนมีกรดอะมิโนไลซีนและอาร์จินีนซึ่งมีประจุบวกมาก จึงยึดสายแกน DNA ซึ่งมีประจุลบไว้ได้ หางของฮิสโตนยื่นออกมาและมีหมู่เคมีติดอยู่ ซึ่งช่วยเปิดปิดการทำงานของยีน ฮิสโตนเชื่อม H1 อยู่ตรงที่ DNA เข้าและออก แต่ไม่มีในโครงสร้างผลึกนี้ จึงวาดเป็นรูปทรงอย่างง่าย'), w:'11 nm'},
+  {t:OT('10 nm fibre: beads on a string', 'เส้นใย 10 nm: ลูกปัดบนเส้นด้าย'), b:OT('Nucleosomes repeat along the DNA about every 200 base pairs, joined by linker DNA that ranges from a few to about 80 base pairs. Under the electron microscope this looks like beads on a string about 10 to 11 nm wide (Olins & Olins, 1974). Here each linker is 40 bp of straight DNA, and each nucleosome sits where its neighbour\'s linker leads, using the real entry and exit directions of the DNA.', 'นิวคลีโอโซมเรียงซ้ำไปตาม DNA ทุก ๆ ประมาณ 200 คู่เบส โดยมี DNA เชื่อม (linker DNA) ยาวตั้งแต่ไม่กี่คู่เบสถึงประมาณ 80 คู่เบสคั่นอยู่ เมื่อดูด้วยกล้องจุลทรรศน์อิเล็กตรอนจะเห็นเป็นลูกปัดบนเส้นด้ายกว้างประมาณ 10–11 nm (Olins & Olins, 1974) ในแบบจำลองนี้ DNA เชื่อมแต่ละช่วงเป็นเส้นตรงยาว 40 คู่เบส และนิวคลีโอโซมแต่ละตัววางตามทิศที่ DNA เข้าและออกจริง'), w:'11 nm'},
+  {t:OT('30 nm fibre (textbook model)', 'เส้นใย 30 nm (แบบจำลองในตำรา)'), b:OT('In the test tube, strings of nucleosomes with H1 and magnesium ions fold into a fibre about 30 nm wide. This solenoid model has about six nucleosomes per turn (Finch & Klug, 1976); other studies favour a zigzag of two stacks (Schalch et al., 2005; Song et al., 2014). Update: imaging of chromatin inside cells and in whole chromosomes mostly finds an irregular 10 nm chain packed at different densities, not regular 30 nm fibres (Maeshima et al., 2010; Nishino et al., 2012; Ou et al., 2017).', 'ในหลอดทดลอง สายนิวคลีโอโซมที่มี H1 และไอออนแมกนีเซียมจะพับตัวเป็นเส้นใยกว้างประมาณ 30 nm แบบจำลองโซลีนอยด์นี้มีนิวคลีโอโซมประมาณหกตัวต่อหนึ่งรอบ (Finch & Klug, 1976) งานวิจัยอื่นเสนอรูปแบบซิกแซกที่ซ้อนเป็นสองแถว (Schalch et al., 2005; Song et al., 2014) ข้อมูลใหม่: การถ่ายภาพโครมาทินในเซลล์และในโครโมโซมทั้งแท่งพบเป็นส่วนใหญ่ว่าเป็นสาย 10 nm ที่ขดอย่างไม่เป็นระเบียบและอัดแน่นไม่เท่ากัน ไม่ใช่เส้นใย 30 nm ที่เป็นระเบียบ (Maeshima et al., 2010; Nishino et al., 2012; Ou et al., 2017)'), w:'30 nm'},
+  {t:OT('Loops', 'ห่วงโครมาทิน'), b:OT('The chromatin fibre forms loops tens to hundreds of kilobase pairs long. Between divisions, the ring-shaped protein cohesin pulls out loops that fold the genome into domains (TADs) and bring genes close to their switches (Dixon et al., 2012; Rao et al., 2014). Before division, condensin makes arrays of loops around a central axis, the radial loop model (Paulson & Laemmli, 1977; Marsden & Laemmli, 1979). In dividing chicken cells, loops of about 80 kb sit inside larger loops of about 400 kb that wind around a spiral staircase of condensin (Gibcus et al., 2018). The fibre is drawn here as a 30 nm tube.', 'เส้นใยโครมาทินขดเป็นห่วงยาวหลายสิบถึงหลายร้อยกิโลคู่เบส ในช่วงที่เซลล์ไม่ได้แบ่งตัว โปรตีนรูปวงแหวนชื่อโคฮีซินดึงสายออกเป็นห่วง ทำให้จีโนมพับเป็นโดเมน (TAD) และนำยีนเข้าใกล้ลำดับที่ควบคุมยีน (Dixon et al., 2012; Rao et al., 2014) ก่อนเซลล์แบ่งตัว คอนเดนซินสร้างห่วงเรียงรอบแกนกลาง เรียกว่าแบบจำลองห่วงรัศมี (Paulson & Laemmli, 1977; Marsden & Laemmli, 1979) ในเซลล์ไก่ที่กำลังแบ่งตัว ห่วงขนาดประมาณ 80 kb ซ้อนอยู่ในห่วงใหญ่ขนาดประมาณ 400 kb ซึ่งวนรอบแกนคอนเดนซินที่เป็นเกลียวคล้ายบันไดวน (Gibcus et al., 2018) ในภาพนี้วาดเส้นใยเป็นท่อขนาด 30 nm'), w:'300 nm'},
+  {t:OT('Mitotic chromosome', 'โครโมโซมระยะไมโทซิส'), b:OT('By metaphase each chromosome is two sister chromatids, identical copies made during S phase, held together at the centromere by cohesin. Kinetochores on the centromere attach to spindle microtubules. Each chromatid is about 0.7 µm wide. Overall, the 2 m of DNA in a human cell ends up in chromosomes about 10,000 times shorter than the stretched-out DNA (Maeshima & Eltsov, 2008). A short chromosome is drawn here.', 'เมื่อถึงระยะเมทาเฟส โครโมโซมแต่ละแท่งประกอบด้วยโครมาทิดพี่น้องสองแท่ง ซึ่งเป็นสำเนาที่เหมือนกันจากระยะ S และยึดกันไว้ที่เซนโทรเมียร์ด้วยโคฮีซิน ไคนีโทคอร์บนเซนโทรเมียร์เป็นจุดที่ไมโครทิวบูลของเส้นใยสปินเดิลมาจับ โครมาทิดแต่ละแท่งกว้างประมาณ 0.7 µm โดยรวมแล้ว DNA ยาว 2 เมตรในเซลล์มนุษย์ถูกอัดเป็นโครโมโซมที่สั้นกว่า DNA ที่ยืดตรงประมาณ 10,000 เท่า (Maeshima & Eltsov, 2008) ภาพนี้วาดโครโมโซมแท่งสั้น'), w:'1.4 µm'}
+];
+const OLAB = {
+  bb:OT('Sugar–phosphate backbone', 'สายแกนน้ำตาล–ฟอสเฟต'), bp:OT('Base pair', 'คู่เบส'),
+  H3:OT('Histone H3', 'ฮิสโตน H3'), H4:OT('Histone H4', 'ฮิสโตน H4'), H2A:OT('Histone H2A', 'ฮิสโตน H2A'), H2B:OT('Histone H2B', 'ฮิสโตน H2B'),
+  ndna:OT('DNA, 147 bp', 'DNA 147 คู่เบส'), link:OT('Linker DNA', 'DNA เชื่อม'), h1:OT('H1 (simple shape)', 'H1 (รูปทรงอย่างง่าย)'), tail:OT('Histone tail', 'หางฮิสโตน'),
+  nuc:OT('Nucleosome', 'นิวคลีโอโซม'), link40:OT('Linker DNA, 40 bp', 'DNA เชื่อม 40 คู่เบส'), fib:OT('30 nm fibre', 'เส้นใย 30 nm'),
+  loop:OT('Loop', 'ห่วง'), axis:OT('Protein axis (condensin)', 'แกนโปรตีน (คอนเดนซิน)'), fibre:OT('Chromatin fibre', 'เส้นใยโครมาทิน'),
+  chrom:OT('Sister chromatid', 'โครมาทิดพี่น้อง'), cen:OT('Centromere', 'เซนโทรเมียร์'), kin:OT('Kinetochore', 'ไคนีโทคอร์'), tel:OT('Telomere', 'เทโลเมียร์'), coh:OT('Cohesin', 'โคฮีซิน')
+};
+const OCARD = {
+  bb:[OT('Sugar–phosphate backbone', 'สายแกนน้ำตาล–ฟอสเฟต'), OT('The two strands wind around each other in a right-handed helix, about 10 base pairs per turn.', 'สองสายพันกันเป็นเกลียวเวียนขวา ประมาณ 10 คู่เบสต่อรอบ'), '#dfe6ec'],
+  bp:[OT('Base pair', 'คู่เบส'), OT('A·T pairs make two hydrogen bonds and G·C pairs three. Stacked pairs are 0.34 nm apart. Colours: A red, T yellow, G green, C blue.', 'คู่ A·T สร้างพันธะไฮโดรเจน 2 พันธะ คู่ G·C สร้าง 3 พันธะ คู่เบสซ้อนกันห่าง 0.34 nm สี: A แดง T เหลือง G เขียว C น้ำเงิน'), '#e4572e'],
+  H3:[OT('Histone H3', 'ฮิสโตน H3'), OT('Two copies sit at the centre of the octamer, paired with H4. Its long N-terminal tail is a hotspot for marks such as acetylation and methylation of lysines.', 'มีสองหน่วยอยู่กลางออกตาเมอร์ จับคู่กับ H4 หางด้านปลาย N ที่ยาวเป็นจุดที่มีการเติมหมู่เคมีบ่อย เช่น การเติมหมู่แอซิทิลและหมู่เมทิลที่ไลซีน'), HCOL.H3],
+  H4:[OT('Histone H4', 'ฮิสโตน H4'), OT('Forms the central (H3–H4)₂ tetramer with H3. Acetylation of lysine 16 in its tail loosens contacts between neighbouring nucleosomes.', 'รวมกับ H3 เป็นเททระเมอร์ (H3–H4)₂ ที่อยู่ตรงกลาง การเติมหมู่แอซิทิลที่ไลซีนตำแหน่ง 16 บนหางทำให้นิวคลีโอโซมข้างเคียงจับกันหลวมขึ้น'), HCOL.H4],
+  H2A:[OT('Histone H2A', 'ฮิสโตน H2A'), OT('Pairs with H2B. Two H2A–H2B dimers sit on either side of the (H3–H4)₂ tetramer. Variants such as H2A.Z and H2A.X take its place at some sites.', 'จับคู่กับ H2B ไดเมอร์ H2A–H2B สองชุดวางอยู่สองข้างของเททระเมอร์ (H3–H4)₂ ในบางตำแหน่งมีรูปแบบอื่น เช่น H2A.Z และ H2A.X มาแทน'), HCOL.H2A],
+  H2B:[OT('Histone H2B', 'ฮิสโตน H2B'), OT('Pairs with H2A in the two outer dimers of the octamer.', 'จับคู่กับ H2A เป็นไดเมอร์สองชุดที่อยู่ด้านนอกของออกตาเมอร์'), HCOL.H2B],
+  ndna:[OT('Nucleosomal DNA', 'DNA ในนิวคลีโอโซม'), OT('147 bp wrapped in a left-handed superhelix of radius about 4.2 nm (measured from PDB 1KX5). Bending DNA this tightly is possible because the histones touch its backbone at many points.', 'DNA 147 คู่เบสพันเป็นเกลียวใหญ่เวียนซ้ายรัศมีประมาณ 4.2 nm (วัดจาก PDB 1KX5) DNA โค้งได้มากขนาดนี้เพราะฮิสโตนสัมผัสกับสายแกนของ DNA หลายตำแหน่ง'), '#dfe6ec'],
+  link:[OT('Linker DNA', 'DNA เชื่อม'), OT('DNA between nucleosomes. Its length varies from a few to about 80 bp between cell types and species, which changes how chromatin folds.', 'DNA ช่วงระหว่างนิวคลีโอโซม ความยาวต่างกันตั้งแต่ไม่กี่คู่เบสถึงประมาณ 80 คู่เบสตามชนิดเซลล์และชนิดสิ่งมีชีวิต ซึ่งมีผลต่อการพับตัวของโครมาทิน'), '#dfe6ec'],
+  h1:[OT('Linker histone H1', 'ฮิสโตนเชื่อม H1'), OT('Binds near the dyad, where DNA enters and leaves the nucleosome, and helps strings of nucleosomes compact. It is not in the crystal structure used here, so it is drawn as a simple shape.', 'จับบริเวณแกนสมมาตร (dyad) ที่ DNA เข้าและออกจากนิวคลีโอโซม และช่วยให้สายนิวคลีโอโซมอัดตัว ไม่มีในโครงสร้างผลึกที่ใช้ จึงวาดเป็นรูปทรงอย่างง่าย'), HCOL.H1],
+  nuc:[OT('Nucleosome', 'นิวคลีโอโซม'), OT('A histone octamer with 147 bp of DNA wrapped around it: the repeating unit of chromatin. Each one here is the real 1KX5 structure.', 'ออกตาเมอร์ของฮิสโตนที่มี DNA 147 คู่เบสพันอยู่ เป็นหน่วยซ้ำของโครมาทิน นิวคลีโอโซมทุกตัวในภาพใช้โครงสร้างจริง 1KX5'), HCOL.H3],
+  loop:[OT('Chromatin loop', 'ห่วงโครมาทิน'), OT('A loop of chromatin fibre held at its base by protein complexes: cohesin between divisions, condensin in mitosis.', 'ห่วงของเส้นใยโครมาทินที่มีโปรตีนยึดไว้ที่โคนห่วง ได้แก่ โคฮีซินในช่วงที่เซลล์ไม่แบ่งตัว และคอนเดนซินในระยะไมโทซิส'), '#b8a5ec'],
+  axis:[OT('Protein axis (condensin)', 'แกนโปรตีน (คอนเดนซิน)'), OT('Condensin complexes gather at the bases of the loops and form the central axis of each chromatid in mitosis.', 'คอนเดนซินรวมตัวที่โคนห่วง และเป็นแกนกลางของโครมาทิดแต่ละแท่งในระยะไมโทซิส'), '#ffd166'],
+  chrom:[OT('Sister chromatid', 'โครมาทิดพี่น้อง'), OT('One of two identical copies of the chromosome made during S phase. Each goes to a different daughter cell when cohesin is cut at anaphase.', 'หนึ่งในสองสำเนาที่เหมือนกันของโครโมโซมซึ่งสร้างในระยะ S แต่ละแท่งจะแยกไปยังเซลล์ลูกคนละเซลล์เมื่อโคฮีซินถูกตัดในระยะแอนาเฟส'), '#b8a5ec'],
+  kin:[OT('Kinetochore', 'ไคนีโทคอร์'), OT('A large protein structure built on centromeric DNA. Spindle microtubules attach here and pull the sister chromatids apart.', 'โครงสร้างโปรตีนขนาดใหญ่ที่สร้างบน DNA บริเวณเซนโทรเมียร์ ไมโครทิวบูลของเส้นใยสปินเดิลมาจับที่นี่และดึงโครมาทิดพี่น้องแยกจากกัน'), '#e63946'],
+  coh:[OT('Cohesin', 'โคฮีซิน'), OT('A ring-shaped complex that holds sister chromatids together. Most is removed from the arms in prophase; the rest, at the centromere, is cut at anaphase.', 'โปรตีนรูปวงแหวนที่ยึดโครมาทิดพี่น้องไว้ด้วยกัน ส่วนใหญ่ถูกปลดออกจากแขนโครโมโซมในระยะโพรเฟส ที่เหลืออยู่ตรงเซนโทรเมียร์จะถูกตัดในระยะแอนาเฟส'), '#ffd166']
+};
+
+const ORG = {ok:undefined, lv:[], tau:0, playing:false, target:null, hold:0, dirty:true, labs:[], sel:null, zoom:1};
+const v3a = a => new THREE.Vector3(a[0], a[1], a[2]);
+function ocolored(g, fn) {
+  const n = g.attributes.position.count, a = new Float32Array(n * 3), c = new THREE.Color();
+  for (let i = 0; i < n; i++) { fn(i, c); a[3 * i] = c.r; a[3 * i + 1] = c.g; a[3 * i + 2] = c.b; }
+  g.setAttribute('color', new THREE.BufferAttribute(a, 3));
+  if (!g.attributes.normal) g.computeVertexNormals();
+  if (!g.index) return g;
+  const out = g.toNonIndexed(); g.dispose(); return out;
+}
+function omerge(list) {
+  let n = 0; list.forEach(g => { n += g.attributes.position.count; });
+  const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), cl = new Float32Array(n * 3);
+  let o = 0;
+  for (const g of list) { pos.set(g.attributes.position.array, o); nor.set(g.attributes.normal.array, o); cl.set(g.attributes.color.array, o); o += g.attributes.position.count * 3; g.dispose(); }
+  const out = new THREE.BufferGeometry();
+  out.setAttribute('position', new THREE.BufferAttribute(pos, 3)); out.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); out.setAttribute('color', new THREE.BufferAttribute(cl, 3));
+  out.computeBoundingSphere(); return out;
+}
+const solidColor = hex => (i, c) => c.set(hex);
+function onets(Fd, n, lo, h) {
+  const [nx, ny, nz] = n, sy = nx, sz = nx * ny;
+  const vid = new Int32Array(nx * ny * nz).fill(-1), pos = [], v = new Float32Array(8);
+  const cor = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0], [0, 0, 1], [1, 0, 1], [0, 1, 1], [1, 1, 1]];
+  const off = cor.map(o => o[0] + o[1] * sy + o[2] * sz);
+  const edges = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];
+  for (let k = 0; k < nz - 1; k++) for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
+    const base = i + j * sy + k * sz; let neg = 0;
+    for (let c = 0; c < 8; c++) { v[c] = Fd[base + off[c]]; if (v[c] < 0) neg++; }
+    if (neg === 0 || neg === 8) continue;
+    let ax = 0, ay = 0, az = 0, cnt = 0;
+    for (const [a, b] of edges) {
+      if ((v[a] < 0) === (v[b] < 0)) continue;
+      const t = v[a] / (v[a] - v[b]), A = cor[a], B = cor[b];
+      ax += A[0] + (B[0] - A[0]) * t; ay += A[1] + (B[1] - A[1]) * t; az += A[2] + (B[2] - A[2]) * t; cnt++;
+    }
+    vid[base] = pos.length / 3;
+    pos.push(lo[0] + (i + ax / cnt) * h, lo[1] + (j + ay / cnt) * h, lo[2] + (k + az / cnt) * h);
+  }
+  const ix = [];
+  const quad = (a, b, c, d, flip) => { if (a < 0 || b < 0 || c < 0 || d < 0) return; if (flip) ix.push(a, d, c, a, c, b); else ix.push(a, b, c, a, c, d); };
+  for (let k = 1; k < nz - 1; k++) for (let j = 1; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) { const p = i + j * sy + k * sz, f0 = Fd[p] < 0; if (f0 !== (Fd[p + 1] < 0)) quad(vid[p - sy - sz], vid[p - sz], vid[p], vid[p - sy], !f0); }
+  for (let k = 1; k < nz - 1; k++) for (let j = 0; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) { const p = i + j * sy + k * sz, f0 = Fd[p] < 0; if (f0 !== (Fd[p + sy] < 0)) quad(vid[p - 1 - sz], vid[p - 1], vid[p], vid[p - sz], !f0); }
+  for (let k = 0; k < nz - 1; k++) for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) { const p = i + j * sy + k * sz, f0 = Fd[p] < 0; if (f0 !== (Fd[p + sz] < 0)) quad(vid[p - 1 - sy], vid[p - sy], vid[p], vid[p - 1], !f0); }
+  const nv = pos.length / 3, P = new Float32Array(pos), S = new Float32Array(nv * 3), Cn = new Float32Array(nv);
+  for (let it = 0; it < 2; it++) {
+    S.fill(0); Cn.fill(0);
+    for (let t = 0; t < ix.length; t += 3) for (let e = 0; e < 3; e++) { const a = ix[t + e], b = ix[t + (e + 1) % 3]; S[3 * a] += P[3 * b]; S[3 * a + 1] += P[3 * b + 1]; S[3 * a + 2] += P[3 * b + 2]; Cn[a]++; }
+    for (let i = 0; i < nv; i++) if (Cn[i]) for (let c = 0; c < 3; c++) P[3 * i + c] += .5 * (S[3 * i + c] / Cn[i] - P[3 * i + c]);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(P, 3));
+  g.setIndex(nv > 65535 ? new THREE.Uint32BufferAttribute(ix, 1) : new THREE.Uint16BufferAttribute(ix, 1));
+  g.computeVertexNormals(); return g;
+}
+// smooth surface around a set of points (histone Cα atoms): soft union of spheres
+function blobSurface(pts, r, k, h) {
+  const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9], m = r + 4 * k + 2 * h;
+  pts.forEach(p => { for (let a = 0; a < 3; a++) { lo[a] = Math.min(lo[a], p[a] - m); hi[a] = Math.max(hi[a], p[a] + m); } });
+  const n = [0, 1, 2].map(a => Math.ceil((hi[a] - lo[a]) / h) + 1), [nx, ny, nz] = n, S = new Float32Array(nx * ny * nz), reach = r + 4 * k;
+  for (const p of pts) {
+    const i0 = Math.max(0, Math.floor((p[0] - reach - lo[0]) / h)), i1 = Math.min(nx - 1, Math.ceil((p[0] + reach - lo[0]) / h));
+    const j0 = Math.max(0, Math.floor((p[1] - reach - lo[1]) / h)), j1 = Math.min(ny - 1, Math.ceil((p[1] + reach - lo[1]) / h));
+    const k0 = Math.max(0, Math.floor((p[2] - reach - lo[2]) / h)), k1 = Math.min(nz - 1, Math.ceil((p[2] + reach - lo[2]) / h));
+    for (let kk = k0; kk <= k1; kk++) for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+      const dx = lo[0] + i * h - p[0], dy = lo[1] + j * h - p[1], dz = lo[2] + kk * h - p[2], d = Math.sqrt(dx * dx + dy * dy + dz * dz) - r;
+      if (d < 4 * k) S[i + nx * (j + ny * kk)] += Math.exp(-d / k);
+    }
+  }
+  const F = new Float32Array(S.length);
+  for (let i = 0; i < S.length; i++) F[i] = S[i] > 1e-12 ? -k * Math.log(S[i]) : 50;
+  return onets(F, n, lo, h);
+}
+// coarse double-stranded DNA: backbone tubes through P atoms, base sticks (C1' to the pairing edge) coloured by base
+const OCOL = {A:'#e4572e', T:'#f2b134', G:'#2a9d5c', C:'#3f7fd9'}, OBB = '#dfe6ec';
+function odna(strands, opt) {
+  const parts = [], rad = opt.rad || 6;
+  for (const S of strands) {
+    const n = S.P.length;
+    if (n > 1) {
+      const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(S.P, false, 'centripetal'), (n - 1) * (opt.seg || 3), opt.bb || 1.2, rad, false);
+      parts.push(ocolored(g, solidColor(OBB)));
+    }
+    if (opt.rungs !== false) for (let i = 0; i < n; i++) {
+      const hex = OCOL[S.b[i]] || '#cccccc';
+      parts.push(ocolored(G.cyl.clone().applyMatrix4(stickM(S.C1[i], S.T[i], opt.rung || 1.0)), solidColor(hex)));
+      if (opt.link) parts.push(ocolored(G.cyl.clone().applyMatrix4(stickM(S.P[i], S.C1[i], .55)), solidColor(OBB)));
+      if (opt.balls) parts.push(ocolored(G.sph.clone().applyMatrix4(ballM(S.P[i], 1.5)), solidColor('#ff9a3c')));
+    }
+  }
+  return omerge(parts);
+}
+// B-DNA template positions in a base-pair frame (from the verified 3DNA A·T pair): local (x, y = helix axis, z)
+const BT1 = {P:[-0.356, 1.83, -9.218], C1:[1.913, -0.002, -5.344], T:[0.158, -0.002, -0.514]}, BT2 = {P:[-0.356, -1.866, 9.218], C1:[1.913, -0.034, 5.344], T:[-0.226, 0.105, 2.339]};
+const OCOMP = {A:'T', T:'A', G:'C', C:'G'};
+function bdnaFrames(frames, seq) {   // frames: [{o, t, n}] -> strands for odna
+  const s1 = {P:[], C1:[], T:[], b:''}, s2 = {P:[], C1:[], T:[], b:''};
+  const at = (f, L) => { const b = new THREE.Vector3().crossVectors(f.n, f.t); return f.o.clone().addScaledVector(b, L[0]).addScaledVector(f.t, L[1]).addScaledVector(f.n, -L[2]); };
+  frames.forEach((f, i) => {
+    const ch = seq[i % seq.length];
+    for (const k of ['P', 'C1', 'T']) { s1[k].push(at(f, BT1[k])); s2[k].push(at(f, BT2[k])); }
+    s1.b += ch; s2.b += OCOMP[ch];
+  });
+  s2.P.reverse(); s2.C1.reverse(); s2.T.reverse(); s2.b = [...s2.b].reverse().join('');
+  return [s1, s2];
+}
+function straightFrames(o, t, n, k0, k1) {  // base-pair frames along a straight line, +36° per bp (right-handed)
+  const out = [], tt = t.clone().normalize(), q = new THREE.Quaternion();
+  for (let k = k0; k <= k1; k++) { q.setFromAxisAngle(tt, 36 * DEG * k); out.push({o:o.clone().addScaledVector(tt, 3.38 * k), t:tt.clone(), n:n.clone().applyQuaternion(q)}); }
+  return out;
+}
+
+function buildOrg() {
+  const root = new THREE.Group(); root.matrixAutoUpdate = false; ORG.scene.add(root); ORG.root = root;
+  // ---------- nucleosome data ----------
+  const SI = {P:NUC.I.P.map(v3a), C1:NUC.I.C1.map(v3a), T:NUC.I.T.map(v3a), b:NUC.seqI};
+  const SJ = {P:NUC.J.P.map(v3a), C1:NUC.J.C1.map(v3a), T:NUC.J.T.map(v3a), b:NUC.seqJ};
+  const N = SI.P.length;
+  const cen = i => SI.C1[i].clone().add(SJ.C1[N - 1 - i]).multiplyScalar(.5);
+  const frameAt = i => { const t = cen(Math.min(N - 1, i + 2)).sub(cen(Math.max(0, i - 2))).normalize(); const o = cen(i), n = SI.C1[i].clone().sub(o); n.addScaledVector(t, -n.dot(t)).normalize(); return {o, t, n}; };
+  const fM = f => new THREE.Matrix4().makeBasis(f.n, f.t, new THREE.Vector3().crossVectors(f.n, f.t)).setPosition(f.o);
+  const F0 = frameAt(0), F1 = frameAt(N - 1), Fd = frameAt(73), M0 = fM(F0), M1 = fM(F1), M0i = M0.clone().invert();
+  const HT = NUC.type, chains = Object.keys(NUC.ca);
+  const mkMat = (opt) => { const m = new THREE.MeshStandardMaterial(Object.assign({roughness:.55, metalness:.02}, opt)); m.userData.base = opt.opacity == null ? 1 : opt.opacity; return m; };
+  const vcMat = () => mkMat({vertexColors:true});
+  // ---------- histone geometry at two levels of detail ----------
+  const hist = (h, r) => { const g = {}; for (const c of chains) g[c] = blobSurface(NUC.ca[c], r, 1.6, h); return g; };
+  const HG1 = hist(2.3, 3.4), HG2 = hist(3.4, 3.6);
+  const H1POS = new THREE.Vector3(0, 0, 60);
+  // nucleosome unit for instancing (levels 2 and 3): histones + DNA, merged with vertex colours
+  const unitGeo = (lod) => {
+    const parts = [];
+    for (const c of chains) { const g = (lod ? HG2 : HG1)[c].clone(); parts.push(ocolored(g, solidColor(HCOL[HT[c]]))); }
+    if (lod === 2) {
+      const pts = []; for (let i = 0; i < N; i += 2) pts.push(cen(i));
+      parts.push(ocolored(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 140, 10, 10, false), solidColor('#a9b8c6')));
+    } else parts.push(odna([SI, SJ], {bb:1.3, rung:1.0, seg:2, rad:5}));
+    const h1 = new THREE.SphereGeometry(13, 16, 12); h1.applyMatrix4(new THREE.Matrix4().makeScale(1, .8, .8).setPosition(H1POS)); parts.push(ocolored(h1, solidColor(HCOL.H1)));
+    return omerge(parts);
+  };
+  const mkLevel = (k) => { const g = new THREE.Group(); g.matrixAutoUpdate = false; root.add(g); const L = {k, group:g, mats:[], labels:[], pick:[]}; ORG.lv[k] = L; return L; };
+  const addMesh = (L, geo, mat, pick) => { const m = new THREE.Mesh(geo, mat); if (pick) m.userData.pick = pick; L.group.add(m); if (!L.mats.includes(mat)) L.mats.push(mat); return m; };
+
+  // ---------- level 1: one nucleosome (world frame = nucleosome frame) ----------
+  const L1 = mkLevel(1);
+  const hm = {}; for (const t of ['H3', 'H4', 'H2A', 'H2B']) hm[t] = mkMat({color:HCOL[t]});
+  for (const c of chains) addMesh(L1, HG1[c], hm[HT[c]], () => HT[c]);
+  const dnaMat = vcMat();
+  addMesh(L1, odna([SI, SJ], {bb:1.4, rung:1.0, link:true, balls:true, seg:3, rad:6}), dnaMat, () => 'ndna');
+  const seqL = 'GATCCTAGCATGCATTGCAAGTCG';
+  const stub = (F, dir, n) => bdnaFrames(straightFrames(F.o, F.t.clone().multiplyScalar(dir), F.n, 1, n), seqL);
+  const linkMat = vcMat();
+  addMesh(L1, odna([...stub(F0, -1, 22), ...stub(F1, 1, 22)], {bb:1.4, rung:1.0, link:true, balls:true, rad:6}), linkMat, () => 'link');
+  const h1g = new THREE.SphereGeometry(13, 24, 18); h1g.applyMatrix4(new THREE.Matrix4().makeScale(1, .8, .8));
+  const h1m = addMesh(L1, h1g, mkMat({color:HCOL.H1}), () => 'h1'); h1m.position.copy(H1POS);
+  L1.group.matrix.identity();
+  const outward = (c, k) => { const a = NUC.ca[c], s = new THREE.Vector3(); a.forEach(p => s.add(v3a(p))); s.multiplyScalar(1 / a.length); return s.multiplyScalar(k); };
+  L1.labels = [['H3', outward('A', 1.1), [1, 1]], ['H4', outward('B', 1.1), [-1, 1]], ['H2A', outward('C', 1.15), [-1, -1]], ['H2B', outward('D', 1.15), [1, -1]],
+    ['ndna', cen(40).multiplyScalar(1.05), [-1, 0]], ['link', F1.o.clone().addScaledVector(F1.t, 3.38 * 16), [1, .5]], ['h1', H1POS.clone().add(new THREE.Vector3(0, 0, 10)), [0, 1]], ['tail', v3a(NUC.ca.A[0]), [1, -.4]]];
+
+  // ---------- level 0: straight B-DNA at the nucleosome dyad ----------
+  const L0 = mkLevel(0);
+  const hx = bdnaFrames(straightFrames(Fd.o, Fd.t, Fd.n, -11, 12), 'ATGCGCATTAGCCGATACGTTAGC');
+  const hxMat = vcMat();
+  addMesh(L0, odna(hx, {bb:1.5, rung:1.1, link:true, balls:true, seg:4, rad:8}), hxMat, () => 'bb');
+  L0.group.matrix.identity();
+  L0.labels = [['bb', hx[0].P[4].clone(), [0, 1]], ['bp', hx[0].C1[15].clone().lerp(hx[0].T[15], .9), [0, -1]]];
+
+  // ---------- level 2: beads on a string (real entry/exit geometry, 40 bp straight linkers) ----------
+  const L2 = mkLevel(2), LK = 40, NN = 8, anchor = 3;
+  const Ns = [new THREE.Matrix4()];
+  const links2 = [];
+  for (let i = 0; i < NN - 1; i++) {
+    const E = Ns[i].clone().multiply(M1), t = new THREE.Vector3().setFromMatrixColumn(E, 1).normalize(), n = new THREE.Vector3().setFromMatrixColumn(E, 0).normalize(), o = new THREE.Vector3().setFromMatrixPosition(E);
+    const fr = straightFrames(o, t, n, 1, LK + 1);
+    links2.push(fr.slice(0, LK));
+    const f = fr[LK]; Ns.push(fM(f).multiply(M0i));
+  }
+  const W2 = Ns[anchor].clone().invert();
+  const u2 = unitGeo(1), m2 = vcMat();
+  const inst2 = new THREE.InstancedMesh(u2, m2, NN); Ns.forEach((Mx, i) => inst2.setMatrixAt(i, Mx)); inst2.frustumCulled = false; inst2.userData.pick = () => 'nuc'; L2.group.add(inst2); L2.mats.push(m2);
+  const lk2 = []; links2.forEach(fr => lk2.push(...bdnaFrames(fr, seqL)));
+  { const F0w = {o:F0.o.clone().applyMatrix4(Ns[0]), t:F0.t.clone().transformDirection(Ns[0]), n:F0.n.clone().transformDirection(Ns[0])}, F1w = {o:F1.o.clone().applyMatrix4(Ns[NN - 1]), t:F1.t.clone().transformDirection(Ns[NN - 1]), n:F1.n.clone().transformDirection(Ns[NN - 1])};
+    lk2.push(...stub(F0w, -1, 30), ...stub(F1w, 1, 30)); }
+  const lm2 = vcMat(); addMesh(L2, odna(lk2, {bb:1.4, rung:1.0, rad:5}), lm2, () => 'link');
+  L2.group.matrix.copy(W2);
+  const c2 = new THREE.Vector3(); Ns.forEach(Mx => c2.add(new THREE.Vector3().setFromMatrixPosition(Mx))); c2.multiplyScalar(1 / NN);
+  L2.labels = [['nuc', new THREE.Vector3().setFromMatrixPosition(Ns[anchor + 2]), [0, 1]], ['link40', links2[anchor + 1][20].o.clone(), [0, -1]]];
+  L2.center = c2; L2.R = 0; Ns.forEach(Mx => { L2.R = Math.max(L2.R, new THREE.Vector3().setFromMatrixPosition(Mx).distanceTo(c2) + 70); });
+  L2.axis = (() => { const a = new THREE.Vector3().setFromMatrixPosition(Ns[NN - 1]).sub(new THREE.Vector3().setFromMatrixPosition(Ns[0])); return a.normalize(); })();
+
+  // ---------- level 3: 30 nm solenoid (textbook), 6 nucleosomes per turn, 11 nm pitch ----------
+  const L3 = mkLevel(3), NS = 24, Rc = 92, pitch = 110, b3 = 12;
+  const Ss = [];
+  for (let j = 0; j < NS; j++) {
+    const ph = j * 60 * DEG, y = (j - (NS - 1) / 2) * pitch / 6;
+    const er = new THREE.Vector3(Math.cos(ph), 0, Math.sin(ph)), et = new THREE.Vector3(-Math.sin(ph), pitch / (2 * Math.PI * Rc), Math.cos(ph)).normalize();
+    const zA = er.clone().negate(), yA = et, xA = new THREE.Vector3().crossVectors(yA, zA);
+    Ss.push(new THREE.Matrix4().makeBasis(xA, yA, zA).setPosition(er.multiplyScalar(Rc).setY(y)));
+  }
+  const W3 = Ss[b3].clone().invert();
+  const u3 = unitGeo(2), m3 = vcMat();
+  const inst3 = new THREE.InstancedMesh(u3, m3, NS); Ss.forEach((Mx, i) => inst3.setMatrixAt(i, Mx)); inst3.frustumCulled = false; inst3.userData.pick = () => 'nuc'; L3.group.add(inst3); L3.mats.push(m3);
+  const lkPts = [];
+  for (let j = 0; j < NS - 1; j++) {
+    const a = F1.o.clone().applyMatrix4(Ss[j]), ta = F1.t.clone().transformDirection(Ss[j]), b = F0.o.clone().applyMatrix4(Ss[j + 1]), tb = F0.t.clone().transformDirection(Ss[j + 1]);
+    const c = new THREE.CubicBezierCurve3(a, a.clone().addScaledVector(ta, 40), b.clone().addScaledVector(tb, -40), b);
+    lkPts.push(new THREE.TubeGeometry(c, 24, 10, 8, false));
+  }
+  const lm3 = mkMat({color:'#a9b8c6'});
+  lkPts.forEach(g => addMesh(L3, g, lm3, () => 'link'));
+  L3.group.matrix.copy(W3);
+  L3.center = new THREE.Vector3(0, 0, 0); L3.R = Math.max(Rc + 70, NS * pitch / 12 + 60);
+  L3.labels = [['fib', new THREE.Vector3(Rc + 60, (NS / 2 - 4) * pitch / 6, 0), [1, 1]], ['nuc', new THREE.Vector3().setFromMatrixPosition(Ss[b3 + 4]), [-1, 1]]];
+
+  // ---------- levels 4 and 5: chromosome built from loops of 30 nm fibre (radial loops around a condensin axis) ----------
+  const L4 = mkLevel(4), L5 = mkLevel(5);
+  const yMin = -14000, yMax = 10000, yc = 4000, K = 300, RL = 2900, WZ = 750, FR = 150;
+  const smooth = (e0, e1, x) => { const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+  const axisX = (y, s) => s * (3650 + 1900 * smooth(1500, 13000, Math.abs(y - yc)));
+  const loopPath = s => { const a = 2 * Math.PI * s, c = (1 - Math.cos(a)) / 2; return new THREE.Vector3(RL * c, 260 * Math.sin(a), WZ * Math.sin(a) * (.35 + .65 * c)); };
+  class LoopCurve extends THREE.Curve { getPoint(s, out = new THREE.Vector3()) { return out.copy(loopPath(s)); } }
+  const loopM = [], rnd = (() => { let x = 12345; return () => { x = (x * 16807) % 2147483647; return x / 2147483647; }; })();
+  for (const side of [-1, 1]) for (let k = 0; k < K; k++) {
+    const y = yMin + (k + .5) * (yMax - yMin) / K, th = k * 137.508 * DEG + (side > 0 ? .4 : 0);
+    const taper = (.42 + .58 * smooth(250, 2300, Math.abs(y - yc))) * (.45 + .55 * smooth(0, 2600, Math.min(y - yMin, yMax - y)));
+    const len = taper * (.82 + .18 * rnd());
+    const tilt = (rnd() - .5) * .5;
+    const M = new THREE.Matrix4().makeTranslation(axisX(y, side), y, 0).multiply(new THREE.Matrix4().makeRotationY(th)).multiply(new THREE.Matrix4().makeRotationZ(tilt)).multiply(new THREE.Matrix4().makeScale(len, 1, 1));
+    loopM.push({M, side, k, y, th});
+  }
+  // anchor loop for nesting the 30 nm fibre: a loop on the left chromatid's long arm that points outward (-x)
+  let best = null;
+  for (const L of loopM) { if (L.side > 0 || L.y > -3000 || L.y < -7000) continue; const d = Math.abs(Math.cos(L.th) + 1); if (!best || d < best.d) best = {L, d}; }
+  const AL = best.L, sA = .18;
+  const pA = loopPath(sA).applyMatrix4(AL.M), tA = loopPath(sA + .002).applyMatrix4(AL.M).sub(loopPath(sA - .002).applyMatrix4(AL.M)).normalize();
+  // where the 30 nm fibre axis lies in world space
+  const W3i = W3, A3 = new THREE.Vector3(0, ((b3 - (NS - 1) / 2) * pitch / 6), 0).applyMatrix4(W3i), D3 = new THREE.Vector3(0, 1, 0).transformDirection(W3i);
+  const q45 = new THREE.Quaternion().setFromUnitVectors(tA, D3);
+  const W45 = new THREE.Matrix4().makeTranslation(A3.x, A3.y, A3.z).multiply(new THREE.Matrix4().makeRotationFromQuaternion(q45)).multiply(new THREE.Matrix4().makeTranslation(-pA.x, -pA.y, -pA.z));
+  // detailed loops near the anchor (level 4) with a striped fibre surface
+  const loopGeo = (segs, rad, stripes) => {
+    const g = new THREE.TubeGeometry(new LoopCurve(), segs, FR, rad, true);
+    return ocolored(g, (i, c) => {
+      const ring = Math.floor(i / (rad + 1)), j = i % (rad + 1), u = ring / segs;
+      const v = stripes ? .5 + .5 * Math.sin(2 * Math.PI * (j / rad * 2 + u * 120)) : .5;
+      c.set('#b8a5ec').lerp(new THREE.Color('#6d5bb8'), .55 * v);
+    });
+  };
+  const near = loopM.filter(L => L.side === AL.side && Math.abs(L.k - AL.k) <= 6);
+  const g4 = loopGeo(220, 10, true), m4 = vcMat();
+  const inst4 = new THREE.InstancedMesh(g4, m4, near.length); near.forEach((L, i) => inst4.setMatrixAt(i, L.M)); inst4.frustumCulled = false; inst4.userData.pick = () => 'loop'; L4.group.add(inst4); L4.mats.push(m4);
+  const yA0 = Math.min(...near.map(L => L.y)) - 400, yA1 = Math.max(...near.map(L => L.y)) + 400;
+  const ax4 = []; for (let y = yA0; y <= yA1; y += 200) ax4.push(new THREE.Vector3(axisX(y, AL.side), y, 0));
+  const axm = mkMat({color:'#ffd166'});
+  addMesh(L4, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ax4), 40, 260, 12, false), axm, () => 'axis');
+  const cg = new THREE.SphereGeometry(330, 16, 12);
+  near.forEach(L => { const m = addMesh(L4, cg, axm, () => 'axis'); m.position.set(axisX(L.y, AL.side), L.y, 0); });
+  L4.group.matrix.copy(W45);
+  L4.center = new THREE.Vector3(axisX(AL.y, AL.side), AL.y, 0); L4.R = 3600;
+  L4.labels = [['loop', loopPath(.5).applyMatrix4(near[near.length - 3].M), [-1, 1]], ['axis', new THREE.Vector3(axisX(AL.y + 900, AL.side), AL.y + 900, 0), [1, 1]], ['fibre', pA.clone(), [0, -1]]];
+  // whole chromosome (level 5): all loops instanced, plus kinetochores and cohesin at the centromere
+  const g5 = loopGeo(56, 6, false), m5 = vcMat();
+  const inst5 = new THREE.InstancedMesh(g5, m5, loopM.length); loopM.forEach((L, i) => inst5.setMatrixAt(i, L.M)); inst5.frustumCulled = false; inst5.userData.pick = () => 'chrom'; L5.group.add(inst5); L5.mats.push(m5);
+  const km = mkMat({color:'#e63946'});
+  for (const s of [-1, 1]) { const kg = new THREE.CylinderGeometry(1400, 1400, 420, 32); kg.rotateZ(Math.PI / 2); const m = addMesh(L5, kg, km, () => 'kin'); m.position.set(axisX(yc, s) + s * 2300, yc, 0); }
+  const chm = mkMat({color:'#ffd166'}), chg = new THREE.TorusGeometry(260, 70, 10, 24);
+  for (let i = 0; i < 5; i++) { const m = addMesh(L5, chg, chm, () => 'coh'); m.position.set(0, yc + (i - 2) * 650, (i % 2 ? 1 : -1) * 500); m.rotation.y = Math.PI / 2 * (i % 2); }
+  L5.group.matrix.copy(W45);
+  L5.center = new THREE.Vector3(0, (yMin + yMax) / 2, 0); L5.R = 13800;
+  L5.labels = [['chrom', new THREE.Vector3(axisX(-8000, -1) - 2600, -8000, 0), [-1, 0]], ['chrom', new THREE.Vector3(axisX(-8000, 1) + 2600, -8000, 0), [1, 0]],
+    ['cen', new THREE.Vector3(0, yc + 1600, 0), [0, 1]], ['kin', new THREE.Vector3(axisX(yc, 1) + 2500, yc, 0), [1, .3]], ['tel', new THREE.Vector3(axisX(yMax, -1), yMax - 300, 0), [-1, 1]], ['coh', new THREE.Vector3(0, yc - 1300, 500), [1, -1]]];
+
+  // ---------- views: what each level centres on (world), how far to stand, and which way is up ----------
+  const wpt = (L, p) => p.clone().applyMatrix4(L.group.matrix);
+  const wdir = (L, d) => d.clone().transformDirection(L.group.matrix);
+  const basisQ = (right, up) => { const r = right.clone().normalize(), u = up.clone().addScaledVector(r, -up.dot(r)).normalize(), b = new THREE.Vector3().crossVectors(r, u); return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(r, u, b)).invert(); };
+  const fovK = 1 / Math.tan(19 * DEG);
+  const Y = new THREE.Vector3(0, 1, 0), X = new THREE.Vector3(1, 0, 0), Z = new THREE.Vector3(0, 0, 1);
+  const tilt = (u, b, a) => u.clone().multiplyScalar(Math.cos(a * DEG)).addScaledVector(b, Math.sin(a * DEG));
+  const vQ1 = basisQ(X.clone().negate(), tilt(Z, Y, 22));   // nearly down the superhelix axis, dyad up
+  ORG.views = [
+    {p:Fd.o.clone(), D:44 * fovK, q:vQ1, roll:true},
+    {p:new THREE.Vector3(0, 0, 22), D:138 * fovK, q:vQ1},
+    {p:wpt(L2, L2.center), D:L2.R * fovK * .95, q:basisQ(wdir(L2, L2.axis), Z), roll:true},
+    {p:wpt(L3, L3.center), D:L3.R * fovK * 1.05, q:basisQ(D3, tilt(wdir(L3, X), wdir(L3, Z), 28)), roll:true},
+    {p:wpt(L4, L4.center), D:L4.R * fovK, q:basisQ(wdir(L4, X), tilt(wdir(L4, Y), wdir(L4, Z), -32))},
+    {p:wpt(L5, L5.center), D:L5.R * fovK, q:basisQ(wdir(L5, X), wdir(L5, Y))}
+  ];
+}
+
+/* ---------- org runtime ---------- */
+const QROLL = new THREE.Quaternion();
+function orgView(t) {
+  const V = ORG.views, i = Math.max(0, Math.min(4, Math.floor(t))), f = t <= 0 ? 0 : t >= 5 ? 1 : ease01(t - i);
+  const a = V[i], b = V[Math.min(5, i + 1)], asp = ORG.cam.aspect || 1, por = asp < .9;
+  QROLL.setFromAxisAngle(new THREE.Vector3(0, 0, 1), Math.PI / 2);
+  const qa = por && a.roll ? a.q.clone().premultiply(QROLL) : a.q.clone(), qb = por && b.roll ? b.q.clone().premultiply(QROLL) : b.q;
+  const k = por ? Math.max(1, .8 / asp) : 1;
+  return {p:a.p.clone().lerp(b.p, f), D:k * Math.exp(Math.log(a.D) * (1 - f) + Math.log(b.D) * f), q:qa.slerp(qb, f)};
+}
+function ease01(x) { x = Math.max(0, Math.min(1, x)); return x < .5 ? 2 * x * x : 1 - ((-2 * x + 2) ** 2) / 2; }
+function orgApply() {
+  if (!ORG.root) return;
+  const t = ORG.tau, v = orgView(t);
+  const R = new THREE.Matrix4().makeRotationFromQuaternion(v.q), T = new THREE.Matrix4().makeTranslation(-v.p.x, -v.p.y, -v.p.z);
+  ORG.root.matrix.copy(R.multiply(T)); ORG.root.matrixWorldNeedsUpdate = true;
+  ORG.lv.forEach((L, k) => {
+    const a = Math.max(0, Math.min(1, 1 - Math.abs(t - k) * 1.15));
+    L.group.visible = a > .004; L.alpha = a;
+    for (const m of L.mats) {
+      const base = m.userData.base, op = a * base, tr = op < .999;
+      if (m.transparent !== tr) { m.transparent = tr; m.needsUpdate = true; }
+      m.opacity = op; m.depthWrite = op > .6;
+    }
+  });
+  const cam = ORG.cam, ctl = ORG.ctl;
+  const dir = cam.position.clone().sub(ctl.target); const len = dir.length() || 1;
+  const ratio = ORG.Dlast ? len / ORG.Dlast : 1;
+  ctl.target.set(0, 0, 0);
+  cam.position.copy(dir.multiplyScalar(v.D * Math.max(.12, Math.min(4, ratio)) / len));
+  ORG.Dlast = v.D;
+  cam.near = v.D * .01; cam.far = v.D * 30; cam.updateProjectionMatrix();
+  ctl.minDistance = v.D * .12; ctl.maxDistance = v.D * 4;
+  const lvl = Math.round(t); if (ORG.lastLvl !== undefined && lvl !== ORG.lastLvl && ORG.sel) { ORG.sel = null; orgCard(); } ORG.lastLvl = lvl;
+  ORG.dirty = true;
+  orgCaption();
+}
+function orgCaption() {
+  const n = OSTEPS.length, i = Math.max(0, Math.min(n - 1, Math.round(ORG.tau))), s = OSTEPS[i], L = st.lang;
+  $('ostitle').textContent = s.t[L]; $('osbody').textContent = s.b[L];
+  $('ostepn').textContent = L === 'th' ? `ระดับที่ ${i + 1} จาก ${n}` : `Level ${i + 1} of ${n}`;
+  $('oscrub').value = String(ORG.tau);
+  $('oplay').textContent = ORG.playing ? (L === 'th' ? 'หยุด' : 'Pause') : (L === 'th' ? 'เล่น' : 'Play');
+  $('onote').hidden = Math.abs(ORG.tau - 3) > .5;
+}
+function orgScale() {
+  const W = $('ostage').clientWidth, H = $('ostage').clientHeight, cam = ORG.cam;
+  const d = cam.position.distanceTo(ORG.ctl.target), pxPerA = H / (2 * d * Math.tan(cam.fov * DEG / 2));
+  const nice = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000];
+  let best = nice[0]; for (const v of nice) if (v * pxPerA <= Math.min(160, W * .35)) best = v;
+  const px = best * pxPerA, txt = best >= 10000 ? (best / 10000) + ' µm' : (best / 10) + ' nm';
+  $('obar').style.width = px.toFixed(1) + 'px'; $('obart').textContent = txt;
+}
+function orgLabels() {
+  const W = $('ostage').clientWidth, H = $('ostage').clientHeight, cam = ORG.cam;
+  let used = 0, path = '', dots = '';
+  const rects = []; const cd = $('ocard'); if (!cd.hidden) rects.push([cd.offsetLeft, cd.offsetTop, cd.offsetWidth, cd.offsetHeight]);
+  const bar = $('oscale'); rects.push([bar.offsetLeft, bar.offsetTop, bar.offsetWidth, bar.offsetHeight]);
+  if (!$('onote').hidden) { const e = $('onote'); rects.push([e.offsetLeft, e.offsetTop, e.offsetWidth, e.offsetHeight]); }
+  const k = Math.round(ORG.tau), L = ORG.lv[k];
+  if (st.labels && L && Math.abs(ORG.tau - k) < .12) {
+    L.group.updateMatrixWorld(true);
+    for (const [key, pos, dir] of L.labels) {
+      const w = pos.clone().applyMatrix4(L.group.matrixWorld), c = w.clone().applyMatrix4(cam.matrixWorldInverse);
+      if (c.z > -cam.near) continue;
+      const s = w.clone().project(cam), sx = (s.x + 1) / 2 * W, sy = (1 - s.y) / 2 * H;
+      if (sx < 0 || sx > W || sy < 0 || sy > H) continue;
+      if (!ORG.labs[used]) { const d = document.createElement('div'); d.className = 'lab'; $('olabs').appendChild(d); ORG.labs[used] = {el:d, key:''}; }
+      const o = ORG.labs[used++]; o.el.style.display = '';
+      const kk = key + st.lang; if (o.key !== kk) { o.el.textContent = OLAB[key][st.lang]; o.key = kk; o.w = o.el.offsetWidth; o.h = o.el.offsetHeight; }
+      let dx = dir[0], dy = -dir[1]; const ln = Math.hypot(dx, dy) || 1; dx /= ln; dy /= ln;
+      const gap = 34 + Math.abs(dx) * o.w / 2 + Math.abs(dy) * o.h / 2;
+      let placed = null;
+      for (let it = 0; it < 13 && !placed; it++) {
+        const st2 = Math.ceil(it / 2) * (it % 2 ? 1 : -1) * (o.h + 6);
+        const x = Math.min(W - o.w - 6, Math.max(6, sx + dx * gap - o.w / 2 - dy * st2)), y = Math.min(H - o.h - 6, Math.max(6, sy + dy * gap - o.h / 2 + dx * st2));
+        if (!rects.some(r => x < r[0] + r[2] + 4 && x + o.w + 4 > r[0] && y < r[1] + r[3] + 4 && y + o.h + 4 > r[1])) placed = [x, y];
+      }
+      if (!placed) { o.el.style.display = 'none'; continue; }
+      rects.push([placed[0], placed[1], o.w, o.h]); o.el.style.transform = `translate(${placed[0]}px,${placed[1]}px)`;
+      const ex = Math.min(placed[0] + o.w, Math.max(placed[0], sx)), ey = Math.min(placed[1] + o.h, Math.max(placed[1], sy));
+      path += `M${sx.toFixed(1)} ${sy.toFixed(1)}L${ex.toFixed(1)} ${ey.toFixed(1)}`;
+      dots += `M${(sx - 2.6).toFixed(1)} ${sy.toFixed(1)}a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0`;
+    }
+  }
+  for (let i = used; i < ORG.labs.length; i++) ORG.labs[i].el.style.display = 'none';
+  $('olines').innerHTML = path ? `<path d="${path}" stroke="rgba(235,243,247,.62)" stroke-width="1.2" fill="none"/><path d="${dots}" fill="#eef4f7"/>` : '';
+}
+function orgCard() {
+  const cd = $('ocard'), id = ORG.sel;
+  if (!id || !OCARD[id]) { cd.hidden = true; return; }
+  const [t, b, c] = OCARD[id];
+  cd.hidden = false; $('ocsw').style.background = c; $('octitle').textContent = t[st.lang]; $('ocbody').textContent = b[st.lang];
+}
+function orgFit() { if (!ORG.cam) return; ORG.cam.position.set(0, ORG.Dlast * .12, ORG.Dlast); ORG.ctl.update(); orgApply(); }
+function initOrg() {
+  if (ORG.ok !== undefined) return ORG.ok;
+  const stg = $('ostage');
+  if (!THREEok) { $('omsg').textContent = st.lang === 'th' ? 'โหลดไลบรารี 3 มิติไม่สำเร็จ ลองโหลดหน้านี้ใหม่' : 'The 3D library did not load. Try reloading the page.'; ORG.ok = false; return false; }
+  try { ORG.r = new THREE.WebGLRenderer({antialias:true, alpha:true}); }
+  catch (err) { $('omsg').textContent = st.lang === 'th' ? 'อุปกรณ์นี้ไม่รองรับ WebGL จึงแสดงภาพ 3 มิติไม่ได้' : 'This device does not support WebGL, so the 3D view cannot be shown.'; ORG.ok = false; return false; }
+  ORG.r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const cv = ORG.r.domElement; stg.prepend(cv);
+  ORG.scene = new THREE.Scene();
+  ORG.cam = new THREE.PerspectiveCamera(38, 1, 1, 1e6); ORG.scene.add(ORG.cam);
+  ORG.scene.add(new THREE.AmbientLight('#ffffff', .58));
+  const key = new THREE.DirectionalLight('#ffffff', .85); key.position.set(4, 6, 10); ORG.cam.add(key); key.target.position.set(0, 0, -1); ORG.cam.add(key.target);
+  const rim = new THREE.DirectionalLight('#bcd6ff', .35); rim.position.set(-6, -4, -6); ORG.cam.add(rim); rim.target.position.set(0, 0, -1); ORG.cam.add(rim.target);
+  ORG.ctl = new THREE.OrbitControls(ORG.cam, cv);
+  ORG.ctl.enableDamping = true; ORG.ctl.dampingFactor = .09; ORG.ctl.rotateSpeed = .8; ORG.ctl.enablePan = false;
+  ORG.ctl.addEventListener('change', () => { ORG.dirty = true; });
+  try { buildOrg(); } catch (err) { $('omsg').textContent = 'Could not build the model: ' + err.message; ORG.ok = false; return false; }
+  $('omsg').hidden = true;
+  ORG.tau = Math.max(0, Math.min(5, +st.otau || 0));
+  ORG.cam.position.set(0, ORG.views[0].D * .12, ORG.views[0].D); ORG.Dlast = ORG.views[0].D;
+  const ro = new ResizeObserver(() => { const W = stg.clientWidth, H = stg.clientHeight; if (!W || !H) return; ORG.r.setSize(W, H, false); ORG.cam.aspect = W / H; ORG.cam.updateProjectionMatrix(); orgApply(); });
+  ro.observe(stg);
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), ptrs = new Map(); let down = null;
+  cv.addEventListener('pointerdown', e => { ptrs.set(e.pointerId, 1); down = ptrs.size === 1 ? {x:e.clientX, y:e.clientY, t:performance.now()} : null; });
+  const up = e => {
+    ptrs.delete(e.pointerId);
+    if (!down || e.type !== 'pointerup') { if (!ptrs.size) down = null; return; }
+    const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t; down = null;
+    if (moved > 8 || dt > 600) return;
+    const L = ORG.lv[Math.round(ORG.tau)]; if (!L) return;
+    const r = cv.getBoundingClientRect(); let hit = null;
+    for (const [ox, oy] of [[0, 0], [8, 0], [-8, 0], [0, 8], [0, -8], [14, 0], [-14, 0], [0, 14], [0, -14]]) {
+      ndc.set(((e.clientX + ox - r.left) / r.width) * 2 - 1, -((e.clientY + oy - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(ndc, ORG.cam);
+      hit = ray.intersectObjects(L.group.children, false).find(h => h.object.userData.pick);
+      if (hit) break;
+    }
+    ORG.sel = hit ? hit.object.userData.pick() : null; orgCard(); ORG.dirty = true;
+  };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  orgApply(); orgFit();
+  let last = performance.now();
+  const frame = now => {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (ORG.playing) {
+      if (ORG.hold > 0) ORG.hold -= dt;
+      else {
+        const before = Math.floor(ORG.tau + 1e-6);
+        ORG.tau = Math.min(5, ORG.tau + dt * (reduced ? 2 : .32));
+        if (Math.floor(ORG.tau + 1e-6) > before) { ORG.tau = Math.floor(ORG.tau + 1e-6); ORG.hold = 2.2; }
+        if (ORG.tau >= 5) { ORG.tau = 5; ORG.playing = false; }
+        st.otau = ORG.tau; orgApply();
+      }
+    } else if (ORG.target != null) {
+      const d = ORG.target - ORG.tau, s = Math.sign(d);
+      ORG.tau += s * dt * (reduced ? 4 : .7);
+      if ((s > 0 && ORG.tau >= ORG.target) || (s < 0 && ORG.tau <= ORG.target) || s === 0) { ORG.tau = ORG.target; ORG.target = null; save(); }
+      st.otau = ORG.tau; orgApply();
+    }
+    if (ORG.ctl.update()) ORG.dirty = true;
+    if (ORG.dirty && st.tab === 'org') { ORG.dirty = false; ORG.r.render(ORG.scene, ORG.cam); orgLabels(); orgScale(); }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+  ORG.ok = true; return true;
+}
+function orgWire() {
+  $('oprev').onclick = () => { if (!ORG.ok) return; ORG.playing = false; ORG.target = Math.max(0, Math.ceil(ORG.tau - 1e-6) - 1); };
+  $('onext').onclick = () => { if (!ORG.ok) return; ORG.playing = false; ORG.target = Math.min(5, Math.floor(ORG.tau + 1e-6) + 1); };
+  $('oplay').onclick = () => { if (!ORG.ok) return; if (ORG.playing) { ORG.playing = false; orgCaption(); save(); return; } if (ORG.tau >= 5 - 1e-6) ORG.tau = 0; ORG.playing = true; ORG.target = null; ORG.hold = .4; orgCaption(); };
+  $('oscrub').addEventListener('input', e => { if (!ORG.ok) return; ORG.playing = false; ORG.target = null; ORG.tau = +e.target.value; st.otau = ORG.tau; orgApply(); save(); });
+  $('oclose').onclick = () => { ORG.sel = null; orgCard(); ORG.dirty = true; };
+}
+
+function setTab(id) {
+  st.tab = id; ['helix', 'org', 'ref'].forEach(k => $('tab-' + k).setAttribute('aria-selected', String(k === id)));
+  const H = id === 'helix', O = id === 'org', R = id === 'ref';
+  ['stage', 'seqband', 'factsband'].forEach(k => { $(k).hidden = !H; });
+  ['ostage', 'octl', 'ofacts'].forEach(k => { $(k).hidden = !O; });
+  $('refs').hidden = !R;
+  document.querySelectorAll('.hx').forEach(e => { e.hidden = !H; });
+  $('t-labels').hidden = $('t-reset').hidden = R;
+  if (O) {
+    if (ORG.ok === undefined) { if (!ORG.pending) { ORG.pending = true; $('omsg').hidden = false; setTimeout(() => { initOrg(); ORG.pending = false; if (ORG.ok) { ORG.dirty = true; orgApply(); } }, 60); } }
+    else if (ORG.ok) { ORG.dirty = true; orgApply(); }
+  } else ORG.playing = false;
+  if (H) dirty = true;
+  save();
+}
+function init() {
+  setLang(st.lang); setView(st.view); press('t-labels', st.labels); press('t-spin', st.spin); press('t-rna', st.rna);
+  $('t-rna').onclick = () => setRna(!st.rna);
+  $('seq').value = st.seq;
+  $('lang-en').onclick = () => setLang('en');
+  $('lang-th').onclick = () => setLang('th');
+  $('v-simple').onclick = () => setView('simple');
+  $('v-atoms').onclick = () => setView('atoms');
+  $('t-labels').onclick = () => { st.labels = !st.labels; press('t-labels', st.labels); dirty = true; ORG.dirty = true; save(); };
+  ['helix', 'org', 'ref'].forEach(k => { $('tab-' + k).onclick = () => setTab(k); });
+  orgWire();
+  $('t-spin').onclick = () => { st.spin = !st.spin; press('t-spin', st.spin); save(); };
+  $('t-reset').onclick = () => { if (st.tab === 'org') { if (ORG.ok) orgFit(); } else if (controls) fit(); };
+  $('close').onclick = () => select(null);
+  $('build').onclick = doBuild;
+  $('rand').onclick = () => { const k = clean($('seq').value).length; const len = k >= 4 ? k : seq.length || 20; let s = ''; for (let i = 0; i < len; i++) s += 'ATGC'[Math.floor(Math.random() * 4)]; $('seq').value = s; doBuild(); };
+  $('seq').addEventListener('input', e => { const v = clean(e.target.value); if (v !== e.target.value) e.target.value = v; $('seqerr').hidden = true; });
+  $('seq').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); doBuild(); } });
+  $('dup').addEventListener('click', e => { const b = e.target.closest('.bp'); if (!b || !controls) return; const i = +b.dataset.i; select({t:'bp', i}); focusBp(i); });
+
+  if (!THREEok) { $('msg').textContent = st.lang === 'th' ? 'โหลดไลบรารี 3 มิติไม่สำเร็จ ลองโหลดหน้านี้ใหม่' : 'The 3D library did not load. Try reloading the page.'; setTab(st.tab); return; }
+  try { renderer = new THREE.WebGLRenderer({antialias:true, alpha:true}); }
+  catch (err) { $('msg').textContent = st.lang === 'th' ? 'อุปกรณ์นี้ไม่รองรับ WebGL จึงแสดงภาพ 3 มิติไม่ได้' : 'This device does not support WebGL, so the 3D view cannot be shown.'; setTab(st.tab); return; }
+  $('msg').hidden = true;
+  UP = new THREE.Vector3(0, 1, 0); mtx = new THREE.Matrix4(); qt = new THREE.Quaternion(); sv = new THREE.Vector3(); dv = new THREE.Vector3(); mv = new THREE.Vector3(); Q0 = new THREE.Quaternion();
+  V1 = new THREE.Vector3(); V2 = new THREE.Vector3(); V3 = new THREE.Vector3(); W1 = new THREE.Vector3(); W2 = new THREE.Vector3(); W3 = new THREE.Vector3(); LV = new THREE.Vector3(); col = new THREE.Color();
+  G.sph = new THREE.SphereGeometry(1, 18, 14); G.cyl = new THREE.CylinderGeometry(1, 1, 1, 12, 1, false);
+  M.tube = new THREE.MeshStandardMaterial({color:BBC, roughness:.5, metalness:.05});
+  M.phos = new THREE.MeshStandardMaterial({color:ECOL.P, roughness:.4});
+  M.sugar = new THREE.MeshStandardMaterial({color:SUGC, roughness:.55, side:THREE.DoubleSide, flatShading:true});
+  M.stick = new THREE.MeshStandardMaterial({color:'#ffffff', roughness:.5});
+  M.atom = new THREE.MeshStandardMaterial({color:'#ffffff', roughness:.38, metalness:.02});
+  M.hb = new THREE.MeshBasicMaterial({color:HBC});
+  M.pick = new THREE.MeshBasicMaterial({visible:false});
+  M.edge = new THREE.LineBasicMaterial({color:'#081014', transparent:true, opacity:.55});
+  M.halo = new THREE.MeshBasicMaterial({color:'#ffffff', transparent:true, opacity:.3, depthWrite:false});
+  M.base = {}; M.letter = {};
+  M.rtube = new THREE.MeshStandardMaterial({color:RBBC, roughness:.5, metalness:.05});
+  for (const b of 'ATGCU') { M.base[b] = new THREE.MeshStandardMaterial({color:BCOL[b], roughness:.45, side:THREE.DoubleSide, flatShading:true}); M.letter[b] = letterMat(b); }
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const cv = renderer.domElement; stage.prepend(cv);
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(38, 1, .5, 2000); scene.add(camera);
+  scene.add(new THREE.AmbientLight('#ffffff', .55));
+  const key = new THREE.DirectionalLight('#ffffff', .85); key.position.set(4, 6, 10); camera.add(key); key.target.position.set(0, 0, -1); camera.add(key.target);
+  const rim = new THREE.DirectionalLight('#bcd6ff', .35); rim.position.set(-6, -4, -6); camera.add(rim); rim.target.position.set(0, 0, -1); camera.add(rim.target);
+  outer = new THREE.Group(); model = new THREE.Group(); simple = new THREE.Group(); atomic = new THREE.Group(); shared = new THREE.Group();
+  scene.add(outer); outer.add(model); model.add(simple, atomic, shared);
+  haloMesh = new THREE.InstancedMesh(G.sph, M.halo, HMAX); haloMesh.count = 0; haloMesh.frustumCulled = false; haloMesh.renderOrder = 5; model.add(haloMesh);
+  rmodel = new THREE.Group(); rsimple = new THREE.Group(); ratomic = new THREE.Group();
+  outer.add(rmodel); rmodel.add(rsimple, ratomic);
+  rHalo = new THREE.InstancedMesh(G.sph, M.halo, HMAX); rHalo.count = 0; rHalo.frustumCulled = false; rHalo.renderOrder = 5; rmodel.add(rHalo);
+
+  controls = new THREE.OrbitControls(camera, cv);
+  controls.enableDamping = true; controls.dampingFactor = .09; controls.rotateSpeed = .8; controls.screenSpacePanning = true;
+  controls.addEventListener('change', () => { dirty = true; });
+  controls.addEventListener('start', () => { interacting = true; clearTimeout(itimer); anim = null; });
+  controls.addEventListener('end', () => { itimer = setTimeout(() => { interacting = false; }, 1500); });
+
+  build(st.seq); buildRNA(); setRna(st.rna); renderStats();
+
+  const ro = new ResizeObserver(() => {
+    const W = stage.clientWidth, H = stage.clientHeight; if (!W || !H) return;
+    renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix();
+    const l = W / H > 1.15;
+    if (l !== land) { land = l; outer.rotation.z = l ? Math.PI / 2 : 0; fit(); }
+    dirty = true;
+  });
+  ro.observe(stage);
+
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), ptrs = new Map();
+  let down = null;
+  cv.addEventListener('pointerdown', e => { ptrs.set(e.pointerId, 1); down = ptrs.size === 1 ? {x:e.clientX, y:e.clientY, t:performance.now()} : null; });
+  const up = e => {
+    ptrs.delete(e.pointerId);
+    if (!down || e.type !== 'pointerup') { if (!ptrs.size) down = null; return; }
+    const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t; down = null;
+    if (moved > 8 || dt > 600) return;
+    const r = cv.getBoundingClientRect();
+    const grp = [st.view === 'simple' ? simple : atomic, shared];
+    if (st.rna) grp.push(st.view === 'simple' ? rsimple : ratomic);
+    const objs = grp.flatMap(g => g.children).filter(o => o.userData.pick);
+    let hit = null;
+    for (const [ox, oy] of [[0, 0], [7, 0], [-7, 0], [0, 7], [0, -7], [13, 0], [-13, 0], [0, 13], [0, -13], [10, 10], [-10, -10], [10, -10], [-10, 10]]) {
+      ndc.set(((e.clientX + ox - r.left) / r.width) * 2 - 1, -((e.clientY + oy - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(ndc, camera);
+      hit = ray.intersectObjects(objs, false)[0];
+      if (hit) break;
+    }
+    select(hit ? hit.object.userData.pick(hit.instanceId) : null);
+  };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  document.fonts?.ready?.then(() => { labs.forEach(o => { if (o) o.key = ''; }); dirty = true; });
+
+  let last = performance.now();
+  const frame = now => {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (st.spin && !interacting && !sel) { model.rotation.y += dt * .35; rmodel.rotation.y = model.rotation.y; dirty = true; }
+    if (anim) {
+      const k = Math.min(1, (now - anim.t0) / anim.dur), e = k < .5 ? 2 * k * k : 1 - ((-2 * k + 2) ** 2) / 2;
+      controls.target.lerpVectors(anim.fT, anim.tT, e); camera.position.lerpVectors(anim.fP, anim.tP, e);
+      if (k >= 1) anim = null;
+      dirty = true;
+    }
+    if (controls.update()) dirty = true;
+    if (dirty && st.tab === 'helix') { dirty = false; renderer.render(scene, camera); updateLabels(); }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+  setTab(st.tab);
+}
+
+function start(d) {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem('dna3d') || '{}') || {}; } catch (e) {}
+  Object.assign(st, saved, d || {});
+  if (!/^[ACGT]{4,40}$/.test(st.seq)) st.seq = SAMPLE;
+  if (!['en', 'th'].includes(st.lang)) st.lang = 'en';
+  if (!['simple', 'atoms'].includes(st.view)) st.view = 'simple';
+  st.rna = st.rna !== false;
+  if (!['helix', 'org', 'ref'].includes(st.tab)) st.tab = 'helix';
+  st.otau = Math.max(0, Math.min(5, +st.otau || 0));
+  init();
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
